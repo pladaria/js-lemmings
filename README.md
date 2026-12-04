@@ -11,6 +11,11 @@ The engine is being developed from the original game's disassembly, with the aim
 mechanics and timing. Full fidelity is still being verified. Sound effects and music currently use
 silent stubs.
 
+## Improvements
+
+Horizontal scrolling with the mouse wheel: wheel up moves the level left, and wheel down moves it
+right.
+
 ## Run locally
 
 Use Node.js 20 or later. Place the original DOS VGA data files in `assets/`; these files are not
@@ -79,13 +84,3 @@ level: wheel up moves left, and wheel down moves right.
 
 The toolbar also provides release-rate, pause and nuke buttons. Double-click the nuke button to
 activate it.
-
-### Keyboard and joystick input
-
-Choose the input mode through F4 in the main menu. In Keyboard mode, the arrow keys move the cursor
-and Space assigns the selected skill. Skill selection and other actions use the shortcuts above.
-
-In Joystick mode, the first two axes of the first connected browser gamepad move the cursor. Its
-primary button acts as a left click, including on the toolbar and minimap. Joystick support
-currently works only during gameplay; use the mouse or keyboard for menus. Secondary-button actions,
-calibration and sensitivity settings are not implemented yet.
