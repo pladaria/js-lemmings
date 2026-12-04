@@ -192,7 +192,10 @@ function digging(lemming, game) {
     const removed = game.terrain.eraseRow(lemming.x - 4, lemming.y, 9);
     lemming.y++;
     if (!removed) fall(lemming, game);
-    else if (game.interactions.at(lemming.x, lemming.y).type === Trigger.STEEL) walk(lemming, game);
+    else if (game.interactions.at(lemming.x, lemming.y).type === Trigger.STEEL) {
+        game.audio.effect("steel");
+        walk(lemming, game);
+    }
 }
 /** Original masks are applied on swing frames 2–5; motion occurs on frames 11–15. */
 function bashing(lemming, game) {
@@ -233,6 +236,7 @@ function bashing(lemming, game) {
         (obstacle === Trigger.ONE_WAY_LEFT && lemming.direction > 0) ||
         (obstacle === Trigger.ONE_WAY_RIGHT && lemming.direction < 0)
     ) {
+        game.audio.effect("steel");
         lemming.direction = -lemming.direction;
         walk(lemming, game);
     }
@@ -270,6 +274,7 @@ function mining(lemming, game) {
         (obstacle === Trigger.ONE_WAY_LEFT && lemming.direction > 0) ||
         (obstacle === Trigger.ONE_WAY_RIGHT && lemming.direction < 0)
     ) {
+        game.audio.effect("steel");
         lemming.direction = -lemming.direction;
         walk(lemming, game);
     }

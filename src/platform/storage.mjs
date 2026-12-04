@@ -9,6 +9,8 @@ export class ProgressStore {
             audio: 3,
             variant: 0,
             inputMode: "Mouse",
+            musicIndex: 0,
+            advanceMusic: false,
         };
         try {
             this.storage = storage ?? globalThis.localStorage;
@@ -23,6 +25,13 @@ export class ProgressStore {
             this.value.level = saved.level;
             this.value.unlocked = Math.max(0, Math.min(119, Number(saved.unlocked) || 0));
             if ([0, 1, 3].includes(saved.audio)) this.value.audio = saved.audio;
+            if (
+                Number.isInteger(saved.musicIndex) &&
+                saved.musicIndex >= 0 &&
+                saved.musicIndex < 17
+            )
+                this.value.musicIndex = saved.musicIndex;
+            this.value.advanceMusic = saved.advanceMusic === true;
             if (Number.isInteger(saved.variant) && saved.variant >= 0 && saved.variant < 16)
                 this.value.variant = saved.variant;
             if (["Mouse", "Joystick", "Keyboard"].includes(saved.inputMode))

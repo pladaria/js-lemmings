@@ -47,7 +47,6 @@ export class GameSession {
                     erase: !!(tile.flags & 1),
                 });
             }
-        game.audio.playMusic(level.index % 17);
         return game;
     }
     constructor(level, graphics, masks, audio) {
@@ -166,14 +165,19 @@ export class GameSession {
                     Math.floor(lemming.y / 4) * 4 - 8,
                 ).type;
                 if (name === "Builder" && lemming.y - 13 <= -6) return false;
-                if (name === "Digger" && body === Trigger.STEEL) return false;
+                if (name === "Digger" && body === Trigger.STEEL) {
+                    this.audio.effect("steel");
+                    return false;
+                }
                 if (
                     ["Basher", "Miner"].includes(name) &&
                     (ahead === Trigger.STEEL ||
                         (ahead === Trigger.ONE_WAY_LEFT && lemming.direction > 0) ||
                         (ahead === Trigger.ONE_WAY_RIGHT && lemming.direction < 0))
-                )
+                ) {
+                    this.audio.effect("steel");
                     return false;
+                }
                 lemming.transition(
                     { Builder: "building", Basher: "bashing", Miner: "mining", Digger: "digging" }[
                         name
@@ -190,6 +194,10 @@ export class GameSession {
     changeRate(delta) {
         if (!this.paused)
             this.releaseRate = Math.max(this.level.rate, Math.min(99, this.releaseRate + delta));
+    }
+    selectSkill(skill) {
+        this.selectedSkill = skill;
+        this.audio.effect("select-skill");
     }
     nuke() {
         if (this.paused || this.ended) return;
@@ -215,7 +223,7 @@ export class GameSession {
             case Trigger.TRAP:
                 if (this.objects[cell.owner]?.activate()) {
                     lemming.remove(this);
-                    this.audio.effect("trap");
+                    this.audio.effect(this.objects[cell.owner].graphic.soundId);
                 }
                 break;
             case Trigger.WATER:
@@ -235,6 +243,7 @@ export class GameSession {
     tick() {
         if (this.ended || this.paused) return;
         this.tickCount++;
+        if (this.tickCount === 15) this.audio.effect("letsgo");
         if (this.tickCount === RULES.entranceOpeningTick) {
             this.entrancesOpen = true;
             this.audio.effect("entrance");

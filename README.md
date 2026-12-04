@@ -8,8 +8,8 @@ destructible terrain, access codes and level progression. Progress and settings 
 the browser using `localStorage`.
 
 The engine is being developed from the original game's disassembly, with the aim of preserving its
-mechanics and timing. Full fidelity is still being verified. Sound effects and music currently use
-silent stubs.
+mechanics and timing. Music and sound effects use the original AdLib data, sequenced and synthesized
+in pure JavaScript through an AudioWorklet.
 
 ## Improvements
 
@@ -20,6 +20,11 @@ right.
 
 Use Node.js 20 or later. Place the original DOS VGA data files in `assets/`; these files are not
 included in the repository.
+
+Audio starts after the first click or key press. Use a browser with Web Audio and AudioWorklet
+support, served from localhost or HTTPS. The FM synthesizer implements the melodic OPL2 features
+used by the game; its envelopes and output are an approximation of the hardware, not a bit-exact
+YM3812 reproduction.
 
 From the repository root, start the local server:
 
@@ -39,7 +44,7 @@ To use another port, run `PORT=8080 npm start` and open <http://localhost:8080/>
 | ------------------ | ----------------------------------------------------- |
 | F1, Space or Enter | Open the selected level's preview.                    |
 | F2                 | Enter an access code.                                 |
-| F3                 | Cycle audio settings; audio is currently silent.      |
+| F3                 | Cycle audio: off, effects only, music and effects.    |
 | F4                 | Choose Mouse (1), Joystick (2) or Keyboard (3) input. |
 | Right arrow or +   | Select the next difficulty rating.                    |
 | Left arrow or -    | Select the previous difficulty rating.                |
@@ -84,3 +89,25 @@ level: wheel up moves left, and wheel down moves right.
 
 The toolbar also provides release-rate, pause and nuke buttons. Double-click the nuke button to
 activate it.
+
+## Credits and acknowledgements
+
+- **DMA Design and Psygnosis** for the original Lemmings game, and **Sound Images** for its DOS
+  AdLib music driver and audio data.
+- [Ghidra](https://github.com/NationalSecurityAgency/ghidra) for analysis of the original
+  executable.
+- [Nuked-OPL3](https://github.com/nukeykt/Nuked-OPL3) by Nuke.YKT and
+  [nuked](https://github.com/konsumer/nuked) by konsumer for OPL implementation references and
+  research.
+- [Yamaha OPL2 reference](https://saxxonpike.github.io/TechDocs/oplref.html) and
+  [Cosmodoc's AdLib documentation](https://cosmodoc.org/topics/adlib-functions/) for FM synthesis
+  and register documentation.
+- [VorticonCmdr's Lemmings AdLib format notes][adlib-format] for additional resource format
+  reference, checked against the original driver.
+- [MDN's AudioWorklet documentation](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet)
+  for the browser audio API.
+
+The sequencer and synthesizer are implemented in JavaScript for this project. No WebAssembly core or
+DOS CPU emulation is used.
+
+[adlib-format]: https://github.com/VorticonCmdr/lemmings/blob/main/docs/SOUND_FORMAT_ADLIB.md

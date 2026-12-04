@@ -2,7 +2,6 @@ import { readAnimations } from "../assets/animations.mjs";
 import { bitmap } from "../assets/bitmap.mjs";
 import tables from "../assets/tables.generated.mjs";
 import { ANIMATION } from "../engine/lemming.mjs";
-import { SKILLS } from "../engine/session.mjs";
 
 const rgbPalette = (values) => values.map((c) => c.map((v) => Math.round((v * 255) / 63)));
 export class Surface {

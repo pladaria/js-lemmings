@@ -28,7 +28,11 @@ export class Lemming {
         if (state === "building") this.bricks = 12;
         if (state === "digging") this.firstDig = true;
         if (state === "exploding") this.explosionAge = 0;
-        if (state === "splatting") this.bombTicks = null;
+        if (state === "splatting") {
+            this.bombTicks = null;
+            game.audio.effect("splat");
+        }
+        if (state === "ohno") game.audio.effect("ohno");
     }
     remove(game) {
         game.interactions.removeBlocker(this);

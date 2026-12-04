@@ -68,8 +68,10 @@ test("canvas screens connect gameplay, codes and persistence", async () => {
         await app.preview(0);
         app.frame(10);
         assert.equal(app.screen, "preview");
+        assert.equal(app.audio.track, null);
         app.click(0);
         assert.equal(app.screen, "game");
+        assert.equal(app.audio.track, 6);
         app.frame(20);
         assert.equal(canvas.image.width, 320);
         for (let i = 0; i < 70; i++) app.tick();
@@ -81,6 +83,21 @@ test("canvas screens connect gameplay, codes and persistence", async () => {
         app.frame(30);
         assert.equal(canvas.image.width, 640);
         assert.equal(JSON.parse(storage.get("lemmings.vga.progress.v1")).level, 1);
+        await app.preview(1);
+        assert.equal(app.audio.track, null);
+        app.click(0);
+        assert.equal(app.audio.track, 7);
+        app.finish();
+        await app.preview(1);
+        app.click(0);
+        // The DOS selector returns to the first ordinary tune after a failed attempt.
+        assert.equal(app.audio.track, 6);
+        await app.preview(21);
+        assert.equal(app.game.level.special, 4);
+        app.click(0);
+        assert.equal(app.audio.track, 2);
+        app.setScreen("menu");
+        assert.equal(app.audio.track, null);
         app.destroy();
     } finally {
         for (const [k, v] of Object.entries(old))

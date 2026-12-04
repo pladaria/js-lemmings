@@ -52,6 +52,7 @@ export function readGround(bytes) {
                 frameSize: word(p + 6),
                 maskOffset: word(p + 8),
                 offset: word(p + 21),
+                soundId: bytes[p + 27],
             });
     }
     const custom = paletteAt(bytes, PALETTE_TABLE + 24);

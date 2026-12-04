@@ -39,6 +39,8 @@ def explosion_frames():
     return frames
 
 result={'levelOrder':list(data[0x54ee:0x5566]),'codeSeed':list(data[0x4913:0x491e]),
+'musicOrder':list(image[0x4877:0x4888]),
+'specialMusic':list(image[0x4888:0x488c]),
 'explosionFrames':explosion_frames(),
 'menuPalette':[list(data[0x4930+i*3:0x4933+i*3]) for i in range(16)],
 'icons':words(0x4f8a,0x4f96),'ratings':[v+0x10000 for v in words(0x4ee7,0x4eef)],

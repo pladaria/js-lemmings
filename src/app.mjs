@@ -1,11 +1,12 @@
 import { readArchive } from "./assets/archive.mjs";
 import { loadLevel } from "./assets/levels.mjs";
 import { AssetRepository } from "./assets/repository.mjs";
+import tables from "./assets/tables.generated.mjs";
 import { decodeCode, encodeCode } from "./engine/codes.mjs";
 import { RULES } from "./engine/rules.mjs";
 import { GameSession } from "./engine/session.mjs";
 import { Renderer } from "./graphics/renderer.mjs";
-import { AudioStub } from "./platform/audio.mjs";
+import { AdlibAudio } from "./platform/audio.mjs";
 import { FixedClock } from "./platform/clock.mjs";
 import { ProgressStore } from "./platform/storage.mjs";
 
@@ -14,7 +15,11 @@ export class LemmingsApp {
         this.canvas = canvas;
         this.status = status;
         this.repository = new AssetRepository();
-        this.audio = new AudioStub();
+        this.audio = new AdlibAudio({
+            onError: (error) => {
+                this.status.textContent = `Audio unavailable: ${error.message}`;
+            },
+        });
         this.progress = new ProgressStore();
         this.levelIndex = this.progress.value.level;
         this.rating = Math.floor(this.levelIndex / 30);
@@ -36,10 +41,15 @@ export class LemmingsApp {
         this.listeners.push(() => target.removeEventListener(event, callback, options));
     }
     async start() {
-        this.main = readArchive(await this.repository.read("main.dat"));
+        const [main] = await Promise.all([
+            this.repository.read("main.dat"),
+            this.audio.load(this.repository),
+        ]);
+        this.main = readArchive(main);
         this.renderer = new Renderer(this.canvas, this.main);
         this.listen(this.canvas, "pointermove", (event) => this.movePointer(event));
         this.listen(this.canvas, "pointerdown", (event) => {
+            this.audio.unlock();
             event.preventDefault();
             this.canvas.focus();
             this.movePointer(event);
@@ -71,11 +81,27 @@ export class LemmingsApp {
             this.pointer.walkersOnly = false;
             this.pointer.direction = 0;
         });
-        this.listen(document, "visibilitychange", () => this.clock.reset());
+        this.listen(document, "visibilitychange", () => {
+            this.clock.reset();
+            this.audio.pause(document.hidden);
+        });
         this.setScreen("menu");
         this.frameId = requestAnimationFrame(this.frame);
     }
     setScreen(screen) {
+        if (screen === "game" && this.screen !== "game") {
+            const special = this.game.level.special;
+            let musicIndex = 0;
+            if (!special && this.progress.value.advanceMusic) {
+                this.progress.value.musicIndex = (this.progress.value.musicIndex + 1) % 17;
+                musicIndex = this.progress.value.musicIndex;
+            }
+            this.progress.value.advanceMusic = false;
+            this.progress.save();
+            this.audio.playMusic(
+                special ? tables.specialMusic[special - 1] : tables.musicOrder[musicIndex],
+            );
+        } else if (screen !== "game") this.audio.stop();
         this.screen = screen;
         this.canvas.style.cursor = screen === "game" ? "none" : "default";
         this.clock.reset();
@@ -186,7 +212,7 @@ export class LemmingsApp {
                 const slot = Math.floor(x / 16);
                 if (slot === 0) this.game.changeRate(-1);
                 else if (slot === 1) this.game.changeRate(1);
-                else if (slot >= 2 && slot <= 9) this.game.selectedSkill = slot - 2;
+                else if (slot >= 2 && slot <= 9) this.game.selectSkill(slot - 2);
                 else if (slot === 10) this.game.paused = !this.game.paused;
                 else if (slot === 11) {
                     const now = performance.now();
@@ -197,6 +223,7 @@ export class LemmingsApp {
         }
     }
     onKey(event) {
+        this.audio.unlock();
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         const key = event.key,
             code = event.code;
@@ -278,7 +305,7 @@ export class LemmingsApp {
             if (/^F([1-9]|10)$/.test(code)) {
                 const n = Number(code.slice(1));
                 if (n <= 2) this.game.changeRate(n === 1 ? -1 : 1);
-                else this.game.selectedSkill = n - 3;
+                else this.game.selectSkill(n - 3);
             } else if ((key === "p" || code === "F11") && !event.repeat) {
                 this.game.paused = !this.game.paused;
                 this.clock.reset();
@@ -289,8 +316,8 @@ export class LemmingsApp {
             } else if (key === "Escape") {
                 this.game.ended = true;
                 this.finish();
-            } else if (key === "z") this.game.selectedSkill = (this.game.selectedSkill + 7) % 8;
-            else if (key === "x") this.game.selectedSkill = (this.game.selectedSkill + 1) % 8;
+            } else if (key === "z") this.game.selectSkill((this.game.selectedSkill + 7) % 8);
+            else if (key === "x") this.game.selectSkill((this.game.selectedSkill + 1) % 8);
             else if (code === "Space")
                 this.game.assign(
                     this.game.select(
@@ -309,6 +336,7 @@ export class LemmingsApp {
     finish() {
         this.audio.stop();
         if (this.game.passed) {
+            this.progress.value.advanceMusic = true;
             this.progress.complete(this.game.level.index, this.game.percent);
             this.levelIndex = this.progress.value.level;
             this.rating = Math.floor(this.levelIndex / 30);
@@ -380,6 +408,6 @@ export class LemmingsApp {
     destroy() {
         cancelAnimationFrame(this.frameId);
         for (const remove of this.listeners) remove();
-        this.audio.stop();
+        this.audio.destroy();
     }
 }
