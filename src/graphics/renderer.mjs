@@ -1,0 +1,438 @@
+import { readAnimations } from "../assets/animations.mjs";
+import { bitmap } from "../assets/bitmap.mjs";
+import tables from "../assets/tables.generated.mjs";
+import { ANIMATION } from "../engine/lemming.mjs";
+import { SKILLS } from "../engine/session.mjs";
+
+const rgbPalette = (values) => values.map((c) => c.map((v) => Math.round((v * 255) / 63)));
+export class Surface {
+    constructor(width, height) {
+        this.width = width;
+        this.height = height;
+        this.rgba = new Uint8ClampedArray(width * height * 4);
+        this.clear();
+    }
+    clear() {
+        this.rgba.fill(0);
+        for (let i = 3; i < this.rgba.length; i += 4) this.rgba[i] = 255;
+    }
+    pixel(x, y, color) {
+        if (x < 0 || y < 0 || x >= this.width || y >= this.height) return;
+        const i = (y * this.width + x) * 4;
+        this.rgba.set(color, i);
+        this.rgba[i + 3] = 255;
+    }
+    rect(x, y, width, height, color) {
+        for (let py = Math.max(0, y); py < Math.min(this.height, y + height); py++)
+            for (let px = Math.max(0, x); px < Math.min(this.width, x + width); px++)
+                this.pixel(px, py, color);
+    }
+    draw(
+        image,
+        x,
+        y,
+        {
+            flip = false,
+            shadow = false,
+            terrain = null,
+            terrainX = 0,
+            onlyTerrain = false,
+            behind = false,
+        } = {},
+    ) {
+        x = Math.round(x);
+        y = Math.round(y);
+        for (let py = 0; py < image.height; py++)
+            for (let px = 0; px < image.width; px++) {
+                const p = ((flip ? image.height - 1 - py : py) * image.width + px) * 4;
+                if (!image.rgba[p + 3]) continue;
+                const solid = terrain?.has(terrainX + x + px, y + py);
+                if ((onlyTerrain && !solid) || (behind && solid)) continue;
+                this.pixel(x + px, y + py, shadow ? [12, 0, 16] : image.rgba.subarray(p, p + 3));
+            }
+    }
+}
+export class Renderer {
+    constructor(canvas, main) {
+        this.canvas = canvas;
+        this.context = canvas.getContext("2d", { alpha: false });
+        this.main = main;
+        this.menuPalette = rgbPalette(tables.menuPalette);
+        this.menuData = new Uint8Array(0x18000);
+        this.menuData.set(main[3].data);
+        this.menuData.set(main[4].data, 0xf210);
+        this.cache = new Map();
+        this.animationGame = null;
+    }
+    begin(width, height) {
+        if (this.canvas.width !== width || this.canvas.height !== height) {
+            this.canvas.width = width;
+            this.canvas.height = height;
+        }
+        this.context.imageSmoothingEnabled = false;
+        this.surface = new Surface(width, height);
+        return this.surface;
+    }
+    present() {
+        this.context.putImageData(
+            new ImageData(this.surface.rgba, this.surface.width, this.surface.height),
+            0,
+            0,
+        );
+    }
+    asset(offset, width, height, planes = 4, mask = true) {
+        const key = [offset, width, height, planes, mask].join("/");
+        if (!this.cache.has(key))
+            this.cache.set(
+                key,
+                bitmap(
+                    this.menuData,
+                    width,
+                    height,
+                    planes,
+                    offset,
+                    this.menuPalette,
+                    mask ? offset + ((width * height) / 8) * (planes - 1) : null,
+                ),
+            );
+        return this.cache.get(key);
+    }
+    background() {
+        const tile = this.asset(0, 320, 104, 2, false);
+        for (let y = 0; y < 350; y += 104)
+            for (let x = 0; x < 640; x += 320) this.surface.draw(tile, x, y);
+    }
+    text(text, x, y, { center = false, color = null } = {}) {
+        if (center) x -= text.length * 8;
+        for (const [i, char] of [...text].entries()) {
+            if (char === " ") continue;
+            const code = char.charCodeAt(0);
+            if (code < 33 || code > 126) continue;
+            const offset = 0x15bc0 + (code - 33) * 96,
+                key = `glyph/${code}/${color ?? "green"}`;
+            if (!this.cache.has(key)) {
+                const palette = color
+                    ? Array.from({ length: 4 }, () => color)
+                    : this.menuPalette.slice(8, 12);
+                this.cache.set(key, bitmap(this.menuData, 16, 16, 2, offset, palette, offset + 64));
+            }
+            this.surface.draw(this.cache.get(key), x + i * 16, y);
+        }
+    }
+    records(records) {
+        for (const r of records) this.text(r.text, r.x, r.y);
+    }
+    menu(app, time) {
+        this.begin(640, 350);
+        this.background();
+        const logo = this.asset(0x2080, 632, 94);
+        this.surface.draw(logo, 0, 20, { shadow: true });
+        this.surface.draw(logo, 8, 10);
+        for (let i = 0; i < 6; i++) {
+            const x = i < 4 ? 68 + i * 128 : 196 + (i - 4) * 128,
+                y = i < 4 ? 120 : 197;
+            const icon = this.asset(tables.icons[i], 120, 61);
+            this.surface.draw(icon, x - 8, y + 8, { shadow: true });
+            this.surface.draw(icon, x, y);
+        }
+        this.surface.draw(this.asset(tables.ratings[app.rating], 72, 27), 486, 145);
+        if (app.audio.mode !== 0)
+            this.surface.draw(
+                this.asset(app.audio.mode & 2 ? 0xea50 : 0xee30, 64, 31, 4, false),
+                351,
+                146,
+            );
+        for (const animation of tables.menuAnimations) {
+            if (animation.delay === 32768) continue;
+            const elapsed = Math.floor((time * 70) / 1000) - animation.delay;
+            const phase = elapsed < 0 ? -1 : elapsed % (animation.period + 17);
+            if (phase >= 0 && phase < 16)
+                this.surface.draw(
+                    this.asset(animation.offset + Math.floor(phase / 2) * 192, 32, 12),
+                    animation.x,
+                    animation.y,
+                );
+        }
+        this.records(tables.credits);
+        const message =
+            "Lemmings By DMA Design      Programming By Russell Kay      " +
+            "Animation By Gary Timmons      Graphics By Scott Johnston      " +
+            "Music By Brian Johnston & Tim Wright      PC Music By Tony Williams      " +
+            "Copyright 1991 Psygnosis Ltd.      ";
+        const scroll = Math.floor(time / 25) % (message.length * 16 + 640);
+        this.text(message, 640 - scroll, 330);
+        this.present();
+    }
+    drawLandscape(game, x, y, width = 320, height = 160, whole = false) {
+        const terrain = game.terrain;
+        for (let py = 0; py < height; py++)
+            for (let px = 0; px < width; px++) {
+                const wx = whole ? Math.floor((px * 1600) / width) + 16 : game.view + px;
+                const wy = Math.floor((py * 160) / height);
+                const color = terrain.get(wx, wy);
+                this.surface.pixel(
+                    x + px,
+                    y + py,
+                    terrain.has(wx, wy) ? game.palette[color] : [0, 0, 0],
+                );
+            }
+    }
+    preview(game) {
+        this.begin(640, 350);
+        this.background();
+        this.surface.rect(0, 0, 640, 80, [0, 0, 0]);
+        this.drawLandscape(game, 0, 0, 640, 80, true);
+        const l = game.level;
+        this.text(`Level ${String(l.number).padStart(2, " ")}`, 48, 80);
+        this.text(l.name.padEnd(32), 64, 112);
+        this.text(`Number of Lemmings ${String(l.total).padStart(3)}`, 112, 144);
+        this.text(
+            `${String(Math.floor((l.required * 100) / l.total)).padStart(3)}% To Be Saved`,
+            176,
+            176,
+        );
+        this.text(`Release Rate ${String(l.rate).padStart(2)}`, 160, 208);
+        this.text(`Time ${l.minutes} Minute${l.minutes === 1 ? " " : "s"}`, 176, 240);
+        this.text(`Rating ${l.rating}`, 192, 272);
+        this.text("Press mouse button to continue", 80, 304);
+        this.present();
+    }
+    code(app, time) {
+        this.begin(640, 350);
+        this.background();
+        this.text("Enter Code", 320, 112, { center: true });
+        const field = app.code.padEnd(10, ".") + (Math.floor(time / 300) % 2 ? "_" : " ");
+        this.text(field, 240, 160);
+        if (app.codeResult)
+            this.text(`Code for Level ${(app.codeResult.level % 30) + 1}`, 320, 224, {
+                center: true,
+            });
+        if (app.codeError) this.text("Incorrect Code", 320, 224, { center: true });
+        if (app.codeResult)
+            this.text(
+                `Rating ${
+                    ["Fun", "Tricky", "Taxing", "Mayhem"][Math.floor(app.codeResult.level / 30)]
+                }`,
+                320,
+                256,
+                { center: true },
+            );
+        this.present();
+    }
+    input(app) {
+        this.begin(640, 350);
+        this.background();
+        this.text("Choose Input Type", 320, 80, { center: true });
+        this.text("1. Microsoft Mouse", 144, 144);
+        this.text("2. Joystick", 144, 176);
+        this.text("3. Keyboard", 144, 208);
+        this.text(`Current: ${app.inputMode}`, 320, 272, { center: true });
+        this.present();
+    }
+    results(game, nextCode) {
+        this.begin(640, 350);
+        this.background();
+        const needed = Math.floor((game.level.required * 100) / game.level.total),
+            p = game.percent;
+        this.text(
+            game.remaining === 0 ? "Your time is up!" : "All lemmings accounted for.",
+            320,
+            16,
+            { center: true },
+        );
+        this.text(`You rescued ${String(p).padStart(3)}%`, 320, 64, { center: true });
+        this.text(`You needed  ${String(needed).padStart(3)}%`, 320, 96, { center: true });
+        const index =
+            p === 100
+                ? 8
+                : p === 0
+                  ? 0
+                  : p < Math.floor(needed / 2)
+                    ? 1
+                    : p < needed - 5
+                      ? 2
+                      : p < needed - 1
+                        ? 3
+                        : p === needed - 1
+                          ? 4
+                          : p === needed
+                            ? 5
+                            : p < needed + 20
+                              ? 6
+                              : 7;
+        const lines = tables.resultMessages[index];
+        for (let i = 0; i < lines.length; i++)
+            this.text(lines[i].text, 320, 144 + i * 32, { center: true });
+        if (game.passed && game.level.index < 119) {
+            this.text(`Your Access Code for Level ${((game.level.index + 1) % 30) + 1}`, 320, 224, {
+                center: true,
+            });
+            this.text(`is ${nextCode}`, 320, 256, { center: true });
+        }
+        this.text(
+            game.passed ? "Press Space for next level" : "Press Space to retry level",
+            320,
+            288,
+            { center: true },
+        );
+        this.text("Press Return for menu", 320, 320, { center: true });
+        this.present();
+    }
+    congratulations() {
+        this.begin(640, 350);
+        this.background();
+        this.records(tables.congratulations);
+        this.present();
+    }
+    hudText(text, x, y, palette) {
+        const source = this.main[6].data;
+        for (const [i, char] of [...text.toUpperCase()].entries()) {
+            let offset;
+            if (char === "%") offset = 0;
+            else if (char === ":") offset = 528;
+            else if (char >= "0" && char <= "9") offset = 48 + (char.charCodeAt(0) - 48) * 48;
+            else if (char >= "A" && char <= "Z") offset = 576 + (char.charCodeAt(0) - 65) * 48;
+            else continue;
+            const key = `hud/${offset}/${palette.flat().join(",")}`;
+            if (!this.cache.has(key))
+                this.cache.set(
+                    key,
+                    bitmap(
+                        source,
+                        8,
+                        16,
+                        3,
+                        6400 + offset,
+                        Array.from({ length: 8 }, (_, v) => palette[(v & 3) | ((v & 4) << 1)]),
+                    ),
+                );
+            this.surface.draw(this.cache.get(key), x + i * 8, y);
+        }
+    }
+    hud(game, selected) {
+        const key = `hud-background/${game.level.style}`;
+        if (!this.cache.has(key))
+            this.cache.set(key, bitmap(this.main[6].data, 320, 40, 4, 0, game.palette));
+        this.surface.draw(this.cache.get(key), 0, 160);
+        this.surface.rect(0, 160, 320, 16, [0, 0, 0]);
+        const label = selected
+            ? (selected.climber && selected.floater
+                  ? "ATHLETE"
+                  : selected.state === "walking"
+                    ? selected.climber
+                        ? "CLIMBER"
+                        : selected.floater
+                          ? "FLOATER"
+                          : "WALKER"
+                    : selected.state.toUpperCase().replace("ING", "ER")
+              ).slice(0, 7)
+            : "";
+        this.hudText(label, 0, 160, game.palette);
+        const active = String(game.active).padStart(2);
+        const rescued = String(game.percent).padStart(3);
+        const minutes = Math.floor(game.remaining / 60);
+        const seconds = String(game.remaining % 60).padStart(2, "0");
+        this.hudText(`OUT ${active} IN ${rescued}% ${minutes}:${seconds}`, 56, 160, game.palette);
+        const stocks = [game.level.rate, game.releaseRate, ...game.skills];
+        for (let i = 0; i < 10; i++) this.smallNumber(stocks[i], i * 16 + 2, 177, game.palette);
+        const left = (game.selectedSkill + 2) * 16;
+        for (let y = 185; y < 200; y++) {
+            this.surface.pixel(left, y, [255, 255, 255]);
+            this.surface.pixel(left + 15, y, [255, 255, 255]);
+        }
+        for (let x = left; x < left + 16; x++) {
+            this.surface.pixel(x, 185, [255, 255, 255]);
+            this.surface.pixel(x, 199, [255, 255, 255]);
+        }
+        this.surface.rect(208, 177, 112, 23, [0, 0, 0]);
+        for (let y = 0; y < 20; y++)
+            for (let x = 0; x < 100; x++)
+                if (game.terrain.has(x * 16 + 16, y * 8))
+                    this.surface.pixel(216 + x, 179 + y, [0, 130, 0]);
+        for (const l of game.entities())
+            this.surface.pixel(
+                216 + Math.floor((l.x - 16) / 16),
+                179 + Math.floor(l.y / 8),
+                [0, 255, 0],
+            );
+        const vx = 216 + Math.floor((game.view - 16) / 16);
+        for (let x = vx; x < vx + 20; x++) {
+            this.surface.pixel(x, 178, [255, 255, 0]);
+            this.surface.pixel(x, 199, [255, 255, 0]);
+        }
+    }
+    smallNumber(value, x, y, palette) {
+        const data = this.main[2].data;
+        this.surface.rect(x + 2, y, 9, 8, [0, 0, 0]);
+        if (value === 0) return;
+        for (const [i, char] of String(value).padStart(2, "0").slice(-2).split("").entries()) {
+            const digit = Number(char),
+                offset = 6400 + digit * 16 + (i === 1 ? 8 : 0);
+            for (let py = 0; py < 8; py++)
+                for (let px = 0; px < 4; px++) {
+                    const bit = i === 0 ? 3 - px : 7 - px;
+                    if (data[offset + py] & (1 << bit))
+                        this.surface.pixel(x + 2 + i * 4 + px, y + py, palette[3]);
+                }
+        }
+    }
+    drawExplosionParticles(lemming, game) {
+        const particles = tables.explosionFrames[lemming.explosionAge - 1];
+        if (!particles) return;
+        const originX = lemming.x - game.view;
+        for (const [offsetX, offsetY, paletteIndex] of particles) {
+            const x = originX + offsetX;
+            const y = lemming.y + offsetY;
+            if (x >= 0 && x < 320 && y >= 0 && y < 160)
+                this.surface.pixel(x, y, game.palette[paletteIndex]);
+        }
+    }
+    game(game, pointer) {
+        this.begin(320, 200);
+        this.drawLandscape(game, 0, 0);
+        for (const o of game.objects) {
+            const frame = o.graphic.frames[o.frame % o.graphic.frames.length];
+            this.surface.draw(frame, o.x - game.view, o.y, {
+                flip: !!(o.flags & 128),
+                terrain: game.terrain,
+                terrainX: game.view,
+                onlyTerrain: !!(o.flags & 16384),
+                behind: !!(o.flags & 32768),
+            });
+        }
+        if (this.animationGame !== game) {
+            this.animations = readAnimations(this.main[0].data, game.palette);
+            this.animationGame = game;
+        }
+        for (const l of game.entities()) {
+            if (l.state === "exploding" && l.explosionAge > 0) {
+                this.drawExplosionParticles(l, game);
+                continue;
+            }
+            const a = ANIMATION[l.state],
+                frames = this.animations[a.name];
+            const index = (l.frame + (l.direction < 0 ? a.directions : 0)) % frames.length;
+            this.surface.draw(frames[index], l.x + (a.offsetX ?? -8) - game.view, l.y + a.offsetY);
+            if (l.bombTicks !== null)
+                this.smallNumber(
+                    Math.ceil(l.bombTicks / 16),
+                    l.x - game.view - 3,
+                    l.y - 18,
+                    game.palette,
+                );
+        }
+        const selected =
+            pointer.y < 160
+                ? game.select(pointer.x, pointer.y, pointer.walkersOnly, pointer.direction)
+                : null;
+        this.hud(game, selected);
+        if (game.paused) this.hudText("PAUSED", 136, 80, game.palette);
+        const color = selected ? [255, 255, 255] : [0, 255, 0];
+        for (let d = -4; d <= 4; d++)
+            if (Math.abs(d) > 1) {
+                this.surface.pixel(pointer.x + d, pointer.y, color);
+                this.surface.pixel(pointer.x, pointer.y + d, color);
+            }
+        this.present();
+    }
+}

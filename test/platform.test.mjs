@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { decodeCode, encodeCode } from "../src/engine/codes.mjs";
+import { FixedClock } from "../src/platform/clock.mjs";
+import { ProgressStore } from "../src/platform/storage.mjs";
+
+test("access codes round-trip every level and variant, with rescue percentages", () => {
+    for (let level = 0; level < 120; level++)
+        for (let variant = 0; variant < 16; variant++)
+            for (const percent of [0, 1, 50, 100])
+                assert.deepEqual(decodeCode(encodeCode(level, percent, variant)), {
+                    level,
+                    variant,
+                });
+    assert.equal(decodeCode("AAAAAAAAAA"), null);
+    assert.equal(decodeCode("bad"), null);
+    const code = encodeCode(31, 80);
+    assert.equal(decodeCode(code.slice(0, 9) + (code[9] === "A" ? "B" : "A")), null);
+});
+test("progress survives storage recreation and corrupt storage falls back", () => {
+    const values = new Map(),
+        storage = { getItem: (k) => values.get(k), setItem: (k, v) => values.set(k, v) };
+    const first = new ProgressStore(storage);
+    first.complete(29, 100);
+    const second = new ProgressStore(storage);
+    assert.equal(second.value.level, 30);
+    assert.equal(second.value.best[29], 100);
+    assert.equal(second.value.unlocked, 30);
+    values.set("lemmings.vga.progress.v1", "invalid");
+    assert.equal(new ProgressStore(storage).value.level, 0);
+});
+test("17 logical updates occur regardless of display refresh rate", () => {
+    for (const refresh of [30, 60, 120, 144]) {
+        const clock = new FixedClock();
+        let count = 0;
+        for (let i = 0; i <= refresh; i++) clock.advance((i * 1000) / refresh, () => count++);
+        assert.equal(count, 17);
+    }
+});

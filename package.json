@@ -1,0 +1,18 @@
+{
+    "name": "lemmings-vga-native",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "node scripts/serve.mjs",
+        "test": "node --test test/*.test.mjs",
+        "extract-tables": "python3 scripts/extract-tables.py && prettier --write src/assets/tables.generated.mjs",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "devDependencies": {
+        "prettier": "^3.10.2"
+    }
+}
