@@ -86,8 +86,8 @@ test("minimap, counters and selection use palette colors and retain the panel bo
         ];
         view.begin(320, 200);
         view.hud(level, null);
-        assert.deepEqual(pixel(view.surface, 212, 186), level.palette[7]);
-        assert.deepEqual(pixel(view.surface, 213, 186), level.palette[2]);
+        assert.deepEqual(pixel(view.surface, 213, 186), level.palette[7]);
+        assert.deepEqual(pixel(view.surface, 214, 186), level.palette[2]);
         assert.deepEqual(pixel(view.surface, 250, 180), level.palette[0]);
         assert.deepEqual(pixel(view.surface, 208, 185), level.palette[3]);
         assert.deepEqual(pixel(view.surface, 215, 178), level.palette[3]);
@@ -99,6 +99,36 @@ test("minimap, counters and selection use palette colors and retain the panel bo
         assert.deepEqual(pixel(view.surface, 32, 176), level.palette[3]);
         assert.deepEqual(pixel(view.surface, 32, 185), level.palette[3]);
         assert.deepEqual(pixel(view.surface, 36, 180), level.palette[3]);
+    }
+});
+
+test("the 24-pixel minimap viewport touches both edges at the camera limits", async () => {
+    const view = renderer();
+    const { metadata } = await repository.loadGraphicsSet(0);
+    const level = game(metadata.palette);
+    level.terrain.set(1648, 64, 8, true);
+    level.entities = () => [{ x: 1632, y: 64 }];
+    for (const [camera, left, right] of [
+        [16, 208, 231],
+        [1280, 288, 311],
+    ]) {
+        level.view = camera;
+        view.begin(320, 200);
+        view.hud(level, null);
+        for (let x = left; x <= right; x++) {
+            assert.deepEqual(pixel(view.surface, x, 178), level.palette[3]);
+            assert.deepEqual(pixel(view.surface, x, 197), level.palette[3]);
+        }
+        for (let y = 178; y < 198; y++) {
+            assert.deepEqual(pixel(view.surface, left, y), level.palette[3]);
+            assert.deepEqual(pixel(view.surface, right, y), level.palette[3]);
+        }
+        if (camera === 1280) assert.deepEqual(pixel(view.surface, left - 1, 178), level.palette[0]);
+        if (camera === 16) {
+            assert.deepEqual(pixel(view.surface, right + 1, 178), level.palette[0]);
+            assert.deepEqual(pixel(view.surface, 311, 186), level.palette[7]);
+            assert.deepEqual(pixel(view.surface, 310, 186), level.palette[2]);
+        }
     }
 });
 

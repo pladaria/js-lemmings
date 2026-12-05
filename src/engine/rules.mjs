@@ -10,6 +10,8 @@ export const RULES = Object.freeze({
     fallPixelsPerTick: 3,
     leftBoundary: 16,
     rightBoundary: 1664,
+    minimumViewX: 16,
+    maximumViewX: 1280,
     deathBoundaryY: 164,
 });
 export function releaseInterval(rate) {

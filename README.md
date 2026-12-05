@@ -1,21 +1,20 @@
 # JS Lemmings
 
-A native JavaScript port of the original DOS Lemmings VGA game, built with modern ES modules and
-rendered on a Canvas 2D.
-
-The project uses the original VGA assets and includes the 120 levels, menus, eight skills,
-destructible terrain, access codes and level progression. Progress and settings are saved locally in
-the browser using `localStorage`.
+A native JavaScript port of the original DOS Lemmings VGA game, using the original VGA assets.
+Progress and settings are saved locally in the browser using `localStorage`.
 
 The engine is being developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing. Music and sound effects use the original AdLib data, sequenced and synthesized
-in pure JavaScript through an AudioWorklet. The sequencer and synthesizer are implemented in
-JavaScript for this project. No WebAssembly core or DOS CPU emulation is used.
+in pure JavaScript through an
+(AudioWorklet)[https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet].
 
 ## Improvements
 
+Improvements over the original DOS game include:
+
 - Horizontal scrolling with the mouse wheel: wheel up moves the level left, and wheel down moves it
   right.
+- Drag the minimap's viewport rectangle with the left mouse button to scroll through the level.
 - Scrolling at the screen edges is disabled by default (can be enabled setting `edgeScroll` to
   `true` in `LemmingsApp`).
 - `LemmingsApp` accepts independent music and effects volumes, from `0` (muted) to `1` (full
@@ -23,8 +22,7 @@ JavaScript for this project. No WebAssembly core or DOS CPU emulation is used.
 
 ## Run locally
 
-Use Node.js 20 or later. Place the original DOS VGA data files in `assets/`; these files are not
-included in the repository.
+Place the original DOS VGA data files in `assets/`; these files are not included in the repository.
 
 From the repository root, start the local server:
 
@@ -91,8 +89,7 @@ activate it.
 
 ## Credits and acknowledgements
 
-- **DMA Design and Psygnosis** for the original Lemmings game, and **Sound Images** for its DOS
-  AdLib music driver and audio data.
+- **DMA Design and Psygnosis** for the original Lemmings game.
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) for analysis of the original
   executable.
 - [Nuked-OPL3](https://github.com/nukeykt/Nuked-OPL3) by Nuke.YKT and
@@ -101,8 +98,5 @@ activate it.
 - [Yamaha OPL2 reference](https://saxxonpike.github.io/TechDocs/oplref.html) and
   [Cosmodoc's AdLib documentation](https://cosmodoc.org/topics/adlib-functions/) for FM synthesis
   and register documentation.
-- [VorticonCmdr's Lemmings AdLib format
-  notes][https://github.com/VorticonCmdr/lemmings/blob/main/docs/SOUND_FORMAT_ADLIB.md] for
-  additional resource format reference, checked against the original driver.
-- [MDN's AudioWorklet documentation](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet)
-  for the browser audio API.
+- [VorticonCmdr's Lemmings AdLib format notes](https://github.com/VorticonCmdr/lemmings/blob/main/docs/SOUND_FORMAT_ADLIB.md)
+  for additional resource format reference, checked against the original driver.

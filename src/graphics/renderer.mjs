@@ -3,6 +3,7 @@ import { bitmap } from "../assets/bitmap.mjs";
 import tables from "../assets/tables.generated.mjs";
 import { ANIMATION } from "../engine/lemming.mjs";
 import { MenuScroller } from "./menu-scroller.mjs";
+import { MINIMAP, minimapViewportX } from "./minimap.mjs";
 
 const rgbPalette = (values) => values.map((c) => c.map((v) => Math.round((v * 255) / 63)));
 export class Surface {
@@ -347,26 +348,27 @@ export class Renderer {
             this.surface.pixel(x, 176, palette[3]);
             this.surface.pixel(x, 199, palette[3]);
         }
-        this.surface.rect(208, 178, 104, 20, palette[0]);
+        const map = MINIMAP;
+        this.surface.rect(map.x, map.y, map.width, map.height, palette[0]);
         // The original minimap uses terrain color 7 (routine 796f).
-        for (let y = 0; y < 20; y++)
-            for (let x = 0; x < 104; x++)
-                if (game.terrain.has(x * 16 + 16, y * 8))
-                    this.surface.pixel(208 + x, 178 + y, palette[7]);
+        for (let y = 0; y < map.height; y++)
+            for (let x = 0; x < map.width; x++)
+                if (game.terrain.has(x * map.scaleX, y * map.scaleY))
+                    this.surface.pixel(map.x + x, map.y + y, palette[7]);
         for (const l of game.entities()) {
-            const x = Math.floor((l.x - 16) / 16),
-                y = Math.floor(l.y / 8);
-            if (x >= 0 && x < 104 && y >= 0 && y < 20)
-                this.surface.pixel(208 + x, 178 + y, palette[2]);
+            const x = Math.floor(l.x / map.scaleX),
+                y = Math.floor(l.y / map.scaleY);
+            if (x >= 0 && x < map.width && y >= 0 && y < map.height)
+                this.surface.pixel(map.x + x, map.y + y, palette[2]);
         }
-        const vx = 208 + Math.floor((game.view - 16) / 16);
-        for (let x = vx; x < vx + 20; x++) {
-            this.surface.pixel(x, 178, palette[3]);
-            this.surface.pixel(x, 197, palette[3]);
+        const vx = minimapViewportX(game.view);
+        for (let x = vx; x < vx + map.viewportWidth; x++) {
+            this.surface.pixel(x, map.y, palette[3]);
+            this.surface.pixel(x, map.y + map.height - 1, palette[3]);
         }
-        for (let y = 179; y < 197; y++) {
+        for (let y = map.y + 1; y < map.y + map.height - 1; y++) {
             this.surface.pixel(vx, y, palette[3]);
-            this.surface.pixel(vx + 19, y, palette[3]);
+            this.surface.pixel(vx + map.viewportWidth - 1, y, palette[3]);
         }
     }
     smallNumber(value, x, y, palette, emptyColor = palette[0]) {

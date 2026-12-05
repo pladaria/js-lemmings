@@ -127,7 +127,10 @@ export class GameSession {
         return this.scrollX;
     }
     set view(v) {
-        this.scrollX = Math.max(16, Math.min(1280, Math.floor(v / 8) * 8));
+        this.scrollX = Math.max(
+            RULES.minimumViewX,
+            Math.min(RULES.maximumViewX, Math.floor(v / 8) * 8),
+        );
     }
     entities() {
         return this.lemmings.filter((lemming) => lemming.alive);

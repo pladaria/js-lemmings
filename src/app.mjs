@@ -7,6 +7,12 @@ import { RULES } from "./engine/rules.mjs";
 import { GameSession } from "./engine/session.mjs";
 import { PaletteFade } from "./graphics/palette-fade.mjs";
 import { Renderer } from "./graphics/renderer.mjs";
+import {
+    MINIMAP,
+    MINIMAP_CENTER_OFFSET,
+    minimapCameraX,
+    minimapViewportX,
+} from "./graphics/minimap.mjs";
 import { AdlibAudio } from "./platform/audio.mjs";
 import { FixedClock } from "./platform/clock.mjs";
 import { ProgressStore } from "./platform/storage.mjs";
@@ -38,6 +44,7 @@ export class LemmingsApp {
         this.pendingScreen = null;
         this.outgoingFrame = null;
         this.pointer = { x: -100, y: -100, walkersOnly: false, direction: 0 };
+        this.minimapDrag = null;
         this.held = new Set();
         this.code = "";
         this.inputMode = this.progress.value.inputMode ?? "Mouse";
@@ -61,12 +68,15 @@ export class LemmingsApp {
         this.renderer.fade = this.fade;
         this.listen(this.canvas, "pointermove", (event) => this.movePointer(event));
         this.listen(this.canvas, "pointerdown", (event) => {
+            if (this.minimapDrag) return;
             this.audio.unlock();
             event.preventDefault();
             this.canvas.focus();
             this.movePointer(event);
-            this.click(event.button);
+            if (!this.startMinimapDrag(event)) this.click(event.button);
         });
+        for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+            this.listen(this.canvas, type, (event) => this.stopMinimapDrag(event));
         this.listen(this.canvas, "contextmenu", (event) => event.preventDefault());
         this.listen(
             this.canvas,
@@ -95,11 +105,13 @@ export class LemmingsApp {
                   : 0;
         });
         this.listen(window, "blur", () => {
+            this.stopMinimapDrag();
             this.held.clear();
             this.pointer.walkersOnly = false;
             this.pointer.direction = 0;
         });
         this.listen(document, "visibilitychange", () => {
+            if (document.hidden) this.stopMinimapDrag();
             this.clock.reset();
             this.fade.resetClock();
             this.renderer?.menuScroller.resetClock();
@@ -109,6 +121,7 @@ export class LemmingsApp {
         this.frameId = requestAnimationFrame(this.frame);
     }
     setScreen(screen) {
+        if (screen !== this.screen) this.stopMinimapDrag();
         if (screen === "error") {
             this.pendingScreen = null;
             this.outgoingFrame = null;
@@ -206,10 +219,48 @@ export class LemmingsApp {
         this.status.textContent = `Unable to load the game: ${error.message}`;
     }
     movePointer(event) {
+        if (this.minimapDrag && event.pointerId !== this.minimapDrag.pointerId) return;
         const r = this.canvas.getBoundingClientRect();
         this.pointer.x = Math.floor(((event.clientX - r.left) * this.canvas.width) / r.width);
         this.pointer.y = Math.floor(((event.clientY - r.top) * this.canvas.height) / r.height);
         this.pointer.walkersOnly = event.shiftKey;
+        if (this.minimapDrag) {
+            if (event.buttons & 1) this.scrollMinimap(this.minimapDrag.offset);
+            else this.stopMinimapDrag();
+        }
+    }
+    startMinimapDrag(event) {
+        const { x, y } = this.pointer;
+        if (
+            this.screen !== "game" ||
+            this.fade.active ||
+            event.button !== 0 ||
+            x < MINIMAP.x ||
+            x >= MINIMAP.x + MINIMAP.width ||
+            y < MINIMAP.y ||
+            y >= MINIMAP.y + MINIMAP.height
+        )
+            return false;
+        const left = minimapViewportX(this.game.view);
+        // Grab the rectangle where it was pressed; clicks elsewhere center it on the pointer.
+        const offset =
+            x >= left && x < left + MINIMAP.viewportWidth
+                ? minimapCameraX(x) - this.game.view
+                : MINIMAP_CENTER_OFFSET;
+        this.minimapDrag = { pointerId: event.pointerId, offset };
+        this.canvas.setPointerCapture(event.pointerId);
+        this.scrollMinimap(offset);
+        return true;
+    }
+    scrollMinimap(offset = MINIMAP_CENTER_OFFSET) {
+        this.game.view = Math.round(minimapCameraX(this.pointer.x) - offset);
+    }
+    stopMinimapDrag(event) {
+        const drag = this.minimapDrag;
+        if (!drag || (event && event.pointerId !== drag.pointerId)) return;
+        this.minimapDrag = null;
+        if (this.canvas.hasPointerCapture(drag.pointerId))
+            this.canvas.releasePointerCapture(drag.pointerId);
     }
     async preview(index = this.levelIndex) {
         const ticket = ++this.loadingId;
@@ -307,7 +358,7 @@ export class LemmingsApp {
                     const now = performance.now();
                     if (now - this.nukeClick < (5 * 1000) / 17) this.game.nuke();
                     this.nukeClick = now;
-                } else if (x >= 208) this.game.view = (x - 218) * 16;
+                } else if (x >= 208) this.scrollMinimap();
             }
         }
     }
@@ -450,7 +501,7 @@ export class LemmingsApp {
             if (this.held.has("ArrowDown")) this.pointer.y = Math.min(199, this.pointer.y + 3);
         }
         if (this.inputMode === "Joystick") this.pollGamepad();
-        if (this.edgeScroll && this.pointer.y < 160 && this.pointer.y >= 0) {
+        if (this.edgeScroll && !this.minimapDrag && this.pointer.y < 160 && this.pointer.y >= 0) {
             if (this.pointer.x < 8) this.game.view -= 8;
             else if (this.pointer.x >= 312) this.game.view += 8;
         }
@@ -508,6 +559,7 @@ export class LemmingsApp {
         }
     }
     destroy() {
+        this.stopMinimapDrag();
         cancelAnimationFrame(this.frameId);
         for (const remove of this.listeners) remove();
         this.audio.destroy();
