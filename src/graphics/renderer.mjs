@@ -286,8 +286,9 @@ export class Renderer {
         this.present();
     }
     hudText(text, x, y, palette) {
-        // MAIN block 2 contains the VGA panel, 160 bytes of counters, then the HUD font.
-        const source = this.main[2].data;
+        // The compatible VGA path loads MAIN block 6; its font follows the 6400-byte panel.
+        // Counter digits remain shared with block 2 (routine 5976).
+        const source = this.main[6].data;
         for (const [i, char] of [...text.toUpperCase()].entries()) {
             let offset;
             if (char === "%") offset = 0;
@@ -304,7 +305,7 @@ export class Renderer {
                         8,
                         16,
                         3,
-                        6560 + offset,
+                        6400 + offset,
                         Array.from({ length: 8 }, (_, v) => palette[(v & 3) | ((v & 4) << 1)]),
                     ),
                 );
@@ -312,9 +313,10 @@ export class Renderer {
         }
     }
     hud(game, selected) {
-        const key = `hud-background/${game.palette.flat().join(",")}`;
+        const palette = game.palette;
+        const key = `hud-background/${palette.flat().join(",")}`;
         if (!this.cache.has(key))
-            this.cache.set(key, bitmap(this.main[2].data, 320, 40, 4, 0, game.palette));
+            this.cache.set(key, bitmap(this.main[6].data, 320, 40, 4, 0, palette));
         this.surface.draw(this.cache.get(key), 0, 160);
         this.surface.rect(0, 160, 320, 16, [0, 0, 0]);
         const label = selected
@@ -329,49 +331,44 @@ export class Renderer {
                     : selected.state.toUpperCase().replace("ING", "ER")
               ).slice(0, 7)
             : "";
-        this.hudText(label, 0, 160, game.palette);
+        this.hudText(label, 0, 160, palette);
         const active = String(game.active).padStart(3);
         const rescued = String(game.percent).padStart(3);
         const minutes = Math.floor(game.remaining / 60);
         const seconds = String(game.remaining % 60).padStart(2, "0");
-        this.hudText(
-            `OUT ${active}  IN${rescued}%  TIME ${minutes}:${seconds}`,
-            112,
-            160,
-            game.palette,
-        );
+        this.hudText(`OUT ${active}  IN${rescued}%  TIME ${minutes}:${seconds}`, 112, 160, palette);
         const stocks = [game.level.rate, game.releaseRate, ...game.skills];
         for (let i = 0; i < 10; i++)
-            this.smallNumber(stocks[i], i * 16 + 2, 177, game.palette, game.palette[3]);
+            this.smallNumber(stocks[i], i * 16 + 2, 177, palette, palette[3]);
         const left = (game.selectedSkill + 2) * 16;
         for (let y = 176; y < 200; y++) {
-            this.surface.pixel(left, y, game.palette[3]);
-            this.surface.pixel(left + 15, y, game.palette[3]);
+            this.surface.pixel(left, y, palette[3]);
+            this.surface.pixel(left + 15, y, palette[3]);
         }
         for (let x = left; x < left + 16; x++) {
-            this.surface.pixel(x, 176, game.palette[3]);
-            this.surface.pixel(x, 199, game.palette[3]);
+            this.surface.pixel(x, 176, palette[3]);
+            this.surface.pixel(x, 199, palette[3]);
         }
-        this.surface.rect(208, 178, 104, 20, game.palette[0]);
+        this.surface.rect(208, 178, 104, 20, palette[0]);
         // The original minimap uses terrain color 7 (routine 796f).
         for (let y = 0; y < 20; y++)
             for (let x = 0; x < 104; x++)
                 if (game.terrain.has(x * 16 + 16, y * 8))
-                    this.surface.pixel(208 + x, 178 + y, game.palette[7]);
+                    this.surface.pixel(208 + x, 178 + y, palette[7]);
         for (const l of game.entities()) {
             const x = Math.floor((l.x - 16) / 16),
                 y = Math.floor(l.y / 8);
             if (x >= 0 && x < 104 && y >= 0 && y < 20)
-                this.surface.pixel(208 + x, 178 + y, game.palette[2]);
+                this.surface.pixel(208 + x, 178 + y, palette[2]);
         }
         const vx = 208 + Math.floor((game.view - 16) / 16);
         for (let x = vx; x < vx + 20; x++) {
-            this.surface.pixel(x, 178, game.palette[3]);
-            this.surface.pixel(x, 197, game.palette[3]);
+            this.surface.pixel(x, 178, palette[3]);
+            this.surface.pixel(x, 197, palette[3]);
         }
         for (let y = 179; y < 197; y++) {
-            this.surface.pixel(vx, y, game.palette[3]);
-            this.surface.pixel(vx + 19, y, game.palette[3]);
+            this.surface.pixel(vx, y, palette[3]);
+            this.surface.pixel(vx + 19, y, palette[3]);
         }
     }
     smallNumber(value, x, y, palette, emptyColor = palette[0]) {

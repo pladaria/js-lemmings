@@ -14,7 +14,15 @@ const rgb = (components) => Array.from(components, (value) => Math.round((value 
 test("special levels use their VGA palette for debris and every object frame", async () => {
     const base = await repository.loadGraphicsSet(0);
     const before = JSON.stringify(base.metadata.palette);
-    const ground = await repository.read("ground0o.dat");
+    const fixedColors = [
+        [0, 0, 0],
+        [16, 16, 56],
+        [0, 44, 0],
+        [60, 52, 52],
+        [44, 44, 0],
+        [60, 8, 8],
+        [32, 32, 32],
+    ];
     for (const index of [21, 43, 74, 111]) {
         const game = await createGame(index);
         const specialData = readArchive(
@@ -23,9 +31,9 @@ test("special levels use their VGA palette for debris and every object frame", a
         // Independent reference to the RGB copies in original routines 1a7b and 5377.
         const palette = Array.from({ length: 16 }, (_, color) => {
             if (color === 7 || color === 8) return rgb([31, 31, 0]);
-            const source = color < 7 ? ground : specialData;
-            const offset = color < 7 ? 1008 + color * 3 : (color - 8) * 3;
-            return rgb(source.subarray(offset, offset + 3));
+            if (color < 7) return rgb(fixedColors[color]);
+            const offset = (color - 8) * 3;
+            return rgb(specialData.subarray(offset, offset + 3));
         });
         assert.deepEqual(game.palette, palette);
         const debris = readAnimations(main[0].data, game.palette).jumping[0];

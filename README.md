@@ -23,6 +23,9 @@ in pure JavaScript through an AudioWorklet.
 Use Node.js 20 or later. Place the original DOS VGA data files in `assets/`; these files are not
 included in the repository.
 
+This DOS release uses 16-color planar VGA graphics with programmable palettes. The port uses the
+compatible VGA panel and font from `MAIN.DAT`; there is no separate 256-color asset set.
+
 Audio starts after the first click or key press. Use a browser with Web Audio and AudioWorklet
 support, served from localhost or HTTPS. The FM synthesizer implements the melodic OPL2 features
 used by the game; its envelopes and output are an approximation of the hardware, not a bit-exact
@@ -109,6 +112,8 @@ activate it.
   for the browser audio API.
 - [DOS Days' Lemmings screenshots](https://www.dosdays.co.uk/topics/Games/game_lemmings.php) for
   visual comparison with the DOS interface.
+- [RGB Classic Games](https://classicdosgames.com/game/Lemmings.html) for documentation of the
+  original EGA/VGA display modes and palette switching.
 
 The sequencer and synthesizer are implemented in JavaScript for this project. No WebAssembly core or
 DOS CPU emulation is used.

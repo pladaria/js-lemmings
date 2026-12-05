@@ -43,6 +43,7 @@ result={'levelOrder':list(data[0x54ee:0x5566]),'codeSeed':list(data[0x4913:0x491
 'specialMusic':list(image[0x4888:0x488c]),
 'explosionFrames':explosion_frames(),
 'menuPalette':[list(data[0x4930+i*3:0x4933+i*3]) for i in range(16)],
+'gamePalette':[list(data[0x25b8+i*3:0x25bb+i*3]) for i in range(8)],
 'icons':words(0x4f8a,0x4f96),'ratings':[v+0x10000 for v in words(0x4ee7,0x4eef)],
 'menuAnimations':[{'delay':int.from_bytes(data[p:p+2],'little'),'period':int.from_bytes(data[p+2:p+4],'little'),'x':int.from_bytes(data[p+4:p+6],'little'),'y':int.from_bytes(data[p+6:p+8],'little'),'offset':0x8000+int.from_bytes(data[p+8:p+10],'little')} for p in range(0x4960,0x4960+110,11)],
 'credits':records(0x4ad9),'congratulations':records(0x51cb),

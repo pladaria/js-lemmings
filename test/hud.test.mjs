@@ -34,15 +34,18 @@ function originalPanelColor(x, y) {
         bit = 128 >>> (x & 7);
     let color = 0;
     for (let plane = 0; plane < 4; plane++)
-        if (main[2].data[plane * 1600 + byte] & bit) color |= 1 << plane;
+        if (main[6].data[plane * 1600 + byte] & bit) color |= 1 << plane;
     return color;
 }
 
-test("VGA toolbar and font follow the level palette across cached renders", async () => {
+test("compatible VGA icons and font match the original MAIN block 6", async () => {
     const view = renderer();
     for (const style of [0, 1, 2, 3, 4, 0]) {
         const { metadata } = await repository.loadGraphicsSet(style);
         const level = game(metadata.palette);
+        assert.deepEqual(level.palette[4], [178, 178, 0]);
+        const palette = level.palette;
+        const original = JSON.stringify(level.palette);
         view.begin(320, 200);
         view.hud(level, null);
         for (let y = 185; y < 200; y++) {
@@ -50,23 +53,24 @@ test("VGA toolbar and font follow the level palette across cached renders", asyn
                 if (x === 32 || x === 47 || (y === 199 && x >= 32 && x <= 47)) continue;
                 assert.deepEqual(
                     pixel(view.surface, x, y),
-                    level.palette[originalPanelColor(x, y)],
+                    palette[originalPanelColor(x, y)],
                     `Style ${style}, toolbar pixel ${x},${y}`,
                 );
             }
         }
         // Routine 7708 copies O's planes to display planes 0, 1 and 3.
-        const glyph = 6560 + 576 + ("O".charCodeAt(0) - 65) * 48;
+        const glyph = 6400 + 576 + ("O".charCodeAt(0) - 65) * 48;
         for (let y = 0; y < 16; y++) {
             for (let x = 0; x < 8; x++) {
                 const bit = 128 >>> x;
                 let color = 0;
-                if (main[2].data[glyph + y] & bit) color |= 1;
-                if (main[2].data[glyph + 16 + y] & bit) color |= 2;
-                if (main[2].data[glyph + 32 + y] & bit) color |= 8;
-                assert.deepEqual(pixel(view.surface, 112 + x, 160 + y), level.palette[color]);
+                if (main[6].data[glyph + y] & bit) color |= 1;
+                if (main[6].data[glyph + 16 + y] & bit) color |= 2;
+                if (main[6].data[glyph + 32 + y] & bit) color |= 8;
+                assert.deepEqual(pixel(view.surface, 112 + x, 160 + y), palette[color]);
             }
         }
+        assert.equal(JSON.stringify(level.palette), original);
     }
 });
 
@@ -95,5 +99,32 @@ test("minimap, counters and selection use palette colors and retain the panel bo
         assert.deepEqual(pixel(view.surface, 32, 176), level.palette[3]);
         assert.deepEqual(pixel(view.surface, 32, 185), level.palette[3]);
         assert.deepEqual(pixel(view.surface, 36, 180), level.palette[3]);
+    }
+});
+
+test("pause uses HUD font colors without changing the landscape palette", async () => {
+    const view = renderer();
+    view.present = () => {};
+    for (const style of [0, 4]) {
+        const { metadata } = await repository.loadGraphicsSet(style);
+        const level = { ...game(metadata.palette), objects: [], paused: true, select: () => null };
+        const original = JSON.stringify(level.palette);
+        view.game(level, { x: -100, y: -100 });
+        const palette = level.palette;
+        const glyph = 6400 + 576 + ("P".charCodeAt(0) - 65) * 48;
+        let brightPixels = 0;
+        for (let y = 0; y < 16; y++) {
+            for (let x = 0; x < 8; x++) {
+                const bit = 128 >>> x;
+                let color = 0;
+                if (main[6].data[glyph + y] & bit) color |= 1;
+                if (main[6].data[glyph + 16 + y] & bit) color |= 2;
+                if (main[6].data[glyph + 32 + y] & bit) color |= 8;
+                assert.deepEqual(pixel(view.surface, 136 + x, 80 + y), palette[color]);
+                if (color === 3) brightPixels++;
+            }
+        }
+        assert.ok(brightPixels > 0);
+        assert.equal(JSON.stringify(level.palette), original);
     }
 });

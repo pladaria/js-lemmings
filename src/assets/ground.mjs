@@ -1,4 +1,5 @@
 import { decodePlanar } from "../graphics/planar.mjs";
+import tables from "./tables.generated.mjs";
 
 const OBJECT_COUNT = 16;
 const OBJECT_RECORD_SIZE = 28;
@@ -56,7 +57,10 @@ export function readGround(bytes) {
             });
     }
     const custom = paletteAt(bytes, PALETTE_TABLE + 24);
-    const standard = paletteAt(bytes, PALETTE_TABLE + 48);
+    // The game fades toward its fixed bank at DS:25b8, not GROUND's preview bank.
+    const standard = tables.gamePalette.map((color) =>
+        color.map((component) => Math.round((component * 255) / 63)),
+    );
     // The VGA driver copies terrain color 0 into sprite color 7 (0000:5377).
     standard[7] = custom[0];
     return { terrain, objects, palette: [...standard, ...custom], terrainPalette: custom };
