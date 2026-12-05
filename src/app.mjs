@@ -5,15 +5,17 @@ import tables from "./assets/tables.generated.mjs";
 import { decodeCode, encodeCode } from "./engine/codes.mjs";
 import { RULES } from "./engine/rules.mjs";
 import { GameSession } from "./engine/session.mjs";
+import { PaletteFade } from "./graphics/palette-fade.mjs";
 import { Renderer } from "./graphics/renderer.mjs";
 import { AdlibAudio } from "./platform/audio.mjs";
 import { FixedClock } from "./platform/clock.mjs";
 import { ProgressStore } from "./platform/storage.mjs";
 
 export class LemmingsApp {
-    constructor(canvas, status) {
+    constructor(canvas, status, { edgeScroll = false } = {}) {
         this.canvas = canvas;
         this.status = status;
+        this.edgeScroll = edgeScroll;
         this.repository = new AssetRepository();
         this.audio = new AdlibAudio({
             onError: (error) => {
@@ -26,6 +28,9 @@ export class LemmingsApp {
         this.audio.mode = this.progress.value.audio;
         this.screen = "loading";
         this.clock = new FixedClock(RULES.ticksPerSecond);
+        this.fade = new PaletteFade();
+        this.pendingScreen = null;
+        this.outgoingFrame = null;
         this.pointer = { x: -100, y: -100, walkersOnly: false, direction: 0 };
         this.held = new Set();
         this.code = "";
@@ -47,6 +52,7 @@ export class LemmingsApp {
         ]);
         this.main = readArchive(main);
         this.renderer = new Renderer(this.canvas, this.main);
+        this.renderer.fade = this.fade;
         this.listen(this.canvas, "pointermove", (event) => this.movePointer(event));
         this.listen(this.canvas, "pointerdown", (event) => {
             this.audio.unlock();
@@ -60,7 +66,13 @@ export class LemmingsApp {
             this.canvas,
             "wheel",
             (event) => {
-                if (this.screen !== "game" || event.ctrlKey || event.deltaY === 0) return;
+                if (
+                    this.fade.active ||
+                    this.screen !== "game" ||
+                    event.ctrlKey ||
+                    event.deltaY === 0
+                )
+                    return;
                 event.preventDefault();
                 this.game.view += Math.sign(event.deltaY) * 32;
             },
@@ -83,12 +95,80 @@ export class LemmingsApp {
         });
         this.listen(document, "visibilitychange", () => {
             this.clock.reset();
+            this.fade.resetClock();
             this.audio.pause(document.hidden);
         });
         this.setScreen("menu");
         this.frameId = requestAnimationFrame(this.frame);
     }
     setScreen(screen) {
+        if (screen === "error") {
+            this.pendingScreen = null;
+            this.outgoingFrame = null;
+            this.fade.cancel();
+            this.enterScreen(screen);
+            return;
+        }
+        // A level may finish loading before the outgoing screen has faded to black.
+        if (this.pendingScreen !== null) {
+            this.pendingScreen = screen;
+            return;
+        }
+        if (screen === this.screen) return;
+        if (this.screen === "loading" || !this.renderer?.surface) {
+            this.enterScreen(screen);
+            this.fadeIn();
+            return;
+        }
+        const surface = this.renderer.surface;
+        this.outgoingFrame = {
+            width: surface.width,
+            height: surface.height,
+            rgba: surface.rgba.slice(),
+        };
+        let maximum = 0;
+        for (let i = 0; i < surface.rgba.length; i += 4)
+            maximum = Math.max(maximum, surface.rgba[i], surface.rgba[i + 1], surface.rgba[i + 2]);
+        // The DOS transition waits for every palette entry, including unused colors.
+        let paletteMaximum = this.paletteMaximum();
+        if (this.fade.direction === "in")
+            paletteMaximum = Math.min(paletteMaximum, this.fade.steps * 2);
+        maximum = Math.max(paletteMaximum, Math.round((maximum * 63) / 255));
+        this.pendingScreen = screen;
+        this.fade.start("out", maximum);
+        this.clock.reset();
+    }
+    paletteMaximum() {
+        const palettes =
+            this.screen === "game"
+                ? this.game.palette
+                : this.screen === "preview"
+                  ? [...this.renderer.menuPalette, ...this.game.palette]
+                  : this.renderer.menuPalette;
+        return Math.round((Math.max(...palettes.flat()) * 63) / 255);
+    }
+    fadeIn() {
+        if (this.screen === "loading" || !this.renderer) {
+            this.fade.cancel();
+            return;
+        }
+        this.fade.start("in", this.paletteMaximum());
+    }
+    advanceTransition(now) {
+        if (!this.fade.advance(now)) return;
+        if (this.fade.direction === "out") {
+            const screen = this.pendingScreen;
+            this.pendingScreen = null;
+            this.outgoingFrame = null;
+            this.enterScreen(screen);
+            this.fadeIn();
+            this.fade.advance(now);
+        } else {
+            this.fade.cancel();
+            this.clock.reset();
+        }
+    }
+    enterScreen(screen) {
         if (screen === "game" && this.screen !== "game") {
             const special = this.game.level.special;
             let musicIndex = 0;
@@ -105,7 +185,8 @@ export class LemmingsApp {
         this.screen = screen;
         this.canvas.style.cursor = screen === "game" ? "none" : "default";
         this.clock.reset();
-        this.status.textContent = "";
+        this.held.clear();
+        this.status.textContent = screen === "loading" ? "Loading level..." : "";
         if (screen === "game" && (this.pointer.x < 0 || this.pointer.y < 0)) {
             this.pointer.x = 160;
             this.pointer.y = 100;
@@ -173,6 +254,7 @@ export class LemmingsApp {
         this.preview(this.game.passed ? this.game.level.index + 1 : this.game.level.index);
     }
     click(button) {
+        if (this.fade.active) return;
         const { x, y } = this.pointer;
         if (this.screen === "menu") {
             if (y >= 120 && y < 181) {
@@ -257,6 +339,7 @@ export class LemmingsApp {
             : this.held.has("ArrowRight")
               ? 1
               : 0;
+        if (this.fade.active) return;
         if (this.screen === "code") {
             if (key === "Escape") {
                 this.setScreen("menu");
@@ -352,7 +435,7 @@ export class LemmingsApp {
         this.setScreen("results");
     }
     tick() {
-        if (this.screen !== "game") return;
+        if (this.fade.active || this.screen !== "game") return;
         if (this.inputMode === "Keyboard") {
             if (this.held.has("ArrowLeft")) this.pointer.x = Math.max(0, this.pointer.x - 3);
             if (this.held.has("ArrowRight")) this.pointer.x = Math.min(319, this.pointer.x + 3);
@@ -360,7 +443,7 @@ export class LemmingsApp {
             if (this.held.has("ArrowDown")) this.pointer.y = Math.min(199, this.pointer.y + 3);
         }
         if (this.inputMode === "Joystick") this.pollGamepad();
-        if (this.pointer.y < 160 && this.pointer.y >= 0) {
+        if (this.edgeScroll && this.pointer.y < 160 && this.pointer.y >= 0) {
             if (this.pointer.x < 8) this.game.view -= 8;
             else if (this.pointer.x >= 312) this.game.view += 8;
         }
@@ -385,25 +468,37 @@ export class LemmingsApp {
     frame(now) {
         try {
             if (!document.hidden) {
-                this.clock.advance(now, () => this.tick());
-                if (this.screen === "menu") this.renderer.menu(this, now);
-                else if (this.screen === "preview") this.renderer.preview(this.game);
-                else if (this.screen === "game") this.renderer.game(this.game, this.pointer);
-                else if (this.screen === "results") this.renderer.results(this.game, this.nextCode);
-                else if (this.screen === "code") this.renderer.code(this, now);
-                else if (this.screen === "input") this.renderer.input(this);
-                else if (this.screen === "congratulations") this.renderer.congratulations();
-                else if (this.screen === "quit") {
-                    this.renderer.begin(640, 350);
-                    this.renderer.text("Thanks for playing Lemmings", 320, 160, { center: true });
-                    this.renderer.present();
-                }
+                this.advanceTransition(now);
+                if (this.fade.active) this.clock.reset();
+                else this.clock.advance(now, () => this.tick());
+                this.renderScreen(now);
             }
         } catch (error) {
             this.fail(error);
             return;
         }
         this.frameId = requestAnimationFrame(this.frame);
+    }
+    renderScreen(now) {
+        if (this.outgoingFrame) {
+            const frame = this.outgoingFrame;
+            this.renderer.begin(frame.width, frame.height).rgba.set(frame.rgba);
+            this.renderer.present();
+        } else if (this.screen === "menu") this.renderer.menu(this, now);
+        else if (this.screen === "preview") this.renderer.preview(this.game);
+        else if (this.screen === "game") this.renderer.game(this.game, this.pointer);
+        else if (this.screen === "results") this.renderer.results(this.game, this.nextCode);
+        else if (this.screen === "code") this.renderer.code(this, now);
+        else if (this.screen === "input") this.renderer.input(this);
+        else if (this.screen === "congratulations") this.renderer.congratulations();
+        else if (this.screen === "quit") {
+            this.renderer.begin(640, 350);
+            this.renderer.text("Thanks for playing Lemmings", 320, 160, { center: true });
+            this.renderer.present();
+        } else if (this.screen === "loading") {
+            this.renderer.begin(640, 350);
+            this.renderer.present();
+        }
     }
     destroy() {
         cancelAnimationFrame(this.frameId);

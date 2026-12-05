@@ -13,8 +13,10 @@ in pure JavaScript through an AudioWorklet.
 
 ## Improvements
 
-Horizontal scrolling with the mouse wheel: wheel up moves the level left, and wheel down moves it
-right.
+- Horizontal scrolling with the mouse wheel: wheel up moves the level left, and wheel down moves it
+  right.
+- Scrolling at the screen edges is disabled by default (can be enabled setting `edgeScroll` to
+  `true` in `LemmingsApp`).
 
 ## Run locally
 
@@ -64,9 +66,8 @@ failure. Enter, Escape or the right mouse button returns to the menu.
 
 ### Gameplay
 
-Click a skill in the toolbar, then click a lemming to assign it. Move the cursor to either edge of
-the playfield to scroll, or click the minimap to move the viewport. The mouse wheel also scrolls the
-level: wheel up moves left, and wheel down moves right.
+Click a skill in the toolbar, then click a lemming to assign it. Click the minimap to move the
+viewport, or scroll with the mouse wheel: wheel up moves left, and wheel down moves right.
 
 | Control            | Action                                                           |
 | ------------------ | ---------------------------------------------------------------- |
@@ -106,6 +107,8 @@ activate it.
   reference, checked against the original driver.
 - [MDN's AudioWorklet documentation](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet)
   for the browser audio API.
+- [DOS Days' Lemmings screenshots](https://www.dosdays.co.uk/topics/Games/game_lemmings.php) for
+  visual comparison with the DOS interface.
 
 The sequencer and synthesizer are implemented in JavaScript for this project. No WebAssembly core or
 DOS CPU emulation is used.

@@ -28,13 +28,23 @@ const WORKING_STATES = {
 };
 export class GameSession {
     static async create(repository, level, main, audio) {
-        const graphics = await repository.loadGraphicsSet(level.style);
-        const game = new GameSession(level, graphics, readTerrainMasks(main[1].data), audio);
+        let graphics = await repository.loadGraphicsSet(level.style);
+        let special = null;
         if (level.special) {
-            const special = readSpecial(
+            special = readSpecial(
                 readArchive(await repository.read(`vgaspec${level.special - 1}.dat`))[0].data,
             );
-            game.palette = [...graphics.metadata.palette.slice(0, 8), ...special.palette];
+            // Routines 1a7b and 5377 set both debris and terrain color 0 to DAC (31, 31, 0).
+            const debris = [125, 125, 0];
+            graphics = graphics.withPalette([
+                ...graphics.metadata.palette.slice(0, 7),
+                debris,
+                debris,
+                ...special.palette.slice(1),
+            ]);
+        }
+        const game = new GameSession(level, graphics, readTerrainMasks(main[1].data), audio);
+        if (special) {
             for (let s = 0; s < 4; s++)
                 game.terrain.stamp(special.strips[s], 320, s * 40, game.palette);
         } else

@@ -57,6 +57,8 @@ export function readGround(bytes) {
     }
     const custom = paletteAt(bytes, PALETTE_TABLE + 24);
     const standard = paletteAt(bytes, PALETTE_TABLE + 48);
+    // The VGA driver copies terrain color 0 into sprite color 7 (0000:5377).
+    standard[7] = custom[0];
     return { terrain, objects, palette: [...standard, ...custom], terrainPalette: custom };
 }
 
@@ -87,5 +89,11 @@ export class GraphicsSet {
                 });
             }),
         }));
+    }
+    withPalette(palette) {
+        return new GraphicsSet(
+            { ...this.metadata, palette, terrainPalette: palette.slice(8) },
+            this.sections,
+        );
     }
 }

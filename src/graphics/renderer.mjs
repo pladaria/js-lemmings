@@ -73,6 +73,7 @@ export class Renderer {
         return this.surface;
     }
     present() {
+        this.fade?.apply(this.surface);
         this.context.putImageData(
             new ImageData(this.surface.rgba, this.surface.width, this.surface.height),
             0,
@@ -108,11 +109,12 @@ export class Renderer {
             const code = char.charCodeAt(0);
             if (code < 33 || code > 126) continue;
             const offset = 0x15bc0 + (code - 33) * 96,
-                key = `glyph/${code}/${color ?? "green"}`;
+                key = `glyph/${code}/${color ?? "violet"}`;
             if (!this.cache.has(key)) {
+                // The glyph mask is also color plane 2, selecting menu entries 4–7.
                 const palette = color
                     ? Array.from({ length: 4 }, () => color)
-                    : this.menuPalette.slice(8, 12);
+                    : this.menuPalette.slice(4, 8);
                 this.cache.set(key, bitmap(this.menuData, 16, 16, 2, offset, palette, offset + 64));
             }
             this.surface.draw(this.cache.get(key), x + i * 16, y);
@@ -284,7 +286,8 @@ export class Renderer {
         this.present();
     }
     hudText(text, x, y, palette) {
-        const source = this.main[6].data;
+        // MAIN block 2 contains the VGA panel, 160 bytes of counters, then the HUD font.
+        const source = this.main[2].data;
         for (const [i, char] of [...text.toUpperCase()].entries()) {
             let offset;
             if (char === "%") offset = 0;
@@ -301,7 +304,7 @@ export class Renderer {
                         8,
                         16,
                         3,
-                        6400 + offset,
+                        6560 + offset,
                         Array.from({ length: 8 }, (_, v) => palette[(v & 3) | ((v & 4) << 1)]),
                     ),
                 );
@@ -309,9 +312,9 @@ export class Renderer {
         }
     }
     hud(game, selected) {
-        const key = `hud-background/${game.level.style}`;
+        const key = `hud-background/${game.palette.flat().join(",")}`;
         if (!this.cache.has(key))
-            this.cache.set(key, bitmap(this.main[6].data, 320, 40, 4, 0, game.palette));
+            this.cache.set(key, bitmap(this.main[2].data, 320, 40, 4, 0, game.palette));
         this.surface.draw(this.cache.get(key), 0, 160);
         this.surface.rect(0, 160, 320, 16, [0, 0, 0]);
         const label = selected
@@ -327,42 +330,53 @@ export class Renderer {
               ).slice(0, 7)
             : "";
         this.hudText(label, 0, 160, game.palette);
-        const active = String(game.active).padStart(2);
+        const active = String(game.active).padStart(3);
         const rescued = String(game.percent).padStart(3);
         const minutes = Math.floor(game.remaining / 60);
         const seconds = String(game.remaining % 60).padStart(2, "0");
-        this.hudText(`OUT ${active} IN ${rescued}% ${minutes}:${seconds}`, 56, 160, game.palette);
+        this.hudText(
+            `OUT ${active}  IN${rescued}%  TIME ${minutes}:${seconds}`,
+            112,
+            160,
+            game.palette,
+        );
         const stocks = [game.level.rate, game.releaseRate, ...game.skills];
-        for (let i = 0; i < 10; i++) this.smallNumber(stocks[i], i * 16 + 2, 177, game.palette);
+        for (let i = 0; i < 10; i++)
+            this.smallNumber(stocks[i], i * 16 + 2, 177, game.palette, game.palette[3]);
         const left = (game.selectedSkill + 2) * 16;
-        for (let y = 185; y < 200; y++) {
-            this.surface.pixel(left, y, [255, 255, 255]);
-            this.surface.pixel(left + 15, y, [255, 255, 255]);
+        for (let y = 176; y < 200; y++) {
+            this.surface.pixel(left, y, game.palette[3]);
+            this.surface.pixel(left + 15, y, game.palette[3]);
         }
         for (let x = left; x < left + 16; x++) {
-            this.surface.pixel(x, 185, [255, 255, 255]);
-            this.surface.pixel(x, 199, [255, 255, 255]);
+            this.surface.pixel(x, 176, game.palette[3]);
+            this.surface.pixel(x, 199, game.palette[3]);
         }
-        this.surface.rect(208, 177, 112, 23, [0, 0, 0]);
+        this.surface.rect(208, 178, 104, 20, game.palette[0]);
+        // The original minimap uses terrain color 7 (routine 796f).
         for (let y = 0; y < 20; y++)
-            for (let x = 0; x < 100; x++)
+            for (let x = 0; x < 104; x++)
                 if (game.terrain.has(x * 16 + 16, y * 8))
-                    this.surface.pixel(216 + x, 179 + y, [0, 130, 0]);
-        for (const l of game.entities())
-            this.surface.pixel(
-                216 + Math.floor((l.x - 16) / 16),
-                179 + Math.floor(l.y / 8),
-                [0, 255, 0],
-            );
-        const vx = 216 + Math.floor((game.view - 16) / 16);
+                    this.surface.pixel(208 + x, 178 + y, game.palette[7]);
+        for (const l of game.entities()) {
+            const x = Math.floor((l.x - 16) / 16),
+                y = Math.floor(l.y / 8);
+            if (x >= 0 && x < 104 && y >= 0 && y < 20)
+                this.surface.pixel(208 + x, 178 + y, game.palette[2]);
+        }
+        const vx = 208 + Math.floor((game.view - 16) / 16);
         for (let x = vx; x < vx + 20; x++) {
-            this.surface.pixel(x, 178, [255, 255, 0]);
-            this.surface.pixel(x, 199, [255, 255, 0]);
+            this.surface.pixel(x, 178, game.palette[3]);
+            this.surface.pixel(x, 197, game.palette[3]);
+        }
+        for (let y = 179; y < 197; y++) {
+            this.surface.pixel(vx, y, game.palette[3]);
+            this.surface.pixel(vx + 19, y, game.palette[3]);
         }
     }
-    smallNumber(value, x, y, palette) {
+    smallNumber(value, x, y, palette, emptyColor = palette[0]) {
         const data = this.main[2].data;
-        this.surface.rect(x + 2, y, 9, 8, [0, 0, 0]);
+        this.surface.rect(x + 2, y, 8, 8, value === 0 ? emptyColor : palette[0]);
         if (value === 0) return;
         for (const [i, char] of String(value).padStart(2, "0").slice(-2).split("").entries()) {
             const digit = Number(char),
