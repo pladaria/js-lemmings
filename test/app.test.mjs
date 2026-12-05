@@ -50,7 +50,7 @@ test("canvas screens connect gameplay, codes and persistence", async () => {
             },
         });
         const app = new LemmingsApp(canvas, { textContent: "" });
-        assert.equal(app.audio.musicVolume, 0.75);
+        assert.equal(app.audio.musicVolume, 0.5);
         assert.equal(app.audio.effectsVolume, 1);
         const customAudio = new LemmingsApp(
             canvas,

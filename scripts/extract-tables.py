@@ -38,6 +38,16 @@ def explosion_frames():
         frames.append(particles)
     return frames
 
+def scroller_messages():
+    """Keep the credit text and the 100-update pauses encoded by FF markers."""
+    start = 0x49ce
+    message = data[start:data.index(13, start)]
+    chunks = message.split(b'\xff')
+    return [
+        {'text': chunk.decode('ascii'), 'pauseTicks': 100 if i < len(chunks) - 1 else 0}
+        for i, chunk in enumerate(chunks)
+    ]
+
 result={'levelOrder':list(data[0x54ee:0x5566]),'codeSeed':list(data[0x4913:0x491e]),
 'musicOrder':list(image[0x4877:0x4888]),
 'specialMusic':list(image[0x4888:0x488c]),
@@ -48,7 +58,7 @@ result={'levelOrder':list(data[0x54ee:0x5566]),'codeSeed':list(data[0x4913:0x491
 'menuAnimations':[{'delay':int.from_bytes(data[p:p+2],'little'),'period':int.from_bytes(data[p+2:p+4],'little'),'x':int.from_bytes(data[p+4:p+6],'little'),'y':int.from_bytes(data[p+6:p+8],'little'),'offset':0x8000+int.from_bytes(data[p+8:p+10],'little')} for p in range(0x4960,0x4960+110,11)],
 'credits':records(0x4ad9),'congratulations':records(0x51cb),
 'resultMessages':[records(p) for p in words(0x4955,0x4967)],
-'scroller':data[0x49ce:0x4ad7].decode('ascii',errors='replace')}
+'scroller':scroller_messages()}
 # Wrap long string values without changing their text or introducing line breaks.
 def render_tables(value):
     lines = json.dumps(value, indent=4, ensure_ascii=False).splitlines()

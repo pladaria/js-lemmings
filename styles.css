@@ -35,3 +35,6 @@ p[role="status"] {
     margin: 8px 0;
     color: #e0bb70;
 }
+p[role="status"]:empty {
+    display: none;
+}

@@ -102,6 +102,7 @@ export class LemmingsApp {
         this.listen(document, "visibilitychange", () => {
             this.clock.reset();
             this.fade.resetClock();
+            this.renderer?.menuScroller.resetClock();
             this.audio.pause(document.hidden);
         });
         this.setScreen("menu");
@@ -189,10 +190,11 @@ export class LemmingsApp {
             );
         } else if (screen !== "game") this.audio.stop();
         this.screen = screen;
+        if (screen === "menu") this.renderer.menuScroller.reset();
         this.canvas.style.cursor = screen === "game" ? "none" : "default";
         this.clock.reset();
         this.held.clear();
-        this.status.textContent = screen === "loading" ? "Loading level..." : "";
+        this.status.textContent = "";
         if (screen === "game" && (this.pointer.x < 0 || this.pointer.y < 0)) {
             this.pointer.x = 160;
             this.pointer.y = 100;
@@ -212,7 +214,6 @@ export class LemmingsApp {
     async preview(index = this.levelIndex) {
         const ticket = ++this.loadingId;
         this.setScreen("loading");
-        this.status.textContent = "Loading level...";
         try {
             const level = await loadLevel(this.repository, index),
                 game = await GameSession.create(this.repository, level, this.main, this.audio);

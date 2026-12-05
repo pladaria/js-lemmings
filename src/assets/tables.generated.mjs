@@ -3690,9 +3690,34 @@ export default {
             },
         ],
     ],
-    scroller:
-        "         Lemmings By DMA Design      �       Programming By Russell Kay    �       Anima" +
-        "tion By Gary Timmons     �       Graphics By Scott Johnston    � Music By Brian Johnston" +
-        " & Tim Wright       PC Music By Tony Williams     �      Copyright 1991 Psygnosis Ltd.  " +
-        "�",
+    scroller: [
+        {
+            text: "         Lemmings By DMA Design      ",
+            pauseTicks: 100,
+        },
+        {
+            text: "       Programming By Russell Kay    ",
+            pauseTicks: 100,
+        },
+        {
+            text: "       Animation By Gary Timmons     ",
+            pauseTicks: 100,
+        },
+        {
+            text: "       Graphics By Scott Johnston    ",
+            pauseTicks: 100,
+        },
+        {
+            text: " Music By Brian Johnston & Tim Wright       PC Music By Tony Williams     ",
+            pauseTicks: 100,
+        },
+        {
+            text: "      Copyright 1991 Psygnosis Ltd.  ",
+            pauseTicks: 100,
+        },
+        {
+            text: " ",
+            pauseTicks: 0,
+        },
+    ],
 };

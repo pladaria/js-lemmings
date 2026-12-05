@@ -2,6 +2,7 @@ import { readAnimations } from "../assets/animations.mjs";
 import { bitmap } from "../assets/bitmap.mjs";
 import tables from "../assets/tables.generated.mjs";
 import { ANIMATION } from "../engine/lemming.mjs";
+import { MenuScroller } from "./menu-scroller.mjs";
 
 const rgbPalette = (values) => values.map((c) => c.map((v) => Math.round((v * 255) / 63)));
 export class Surface {
@@ -60,6 +61,7 @@ export class Renderer {
         this.menuData = new Uint8Array(0x18000);
         this.menuData.set(main[3].data);
         this.menuData.set(main[4].data, 0xf210);
+        this.menuScroller = new MenuScroller(this.menuData, this.menuPalette);
         this.cache = new Map();
         this.animationGame = null;
     }
@@ -155,13 +157,9 @@ export class Renderer {
                 );
         }
         this.records(tables.credits);
-        const message =
-            "Lemmings By DMA Design      Programming By Russell Kay      " +
-            "Animation By Gary Timmons      Graphics By Scott Johnston      " +
-            "Music By Brian Johnston & Tim Wright      PC Music By Tony Williams      " +
-            "Copyright 1991 Psygnosis Ltd.      ";
-        const scroll = Math.floor(time / 25) % (message.length * 16 + 640);
-        this.text(message, 640 - scroll, 330);
+        if (this.fade?.active) this.menuScroller.resetClock();
+        else this.menuScroller.advance(time);
+        this.menuScroller.draw(this.surface);
         this.present();
     }
     drawLandscape(game, x, y, width = 320, height = 160, whole = false) {
