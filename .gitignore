@@ -3,3 +3,4 @@
 /assets/*
 !/assets/README.txt
 /node_modules/
+.vercel

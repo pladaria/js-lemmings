@@ -99,6 +99,52 @@ test("audio timing is independent of render block size, pause and game simulatio
     }
 });
 
+test("music and overlapping builder warnings preserve their independent volume settings", () => {
+    for (const [sampleRate, volumes] of [
+        [44100, {}],
+        [48000, {}],
+        [48000, { musicVolume: 0.25, effectsVolume: 0.5 }],
+        [48000, { musicVolume: 0, effectsVolume: 1 }],
+        [48000, { musicVolume: 1, effectsVolume: 0 }],
+        [48000, { musicVolume: 0, effectsVolume: 0 }],
+    ]) {
+        const music = new AdlibPlayer(bank, sampleRate);
+        const effects = new AdlibPlayer(bank, sampleRate);
+        const mixed = new AdlibPlayer(bank, sampleRate, volumes);
+        // A mode change rebuilds the synth and must retain the configured mix.
+        mixed.command({ type: "mode", mode: 1 });
+        mixed.command({ type: "mode", mode: 3 });
+        // Use unattenuated synths as references for both original signal amplitudes.
+        for (const reference of [music, effects]) {
+            reference.synth = new Opl2Synth(sampleRate);
+            reference.sequencer.resetChip();
+        }
+        music.command({ type: "music", id: 6 });
+        mixed.command({ type: "music", id: 6 });
+        for (let part = 0; part < 4; part++) {
+            if (part > 0) {
+                effects.command({ type: "effect", id: 18 });
+                mixed.command({ type: "effect", id: 18 });
+            }
+            const length = Math.floor(sampleRate / 4);
+            const originalMusic = new Float32Array(length);
+            const originalEffects = new Float32Array(length);
+            const actual = new Float32Array(length);
+            music.render(originalMusic);
+            effects.render(originalEffects);
+            mixed.render(actual);
+            assert.ok(peak(originalMusic) > 0.01);
+            if (part > 0) assert.ok(peak(originalEffects) > 0.01);
+            for (let i = 0; i < length; i++) {
+                const expected =
+                    originalMusic[i] * (volumes.musicVolume ?? 0.75) +
+                    originalEffects[i] * (volumes.effectsVolume ?? 1);
+                assert.ok(Math.abs(actual[i] - expected) < 1e-7);
+            }
+        }
+    }
+});
+
 test("OPL frequency, sustain and key-off work at both browser sample rates", () => {
     for (const sampleRate of [44100, 48000]) {
         const synth = new Opl2Synth(sampleRate);
@@ -126,6 +172,7 @@ test("OPL frequency, sustain and key-off work at both browser sample rates", () 
 
 test("audio initialization retains current state and discards stale events", async () => {
     let finishModule,
+        processorOptions,
         closed = false,
         disconnected = false;
     const messages = [],
@@ -148,7 +195,8 @@ test("audio initialization retains current state and discards stale events", asy
         }
     }
     class Node {
-        constructor() {
+        constructor(context, name, options) {
+            processorOptions = options.processorOptions;
             this.port = { postMessage: (m) => messages.push(m) };
         }
         connect() {}
@@ -156,7 +204,13 @@ test("audio initialization retains current state and discards stale events", asy
             disconnected = true;
         }
     }
-    const audio = new AdlibAudio({ Context, Node, onError: (e) => errors.push(e) });
+    const audio = new AdlibAudio({
+        Context,
+        Node,
+        onError: (e) => errors.push(e),
+        musicVolume: 0.4,
+        effectsVolume: 0.8,
+    });
     await audio.load(repository);
     audio.unlock();
     audio.unlock();
@@ -167,6 +221,8 @@ test("audio initialization retains current state and discards stale events", asy
     audio.mode = 1;
     finishModule();
     await audio.pending;
+    assert.equal(processorOptions.musicVolume, 0.4);
+    assert.equal(processorOptions.effectsVolume, 0.8);
     assert.deepEqual(messages, [
         { type: "mode", mode: 1 },
         { type: "pause", paused: true },

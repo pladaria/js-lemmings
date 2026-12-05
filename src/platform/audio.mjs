@@ -21,10 +21,20 @@ export class AdlibAudio {
         Context = globalThis.AudioContext,
         Node = globalThis.AudioWorkletNode,
         onError = () => {},
+        musicVolume = 0.75,
+        effectsVolume = 1.0,
     } = {}) {
+        if (
+            ![musicVolume, effectsVolume].every(
+                (volume) => Number.isFinite(volume) && volume >= 0 && volume <= 1,
+            )
+        )
+            throw new RangeError("Audio volumes must be between 0 and 1");
         this.Context = Context;
         this.Node = Node;
         this.onError = onError;
+        this.musicVolume = musicVolume;
+        this.effectsVolume = effectsVolume;
         this.currentMode = 3;
         this.track = null;
         this.paused = false;
@@ -68,7 +78,11 @@ export class AdlibAudio {
             numberOfInputs: 0,
             numberOfOutputs: 1,
             outputChannelCount: [1],
-            processorOptions: { archive: this.archive },
+            processorOptions: {
+                archive: this.archive,
+                musicVolume: this.musicVolume,
+                effectsVolume: this.effectsVolume,
+            },
         });
         this.node.onprocessorerror = () => this.onError(new Error("AdLib audio processor failed"));
         this.send({ type: "mode", mode: this.mode });

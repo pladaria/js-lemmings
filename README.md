@@ -1,6 +1,6 @@
 # JS Lemmings
 
-A native JavaScript port of the original DOS Lemmings game, built with modern ES modules and
+A native JavaScript port of the original DOS Lemmings VGA game, built with modern ES modules and
 rendered on a Canvas 2D.
 
 The project uses the original VGA assets and includes the 120 levels, menus, eight skills,
@@ -9,7 +9,8 @@ the browser using `localStorage`.
 
 The engine is being developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing. Music and sound effects use the original AdLib data, sequenced and synthesized
-in pure JavaScript through an AudioWorklet.
+in pure JavaScript through an AudioWorklet. The sequencer and synthesizer are implemented in
+JavaScript for this project. No WebAssembly core or DOS CPU emulation is used.
 
 ## Improvements
 
@@ -17,19 +18,13 @@ in pure JavaScript through an AudioWorklet.
   right.
 - Scrolling at the screen edges is disabled by default (can be enabled setting `edgeScroll` to
   `true` in `LemmingsApp`).
+- `LemmingsApp` accepts independent music and effects volumes, from `0` (muted) to `1` (full
+  volume). By default, music is 0.5 and effects 1.0.
 
 ## Run locally
 
 Use Node.js 20 or later. Place the original DOS VGA data files in `assets/`; these files are not
 included in the repository.
-
-This DOS release uses 16-color planar VGA graphics with programmable palettes. The port uses the
-compatible VGA panel and font from `MAIN.DAT`; there is no separate 256-color asset set.
-
-Audio starts after the first click or key press. Use a browser with Web Audio and AudioWorklet
-support, served from localhost or HTTPS. The FM synthesizer implements the melodic OPL2 features
-used by the game; its envelopes and output are an approximation of the hardware, not a bit-exact
-YM3812 reproduction.
 
 From the repository root, start the local server:
 
@@ -110,12 +105,3 @@ activate it.
   reference, checked against the original driver.
 - [MDN's AudioWorklet documentation](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet)
   for the browser audio API.
-- [DOS Days' Lemmings screenshots](https://www.dosdays.co.uk/topics/Games/game_lemmings.php) for
-  visual comparison with the DOS interface.
-- [RGB Classic Games](https://classicdosgames.com/game/Lemmings.html) for documentation of the
-  original EGA/VGA display modes and palette switching.
-
-The sequencer and synthesizer are implemented in JavaScript for this project. No WebAssembly core or
-DOS CPU emulation is used.
-
-[adlib-format]: https://github.com/VorticonCmdr/lemmings/blob/main/docs/SOUND_FORMAT_ADLIB.md

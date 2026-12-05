@@ -4,7 +4,11 @@ import { AdlibPlayer } from "./player.mjs";
 class LemmingsAdlibProcessor extends AudioWorkletProcessor {
     constructor(options) {
         super();
-        this.player = new AdlibPlayer(new AdlibBank(options.processorOptions.archive), sampleRate);
+        const { archive, musicVolume, effectsVolume } = options.processorOptions;
+        this.player = new AdlibPlayer(new AdlibBank(archive), sampleRate, {
+            musicVolume,
+            effectsVolume,
+        });
         this.port.onmessage = ({ data }) => this.player.command(data);
     }
     process(inputs, outputs) {

@@ -3,16 +3,25 @@ import { AdlibSequencer, ADLIB_TICK_HZ } from "./sequencer.mjs";
 
 /** Sample-clock transport shared by the AudioWorklet and offline audio tests. */
 export class AdlibPlayer {
-    constructor(bank, sampleRate) {
+    constructor(bank, sampleRate, { musicVolume = 0.75, effectsVolume = 1.0 } = {}) {
         this.bank = bank;
         this.sampleRate = sampleRate;
+        this.musicVolume = musicVolume;
+        this.effectsVolume = effectsVolume;
         this.mode = 3;
         this.paused = false;
         this.track = null;
         this.reset();
     }
     reset() {
-        this.synth = new Opl2Synth(this.sampleRate);
+        // Music occupies channels 0–3. Scale their output after FM synthesis to preserve timbre.
+        this.synth = new Opl2Synth(this.sampleRate, {
+            channelGains: [
+                ...Array(4).fill(this.musicVolume),
+                1,
+                ...Array(4).fill(this.effectsVolume),
+            ],
+        });
         this.sequencer = new AdlibSequencer(this.bank, (r, v) => this.synth.write(r, v));
         this.samplesUntilTick = 0;
     }

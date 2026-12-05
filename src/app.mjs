@@ -12,12 +12,18 @@ import { FixedClock } from "./platform/clock.mjs";
 import { ProgressStore } from "./platform/storage.mjs";
 
 export class LemmingsApp {
-    constructor(canvas, status, { edgeScroll = false } = {}) {
+    constructor(
+        canvas,
+        status,
+        { edgeScroll = false, musicVolume = 0.5, effectsVolume = 1.0 } = {},
+    ) {
         this.canvas = canvas;
         this.status = status;
         this.edgeScroll = edgeScroll;
         this.repository = new AssetRepository();
         this.audio = new AdlibAudio({
+            musicVolume,
+            effectsVolume,
             onError: (error) => {
                 this.status.textContent = `Audio unavailable: ${error.message}`;
             },

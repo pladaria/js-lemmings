@@ -98,18 +98,26 @@ class Operator {
 
 /** Two-operator FM synthesis for the melodic OPL2 mode used by Lemmings. */
 export class Opl2Synth {
-    constructor(sampleRate) {
+    constructor(sampleRate, { channelGains = [] } = {}) {
         if (!Number.isFinite(sampleRate) || sampleRate < 8000)
             throw new RangeError("Invalid audio sample rate");
         this.sampleRate = sampleRate;
         this.registers = new Uint8Array(256);
         this.operators = new Map();
-        this.channels = OPERATOR_OFFSETS.map((offset) => {
+        this.channels = OPERATOR_OFFSETS.map((offset, index) => {
             const modulator = new Operator(sampleRate),
                 carrier = new Operator(sampleRate);
             this.operators.set(offset, modulator);
             this.operators.set(offset + 3, carrier);
-            return { modulator, carrier, feedback: 0, additive: false, previous: 0, older: 0 };
+            return {
+                modulator,
+                carrier,
+                feedback: 0,
+                additive: false,
+                previous: 0,
+                older: 0,
+                gain: channelGains[index] ?? 1,
+            };
         });
         this.time = 0;
         this.dcInput = 0;
@@ -185,7 +193,7 @@ export class Opl2Synth {
             );
             channel.older = channel.previous;
             channel.previous = modulator;
-            output += carrier + (channel.additive ? modulator : 0);
+            output += (carrier + (channel.additive ? modulator : 0)) * channel.gain;
         }
         this.time += 1 / this.sampleRate;
         // Remove the DC component of rectified waveforms before the mono mix reaches Web Audio.

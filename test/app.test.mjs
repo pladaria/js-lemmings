@@ -50,6 +50,26 @@ test("canvas screens connect gameplay, codes and persistence", async () => {
             },
         });
         const app = new LemmingsApp(canvas, { textContent: "" });
+        assert.equal(app.audio.musicVolume, 0.75);
+        assert.equal(app.audio.effectsVolume, 1);
+        const customAudio = new LemmingsApp(
+            canvas,
+            { textContent: "" },
+            {
+                musicVolume: 0.4,
+                effectsVolume: 0.8,
+            },
+        );
+        assert.equal(customAudio.audio.musicVolume, 0.4);
+        assert.equal(customAudio.audio.effectsVolume, 0.8);
+        for (const name of ["musicVolume", "effectsVolume"]) {
+            for (const value of [-0.1, 1.1, NaN, Infinity]) {
+                assert.throws(
+                    () => new LemmingsApp(canvas, { textContent: "" }, { [name]: value }),
+                    RangeError,
+                );
+            }
+        }
         app.repository.read = repository.read;
         let now = 0;
         const settle = () => {
