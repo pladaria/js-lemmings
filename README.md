@@ -94,6 +94,8 @@ activate it.
 - **DMA Design and Psygnosis** for the original Lemmings game.
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) for analysis of the original
   executable.
+- [Ralf Brown's VGA register reference](https://fd.lod.bz/rbil/ports/video/p03ce03cf.html) for the
+  original cursor's mask and color compositing rules.
 - [Nuked-OPL3](https://github.com/nukeykt/Nuked-OPL3) by Nuke.YKT and
   [nuked](https://github.com/konsumer/nuked) by konsumer for OPL implementation references and
   research.

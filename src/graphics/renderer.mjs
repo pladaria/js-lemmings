@@ -397,6 +397,39 @@ export class Renderer {
                 this.surface.pixel(x, y, game.palette[paletteIndex]);
         }
     }
+    drawCursor(pointer, selected, palette) {
+        const shape = tables.cursorShapes[selected ? "selected" : "crosshair"];
+        const left = pointer.x - 8;
+        const top = pointer.y - 8;
+        for (let y = 0; y < 16; y++) {
+            for (let x = 0; x < 16; x++) {
+                const symbol = shape[y][x];
+                const px = left + x;
+                const py = top + y;
+                if (
+                    symbol === "." ||
+                    px < 0 ||
+                    py < 0 ||
+                    px >= this.surface.width ||
+                    py >= this.surface.height
+                )
+                    continue;
+                let color = Number(symbol);
+                if (symbol === "+") {
+                    // The original selected cursor adds palette bit 1 at two uncovered pixels.
+                    const start = (py * this.surface.width + px) * 4;
+                    const background = palette.findIndex(
+                        ([r, g, b]) =>
+                            r === this.surface.rgba[start] &&
+                            g === this.surface.rgba[start + 1] &&
+                            b === this.surface.rgba[start + 2],
+                    );
+                    color = Math.max(0, background) | 2;
+                }
+                this.surface.pixel(px, py, palette[color]);
+            }
+        }
+    }
     game(game, pointer) {
         this.begin(320, 200);
         this.drawLandscape(game, 0, 0);
@@ -431,18 +464,14 @@ export class Renderer {
                     game.palette,
                 );
         }
+        const inside = pointer.x >= 0 && pointer.x < 320 && pointer.y >= 0 && pointer.y < 200;
         const selected =
-            pointer.y < 160
+            inside && pointer.y < 160
                 ? game.select(pointer.x, pointer.y, pointer.walkersOnly, pointer.direction)
                 : null;
         this.hud(game, selected);
         if (game.paused) this.hudText("PAUSED", 136, 80, game.palette);
-        const color = selected ? [255, 255, 255] : [0, 255, 0];
-        for (let d = -4; d <= 4; d++)
-            if (Math.abs(d) > 1) {
-                this.surface.pixel(pointer.x + d, pointer.y, color);
-                this.surface.pixel(pointer.x, pointer.y + d, color);
-            }
+        if (inside) this.drawCursor(pointer, selected, game.palette);
         this.present();
     }
 }

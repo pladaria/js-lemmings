@@ -48,10 +48,31 @@ def scroller_messages():
         for i, chunk in enumerate(chunks)
     ]
 
+def cursor_shapes():
+    """Extract semantic 16x16 cursor pixels from the two color planes and coverage mask."""
+    shapes = {}
+    for name, offset in [('crosshair', 0x52bc), ('selected', 0x531c)]:
+        rows = []
+        for y in range(16):
+            row = ''
+            for x in range(16):
+                byte = y * 2 + x // 8
+                bit = 128 >> (x % 8)
+                color = (1 if data[offset + byte] & bit else 0)
+                color |= (2 if data[offset + 32 + byte] & bit else 0)
+                if data[offset + 64 + byte] & bit:
+                    row += str(color)
+                else:
+                    row += '+' if color & 2 else '.'
+            rows.append(row)
+        shapes[name] = rows
+    return shapes
+
 result={'levelOrder':list(data[0x54ee:0x5566]),'codeSeed':list(data[0x4913:0x491e]),
 'musicOrder':list(image[0x4877:0x4888]),
 'specialMusic':list(image[0x4888:0x488c]),
 'explosionFrames':explosion_frames(),
+'cursorShapes':cursor_shapes(),
 'menuPalette':[list(data[0x4930+i*3:0x4933+i*3]) for i in range(16)],
 'gamePalette':[list(data[0x25b8+i*3:0x25bb+i*3]) for i in range(8)],
 'icons':words(0x4f8a,0x4f96),'ratings':[v+0x10000 for v in words(0x4ee7,0x4eef)],
