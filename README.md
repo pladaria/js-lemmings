@@ -1,11 +1,11 @@
 # JS Lemmings
 
-A native JavaScript port of the original DOS Lemmings VGA game, using the original VGA assets.
+A native JavaScript port of the original DOS Lemmings game, using the original VGA assets.
 Progress and settings are saved locally in the browser using `localStorage`.
 
-The engine is being developed from the original game's disassembly, with the aim of preserving its
+The engine is developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing. Music and sound effects use the original AdLib data, sequenced and synthesized
-in pure JavaScript through an
+in JavaScript through an
 [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet).
 
 Try it at http://js-lemmings.vercel.app
