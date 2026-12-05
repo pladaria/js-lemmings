@@ -6,6 +6,31 @@ import { MenuScroller } from "./menu-scroller.mjs";
 import { MINIMAP, minimapViewportX } from "./minimap.mjs";
 
 const rgbPalette = (values) => values.map((c) => c.map((v) => Math.round((v * 255) / 63)));
+
+// Microsoft Mouse Programmer's Reference (1991), p. 92, Figure 6-3.
+// Exact default graphics cursor: '.' preserves the background, '0' is black, '1' is white.
+// https://bitsavers.trailing-edge.com/pdf/microsoft/mouse/
+// Microsoft_-_Microsoft_Mouse_Programmers_Reference_2nd_1991.pdf#page=103
+const MENU_ARROW_HOTSPOT = { x: 0, y: -1 };
+const MENU_ARROW = [
+    ".00.............",
+    ".010............",
+    ".0110...........",
+    ".01110..........",
+    ".011110.........",
+    ".0111110........",
+    ".01111110.......",
+    ".011111110......",
+    ".0111111110.....",
+    ".01111100000....",
+    ".0110110........",
+    ".010.0110.......",
+    ".00..0110.......",
+    "......0110......",
+    "......0110......",
+    ".......000......",
+];
+
 export class Surface {
     constructor(width, height) {
         this.width = width;
@@ -82,6 +107,32 @@ export class Renderer {
             0,
             0,
         );
+        const pointer = this.menuPointer?.();
+        if (pointer) this.drawMenuCursor(pointer);
+    }
+    drawMenuCursor({ x, y }) {
+        const { width, height, rgba } = this.surface;
+        if (x < 0 || y < 0 || x >= width || y >= height) return;
+        x -= MENU_ARROW_HOTSPOT.x;
+        y -= MENU_ARROW_HOTSPOT.y;
+        if (x >= width || y >= height) return;
+        const patchWidth = Math.min(16, width - x);
+        const patchHeight = Math.min(16, height - y);
+        const patch = new Uint8ClampedArray(patchWidth * patchHeight * 4);
+        // Composite after the fade without baking the cursor into transition snapshots.
+        for (let py = 0; py < patchHeight; py++) {
+            for (let px = 0; px < patchWidth; px++) {
+                const target = (py * patchWidth + px) * 4;
+                const source = ((y + py) * width + x + px) * 4;
+                const symbol = MENU_ARROW[py][px];
+                if (symbol === ".") patch.set(rgba.subarray(source, source + 4), target);
+                else {
+                    patch.fill(symbol === "1" ? 255 : 0, target, target + 3);
+                    patch[target + 3] = 255;
+                }
+            }
+        }
+        this.context.putImageData(new ImageData(patch, patchWidth, patchHeight), x, y);
     }
     asset(offset, width, height, planes = 4, mask = true) {
         const key = [offset, width, height, planes, mask].join("/");

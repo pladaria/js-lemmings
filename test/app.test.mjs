@@ -76,6 +76,25 @@ test("canvas screens connect gameplay, codes and persistence", async () => {
         settle();
         assert.equal(app.screen, "menu");
         assert.equal(canvas.image.width, 640);
+        canvas.dispatchEvent(
+            Object.assign(new Event("pointerenter"), { clientX: 320, clientY: 175 }),
+        );
+        assert.deepEqual(app.renderer.menuPointer(), { x: 320, y: 175 });
+        assert.equal(canvas.style.cursor, "none");
+        // The stationary mouse is remapped when switching between menu and game resolutions.
+        canvas.width = 320;
+        canvas.height = 200;
+        assert.deepEqual(app.renderer.menuPointer(), { x: 160, y: 100 });
+        // The canvas element fills the window, but its black bars keep the browser cursor.
+        app.movePointer({ clientX: 20, clientY: 175 });
+        assert.equal(canvas.style.cursor, "default");
+        app.movePointer({ clientX: 320, clientY: 175 });
+        assert.equal(canvas.style.cursor, "none");
+        canvas.width = 640;
+        canvas.height = 350;
+        canvas.dispatchEvent(new Event("pointerleave"));
+        assert.equal(app.renderer.menuPointer(), null);
+        assert.equal(canvas.style.cursor, "default");
         app.pointer = { x: 330, y: 210 };
         app.click(0);
         settle();
@@ -98,6 +117,10 @@ test("canvas screens connect gameplay, codes and persistence", async () => {
         assert.equal(app.game.tickCount, 0);
         settle();
         assert.equal(app.screen, "game");
+        app.movePointer({ clientX: 320, clientY: 175 });
+        assert.equal(app.renderer.menuPointer(), null);
+        window.dispatchEvent(new Event("blur"));
+        assert.equal(app.pointerClient, null);
         assert.equal(app.audio.track, 6);
         assert.equal(app.game.tickCount, 0);
         assert.equal(canvas.image.width, 320);

@@ -39,6 +39,7 @@ export class LemmingsApp {
         this.pendingScreen = null;
         this.outgoingFrame = null;
         this.pointer = { x: -100, y: -100, walkersOnly: false, direction: 0 };
+        this.pointerClient = null;
         this.minimapDrag = null;
         this.held = new Set();
         this.code = "";
@@ -61,7 +62,14 @@ export class LemmingsApp {
         this.main = readArchive(main);
         this.renderer = new Renderer(this.canvas, this.main);
         this.renderer.fade = this.fade;
+        this.renderer.menuPointer = () =>
+            this.screen === "game" ? null : this.pointerPosition(this.pointerClient);
+        this.listen(this.canvas, "pointerenter", (event) => this.movePointer(event));
         this.listen(this.canvas, "pointermove", (event) => this.movePointer(event));
+        this.listen(this.canvas, "pointerleave", () => {
+            this.pointerClient = null;
+            this.updateBrowserCursor();
+        });
         this.listen(this.canvas, "pointerdown", (event) => {
             if (this.minimapDrag) return;
             this.audio.unlock();
@@ -102,13 +110,19 @@ export class LemmingsApp {
                   : 0;
         });
         this.listen(window, "blur", () => {
+            this.pointerClient = null;
+            this.updateBrowserCursor();
             this.stopMinimapDrag();
             this.held.clear();
             this.pointer.walkersOnly = false;
             this.pointer.direction = 0;
         });
         this.listen(document, "visibilitychange", () => {
-            if (document.hidden) this.stopMinimapDrag();
+            if (document.hidden) {
+                this.pointerClient = null;
+                this.updateBrowserCursor();
+                this.stopMinimapDrag();
+            }
             this.clock.reset();
             this.fade.resetClock();
             this.renderer?.menuScroller.resetClock();
@@ -201,7 +215,6 @@ export class LemmingsApp {
         } else if (screen !== "game") this.audio.stop();
         this.screen = screen;
         if (screen === "menu") this.renderer.menuScroller.reset();
-        this.canvas.style.cursor = screen === "game" ? "none" : "default";
         this.clock.reset();
         this.held.clear();
         if (screen === "game" && (this.pointer.x < 0 || this.pointer.y < 0)) {
@@ -213,21 +226,42 @@ export class LemmingsApp {
         console.error("Unable to load the game:", error);
         this.setScreen("error");
     }
-    movePointer(event) {
-        if (this.minimapDrag && event.pointerId !== this.minimapDrag.pointerId) return;
+    pointerPosition(client) {
+        if (!client) return null;
         const r = this.canvas.getBoundingClientRect();
         // CSS contains the image inside the full-screen canvas, leaving centered black bars.
         const scale = Math.min(r.width / this.canvas.width, r.height / this.canvas.height);
-        if (scale === 0) return;
+        if (scale === 0) return null;
         const left = r.left + (r.width - this.canvas.width * scale) / 2;
         const top = r.top + (r.height - this.canvas.height * scale) / 2;
-        this.pointer.x = Math.floor((event.clientX - left) / scale);
-        this.pointer.y = Math.floor((event.clientY - top) / scale);
+        return {
+            x: Math.floor((client.clientX - left) / scale),
+            y: Math.floor((client.clientY - top) / scale),
+        };
+    }
+    movePointer(event) {
+        if (this.minimapDrag && event.pointerId !== this.minimapDrag.pointerId) return;
+        this.pointerClient = { clientX: event.clientX, clientY: event.clientY };
+        const position = this.updateBrowserCursor();
+        if (!position) return;
+        this.pointer.x = position.x;
+        this.pointer.y = position.y;
         this.pointer.walkersOnly = event.shiftKey;
         if (this.minimapDrag) {
             if (event.buttons & 1) this.scrollMinimap(this.minimapDrag.offset);
             else this.stopMinimapDrag();
         }
+    }
+    updateBrowserCursor() {
+        const position = this.pointerPosition(this.pointerClient);
+        const inside =
+            position &&
+            position.x >= 0 &&
+            position.y >= 0 &&
+            position.x < this.canvas.width &&
+            position.y < this.canvas.height;
+        this.canvas.style.cursor = inside ? "none" : "default";
+        return position;
     }
     isPointerInBounds() {
         const { x, y } = this.pointer;
@@ -566,6 +600,7 @@ export class LemmingsApp {
             this.renderer.begin(640, 350);
             this.renderer.present();
         }
+        this.updateBrowserCursor();
     }
     destroy() {
         this.stopMinimapDrag();

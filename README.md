@@ -1,7 +1,7 @@
 # JS Lemmings
 
-A native JavaScript port of the original DOS Lemmings game, using the original VGA assets.
-Progress and settings are saved locally in the browser using `localStorage`.
+A native JavaScript port of the original DOS Lemmings game, using the original VGA assets. Progress
+and settings are saved locally in the browser using `localStorage`.
 
 The engine is developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing. Music and sound effects use the original AdLib data, sequenced and synthesized
@@ -96,6 +96,8 @@ activate it.
   executable.
 - [Ralf Brown's VGA register reference](https://fd.lod.bz/rbil/ports/video/p03ce03cf.html) for the
   original cursor's mask and color compositing rules.
+- [Microsoft Mouse Programmer's Reference (1991), p. 92, Figure 6-3](https://bitsavers.trailing-edge.com/pdf/microsoft/mouse/Microsoft_-_Microsoft_Mouse_Programmers_Reference_2nd_1991.pdf#page=103)
+  for the exact default DOS graphics arrow bitmap and hotspot used outside gameplay.
 - [Nuked-OPL3](https://github.com/nukeykt/Nuked-OPL3) by Nuke.YKT and
   [nuked](https://github.com/konsumer/nuked) by konsumer for OPL implementation references and
   research.
