@@ -6,7 +6,9 @@ Progress and settings are saved locally in the browser using `localStorage`.
 The engine is being developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing. Music and sound effects use the original AdLib data, sequenced and synthesized
 in pure JavaScript through an
-(AudioWorklet)[https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet].
+[AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet).
+
+Try it at http://js-lemmings.vercel.app
 
 ## Improvements
 
