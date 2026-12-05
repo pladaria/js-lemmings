@@ -36,7 +36,7 @@ async function withApp(check) {
                 );
             },
         });
-        app = new LemmingsApp(canvas, { textContent: "" });
+        app = new LemmingsApp(canvas);
         app.repository.read = repository.read;
         await app.start();
         app.fade.cancel();
@@ -45,19 +45,22 @@ async function withApp(check) {
         app.renderer.begin(320, 200);
         app.game.view = 400;
         function pointer(type, x, y = 185, options = {}) {
+            const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
+            const left = rect.left + (rect.width - canvas.width * scale) / 2;
+            const top = rect.top + (rect.height - canvas.height * scale) / 2;
             canvas.dispatchEvent(
                 Object.assign(new Event(type, { cancelable: true }), {
                     pointerId: 7,
                     button: 0,
                     buttons: type === "pointerdown" || type === "pointermove" ? 1 : 0,
-                    clientX: rect.left + ((x + 0.5) * rect.width) / canvas.width,
-                    clientY: rect.top + ((y + 0.5) * rect.height) / canvas.height,
+                    clientX: left + (x + 0.5) * scale,
+                    clientY: top + (y + 0.5) * scale,
                     shiftKey: false,
                     ...options,
                 }),
             );
         }
-        await check({ app, canvas, captured, pointer });
+        await check({ app, canvas, captured, pointer, rect });
     } finally {
         app?.destroy();
         for (const [key, value] of saved)
@@ -65,6 +68,57 @@ async function withApp(check) {
             else globalThis[key] = value;
     }
 }
+
+test("pointer coordinates account for centered black bars and viewport resizing", async () => {
+    await withApp(({ app, pointer, rect }) => {
+        // These are browser coordinates for image pixel 236,185 in three viewport shapes.
+        for (const [width, height, clientX, clientY] of [
+            [960, 720, 739.5, 656.5],
+            [1200, 400, 783, 411],
+            [320, 200, 266.5, 225.5],
+        ]) {
+            rect.width = width;
+            rect.height = height;
+            pointer("pointerdown", 236, 185, { clientX, clientY });
+            assert.equal(app.pointer.x, 236);
+            assert.equal(app.pointer.y, 185);
+            assert.equal(app.game.view, 400);
+            assert.ok(app.minimapDrag);
+            pointer("pointerup", 236);
+        }
+    });
+});
+
+test("black bars ignore clicks and wheel input while the game image remains interactive", async () => {
+    await withApp(({ app, canvas, pointer, rect }) => {
+        rect.width = 1200;
+        rect.height = 400;
+        let assignments = 0;
+        app.game.assign = () => assignments++;
+        app.edgeScroll = true;
+        app.game.paused = true;
+        // This position lies in the left black bar, inside the canvas element.
+        const bar = { clientX: 100, clientY: 200 };
+        pointer("pointerdown", 0, 80, bar);
+        assert.equal(assignments, 0);
+        app.tick();
+        assert.equal(app.game.view, 400);
+        pointer("wheel", 0, 80, { ...bar, deltaY: 1 });
+        assert.equal(app.game.view, 400);
+        pointer("wheel", 200, 80, { deltaY: 1 });
+        assert.equal(app.game.view, 432);
+
+        app.enterScreen("menu");
+        app.renderer.begin(640, 350);
+        let starts = 0;
+        app.preview = () => starts++;
+        pointer("pointerdown", 0, 0, bar);
+        assert.equal(starts, 0);
+        pointer("pointerdown", 320, 330);
+        assert.equal(starts, 1);
+        assert.equal(canvas.hasPointerCapture(7), false);
+    });
+});
 
 test("dragging the minimap rectangle keeps the grab offset on a scaled canvas", async () => {
     await withApp(({ app, captured, pointer }) => {

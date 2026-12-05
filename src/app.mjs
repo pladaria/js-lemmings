@@ -18,20 +18,15 @@ import { FixedClock } from "./platform/clock.mjs";
 import { ProgressStore } from "./platform/storage.mjs";
 
 export class LemmingsApp {
-    constructor(
-        canvas,
-        status,
-        { edgeScroll = false, musicVolume = 0.5, effectsVolume = 1.0 } = {},
-    ) {
+    constructor(canvas, { edgeScroll = false, musicVolume = 0.5, effectsVolume = 1.0 } = {}) {
         this.canvas = canvas;
-        this.status = status;
         this.edgeScroll = edgeScroll;
         this.repository = new AssetRepository();
         this.audio = new AdlibAudio({
             musicVolume,
             effectsVolume,
             onError: (error) => {
-                this.status.textContent = `Audio unavailable: ${error.message}`;
+                console.warn("Audio unavailable:", error);
             },
         });
         this.progress = new ProgressStore();
@@ -89,6 +84,8 @@ export class LemmingsApp {
                     event.deltaY === 0
                 )
                     return;
+                this.movePointer(event);
+                if (!this.isPointerInBounds()) return;
                 event.preventDefault();
                 this.game.view += Math.sign(event.deltaY) * 32;
             },
@@ -207,27 +204,34 @@ export class LemmingsApp {
         this.canvas.style.cursor = screen === "game" ? "none" : "default";
         this.clock.reset();
         this.held.clear();
-        this.status.textContent = "";
         if (screen === "game" && (this.pointer.x < 0 || this.pointer.y < 0)) {
             this.pointer.x = 160;
             this.pointer.y = 100;
         }
     }
     fail(error) {
-        console.error(error);
+        console.error("Unable to load the game:", error);
         this.setScreen("error");
-        this.status.textContent = `Unable to load the game: ${error.message}`;
     }
     movePointer(event) {
         if (this.minimapDrag && event.pointerId !== this.minimapDrag.pointerId) return;
         const r = this.canvas.getBoundingClientRect();
-        this.pointer.x = Math.floor(((event.clientX - r.left) * this.canvas.width) / r.width);
-        this.pointer.y = Math.floor(((event.clientY - r.top) * this.canvas.height) / r.height);
+        // CSS contains the image inside the full-screen canvas, leaving centered black bars.
+        const scale = Math.min(r.width / this.canvas.width, r.height / this.canvas.height);
+        if (scale === 0) return;
+        const left = r.left + (r.width - this.canvas.width * scale) / 2;
+        const top = r.top + (r.height - this.canvas.height * scale) / 2;
+        this.pointer.x = Math.floor((event.clientX - left) / scale);
+        this.pointer.y = Math.floor((event.clientY - top) / scale);
         this.pointer.walkersOnly = event.shiftKey;
         if (this.minimapDrag) {
             if (event.buttons & 1) this.scrollMinimap(this.minimapDrag.offset);
             else this.stopMinimapDrag();
         }
+    }
+    isPointerInBounds() {
+        const { x, y } = this.pointer;
+        return x >= 0 && y >= 0 && x < this.canvas.width && y < this.canvas.height;
     }
     startMinimapDrag(event) {
         const { x, y } = this.pointer;
@@ -312,7 +316,7 @@ export class LemmingsApp {
         this.preview(this.game.passed ? this.game.level.index + 1 : this.game.level.index);
     }
     click(button) {
-        if (this.fade.active) return;
+        if (this.fade.active || !this.isPointerInBounds()) return;
         const { x, y } = this.pointer;
         if (this.screen === "menu") {
             if (y >= 120 && y < 181) {
@@ -501,7 +505,12 @@ export class LemmingsApp {
             if (this.held.has("ArrowDown")) this.pointer.y = Math.min(199, this.pointer.y + 3);
         }
         if (this.inputMode === "Joystick") this.pollGamepad();
-        if (this.edgeScroll && !this.minimapDrag && this.pointer.y < 160 && this.pointer.y >= 0) {
+        if (
+            this.edgeScroll &&
+            !this.minimapDrag &&
+            this.isPointerInBounds() &&
+            this.pointer.y < 160
+        ) {
             if (this.pointer.x < 8) this.game.view -= 8;
             else if (this.pointer.x >= 312) this.game.view += 8;
         }
