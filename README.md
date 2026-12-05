@@ -101,7 +101,8 @@ activate it.
 - [Yamaha OPL2 reference](https://saxxonpike.github.io/TechDocs/oplref.html) and
   [Cosmodoc's AdLib documentation](https://cosmodoc.org/topics/adlib-functions/) for FM synthesis
   and register documentation.
-- [VorticonCmdr's Lemmings AdLib format notes][adlib-format] for additional resource format
-  reference, checked against the original driver.
+- [VorticonCmdr's Lemmings AdLib format
+  notes][https://github.com/VorticonCmdr/lemmings/blob/main/docs/SOUND_FORMAT_ADLIB.md] for
+  additional resource format reference, checked against the original driver.
 - [MDN's AudioWorklet documentation](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet)
   for the browser audio API.

@@ -7,7 +7,8 @@
         "test": "node --test test/*.test.mjs",
         "extract-tables": "python3 scripts/extract-tables.py && prettier --write src/assets/tables.generated.mjs",
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "deploy": "npx vercel --prod --yes"
     },
     "engines": {
         "node": ">=20"
