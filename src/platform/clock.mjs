@@ -9,12 +9,12 @@ export class FixedClock {
         this.accumulator = 0;
         this.previous = null;
     }
-    advance(now, callback) {
+    advance(now, callback, speed = 1) {
         if (this.previous === null) {
             this.previous = now;
             return;
         }
-        this.accumulator += Math.max(0, now - this.previous);
+        this.accumulator += Math.max(0, now - this.previous) * speed;
         this.previous = now;
         while (this.accumulator + 1e-8 >= this.step) {
             this.accumulator -= this.step;

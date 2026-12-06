@@ -482,7 +482,18 @@ export class Renderer {
             }
         }
     }
-    game(game, pointer) {
+    drawFastForward(elapsed) {
+        if (Math.floor(Math.max(0, elapsed) / 300) % 2) return;
+        const white = [255, 255, 255];
+        const left = this.surface.width - 20;
+        for (let triangle = 0; triangle < 2; triangle++) {
+            for (let row = 0; row < 11; row++) {
+                const width = 6 - Math.abs(row - 5);
+                this.surface.rect(left + triangle * 8, 6 + row, width, 1, white);
+            }
+        }
+    }
+    game(game, pointer, { fastForward = false, elapsed = 0 } = {}) {
         this.begin(320, 200);
         this.drawLandscape(game, 0, 0);
         for (const o of game.objects) {
@@ -523,6 +534,7 @@ export class Renderer {
                 : null;
         this.hud(game, selected);
         if (game.paused) this.hudText("PAUSED", 136, 80, game.palette);
+        if (fastForward) this.drawFastForward(elapsed);
         if (inside) this.drawCursor(pointer, selected, game.palette);
         this.present();
     }
