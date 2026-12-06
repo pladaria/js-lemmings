@@ -15,6 +15,7 @@ import {
 } from "./graphics/minimap.mjs";
 import { AdlibAudio } from "./platform/audio.mjs";
 import { FixedClock } from "./platform/clock.mjs";
+import { MapDrag } from "./platform/map-drag.mjs";
 import { ProgressStore } from "./platform/storage.mjs";
 
 const FAST_FORWARD_UPDATES_PER_SECOND = 60;
@@ -48,6 +49,13 @@ export class LemmingsApp {
         this.releaseRateHold = null;
         this.fastForwardPointer = null;
         this.fastForwardStartedAt = 0;
+        this.mapDrag = new MapDrag(canvas, {
+            enabled: () => this.screen === "game" && !this.fade.active,
+            position: (event) => this.pointerPosition(event),
+            getView: () => this.game.view,
+            setView: (view) => (this.game.view = view),
+            releasePointer: (pointerId) => this.releasePointer(pointerId),
+        });
         this.held = new Set();
         this.code = "";
         this.inputMode = this.progress.value.inputMode ?? "Mouse";
@@ -73,7 +81,9 @@ export class LemmingsApp {
         this.renderer.menuPointer = () =>
             this.screen === "game" ? null : this.pointerPosition(this.pointerClient);
         this.listen(this.canvas, "pointerenter", (event) => this.movePointer(event));
-        this.listen(this.canvas, "pointermove", (event) => this.movePointer(event));
+        this.listen(this.canvas, "pointermove", (event) => {
+            this.movePointer(event, this.mapDrag.move(event));
+        });
         this.listen(this.canvas, "pointerleave", () => {
             this.pointerClient = null;
             this.updateBrowserCursor();
@@ -85,6 +95,11 @@ export class LemmingsApp {
             event.preventDefault();
             this.canvas.focus();
             this.movePointer(event);
+            const firstTouch = event.pointerType === "touch" && !this.mapDrag.active;
+            if (this.mapDrag.start(event)) {
+                if (firstTouch) this.click(0);
+                return;
+            }
             if (!this.startMinimapDrag(event)) {
                 this.click(event.button);
                 this.startReleaseRateHold(event);
@@ -92,6 +107,7 @@ export class LemmingsApp {
         });
         for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
             this.listen(this.canvas, type, (event) => {
+                this.mapDrag.end(event);
                 if (type !== "pointerup" || !(event.buttons & 2)) this.stopFastForward(event);
                 if (type !== "pointerup" || !(event.buttons & 1)) {
                     this.stopReleaseRateHold(event);
@@ -99,10 +115,14 @@ export class LemmingsApp {
                 }
             });
         this.listen(window, "pointerup", (event) => {
+            this.mapDrag.end(event);
             if (!(event.buttons & 2)) this.stopFastForward(event);
             if (!(event.buttons & 1)) this.stopReleaseRateHold(event);
         });
         this.listen(this.canvas, "contextmenu", (event) => event.preventDefault());
+        this.listen(this.canvas, "auxclick", (event) => {
+            if (event.button === 1) event.preventDefault();
+        });
         this.listen(
             this.canvas,
             "wheel",
@@ -137,6 +157,7 @@ export class LemmingsApp {
             this.stopFastForward();
             this.stopReleaseRateHold();
             this.stopMinimapDrag();
+            this.mapDrag.cancel();
             this.held.clear();
             this.pointer.walkersOnly = false;
             this.pointer.direction = 0;
@@ -148,6 +169,7 @@ export class LemmingsApp {
                 this.stopFastForward();
                 this.stopReleaseRateHold();
                 this.stopMinimapDrag();
+                this.mapDrag.cancel();
             }
             this.clock.reset();
             this.fade.resetClock();
@@ -162,6 +184,7 @@ export class LemmingsApp {
             this.stopFastForward();
             this.stopReleaseRateHold();
             this.stopMinimapDrag();
+            this.mapDrag.cancel();
         }
         if (screen === "error") {
             this.pendingScreen = null;
@@ -233,6 +256,7 @@ export class LemmingsApp {
         if (screen !== this.screen) {
             this.stopFastForward();
             this.stopReleaseRateHold();
+            this.mapDrag.cancel();
         }
         if (screen === "game" && this.screen !== "game") {
             const special = this.game.level.special;
@@ -272,7 +296,7 @@ export class LemmingsApp {
             y: Math.floor(source.y * this.canvas.height),
         };
     }
-    movePointer(event) {
+    movePointer(event, draggingMap = false) {
         if (this.minimapDrag && event.pointerId !== this.minimapDrag.pointerId) return;
         if (this.releaseRateHold && event.pointerId !== this.releaseRateHold.pointerId) return;
         this.pointerClient = { clientX: event.clientX, clientY: event.clientY };
@@ -282,11 +306,21 @@ export class LemmingsApp {
         this.pointer.y = position.y;
         this.pointer.walkersOnly = event.shiftKey;
         this.updateFastForward(event);
+        if (draggingMap) return;
         if (
             this.releaseRateHold &&
             (!(event.buttons & 1) || this.releaseRateButton() !== this.releaseRateHold.delta)
         )
             this.stopReleaseRateHold(event);
+        if (
+            event.type === "pointermove" &&
+            event.button === 1 &&
+            event.buttons & 4 &&
+            this.mapDrag.start(event)
+        ) {
+            this.stopMinimapDrag();
+            return;
+        }
         if (this.minimapDrag) {
             if (event.buttons & 1) this.scrollMinimap(this.minimapDrag.offset);
             else this.stopMinimapDrag();
@@ -370,7 +404,8 @@ export class LemmingsApp {
         if (
             this.fastForwardPointer === pointerId ||
             this.minimapDrag?.pointerId === pointerId ||
-            this.releaseRateHold?.pointerId === pointerId
+            this.releaseRateHold?.pointerId === pointerId ||
+            this.mapDrag.ownsPointer(pointerId)
         )
             return;
         if (this.canvas.hasPointerCapture(pointerId)) this.canvas.releasePointerCapture(pointerId);
@@ -664,6 +699,7 @@ export class LemmingsApp {
         if (
             this.edgeScroll &&
             !this.minimapDrag &&
+            !this.mapDrag.active &&
             this.isPointerInBounds() &&
             this.pointer.y < 160
         ) {
@@ -740,6 +776,7 @@ export class LemmingsApp {
         this.stopFastForward();
         this.stopReleaseRateHold();
         this.stopMinimapDrag();
+        this.mapDrag.cancel();
         cancelAnimationFrame(this.frameId);
         for (const remove of this.listeners) remove();
         this.audio.destroy();

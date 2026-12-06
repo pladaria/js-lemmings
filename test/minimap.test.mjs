@@ -139,12 +139,12 @@ test("dragging the minimap rectangle keeps the grab offset on a scaled canvas", 
         assert.ok(captured.has(7));
         assert.equal(app.game.view, 400);
         pointer("pointermove", 246);
-        assert.equal(app.game.view, 552);
+        assert.equal(app.game.view, 558);
         pointer("pointerup", 246);
         assert.equal(app.minimapDrag, null);
         assert.equal(captured.size, 0);
         pointer("pointermove", 270, 185, { buttons: 0 });
-        assert.equal(app.game.view, 552);
+        assert.equal(app.game.view, 558);
         assert.deepEqual(app.game.skills, skills);
         assert.equal(app.game.selectedSkill, selected);
     });
@@ -157,7 +157,7 @@ test("the right edge of the wider minimap rectangle can be grabbed without recen
         assert.equal(app.game.view, 400);
         assert.ok(captured.has(7));
         pointer("pointermove", 265);
-        assert.equal(app.game.view, 552);
+        assert.equal(app.game.view, 558);
         pointer("pointermove", 311);
         assert.equal(app.game.view, 1280);
         pointer("pointerup", 311);
@@ -193,7 +193,7 @@ test("clicking elsewhere on the minimap centers the view and can drag beyond the
     await withApp(({ app, captured, pointer }) => {
         app.game.paused = true;
         pointer("pointerdown", 280);
-        assert.equal(app.game.view, 960);
+        assert.equal(app.game.view, 964);
         pointer("pointermove", 360, 220);
         assert.equal(app.game.view, 1280);
         assert.ok(captured.has(7));
@@ -216,9 +216,9 @@ test("minimap dragging ignores other pointers and releases a missing mouse butto
         assert.equal(app.game.view, 400);
         assert.ok(captured.has(7));
         pointer("pointermove", 246);
-        assert.equal(app.game.view, 552);
+        assert.equal(app.game.view, 558);
         pointer("pointermove", 280, 185, { buttons: 0 });
-        assert.equal(app.game.view, 552);
+        assert.equal(app.game.view, 558);
         assert.equal(app.minimapDrag, null);
         assert.equal(captured.size, 0);
     });
@@ -509,6 +509,231 @@ test("rate repeat ignores other pointers and stays at the same pace during fast 
         assert.equal(app.fastForwardPointer, 7);
         assert.ok(captured.has(7));
         pointer("pointerup", 24, 185, { button: 2 });
+        assert.equal(captured.size, 0);
+    });
+});
+
+test("middle-button dragging grabs the level on a scaled canvas without assigning skills", async () => {
+    await withApp(({ app, captured, pointer }) => {
+        let assignments = 0;
+        app.game.assign = () => assignments++;
+        pointer("pointerdown", 160, 80, { button: 1, buttons: 4 });
+        assert.ok(app.mapDrag.active);
+        assert.ok(captured.has(7));
+        pointer("pointermove", 184, 100, { buttons: 4 });
+        assert.equal(app.game.view, 376);
+        assert.equal(app.pointer.x, 184);
+        assert.equal(app.pointer.y, 100);
+        pointer("pointermove", 120, 100, { buttons: 4 });
+        assert.equal(app.game.view, 440);
+        pointer("pointermove", 120, 140, { buttons: 4 });
+        assert.equal(app.game.view, 440);
+        // Pressing a second button during a drag must not assign a skill.
+        pointer("pointermove", 120, 80, { button: 0, buttons: 5 });
+        pointer("pointerup", 120, 80, { button: 0, buttons: 4 });
+        assert.ok(app.mapDrag.active);
+        pointer("pointerup", 120, 80, { button: 1 });
+        assert.equal(app.mapDrag.active, false);
+        assert.equal(captured.size, 0);
+        pointer("pointermove", 200, 80, { buttons: 0 });
+        assert.equal(app.game.view, 440);
+        assert.equal(assignments, 0);
+    });
+});
+
+test("map dragging retains small movements, respects limits and works while paused", async () => {
+    await withApp(({ app, pointer }) => {
+        app.game.paused = true;
+        app.edgeScroll = true;
+        pointer("pointerdown", 160, 80, { button: 1, buttons: 4 });
+        for (let x = 159; x >= 152; x--) {
+            pointer("pointermove", x, 80, { buttons: 4 });
+            assert.equal(app.game.view, 400 + 160 - x);
+        }
+        assert.equal(app.game.view, 408);
+        pointer("pointermove", 1000, 80, { buttons: 4 });
+        assert.equal(app.game.view, 16);
+        pointer("pointermove", 984, 80, { buttons: 4 });
+        assert.equal(app.game.view, 32);
+        pointer("pointermove", -1000, 80, { buttons: 4 });
+        assert.equal(app.game.view, 1280);
+        pointer("pointermove", 0, 80, { buttons: 4 });
+        assert.equal(app.game.view, 280);
+        app.tick();
+        assert.equal(app.game.view, 280);
+    });
+});
+
+test("dragging accumulates subpixel input and keeps the camera on individual game pixels", async () => {
+    await withApp(({ app, pointer, rect }) => {
+        rect.width = 1280;
+        rect.height = 800;
+        pointer("pointerdown", 160, 80, { button: 1, buttons: 4 });
+        // At scale four, each CSS pixel moves the camera by a quarter of a game pixel.
+        for (let step = 1; step <= 8; step++) {
+            pointer("pointermove", 160 - step / 4, 80, { buttons: 4 });
+            assert.equal(app.game.view, Math.round(400 + step / 4));
+        }
+        pointer("pointerup", 158, 80, { button: 1 });
+        assert.equal(app.game.view, 402);
+        pointer("pointerdown", 160, 80, { button: 1, buttons: 4 });
+        pointer("pointermove", 161, 80, { buttons: 4 });
+        pointer("pointerup", 161, 80, { button: 1 });
+        assert.equal(app.game.view, 401);
+    });
+});
+
+test("two-finger dragging moves one game pixel at a time in both directions", async () => {
+    await withApp(({ app, pointer }) => {
+        const first = { pointerType: "touch" };
+        const second = { pointerType: "touch", pointerId: 8 };
+        pointer("pointerdown", 100, 80, first);
+        pointer("pointerdown", 180, 80, second);
+        pointer("pointermove", 102, 80, first);
+        assert.equal(app.game.view, 399);
+        pointer("pointermove", 182, 80, second);
+        assert.equal(app.game.view, 398);
+        pointer("pointermove", 100, 80, first);
+        assert.equal(app.game.view, 399);
+        pointer("pointermove", 180, 80, second);
+        assert.equal(app.game.view, 400);
+    });
+});
+
+test("two fingers drag by their center and the first finger assigns immediately", async () => {
+    await withApp(({ app, captured, pointer }) => {
+        let assignments = 0;
+        app.game.assign = () => assignments++;
+        const first = { pointerType: "touch" };
+        const second = { pointerType: "touch", pointerId: 8 };
+        pointer("pointerdown", 100, 80, first);
+        assert.equal(assignments, 1);
+        pointer("pointermove", 116, 80, first);
+        assert.equal(app.game.view, 400);
+        pointer("pointerdown", 180, 80, second);
+        assert.equal(assignments, 1);
+        assert.equal(captured.size, 2);
+        pointer("pointermove", 148, 80, first);
+        pointer("pointermove", 212, 80, second);
+        assert.equal(app.game.view, 368);
+        pointer("pointerup", 148, 80, first);
+        assert.equal(captured.size, 1);
+        pointer("pointermove", 244, 80, second);
+        assert.equal(app.game.view, 368);
+        pointer("pointerup", 244, 80, second);
+        assert.equal(captured.size, 0);
+        assert.equal(app.mapDrag.active, false);
+        assert.equal(assignments, 1);
+        pointer("pointerdown", 100, 80, first);
+        assert.equal(assignments, 2);
+    });
+});
+
+test("adding and removing a third finger rebases the drag without camera jumps", async () => {
+    await withApp(({ app, pointer }) => {
+        const touch = (pointerId) => ({ pointerType: "touch", pointerId });
+        pointer("pointerdown", 100, 80, touch(7));
+        pointer("pointerdown", 200, 80, touch(8));
+        pointer("pointerdown", 300, 80, touch(9));
+        assert.equal(app.game.view, 400);
+        for (const [id, x] of [
+            [7, 124],
+            [8, 224],
+            [9, 324],
+        ])
+            pointer("pointermove", x, 80, touch(id));
+        assert.equal(app.game.view, 376);
+        pointer("pointerup", 324, 80, touch(9));
+        assert.equal(app.game.view, 376);
+        pointer("pointermove", 148, 80, touch(7));
+        pointer("pointermove", 248, 80, touch(8));
+        assert.equal(app.game.view, 352);
+    });
+});
+
+test("map drag cancellation releases capture and prevents further scrolling", async () => {
+    for (const touch of [false, true]) {
+        for (const cancel of [
+            ({ pointer }) => pointer("pointercancel", 160, 80),
+            ({ canvas }) =>
+                canvas.dispatchEvent(
+                    Object.assign(new Event("lostpointercapture"), { pointerId: 7 }),
+                ),
+            () => window.dispatchEvent(new Event("blur")),
+            () => {
+                document.hidden = true;
+                document.dispatchEvent(new Event("visibilitychange"));
+            },
+            ({ app }) => app.setScreen("menu"),
+            ({ app }) => app.enterScreen("menu"),
+            ({ app }) => app.destroy(),
+        ]) {
+            await withApp((context) => {
+                const { app, captured, pointer } = context;
+                const options = touch ? { pointerType: "touch" } : { button: 1, buttons: 4 };
+                pointer("pointerdown", 100, 80, options);
+                if (touch) pointer("pointerdown", 200, 80, { ...options, pointerId: 8 });
+                cancel(context);
+                assert.equal(app.mapDrag.drag, null);
+                pointer("pointermove", 80, 80, { ...options, button: -1 });
+                assert.equal(app.game.view, 400);
+                // Cancellation of one touch keeps only the other finger captured until release.
+                pointer("pointerup", 200, 80, { pointerType: "touch", pointerId: 8 });
+                assert.equal(app.mapDrag.active, false);
+                assert.equal(captured.size, 0);
+            });
+        }
+    }
+});
+
+test("middle dragging shares capture with fast forward and detects a missing button", async () => {
+    await withApp(({ app, captured, pointer }) => {
+        pointer("pointerdown", 160, 80, { button: 2, buttons: 2 });
+        pointer("pointermove", 160, 80, { button: 1, buttons: 6 });
+        assert.ok(app.mapDrag.active);
+        assert.equal(app.fastForwardPointer, 7);
+        pointer("pointermove", 184, 80, { buttons: 6 });
+        assert.equal(app.game.view, 376);
+        pointer("pointermove", 184, 80, { button: 1, buttons: 2 });
+        assert.equal(app.mapDrag.active, false);
+        assert.equal(app.fastForwardPointer, 7);
+        assert.ok(captured.has(7));
+        pointer("pointerup", 184, 80, { button: 2 });
+        assert.equal(captured.size, 0);
+
+        pointer("pointerdown", 160, 80, { button: 1, buttons: 4 });
+        pointer("pointermove", 160, 80, { button: 2, buttons: 6 });
+        pointer("pointermove", 160, 80, { button: 2, buttons: 4 });
+        assert.equal(app.fastForwardPointer, null);
+        assert.ok(app.mapDrag.active);
+        assert.ok(captured.has(7));
+        window.dispatchEvent(Object.assign(new Event("pointerup"), { pointerId: 7, buttons: 0 }));
+        assert.equal(app.mapDrag.active, false);
+        assert.equal(captured.size, 0);
+    });
+});
+
+test("map dragging does not start on the toolbar, in black bars, menus or fades", async () => {
+    await withApp(({ app, captured, pointer }) => {
+        for (const [x, y] of [
+            [-1, 80],
+            [320, 80],
+            [100, 160],
+            [100, 185],
+        ]) {
+            pointer("pointerdown", x, y, { button: 1, buttons: 4 });
+            assert.equal(app.mapDrag.active, false);
+        }
+        app.fade.start("out", 60);
+        pointer("pointerdown", 100, 80, { button: 1, buttons: 4 });
+        pointer("pointerdown", 100, 80, { pointerType: "touch" });
+        assert.equal(app.mapDrag.active, false);
+        app.fade.cancel();
+        app.enterScreen("menu");
+        app.click = () => {};
+        pointer("pointerdown", 100, 80, { button: 1, buttons: 4 });
+        pointer("pointerdown", 100, 80, { pointerType: "touch" });
+        assert.equal(app.mapDrag.active, false);
         assert.equal(captured.size, 0);
     });
 });
