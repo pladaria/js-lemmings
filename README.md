@@ -18,16 +18,16 @@ Try it at https://pladaria.github.io/js-lemmings/
 
 Improvements over the original DOS game include:
 
-- Hold the right mouse button during gameplay to run at 60 simulation updates per second; release it
-  to return to the original 17. A blinking white fast-forward symbol appears at the top right.
+- During gameplay, hold the right mouse button to fast-forward.
 - Horizontal scrolling with the mouse wheel: wheel up moves the level left, and wheel down moves it
   right.
 - Drag the minimap's viewport rectangle with the left mouse button to scroll through the level.
 - Scrolling at the screen edges is disabled by default (can be enabled setting `edgeScroll` to
   `true` in `LemmingsApp`).
+- Hold the toolbar's minus or plus button to repeat release-rate changes after a short initial
+  delay.
 - Independent music and effects volumes, from `0` (muted) to `1` (full volume). By default, music is
   0.5 and effects 1.0 (can be changed in `LemmingsApp`).
-- During gameplay, hold the right mouse button to fast-forward.
 - Optional **CRT effect**.
 
 ## Run locally
@@ -115,7 +115,7 @@ viewport, or scroll with the mouse wheel: wheel up moves left, and wheel down mo
 | Escape             | End the level and show results.                                  |
 
 The toolbar also provides release-rate, pause and nuke buttons. Double-click the nuke button to
-activate it.
+activate it. Hold minus or plus to change the release rate repeatedly.
 
 ## License
 
