@@ -1,0 +1,6 @@
+/dos/
+/disasm/
+/assets/*
+!/assets/README.txt
+/node_modules/
+.vercel

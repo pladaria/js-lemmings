@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>JS Lemmings</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <div class="display-options">
+            <button
+                id="options-toggle"
+                type="button"
+                aria-label="Display options"
+                aria-expanded="false"
+                aria-controls="display-settings"
+                title="Display options"
+            >
+                <img src="src/ui/icons/settings.svg" width="24" height="24" alt="" />
+            </button>
+            <div id="display-settings" role="group" aria-label="Display options" hidden>
+                <label>
+                    <input type="checkbox" name="aspectRatio" />
+                    4:3 aspect ratio
+                </label>
+                <label>
+                    <input type="checkbox" name="integerScale" checked />
+                    Integer scale
+                </label>
+            </div>
+        </div>
+        <main>
+            <canvas width="640" height="350" tabindex="0" aria-label="JS Lemmings"></canvas>
+        </main>
+        <script type="module" src="index.mjs"></script>
+    </body>
+</html>
