@@ -14,11 +14,6 @@ Try it at https://pladaria.github.io/js-lemmings/
 
 Improvements over the original DOS game include:
 
-- The gear button opens display options: optional 4:3 aspect ratio (on by default) and integer
-  scaling (off by default). Integer scaling uses the largest whole horizontal scale that fits the
-  window; smaller windows fall back to fitting the image. Preferences are saved locally.
-- The display menu's Full screen option toggles browser fullscreen mode. The checkbox follows the
-  browser's actual fullscreen state, including when leaving it with Escape.
 - Horizontal scrolling with the mouse wheel: wheel up moves the level left, and wheel down moves it
   right.
 - Drag the minimap's viewport rectangle with the left mouse button to scroll through the level.
@@ -26,6 +21,7 @@ Improvements over the original DOS game include:
   `true` in `LemmingsApp`).
 - `LemmingsApp` accepts independent music and effects volumes, from `0` (muted) to `1` (full
   volume). By default, music is 0.5 and effects 1.0.
+- Optional **CRT effect** in the display menu.
 
 ## Run locally
 
@@ -134,8 +130,6 @@ references are acknowledged below; their licenses are not replaced by this proje
 ## Credits and acknowledgements
 
 - **DMA Design and Psygnosis** for the original Lemmings game.
-- [Google Material Icons](https://github.com/google/material-design-icons) for the settings SVG,
-  distributed under the Apache 2.0 license (included alongside the icon).
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) for analysis of the original
   executable.
 - [Ralf Brown's VGA register reference](https://fd.lod.bz/rbil/ports/video/p03ce03cf.html) for the
@@ -150,3 +144,7 @@ references are acknowledged below; their licenses are not replaced by this proje
   and register documentation.
 - [VorticonCmdr's Lemmings AdLib format notes](https://github.com/VorticonCmdr/lemmings/blob/main/docs/SOUND_FORMAT_ADLIB.md)
   for additional resource format reference, checked against the original driver.
+- [Serenity Shader](https://github.com/gingerbeardman/webgl-crt-shader) by Matt Sephton
+  (@gingerbeardman), for the CRT fragment shader.
+- [Google Material Icons](https://github.com/google/material-design-icons) for the settings SVG,
+  distributed under the Apache 2.0 license (included alongside the icon).

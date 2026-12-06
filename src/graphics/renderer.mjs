@@ -109,6 +109,7 @@ export class Renderer {
         );
         const pointer = this.menuPointer?.();
         if (pointer) this.drawMenuCursor(pointer);
+        this.afterPresent?.();
     }
     drawMenuCursor({ x, y }) {
         const { width, height, rgba } = this.surface;
