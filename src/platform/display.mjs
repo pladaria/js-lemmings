@@ -27,6 +27,12 @@ export class CanvasDisplay {
         this.button = controls.querySelector("button");
         this.panel = controls.querySelector("#display-settings");
         for (const input of controls.querySelectorAll("input")) {
+            if (input.name === "fullscreen") {
+                this.fullscreenInput = input;
+                input.disabled = !document.fullscreenEnabled;
+                this.listen(input, "change", () => this.setFullscreen(input.checked));
+                continue;
+            }
             input.checked = this.settings[input.name];
             this.listen(input, "change", () => {
                 this.settings[input.name] = input.checked;
@@ -38,6 +44,11 @@ export class CanvasDisplay {
                 }
             });
         }
+        this.syncFullscreen();
+        this.listen(document, "fullscreenchange", () => {
+            this.syncFullscreen();
+            this.resize();
+        });
         this.listen(this.button, "click", () => this.setOpen(this.panel.hidden));
         this.listen(document, "pointerdown", (event) => {
             if (!controls.contains(event.target)) this.setOpen(false);
@@ -63,6 +74,22 @@ export class CanvasDisplay {
     setOpen(open) {
         this.panel.hidden = !open;
         this.button.setAttribute("aria-expanded", String(open));
+    }
+    syncFullscreen() {
+        if (this.fullscreenInput)
+            this.fullscreenInput.checked = Boolean(document.fullscreenElement);
+    }
+    async setFullscreen(enabled) {
+        try {
+            // Fullscreen requires a user gesture and is never restored from localStorage.
+            if (enabled && !document.fullscreenElement)
+                await document.documentElement.requestFullscreen();
+            else if (!enabled && document.fullscreenElement) await document.exitFullscreen();
+        } catch (error) {
+            console.warn("Fullscreen unavailable:", error);
+        } finally {
+            this.syncFullscreen();
+        }
     }
     resize() {
         const available = this.canvas.parentElement.getBoundingClientRect();
