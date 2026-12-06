@@ -17,7 +17,7 @@ export class CanvasDisplay {
         this.settings = {
             aspectRatio: true,
             integerScale: false,
-            crtEffect: false,
+            crtEffect: true,
         };
         this.listeners = [];
         try {
