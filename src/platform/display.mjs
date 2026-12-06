@@ -9,18 +9,26 @@ export function canvasDisplaySize(width, height, availableWidth, availableHeight
 }
 
 export class CanvasDisplay {
-    constructor(canvas, controls, onResize = () => {}) {
+    constructor(canvas, controls, onResize = () => {}, effect = null) {
         this.canvas = canvas;
         this.controls = controls;
         this.onResize = onResize;
-        this.settings = { aspectRatio: true, integerScale: false };
+        this.effect = effect;
+        this.settings = {
+            aspectRatio: true,
+            integerScale: false,
+            crtEffect: false,
+        };
         this.listeners = [];
         try {
             this.storage = globalThis.localStorage;
             const saved = JSON.parse(this.storage?.getItem(STORAGE_KEY) ?? "null");
             for (const key of Object.keys(this.settings)) {
-                if (typeof saved?.[key] === "boolean") this.settings[key] = saved[key];
+                if (typeof this.settings[key] === "boolean" && typeof saved?.[key] === "boolean")
+                    this.settings[key] = saved[key];
             }
+            if (typeof saved?.crtEffect !== "boolean" && typeof saved?.crtCurvature === "boolean")
+                this.settings.crtEffect = saved.crtCurvature;
         } catch {
             // Display options remain usable when storage is unavailable or corrupt.
         }
@@ -102,6 +110,8 @@ export class CanvasDisplay {
         );
         this.canvas.style.width = `${size.width}px`;
         this.canvas.style.height = `${size.height}px`;
+        this.effect?.setEnabled(this.settings.crtEffect);
+        this.effect?.resize();
         this.onResize();
     }
     destroy() {

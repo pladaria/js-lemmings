@@ -14,6 +14,13 @@ Try it at https://pladaria.github.io/js-lemmings/
 
 Improvements over the original DOS game include:
 
+- Optional **CRT effect** in the display menu, based on Serenity. The effect includes the cursor and
+  maps mouse/touch coordinates to the curved image. It is off by default and preferences are saved
+  locally. Presentation uses WebGL while the engine still renders with Canvas 2D.
+- The [Serenity preset](src/graphics/shaders/serenity-preset.mjs) uses the supplied scanline, color,
+  RGB shift, vignette and curvature settings, with bloom and flicker disabled. Scanline count
+  follows the image's vertical resolution: 200 during gameplay and 350 in menus. The CRT effect
+  always uses smoothing with linear texture filtering.
 - The gear button opens display options: optional 4:3 aspect ratio (on by default) and integer
   scaling (off by default). Integer scaling uses the largest whole horizontal scale that fits the
   window; smaller windows fall back to fitting the image. Preferences are saved locally.
@@ -134,6 +141,9 @@ references are acknowledged below; their licenses are not replaced by this proje
 ## Credits and acknowledgements
 
 - **DMA Design and Psygnosis** for the original Lemmings game.
+- [Serenity Shader](https://github.com/gingerbeardman/webgl-crt-shader) by Matt Sephton
+  (@gingerbeardman), for the CRT fragment shader. Its original
+  [MIT license](src/graphics/shaders/serenity.LICENSE.txt) is included alongside the shader.
 - [Google Material Icons](https://github.com/google/material-design-icons) for the settings SVG,
   distributed under the Apache 2.0 license (included alongside the icon).
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) for analysis of the original

@@ -61,6 +61,7 @@ export class LemmingsApp {
         ]);
         this.main = readArchive(main);
         this.renderer = new Renderer(this.canvas, this.main);
+        this.renderer.afterPresent = () => this.effect?.present();
         this.renderer.fade = this.fade;
         this.renderer.menuPointer = () =>
             this.screen === "game" ? null : this.pointerPosition(this.pointerClient);
@@ -230,9 +231,12 @@ export class LemmingsApp {
         if (!client) return null;
         const r = this.canvas.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) return null;
+        const x = (client.clientX - r.left) / r.width;
+        const y = (client.clientY - r.top) / r.height;
+        const source = this.effect?.sourcePoint(x, y) ?? { x, y };
         return {
-            x: Math.floor(((client.clientX - r.left) * this.canvas.width) / r.width),
-            y: Math.floor(((client.clientY - r.top) * this.canvas.height) / r.height),
+            x: Math.floor(source.x * this.canvas.width),
+            y: Math.floor(source.y * this.canvas.height),
         };
     }
     movePointer(event) {
@@ -603,5 +607,6 @@ export class LemmingsApp {
         cancelAnimationFrame(this.frameId);
         for (const remove of this.listeners) remove();
         this.audio.destroy();
+        this.effect?.destroy();
     }
 }

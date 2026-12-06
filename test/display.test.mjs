@@ -95,7 +95,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
             },
         });
         const panel = { hidden: true };
-        const inputs = ["aspectRatio", "integerScale", "fullscreen"].map((name) =>
+        const inputs = ["aspectRatio", "integerScale", "fullscreen", "crtEffect"].map((name) =>
             Object.assign(new EventTarget(), { name }),
         );
         const controls = Object.assign(new EventTarget(), {
@@ -115,7 +115,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         displays.push(display);
         assert.deepEqual(
             inputs.map((input) => input.checked),
-            [true, false, false],
+            [true, false, false, false],
         );
         assert.equal(inputs[2].disabled, false);
         assert.equal(fullscreenRequests, 0);
@@ -169,6 +169,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         assert.deepEqual(JSON.parse(stored.get("lemmings.vga.display.v1")), {
             aspectRatio: false,
             integerScale: true,
+            crtEffect: false,
         });
         const warn = console.warn;
         const warnings = [];
@@ -187,13 +188,21 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         display.destroy();
         const restored = new CanvasDisplay(canvas, controls);
         displays.push(restored);
-        assert.deepEqual(restored.settings, { aspectRatio: false, integerScale: true });
+        assert.deepEqual(restored.settings, {
+            aspectRatio: false,
+            integerScale: true,
+            crtEffect: false,
+        });
         assert.equal(fullscreenRequests, 2);
         restored.destroy();
         stored.set("lemmings.vga.display.v1", "invalid json");
         const corrupt = new CanvasDisplay(canvas, controls);
         displays.push(corrupt);
-        assert.deepEqual(corrupt.settings, { aspectRatio: true, integerScale: false });
+        assert.deepEqual(corrupt.settings, {
+            aspectRatio: true,
+            integerScale: false,
+            crtEffect: false,
+        });
         corrupt.destroy();
         globalThis.localStorage = {
             getItem() {
