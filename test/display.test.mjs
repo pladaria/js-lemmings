@@ -1,0 +1,163 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { LemmingsApp } from "../src/app.mjs";
+import { CanvasDisplay, canvasDisplaySize } from "../src/platform/display.mjs";
+
+test("display sizes fit menus and gameplay with independent aspect and integer options", () => {
+    for (const [width, height, aspectRatio, integerScale, expectedWidth, expectedHeight] of [
+        [320, 200, false, true, 1600, 1000],
+        [320, 200, false, false, 1728, 1080],
+        [320, 200, true, true, 1280, 960],
+        [320, 200, true, false, 1440, 1080],
+        [640, 350, false, true, 1920, 1050],
+        [640, 350, false, false, 1920, 1050],
+        [640, 350, true, true, 1280, 960],
+        [640, 350, true, false, 1440, 1080],
+    ]) {
+        const settings = { aspectRatio, integerScale };
+        const size = canvasDisplaySize(width, height, 1920, 1080, settings);
+        assert.ok(Math.abs(size.width - expectedWidth) < 1e-9);
+        assert.ok(Math.abs(size.height - expectedHeight) < 1e-9);
+        // Check a HUD/minimap coordinate with the actual horizontal and vertical scales.
+        const rect = { ...size, left: (1920 - size.width) / 2, top: (1080 - size.height) / 2 };
+        const canvas = { width, height, getBoundingClientRect: () => rect };
+        const client = {
+            clientX: rect.left + (236.5 * size.width) / width,
+            clientY: rect.top + (185.5 * size.height) / height,
+        };
+        const position = LemmingsApp.prototype.pointerPosition.call({ canvas }, client);
+        assert.deepEqual(position, { x: 236, y: 185 });
+    }
+    for (const aspectRatio of [false, true]) {
+        for (const integerScale of [false, true]) {
+            const settings = { aspectRatio, integerScale };
+            const small = canvasDisplaySize(320, 200, 240, 160, settings);
+            assert.ok(small.width <= 240 && small.height <= 160);
+            const portrait = canvasDisplaySize(320, 200, 640, 900, settings);
+            assert.equal(portrait.width, 640);
+            assert.equal(portrait.height, aspectRatio ? 480 : 400);
+        }
+    }
+});
+
+test("display controls persist options, handle resizing and isolate keyboard shortcuts", () => {
+    const saved = new Map(
+        ["window", "document", "localStorage", "MutationObserver"].map((key) => [
+            key,
+            globalThis[key],
+        ]),
+    );
+    const displays = [];
+    try {
+        globalThis.window = new EventTarget();
+        globalThis.document = new EventTarget();
+        const stored = new Map();
+        globalThis.localStorage = {
+            getItem: (key) => stored.get(key),
+            setItem: (key, value) => stored.set(key, value),
+        };
+        globalThis.MutationObserver = class {
+            constructor(callback) {
+                this.callback = callback;
+            }
+            observe(target, options) {
+                assert.deepEqual(options.attributeFilter, ["width", "height"]);
+                this.target = target;
+            }
+            disconnect() {
+                this.disconnected = true;
+            }
+        };
+        const button = Object.assign(new EventTarget(), {
+            attributes: {},
+            setAttribute(key, value) {
+                this.attributes[key] = value;
+            },
+            focus() {
+                this.focused = true;
+            },
+        });
+        const panel = { hidden: true };
+        const inputs = ["aspectRatio", "integerScale"].map((name) =>
+            Object.assign(new EventTarget(), { name }),
+        );
+        const controls = Object.assign(new EventTarget(), {
+            querySelector: (selector) => (selector === "button" ? button : panel),
+            querySelectorAll: () => inputs,
+            contains: (target) => [controls, button, ...inputs].includes(target),
+        });
+        const viewport = { width: 1920, height: 1080 };
+        const canvas = {
+            width: 640,
+            height: 350,
+            style: {},
+            parentElement: { getBoundingClientRect: () => viewport },
+        };
+        let resized = 0;
+        const display = new CanvasDisplay(canvas, controls, () => resized++);
+        displays.push(display);
+        assert.deepEqual(
+            inputs.map((input) => input.checked),
+            [true, false],
+        );
+        assert.deepEqual(canvas.style, { width: "1440px", height: "1080px" });
+        button.dispatchEvent(new Event("click"));
+        assert.equal(panel.hidden, false);
+        assert.equal(button.attributes["aria-expanded"], "true");
+        inputs[1].checked = true;
+        inputs[1].dispatchEvent(new Event("change"));
+        assert.deepEqual(canvas.style, { width: "1280px", height: "960px" });
+        inputs[0].checked = false;
+        inputs[0].dispatchEvent(new Event("change"));
+        assert.deepEqual(canvas.style, { width: "1920px", height: "1050px" });
+        const key = Object.assign(new Event("keydown", { cancelable: true }), { key: "Escape" });
+        controls.dispatchEvent(key);
+        assert.equal(key.cancelBubble, true);
+        assert.equal(key.defaultPrevented, true);
+        assert.equal(panel.hidden, true);
+        assert.equal(button.focused, true);
+        button.dispatchEvent(new Event("click"));
+        document.dispatchEvent(new Event("pointerdown"));
+        assert.equal(panel.hidden, true);
+
+        viewport.width = 800;
+        viewport.height = 600;
+        window.dispatchEvent(new Event("resize"));
+        assert.deepEqual(canvas.style, { width: "640px", height: "350px" });
+        canvas.width = 320;
+        canvas.height = 200;
+        display.observer.callback();
+        assert.deepEqual(canvas.style, { width: "640px", height: "400px" });
+        assert.equal(resized, 5);
+        display.destroy();
+        const restored = new CanvasDisplay(canvas, controls);
+        displays.push(restored);
+        assert.deepEqual(restored.settings, { aspectRatio: false, integerScale: true });
+        restored.destroy();
+        stored.set("lemmings.vga.display.v1", "invalid json");
+        const corrupt = new CanvasDisplay(canvas, controls);
+        displays.push(corrupt);
+        assert.deepEqual(corrupt.settings, { aspectRatio: true, integerScale: false });
+        corrupt.destroy();
+        globalThis.localStorage = {
+            getItem() {
+                throw new Error("denied");
+            },
+            setItem() {
+                throw new Error("denied");
+            },
+        };
+        const blocked = new CanvasDisplay(canvas, controls);
+        displays.push(blocked);
+        inputs[0].checked = false;
+        assert.doesNotThrow(() => inputs[0].dispatchEvent(new Event("change")));
+        assert.equal(blocked.settings.aspectRatio, false);
+    } finally {
+        for (const display of displays) display.destroy();
+        for (const [key, value] of saved) {
+            if (value === undefined) delete globalThis[key];
+            else globalThis[key] = value;
+        }
+    }
+});

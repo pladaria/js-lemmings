@@ -229,14 +229,10 @@ export class LemmingsApp {
     pointerPosition(client) {
         if (!client) return null;
         const r = this.canvas.getBoundingClientRect();
-        // CSS contains the image inside the full-screen canvas, leaving centered black bars.
-        const scale = Math.min(r.width / this.canvas.width, r.height / this.canvas.height);
-        if (scale === 0) return null;
-        const left = r.left + (r.width - this.canvas.width * scale) / 2;
-        const top = r.top + (r.height - this.canvas.height * scale) / 2;
+        if (r.width === 0 || r.height === 0) return null;
         return {
-            x: Math.floor((client.clientX - left) / scale),
-            y: Math.floor((client.clientY - top) / scale),
+            x: Math.floor(((client.clientX - r.left) * this.canvas.width) / r.width),
+            y: Math.floor(((client.clientY - r.top) * this.canvas.height) / r.height),
         };
     }
     movePointer(event) {
@@ -401,6 +397,7 @@ export class LemmingsApp {
         }
     }
     onKey(event) {
+        if (event.code === "Tab") return;
         this.audio.unlock();
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         const key = event.key,
@@ -424,7 +421,6 @@ export class LemmingsApp {
                 "ArrowLeft",
                 "ArrowRight",
                 "Space",
-                "Tab",
             ].includes(code)
         )
             event.preventDefault();

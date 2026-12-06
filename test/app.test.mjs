@@ -46,7 +46,10 @@ test("canvas screens connect gameplay, codes and persistence", async () => {
                 };
             },
             getBoundingClientRect() {
-                return { left: 0, top: 0, width: 640, height: 350 };
+                const scale = Math.min(640 / canvas.width, 350 / canvas.height);
+                const width = canvas.width * scale;
+                const height = canvas.height * scale;
+                return { left: (640 - width) / 2, top: (350 - height) / 2, width, height };
             },
         });
         const app = new LemmingsApp(canvas);
@@ -85,7 +88,7 @@ test("canvas screens connect gameplay, codes and persistence", async () => {
         canvas.width = 320;
         canvas.height = 200;
         assert.deepEqual(app.renderer.menuPointer(), { x: 160, y: 100 });
-        // The canvas element fills the window, but its black bars keep the browser cursor.
+        // The centered canvas leaves black bars where the browser cursor remains visible.
         app.movePointer({ clientX: 20, clientY: 175 });
         assert.equal(canvas.style.cursor, "default");
         app.movePointer({ clientX: 320, clientY: 175 });

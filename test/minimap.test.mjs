@@ -26,7 +26,17 @@ async function withApp(check) {
             style: {},
             focus() {},
             getContext: () => ({}),
-            getBoundingClientRect: () => rect,
+            getBoundingClientRect() {
+                const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
+                const width = canvas.width * scale;
+                const height = canvas.height * scale;
+                return {
+                    left: rect.left + (rect.width - width) / 2,
+                    top: rect.top + (rect.height - height) / 2,
+                    width,
+                    height,
+                };
+            },
             setPointerCapture: (id) => captured.add(id),
             hasPointerCapture: (id) => captured.has(id),
             releasePointerCapture(id) {
@@ -97,7 +107,7 @@ test("black bars ignore clicks and wheel input while the game image remains inte
         app.game.assign = () => assignments++;
         app.edgeScroll = true;
         app.game.paused = true;
-        // This position lies in the left black bar, inside the canvas element.
+        // Events outside the centered canvas must not affect gameplay, even during capture.
         const bar = { clientX: 100, clientY: 200 };
         pointer("pointerdown", 0, 80, bar);
         assert.equal(assignments, 0);

@@ -1,0 +1,84 @@
+const STORAGE_KEY = "lemmings.vga.display.v1";
+
+export function canvasDisplaySize(width, height, availableWidth, availableHeight, settings) {
+    const aspect = settings.aspectRatio ? 4 / 3 : width / height;
+    let scale = Math.min(availableWidth / width, (availableHeight * aspect) / width);
+    // On windows smaller than the native image, fit the entire image rather than crop it.
+    if (settings.integerScale && scale >= 1) scale = Math.floor(scale);
+    return { width: width * scale, height: (width * scale) / aspect };
+}
+
+export class CanvasDisplay {
+    constructor(canvas, controls, onResize = () => {}) {
+        this.canvas = canvas;
+        this.controls = controls;
+        this.onResize = onResize;
+        this.settings = { aspectRatio: true, integerScale: false };
+        this.listeners = [];
+        try {
+            this.storage = globalThis.localStorage;
+            const saved = JSON.parse(this.storage?.getItem(STORAGE_KEY) ?? "null");
+            for (const key of Object.keys(this.settings)) {
+                if (typeof saved?.[key] === "boolean") this.settings[key] = saved[key];
+            }
+        } catch {
+            // Display options remain usable when storage is unavailable or corrupt.
+        }
+        this.button = controls.querySelector("button");
+        this.panel = controls.querySelector("#display-settings");
+        for (const input of controls.querySelectorAll("input")) {
+            input.checked = this.settings[input.name];
+            this.listen(input, "change", () => {
+                this.settings[input.name] = input.checked;
+                this.resize();
+                try {
+                    this.storage?.setItem(STORAGE_KEY, JSON.stringify(this.settings));
+                } catch {
+                    // A storage failure must not interrupt the game.
+                }
+            });
+        }
+        this.listen(this.button, "click", () => this.setOpen(this.panel.hidden));
+        this.listen(document, "pointerdown", (event) => {
+            if (!controls.contains(event.target)) this.setOpen(false);
+        });
+        this.listen(controls, "keydown", (event) => {
+            // Options must not trigger gameplay shortcuts such as Space or Escape.
+            event.stopPropagation();
+            if (event.key === "Escape") {
+                event.preventDefault();
+                this.setOpen(false);
+                this.button.focus();
+            }
+        });
+        this.listen(window, "resize", () => this.resize());
+        this.observer = new MutationObserver(() => this.resize());
+        this.observer.observe(canvas, { attributes: true, attributeFilter: ["width", "height"] });
+        this.resize();
+    }
+    listen(target, event, callback) {
+        target.addEventListener(event, callback);
+        this.listeners.push(() => target.removeEventListener(event, callback));
+    }
+    setOpen(open) {
+        this.panel.hidden = !open;
+        this.button.setAttribute("aria-expanded", String(open));
+    }
+    resize() {
+        const available = this.canvas.parentElement.getBoundingClientRect();
+        const size = canvasDisplaySize(
+            this.canvas.width,
+            this.canvas.height,
+            available.width,
+            available.height,
+            this.settings,
+        );
+        this.canvas.style.width = `${size.width}px`;
+        this.canvas.style.height = `${size.height}px`;
+        this.onResize();
+    }
+    destroy() {
+        this.observer.disconnect();
+        for (const remove of this.listeners) remove();
+    }
+}

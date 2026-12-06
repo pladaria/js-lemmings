@@ -14,6 +14,9 @@ Try it at http://js-lemmings.vercel.app
 
 Improvements over the original DOS game include:
 
+- The gear button opens display options: optional 4:3 aspect ratio (on by default) and integer
+  scaling (off by default). Integer scaling uses the largest whole horizontal scale that fits the
+  window; smaller windows fall back to fitting the image. Preferences are saved locally.
 - Horizontal scrolling with the mouse wheel: wheel up moves the level left, and wheel down moves it
   right.
 - Drag the minimap's viewport rectangle with the left mouse button to scroll through the level.
@@ -92,6 +95,8 @@ activate it.
 ## Credits and acknowledgements
 
 - **DMA Design and Psygnosis** for the original Lemmings game.
+- [Google Material Icons](https://github.com/google/material-design-icons) for the settings SVG,
+  distributed under the Apache 2.0 license (included alongside the icon).
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) for analysis of the original
   executable.
 - [Ralf Brown's VGA register reference](https://fd.lod.bz/rbil/ports/video/p03ce03cf.html) for the
