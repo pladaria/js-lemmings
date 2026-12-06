@@ -18,10 +18,10 @@ Try it at https://pladaria.github.io/js-lemmings/
 
 Improvements over the original DOS game include:
 
-- During gameplay, hold the right mouse button to fast-forward.
-- Horizontal scrolling with the mouse wheel: wheel up moves the level left, and wheel down moves it
-  right.
-- Drag the minimap's viewport rectangle with the left mouse button to scroll through the level.
+- During gameplay, hold the right mouse button to fast-forward (~3X).
+- Scroll the level using the middle mouse button or two fingers on a touchscreen.
+- Scroll the level by dragging the minimap's viewport rectangle with the left mouse button.
+- Scroll the level with the mouse wheel: wheel up moves left, and wheel down moves right.
 - Scrolling at the screen edges is disabled by default (can be enabled setting `edgeScroll` to
   `true` in `LemmingsApp`).
 - Hold the toolbar's minus or plus button to repeat release-rate changes after a short initial
