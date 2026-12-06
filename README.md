@@ -17,6 +17,8 @@ Improvements over the original DOS game include:
 - The gear button opens display options: optional 4:3 aspect ratio (on by default) and integer
   scaling (off by default). Integer scaling uses the largest whole horizontal scale that fits the
   window; smaller windows fall back to fitting the image. Preferences are saved locally.
+- The display menu's Full screen option toggles browser fullscreen mode. The checkbox follows the
+  browser's actual fullscreen state, including when leaving it with Escape.
 - Horizontal scrolling with the mouse wheel: wheel up moves the level left, and wheel down moves it
   right.
 - Drag the minimap's viewport rectangle with the left mouse button to scroll through the level.
@@ -36,6 +38,9 @@ npm start
 ```
 
 Open <http://localhost:8000/> in your browser. Stop the server with Ctrl+C.
+
+The server listens on all network interfaces. From another device on the same network, open
+`http://<your-computer-ip>:8000/`.
 
 To use another port, run `PORT=8080 npm start` and open <http://localhost:8080/>.
 

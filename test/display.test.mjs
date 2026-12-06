@@ -41,7 +41,7 @@ test("display sizes fit menus and gameplay with independent aspect and integer o
     }
 });
 
-test("display controls persist options, handle resizing and isolate keyboard shortcuts", () => {
+test("display controls persist options, handle resizing and isolate keyboard shortcuts", async () => {
     const saved = new Map(
         ["window", "document", "localStorage", "MutationObserver"].map((key) => [
             key,
@@ -52,6 +52,22 @@ test("display controls persist options, handle resizing and isolate keyboard sho
     try {
         globalThis.window = new EventTarget();
         globalThis.document = new EventTarget();
+        document.fullscreenEnabled = true;
+        document.fullscreenElement = null;
+        let fullscreenRequests = 0;
+        let fullscreenExits = 0;
+        document.documentElement = {
+            async requestFullscreen() {
+                fullscreenRequests++;
+                document.fullscreenElement = document.documentElement;
+                document.dispatchEvent(new Event("fullscreenchange"));
+            },
+        };
+        document.exitFullscreen = async () => {
+            fullscreenExits++;
+            document.fullscreenElement = null;
+            document.dispatchEvent(new Event("fullscreenchange"));
+        };
         const stored = new Map();
         globalThis.localStorage = {
             getItem: (key) => stored.get(key),
@@ -79,7 +95,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
             },
         });
         const panel = { hidden: true };
-        const inputs = ["aspectRatio", "integerScale"].map((name) =>
+        const inputs = ["aspectRatio", "integerScale", "fullscreen"].map((name) =>
             Object.assign(new EventTarget(), { name }),
         );
         const controls = Object.assign(new EventTarget(), {
@@ -99,8 +115,10 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         displays.push(display);
         assert.deepEqual(
             inputs.map((input) => input.checked),
-            [true, false],
+            [true, false, false],
         );
+        assert.equal(inputs[2].disabled, false);
+        assert.equal(fullscreenRequests, 0);
         assert.deepEqual(canvas.style, { width: "1440px", height: "1080px" });
         button.dispatchEvent(new Event("click"));
         assert.equal(panel.hidden, false);
@@ -130,10 +148,47 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         display.observer.callback();
         assert.deepEqual(canvas.style, { width: "640px", height: "400px" });
         assert.equal(resized, 5);
+        inputs[2].checked = true;
+        inputs[2].dispatchEvent(new Event("change"));
+        await new Promise(setImmediate);
+        assert.equal(fullscreenRequests, 1);
+        assert.equal(document.fullscreenElement, document.documentElement);
+        assert.equal(inputs[2].checked, true);
+        assert.equal(resized, 6);
+        inputs[2].checked = false;
+        inputs[2].dispatchEvent(new Event("change"));
+        await new Promise(setImmediate);
+        assert.equal(fullscreenExits, 1);
+        assert.equal(document.fullscreenElement, null);
+        assert.equal(inputs[2].checked, false);
+        await display.setFullscreen(true);
+        // Escape and browser UI exits emit fullscreenchange without clicking the checkbox.
+        document.fullscreenElement = null;
+        document.dispatchEvent(new Event("fullscreenchange"));
+        assert.equal(inputs[2].checked, false);
+        assert.deepEqual(JSON.parse(stored.get("lemmings.vga.display.v1")), {
+            aspectRatio: false,
+            integerScale: true,
+        });
+        const warn = console.warn;
+        const warnings = [];
+        console.warn = (...args) => warnings.push(args);
+        try {
+            document.documentElement.requestFullscreen = async () => {
+                throw new Error("Fullscreen denied");
+            };
+            inputs[2].checked = true;
+            await display.setFullscreen(true);
+            assert.equal(inputs[2].checked, false);
+            assert.equal(warnings.length, 1);
+        } finally {
+            console.warn = warn;
+        }
         display.destroy();
         const restored = new CanvasDisplay(canvas, controls);
         displays.push(restored);
         assert.deepEqual(restored.settings, { aspectRatio: false, integerScale: true });
+        assert.equal(fullscreenRequests, 2);
         restored.destroy();
         stored.set("lemmings.vga.display.v1", "invalid json");
         const corrupt = new CanvasDisplay(canvas, controls);
@@ -148,8 +203,10 @@ test("display controls persist options, handle resizing and isolate keyboard sho
                 throw new Error("denied");
             },
         };
+        document.fullscreenEnabled = false;
         const blocked = new CanvasDisplay(canvas, controls);
         displays.push(blocked);
+        assert.equal(inputs[2].disabled, true);
         inputs[0].checked = false;
         assert.doesNotThrow(() => inputs[0].dispatchEvent(new Event("change")));
         assert.equal(blocked.settings.aspectRatio, false);

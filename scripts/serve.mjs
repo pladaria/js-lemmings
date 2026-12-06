@@ -35,5 +35,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
             console.error(error.message);
             process.exitCode = 1;
         })
-        .listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}/`));
+        .listen(port, "0.0.0.0", () => console.log(`http://localhost:${port}/`));
 }
