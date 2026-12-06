@@ -8,7 +8,7 @@ mechanics and timing. Music and sound effects use the original AdLib data, seque
 in JavaScript through an
 [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet).
 
-Try it at http://js-lemmings.vercel.app
+Try it at https://pladaria.github.io/js-lemmings/
 
 ## Improvements
 
@@ -38,6 +38,22 @@ npm start
 Open <http://localhost:8000/> in your browser. Stop the server with Ctrl+C.
 
 To use another port, run `PORT=8080 npm start` and open <http://localhost:8080/>.
+
+## Publishing
+
+To publish to GitHub Pages from your local checkout:
+
+```sh
+npm run publish
+```
+
+The command copies the site and local assets into a temporary directory, publishes them to the
+`gh-pages` branch on `origin`, and removes the temporary directory. Assets remain excluded from
+`main`, but are included in the published branch. A `.nojekyll` file disables Jekyll processing.
+
+After the first publish, open the repository's **Settings > Pages**, choose **Deploy from a
+branch**, and select **gh-pages** with **/ (root)**. The site will be available at
+<https://pladaria.github.io/js-lemmings/>.
 
 ## Controls
 
@@ -91,6 +107,24 @@ viewport, or scroll with the mouse wheel: wheel up moves left, and wheel down mo
 
 The toolbar also provides release-rate, pause and nuke buttons. Double-click the nuke button to
 activate it.
+
+## License
+
+Copyright (C) 2026 Pedro Ladaria.
+
+Original code written for this port is free software under the GNU General Public License, version 3
+or any later version (`GPL-3.0-or-later`). You may redistribute and modify it under those terms. It
+is provided without any warranty; see [LICENSE](LICENSE) for the full text.
+
+This license does not grant rights to the original Lemmings game, binaries, disassembly, graphics,
+levels, music, sound effects or extracted game data, including the contents of
+`src/assets/tables.generated.mjs`. These materials remain subject to their respective owners'
+rights; original game assets must be supplied separately.
+
+Third-party materials retain their own rights and licenses. The Google Material settings icon is
+distributed under [Apache 2.0](src/ui/icons/LICENSE.txt). The DOS arrow pattern comes from the
+Microsoft manual cited below and is not relicensed by this project. Tools and projects consulted as
+references are acknowledged below; their licenses are not replaced by this project's license.
 
 ## Credits and acknowledgements
 

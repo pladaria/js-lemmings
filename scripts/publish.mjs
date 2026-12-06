@@ -1,0 +1,61 @@
+import { cp, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+import ghpages from "gh-pages";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+
+export async function prepareSite(directory) {
+    const files = [
+        "index.html",
+        "index.mjs",
+        "styles.css",
+        "LICENSE",
+        "README.md",
+        "src",
+        "assets",
+    ];
+    await Promise.all(
+        files.map((file) => cp(join(root, file), join(directory, file), { recursive: true })),
+    );
+}
+
+export function publishSite(directory, options = {}) {
+    return new Promise((resolve, reject) => {
+        ghpages.publish(
+            directory,
+            {
+                ...options,
+                branch: "gh-pages",
+                nojekyll: true,
+                // A previously published .gitignore must not hide copied game assets.
+                // Only the deployment checkout is changed; main keeps its ignore rules.
+                beforeAdd: (git) => git.rm(".gitignore"),
+            },
+            (error) => {
+                if (error) reject(error);
+                else resolve();
+            },
+        );
+    });
+}
+
+async function publish() {
+    const directory = await mkdtemp(join(tmpdir(), "js-lemmings-pages-"));
+    try {
+        await prepareSite(directory);
+        await publishSite(directory);
+        console.log("Published to the gh-pages branch on origin.");
+    } finally {
+        await rm(directory, { recursive: true, force: true });
+    }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    publish().catch((error) => {
+        console.error("Unable to publish:", error.message);
+        process.exitCode = 1;
+    });
+}

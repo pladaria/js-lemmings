@@ -1,19 +1,21 @@
 {
     "name": "lemmings-vga-native",
     "private": true,
+    "license": "GPL-3.0-or-later",
     "type": "module",
     "scripts": {
         "start": "node scripts/serve.mjs",
+        "publish": "node scripts/publish.mjs",
         "test": "node --test test/*.test.mjs",
         "extract-tables": "python3 scripts/extract-tables.py && prettier --write src/assets/tables.generated.mjs",
         "format": "prettier --write .",
-        "format:check": "prettier --check .",
-        "deploy": "npx vercel --prod --yes"
+        "format:check": "prettier --check ."
     },
     "engines": {
         "node": ">=20"
     },
     "devDependencies": {
+        "gh-pages": "^6.3.0",
         "prettier": "^3.10.2"
     }
 }
