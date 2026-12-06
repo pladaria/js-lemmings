@@ -1,5 +1,9 @@
 # JS Lemmings
 
+<div style="text-align: center;">
+<img src="doc/level1.png" alt="Level 1 screenshot" />
+</div>
+
 A native JavaScript port of the original DOS Lemmings game, using the original VGA assets. Progress
 and settings are saved locally in the browser using `localStorage`.
 
@@ -21,7 +25,7 @@ Improvements over the original DOS game include:
   `true` in `LemmingsApp`).
 - `LemmingsApp` accepts independent music and effects volumes, from `0` (muted) to `1` (full
   volume). By default, music is 0.5 and effects 1.0.
-- Optional **CRT effect** in the display menu.
+- Optional **CRT effect**.
 
 ## Run locally
 

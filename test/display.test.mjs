@@ -115,7 +115,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         displays.push(display);
         assert.deepEqual(
             inputs.map((input) => input.checked),
-            [true, false, false, false],
+            [true, false, false, true],
         );
         assert.equal(inputs[2].disabled, false);
         assert.equal(fullscreenRequests, 0);
@@ -169,7 +169,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         assert.deepEqual(JSON.parse(stored.get("lemmings.vga.display.v1")), {
             aspectRatio: false,
             integerScale: true,
-            crtEffect: false,
+            crtEffect: true,
         });
         const warn = console.warn;
         const warnings = [];
@@ -191,7 +191,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         assert.deepEqual(restored.settings, {
             aspectRatio: false,
             integerScale: true,
-            crtEffect: false,
+            crtEffect: true,
         });
         assert.equal(fullscreenRequests, 2);
         restored.destroy();
@@ -201,7 +201,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         assert.deepEqual(corrupt.settings, {
             aspectRatio: true,
             integerScale: false,
-            crtEffect: false,
+            crtEffect: true,
         });
         corrupt.destroy();
         globalThis.localStorage = {
