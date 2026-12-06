@@ -28,6 +28,44 @@ function pixel(surface, x, y) {
     return Array.from(surface.rgba.subarray(start, start + 3));
 }
 
+test("fast forward shows two white triangles at the top right and blinks in real time", async () => {
+    const view = renderer();
+    view.present = () => {};
+    const { metadata } = await repository.loadGraphicsSet(0);
+    const level = { ...game(metadata.palette), objects: [], select: () => null };
+    const pointer = { x: -100, y: -100 };
+    view.game(level, pointer);
+    const normal = view.surface.rgba.slice();
+    view.game(level, pointer, { fastForward: true, elapsed: 0 });
+    const visible = view.surface.rgba.slice();
+    for (const [x, y] of [
+        [300, 6],
+        [300, 16],
+        [305, 11],
+        [308, 6],
+        [313, 11],
+    ])
+        assert.deepEqual(pixel(view.surface, x, y), [255, 255, 255]);
+    for (const [x, y] of [
+        [299, 11],
+        [306, 11],
+        [307, 11],
+        [314, 11],
+        [305, 6],
+    ])
+        assert.deepEqual(pixel(view.surface, x, y), [0, 0, 0]);
+    for (const elapsed of [299, 600]) {
+        view.game(level, pointer, { fastForward: true, elapsed });
+        assert.deepEqual(view.surface.rgba, visible);
+    }
+    for (const elapsed of [300, 599]) {
+        view.game(level, pointer, { fastForward: true, elapsed });
+        assert.deepEqual(view.surface.rgba, normal);
+    }
+    view.game(level, pointer, { fastForward: false, elapsed: 600 });
+    assert.deepEqual(view.surface.rgba, normal);
+});
+
 // Original copy routine 57d1 writes the four panel planes without rearranging them.
 function originalPanelColor(x, y) {
     const byte = (y - 160) * 40 + (x >>> 3),

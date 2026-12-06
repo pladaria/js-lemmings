@@ -38,3 +38,14 @@ test("17 logical updates occur regardless of display refresh rate", () => {
         assert.equal(count, 17);
     }
 });
+test("temporary fast forward runs at 60 updates per second and restores the original rate", () => {
+    const clock = new FixedClock();
+    let count = 0;
+    clock.advance(0, () => count++);
+    clock.advance(1000, () => count++);
+    assert.equal(count, 17);
+    clock.advance(2000, () => count++, 60 / 17);
+    assert.equal(count, 77);
+    clock.advance(3000, () => count++);
+    assert.equal(count, 94);
+});

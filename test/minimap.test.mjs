@@ -61,7 +61,7 @@ async function withApp(check) {
             canvas.dispatchEvent(
                 Object.assign(new Event(type, { cancelable: true }), {
                     pointerId: 7,
-                    button: 0,
+                    button: type === "pointermove" ? -1 : 0,
                     buttons: type === "pointerdown" || type === "pointermove" ? 1 : 0,
                     clientX: left + (x + 0.5) * scale,
                     clientY: top + (y + 0.5) * scale,
@@ -255,6 +255,10 @@ test("right clicks and fades do not start drags or interfere with the skill tool
     await withApp(({ app, captured, pointer }) => {
         pointer("pointerdown", 280, 185, { button: 2, buttons: 2 });
         assert.equal(app.game.view, 400);
+        assert.equal(app.minimapDrag, null);
+        assert.equal(app.fastForwardPointer, 7);
+        assert.ok(captured.has(7));
+        pointer("pointerup", 280, 185, { button: 2 });
         assert.equal(captured.size, 0);
         app.fade.start("out", 60);
         pointer("pointerdown", 280);
@@ -267,5 +271,119 @@ test("right clicks and fades do not start drags or interfere with the skill tool
         // Moving onto the minimap after pressing elsewhere must not begin a drag.
         pointer("pointermove", 280);
         assert.equal(app.game.view, 400);
+    });
+});
+
+test("holding right mouse runs 60 updates per second until release, including outside the canvas", async () => {
+    await withApp(({ app, captured, pointer }) => {
+        app.renderScreen = () => {};
+        app.frame(0);
+        app.frame(1000);
+        assert.equal(app.game.tickCount, 17);
+        pointer("pointerdown", 100, 80, { button: 2, buttons: 2 });
+        assert.ok(captured.has(7));
+        app.frame(2000);
+        assert.equal(app.game.tickCount, 77);
+        pointer("pointerup", -30, -30, { button: 2 });
+        assert.equal(app.fastForwardPointer, null);
+        assert.equal(captured.size, 0);
+        app.frame(3000);
+        assert.equal(app.game.tickCount, 94);
+    });
+});
+
+test("fast forward keeps pause behavior and ignores other pointers or left-button release", async () => {
+    await withApp(({ app, captured, pointer }) => {
+        app.renderScreen = () => {};
+        app.game.paused = true;
+        app.frame(0);
+        pointer("pointerdown", 100, 80, { button: 2, buttons: 2 });
+        pointer("pointerup", 100, 80, { pointerId: 8, button: 2 });
+        pointer("pointerup", 100, 80, { button: 0, buttons: 2 });
+        assert.equal(app.fastForwardPointer, 7);
+        assert.ok(captured.has(7));
+        app.frame(1000);
+        assert.equal(app.game.tickCount, 0);
+        app.game.paused = false;
+        app.frame(2000);
+        assert.equal(app.game.tickCount, 60);
+    });
+});
+
+test("missing buttons, cancellation, focus loss and transitions cancel temporary speed", async () => {
+    for (const cancel of [
+        ({ pointer }) => pointer("pointermove", 100, 80, { buttons: 0 }),
+        ({ pointer }) => pointer("pointercancel", 100, 80),
+        ({ canvas, captured }) => {
+            captured.clear();
+            canvas.dispatchEvent(Object.assign(new Event("lostpointercapture"), { pointerId: 7 }));
+        },
+        () => window.dispatchEvent(new Event("blur")),
+        () =>
+            window.dispatchEvent(
+                Object.assign(new Event("pointerup"), { pointerId: 7, buttons: 0 }),
+            ),
+        () => {
+            document.hidden = true;
+            document.dispatchEvent(new Event("visibilitychange"));
+        },
+        ({ app }) => app.setScreen("menu"),
+        ({ app }) => app.enterScreen("menu"),
+        ({ app }) => app.destroy(),
+    ]) {
+        await withApp((context) => {
+            const { app, captured, pointer } = context;
+            pointer("pointerdown", 100, 80, { button: 2, buttons: 2 });
+            assert.equal(app.fastForwardPointer, 7);
+            cancel(context);
+            assert.equal(app.fastForwardPointer, null);
+            assert.equal(captured.size, 0);
+        });
+    }
+});
+
+test("fast forward stays off in menus, fades and black bars", async () => {
+    await withApp(({ app, captured, pointer }) => {
+        app.click = () => {};
+        pointer("pointerdown", -30, -30, { button: 2, buttons: 2 });
+        assert.equal(app.fastForwardPointer, null);
+        app.fade.start("out", 60);
+        pointer("pointerdown", 100, 80, { button: 2, buttons: 2 });
+        assert.equal(app.fastForwardPointer, null);
+        app.fade.cancel();
+        app.enterScreen("menu");
+        pointer("pointerdown", 100, 80, { button: 2, buttons: 2 });
+        assert.equal(app.fastForwardPointer, null);
+        assert.equal(captured.size, 0);
+    });
+});
+
+test("left-button presses still assign skills and share minimap capture during fast forward", async () => {
+    await withApp(({ app, captured, pointer }) => {
+        let assignments = 0;
+        app.game.assign = () => assignments++;
+        pointer("pointerdown", 100, 80, { button: 2, buttons: 2 });
+        pointer("pointermove", 100, 80, { button: 0, buttons: 3 });
+        assert.equal(assignments, 1);
+        pointer("pointermove", 101, 80, { buttons: 3 });
+        assert.equal(assignments, 1);
+        pointer("pointermove", 236, 185, { button: 0, buttons: 3 });
+        assert.ok(app.minimapDrag);
+        pointer("pointermove", 246, 185, { button: 2, buttons: 1 });
+        assert.equal(app.fastForwardPointer, null);
+        assert.ok(app.minimapDrag);
+        assert.ok(captured.has(7));
+        pointer("pointerup", 246);
+        assert.equal(captured.size, 0);
+
+        pointer("pointerdown", 236);
+        pointer("pointermove", 236, 185, { button: 2, buttons: 3 });
+        pointer("pointermove", 236, 185, { button: 0, buttons: 2 });
+        assert.equal(app.minimapDrag, null);
+        assert.equal(app.fastForwardPointer, 7);
+        assert.ok(captured.has(7));
+        pointer("pointerup", 236, 185, { button: 2 });
+        assert.equal(app.fastForwardPointer, null);
+        assert.equal(captured.size, 0);
     });
 });
