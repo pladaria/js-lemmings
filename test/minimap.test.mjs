@@ -387,3 +387,128 @@ test("left-button presses still assign skills and share minimap capture during f
         assert.equal(captured.size, 0);
     });
 });
+
+test("release-rate buttons change once, then repeat after 400 ms at 50 ms intervals", async () => {
+    for (const [x, delta] of [
+        [8, -1],
+        [24, 1],
+    ]) {
+        await withApp(({ app, captured, pointer }) => {
+            app.renderScreen = () => {};
+            app.game.releaseRate = 75;
+            const before = performance.now();
+            pointer("pointerdown", x);
+            const after = performance.now();
+            assert.equal(app.game.releaseRate, 75 + delta);
+            assert.ok(captured.has(7));
+            const next = app.releaseRateHold.nextRepeat;
+            assert.ok(next >= before + 400 && next <= after + 400);
+            app.frame(next - 1);
+            assert.equal(app.game.releaseRate, 75 + delta);
+            app.frame(next);
+            assert.equal(app.game.releaseRate, 75 + 2 * delta);
+            app.frame(next + 49);
+            assert.equal(app.game.releaseRate, 75 + 2 * delta);
+            app.frame(next + 50);
+            assert.equal(app.game.releaseRate, 75 + 3 * delta);
+            app.frame(next + 200);
+            assert.equal(app.game.releaseRate, 75 + 6 * delta);
+            pointer("pointerup", -30, -30);
+            assert.equal(app.releaseRateHold, null);
+            assert.equal(captured.size, 0);
+            app.frame(next + 1000);
+            assert.equal(app.game.releaseRate, 75 + 6 * delta);
+        });
+    }
+});
+
+test("release-rate hold respects the original limits and pause behavior", async () => {
+    await withApp(({ app, pointer }) => {
+        app.game.releaseRate = 98;
+        pointer("pointerdown", 24);
+        app.repeatReleaseRate(app.releaseRateHold.nextRepeat + 1000);
+        assert.equal(app.game.releaseRate, 99);
+        pointer("pointerup", 24);
+        app.game.releaseRate = app.game.level.rate + 1;
+        pointer("pointerdown", 8);
+        app.repeatReleaseRate(app.releaseRateHold.nextRepeat + 1000);
+        assert.equal(app.game.releaseRate, app.game.level.rate);
+        pointer("pointerup", 8);
+        app.game.releaseRate = 75;
+        app.game.paused = true;
+        pointer("pointerdown", 24);
+        app.repeatReleaseRate(app.releaseRateHold.nextRepeat + 1000);
+        assert.equal(app.game.releaseRate, 75);
+        app.game.paused = false;
+        app.repeatReleaseRate(app.releaseRateHold.nextRepeat);
+        assert.equal(app.game.releaseRate, 76);
+    });
+});
+
+test("leaving a rate button, missing buttons and cancellation stop repeating", async () => {
+    for (const cancel of [
+        ({ pointer }) => pointer("pointermove", 40),
+        ({ pointer }) => pointer("pointermove", 8),
+        ({ pointer }) => pointer("pointermove", 24, 185, { buttons: 0 }),
+        ({ pointer }) => pointer("pointercancel", 24),
+        ({ canvas, captured }) => {
+            captured.clear();
+            canvas.dispatchEvent(Object.assign(new Event("lostpointercapture"), { pointerId: 7 }));
+        },
+        () => window.dispatchEvent(new Event("blur")),
+        () =>
+            window.dispatchEvent(
+                Object.assign(new Event("pointerup"), { pointerId: 7, buttons: 0 }),
+            ),
+        () => {
+            document.hidden = true;
+            document.dispatchEvent(new Event("visibilitychange"));
+        },
+        ({ app }) => app.setScreen("menu"),
+        ({ app }) => app.enterScreen("menu"),
+        ({ app }) => app.destroy(),
+    ]) {
+        await withApp((context) => {
+            const { app, captured, pointer } = context;
+            pointer("pointerdown", 24);
+            const rate = app.game.releaseRate;
+            const next = app.releaseRateHold.nextRepeat;
+            cancel(context);
+            assert.equal(app.releaseRateHold, null);
+            assert.equal(captured.size, 0);
+            app.repeatReleaseRate(next + 1000);
+            assert.equal(app.game.releaseRate, rate);
+        });
+    }
+});
+
+test("rate repeat ignores other pointers and stays at the same pace during fast forward", async () => {
+    await withApp(({ app, captured, pointer }) => {
+        app.game.releaseRate = 75;
+        pointer("pointerdown", 24);
+        const next = app.releaseRateHold.nextRepeat;
+        pointer("pointermove", 100, 80, { pointerId: 8 });
+        pointer("pointerup", 24, 185, { pointerId: 8 });
+        assert.equal(app.releaseRateHold.pointerId, 7);
+        pointer("pointermove", 24, 185, { button: 2, buttons: 3 });
+        assert.equal(app.fastForwardPointer, 7);
+        app.repeatReleaseRate(next + 100);
+        assert.equal(app.game.releaseRate, 79);
+        pointer("pointermove", 24, 185, { button: 2, buttons: 1 });
+        assert.equal(app.fastForwardPointer, null);
+        assert.ok(app.releaseRateHold);
+        assert.ok(captured.has(7));
+        pointer("pointerup", 24);
+        assert.equal(captured.size, 0);
+
+        pointer("pointerdown", 24, 185, { button: 2, buttons: 2 });
+        pointer("pointermove", 24, 185, { button: 0, buttons: 3 });
+        assert.ok(app.releaseRateHold);
+        pointer("pointermove", 24, 185, { button: 0, buttons: 2 });
+        assert.equal(app.releaseRateHold, null);
+        assert.equal(app.fastForwardPointer, 7);
+        assert.ok(captured.has(7));
+        pointer("pointerup", 24, 185, { button: 2 });
+        assert.equal(captured.size, 0);
+    });
+});

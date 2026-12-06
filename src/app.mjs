@@ -18,6 +18,8 @@ import { FixedClock } from "./platform/clock.mjs";
 import { ProgressStore } from "./platform/storage.mjs";
 
 const FAST_FORWARD_UPDATES_PER_SECOND = 60;
+const RELEASE_RATE_REPEAT_DELAY = 400;
+const RELEASE_RATE_REPEAT_INTERVAL = 50;
 
 export class LemmingsApp {
     constructor(canvas, { edgeScroll = false, musicVolume = 0.5, effectsVolume = 1.0 } = {}) {
@@ -43,6 +45,7 @@ export class LemmingsApp {
         this.pointer = { x: -100, y: -100, walkersOnly: false, direction: 0 };
         this.pointerClient = null;
         this.minimapDrag = null;
+        this.releaseRateHold = null;
         this.fastForwardPointer = null;
         this.fastForwardStartedAt = 0;
         this.held = new Set();
@@ -77,19 +80,27 @@ export class LemmingsApp {
         });
         this.listen(this.canvas, "pointerdown", (event) => {
             if (this.minimapDrag) return;
+            if (this.releaseRateHold && event.pointerId !== this.releaseRateHold.pointerId) return;
             this.audio.unlock();
             event.preventDefault();
             this.canvas.focus();
             this.movePointer(event);
-            if (!this.startMinimapDrag(event)) this.click(event.button);
+            if (!this.startMinimapDrag(event)) {
+                this.click(event.button);
+                this.startReleaseRateHold(event);
+            }
         });
         for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
             this.listen(this.canvas, type, (event) => {
                 if (type !== "pointerup" || !(event.buttons & 2)) this.stopFastForward(event);
-                if (type !== "pointerup" || !(event.buttons & 1)) this.stopMinimapDrag(event);
+                if (type !== "pointerup" || !(event.buttons & 1)) {
+                    this.stopReleaseRateHold(event);
+                    this.stopMinimapDrag(event);
+                }
             });
         this.listen(window, "pointerup", (event) => {
             if (!(event.buttons & 2)) this.stopFastForward(event);
+            if (!(event.buttons & 1)) this.stopReleaseRateHold(event);
         });
         this.listen(this.canvas, "contextmenu", (event) => event.preventDefault());
         this.listen(
@@ -124,6 +135,7 @@ export class LemmingsApp {
             this.pointerClient = null;
             this.updateBrowserCursor();
             this.stopFastForward();
+            this.stopReleaseRateHold();
             this.stopMinimapDrag();
             this.held.clear();
             this.pointer.walkersOnly = false;
@@ -134,6 +146,7 @@ export class LemmingsApp {
                 this.pointerClient = null;
                 this.updateBrowserCursor();
                 this.stopFastForward();
+                this.stopReleaseRateHold();
                 this.stopMinimapDrag();
             }
             this.clock.reset();
@@ -147,6 +160,7 @@ export class LemmingsApp {
     setScreen(screen) {
         if (screen !== this.screen) {
             this.stopFastForward();
+            this.stopReleaseRateHold();
             this.stopMinimapDrag();
         }
         if (screen === "error") {
@@ -216,7 +230,10 @@ export class LemmingsApp {
         }
     }
     enterScreen(screen) {
-        if (screen !== this.screen) this.stopFastForward();
+        if (screen !== this.screen) {
+            this.stopFastForward();
+            this.stopReleaseRateHold();
+        }
         if (screen === "game" && this.screen !== "game") {
             const special = this.game.level.special;
             let musicIndex = 0;
@@ -257,6 +274,7 @@ export class LemmingsApp {
     }
     movePointer(event) {
         if (this.minimapDrag && event.pointerId !== this.minimapDrag.pointerId) return;
+        if (this.releaseRateHold && event.pointerId !== this.releaseRateHold.pointerId) return;
         this.pointerClient = { clientX: event.clientX, clientY: event.clientY };
         const position = this.updateBrowserCursor();
         if (!position) return;
@@ -264,6 +282,11 @@ export class LemmingsApp {
         this.pointer.y = position.y;
         this.pointer.walkersOnly = event.shiftKey;
         this.updateFastForward(event);
+        if (
+            this.releaseRateHold &&
+            (!(event.buttons & 1) || this.releaseRateButton() !== this.releaseRateHold.delta)
+        )
+            this.stopReleaseRateHold(event);
         if (this.minimapDrag) {
             if (event.buttons & 1) this.scrollMinimap(this.minimapDrag.offset);
             else this.stopMinimapDrag();
@@ -275,8 +298,51 @@ export class LemmingsApp {
             event.button === 0 &&
             (event.buttons & 3) === 3
         ) {
-            if (!this.minimapDrag && !this.startMinimapDrag(event)) this.click(0);
+            if (!this.minimapDrag && !this.startMinimapDrag(event)) {
+                this.click(0);
+                this.startReleaseRateHold(event);
+            }
         }
+    }
+    releaseRateButton() {
+        const { x, y } = this.pointer;
+        if (!this.isPointerInBounds() || x >= 32 || y < 176) return 0;
+        return x < 16 ? -1 : 1;
+    }
+    startReleaseRateHold(event) {
+        const delta = this.releaseRateButton();
+        if (
+            this.releaseRateHold ||
+            this.screen !== "game" ||
+            this.fade.active ||
+            event.button !== 0 ||
+            !delta
+        )
+            return;
+        this.releaseRateHold = {
+            pointerId: event.pointerId,
+            delta,
+            nextRepeat: performance.now() + RELEASE_RATE_REPEAT_DELAY,
+        };
+        this.canvas.setPointerCapture(event.pointerId);
+    }
+    repeatReleaseRate(now) {
+        const hold = this.releaseRateHold;
+        if (!hold) return;
+        if (this.screen !== "game" || this.fade.active || this.releaseRateButton() !== hold.delta) {
+            this.stopReleaseRateHold();
+            return;
+        }
+        if (now < hold.nextRepeat) return;
+        const count = 1 + Math.floor((now - hold.nextRepeat) / RELEASE_RATE_REPEAT_INTERVAL);
+        this.game.changeRate(hold.delta * count);
+        hold.nextRepeat += count * RELEASE_RATE_REPEAT_INTERVAL;
+    }
+    stopReleaseRateHold(event) {
+        const hold = this.releaseRateHold;
+        if (!hold || (event && event.pointerId !== hold.pointerId)) return;
+        this.releaseRateHold = null;
+        this.releasePointer(hold.pointerId);
     }
     updateFastForward(event) {
         if (event.pointerId === undefined) return;
@@ -301,7 +367,11 @@ export class LemmingsApp {
         this.releasePointer(pointerId);
     }
     releasePointer(pointerId) {
-        if (this.fastForwardPointer === pointerId || this.minimapDrag?.pointerId === pointerId)
+        if (
+            this.fastForwardPointer === pointerId ||
+            this.minimapDrag?.pointerId === pointerId ||
+            this.releaseRateHold?.pointerId === pointerId
+        )
             return;
         if (this.canvas.hasPointerCapture(pointerId)) this.canvas.releasePointerCapture(pointerId);
     }
@@ -622,6 +692,7 @@ export class LemmingsApp {
         try {
             if (!document.hidden) {
                 this.advanceTransition(now);
+                this.repeatReleaseRate(now);
                 if (this.fade.active) this.clock.reset();
                 else
                     this.clock.advance(
@@ -667,6 +738,7 @@ export class LemmingsApp {
     }
     destroy() {
         this.stopFastForward();
+        this.stopReleaseRateHold();
         this.stopMinimapDrag();
         cancelAnimationFrame(this.frameId);
         for (const remove of this.listeners) remove();
