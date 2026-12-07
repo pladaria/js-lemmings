@@ -4,8 +4,8 @@
 <img src="doc/level1.png" alt="Level 1 screenshot" />
 </div>
 
-A native JavaScript port of DOS Lemmings Games Series, using each game's original VGA assets.
-Progress and settings are saved locally in the browser using `localStorage`.
+A native JavaScript port of DOS Lemmings Games Series, using each game's original VGA assets and
+audio data. Progress and settings are saved locally in the browser using `localStorage`.
 
 Ported games so far:
 
