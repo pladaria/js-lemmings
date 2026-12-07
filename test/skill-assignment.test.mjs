@@ -5,6 +5,9 @@ import { test } from "node:test";
 import lemmings from "../src/games/lemmings/configuration.mjs";
 import xmas from "../src/games/xmas-1991/configuration.mjs";
 import ohNo from "../src/games/oh-no-more-lemmings/configuration.mjs";
+import xmas1992 from "../src/games/xmas-1992/configuration.mjs";
+import holiday1993 from "../src/games/holiday-1993/configuration.mjs";
+import holiday1994 from "../src/games/holiday-1994/configuration.mjs";
 import { readArchive } from "../src/engines/classic/assets/archive.mjs";
 import { loadLevel } from "../src/engines/classic/assets/levels.mjs";
 import { AssetRepository } from "../src/engines/classic/assets/repository.mjs";
@@ -37,7 +40,7 @@ const eligibility = [
     ["exploding", []],
 ];
 
-for (const definition of [lemmings, xmas, ohNo]) {
+for (const definition of [lemmings, xmas, ohNo, xmas1992, holiday1993, holiday1994]) {
     const repository = new AssetRepository(definition);
     repository.read = async (name) =>
         new Uint8Array(await readFile(new URL(name, definition.assetsURL)));

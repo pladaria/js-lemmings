@@ -95,7 +95,14 @@ test("the catalog registers all editions without enabling unimplemented games", 
     assert.equal(new Set(GAMES.map(({ id }) => id)).size, 7);
     assert.deepEqual(
         GAMES.filter(({ supported }) => supported).map(({ id }) => id),
-        ["lemmings", "oh-no-more-lemmings", "xmas-1991"],
+        [
+            "lemmings",
+            "oh-no-more-lemmings",
+            "xmas-1991",
+            "xmas-1992",
+            "holiday-1993",
+            "holiday-1994",
+        ],
     );
     assert.equal(GAMES.find(({ id }) => id === "lemmings-2").engine, "tribes");
     for (const game of GAMES.filter(({ id }) => id !== "lemmings-2"))

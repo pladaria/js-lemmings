@@ -12,6 +12,9 @@ Ported games so far:
 - Lemmings (1991)
 - Oh No! More Lemmings (1991)
 - Xmas Lemmings 1991 (1991)
+- Xmas Lemmings 1992 (1992)
+- Holiday Lemmings 1993 (1993)
+- Holiday Lemmings 1994 (1994)
 
 The engine is developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing. Music and sound effects use the original AdLib data, sequenced and synthesized
@@ -40,11 +43,14 @@ Supported games share these improvements over the original DOS releases:
 
 Place the original DOS VGA data files in the matching game directory; Use lowercase filenames.
 
-| Game                 | Asset directory               |
-| -------------------- | ----------------------------- |
-| Lemmings             | `assets/lemmings/`            |
-| Oh No! More Lemmings | `assets/oh-no-more-lemmings/` |
-| Xmas Lemmings 1991   | `assets/xmas-1991/`           |
+| Game                  | Asset directory               |
+| --------------------- | ----------------------------- |
+| Lemmings              | `assets/lemmings/`            |
+| Oh No! More Lemmings  | `assets/oh-no-more-lemmings/` |
+| Xmas Lemmings 1991    | `assets/xmas-1991/`           |
+| Xmas Lemmings 1992    | `assets/xmas-1992/`           |
+| Holiday Lemmings 1993 | `assets/holiday-1993/`        |
+| Holiday Lemmings 1994 | `assets/holiday-1994/`        |
 
 From the repository root, start the local server:
 

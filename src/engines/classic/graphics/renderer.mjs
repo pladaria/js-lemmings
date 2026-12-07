@@ -7,6 +7,16 @@ import { MenuScroller } from "./menu-scroller.mjs";
 import { MINIMAP, minimapViewportX } from "./minimap.mjs";
 
 const rgbPalette = (values) => values.map((c) => c.map((v) => Math.round((v * 255) / 63)));
+const resultMessageIndex = (rescued, needed) => {
+    if (rescued === 100) return 8;
+    if (rescued === 0) return 0;
+    if (rescued < Math.floor(needed / 2)) return 1;
+    if (rescued < needed - 5) return 2;
+    if (rescued < needed - 1) return 3;
+    if (rescued === needed - 1) return 4;
+    if (rescued === needed) return 5;
+    return rescued < needed + 20 ? 6 : 7;
+};
 
 // Microsoft Mouse Programmer's Reference (1991), p. 92, Figure 6-3.
 // Exact default graphics cursor: '.' preserves the background, '0' is black, '1' is white.
@@ -114,26 +124,44 @@ export class Renderer {
         for (let y = 0; y < 350; y += 104)
             for (let x = 0; x < 640; x += 320) this.surface.draw(tile, x, y);
     }
-    text(text, x, y, { center = false, color = null } = {}) {
+    text(text, x, y, { center = false, color = null, opaque = false } = {}) {
         if (center) x -= text.length * 8;
         for (const [i, char] of [...text].entries()) {
             if (char === " ") continue;
             const code = char.charCodeAt(0);
             if (code < 33 || code > 126) continue;
             const offset = this.definition.menu.fontOffset + (code - 33) * 96,
-                key = `glyph/${code}/${color ?? "violet"}`;
+                key = `glyph/${code}/${color ?? "violet"}/${opaque}`;
             if (!this.cache.has(key)) {
                 // The glyph mask is also color plane 2, selecting menu entries 4–7.
                 const palette = color
-                    ? Array.from({ length: 4 }, () => color)
-                    : this.menuPalette.slice(4, 8);
-                this.cache.set(key, bitmap(this.menuData, 16, 16, 2, offset, palette, offset + 64));
+                    ? Array.from({ length: opaque ? 8 : 4 }, () => color)
+                    : this.menuPalette.slice(opaque ? 0 : 4, 8);
+                this.cache.set(
+                    key,
+                    bitmap(
+                        this.menuData,
+                        16,
+                        16,
+                        opaque ? 3 : 2,
+                        offset,
+                        palette,
+                        opaque ? null : offset + 64,
+                    ),
+                );
             }
             this.surface.draw(this.cache.get(key), x + i * 16, y);
         }
     }
     records(records) {
-        for (const r of records) this.text(r.text, r.x, r.y);
+        // The DOS record's third byte selects opaque copying; it is not a palette index.
+        for (const r of records) this.text(r.text, r.x, r.y, { opaque: Boolean(r.color) });
+    }
+    greeting() {
+        this.begin(640, 350);
+        this.background();
+        this.records(this.definition.greeting);
+        this.present();
     }
     menu(app, time) {
         this.begin(640, 350);
@@ -248,6 +276,10 @@ export class Renderer {
         this.present();
     }
     results(game, nextCode, inputMode = "Mouse") {
+        if (this.definition.results?.originalLayout) {
+            this.editionResults(game, nextCode, inputMode);
+            return;
+        }
         if (
             this.definition.ending?.completionInResults &&
             game.passed &&
@@ -268,24 +300,7 @@ export class Renderer {
         );
         this.text(`You rescued ${String(p).padStart(3)}%`, 320, 64, { center: true });
         this.text(`You needed  ${String(needed).padStart(3)}%`, 320, 96, { center: true });
-        const index =
-            p === 100
-                ? 8
-                : p === 0
-                  ? 0
-                  : p < Math.floor(needed / 2)
-                    ? 1
-                    : p < needed - 5
-                      ? 2
-                      : p < needed - 1
-                        ? 3
-                        : p === needed - 1
-                          ? 4
-                          : p === needed
-                            ? 5
-                            : p < needed + 20
-                              ? 6
-                              : 7;
+        const index = resultMessageIndex(p, needed);
         const lines = this.tables.resultMessages[index];
         for (let i = 0; i < lines.length; i++)
             this.text(lines[i].text, 320, 144 + i * 32, { center: true });
@@ -307,6 +322,35 @@ export class Renderer {
             { center: true },
         );
         this.text("Press Return for menu", 320, 320, { center: true });
+        this.present();
+    }
+    editionResults(game, nextCode, inputMode) {
+        this.begin(640, 350);
+        this.background();
+        const needed = Math.floor((game.level.required * 100) / game.level.total);
+        const nextLevel = game.level.index + Number(game.passed);
+        const completed = game.passed && nextLevel === this.campaign.levelCount;
+        const interlude = this.definition.results.interludes?.find(
+            ({ level }) => level === nextLevel,
+        );
+        this.records(this.tables.resultHeadings[game.remaining === 0 ? 0 : 1]);
+        this.text(`You rescued ${String(game.percent).padStart(3)}%`, 192, 48);
+        this.text(`You needed  ${String(needed).padStart(3)}%`, 192, 64);
+        if (completed) this.records(this.tables.congratulations);
+        else {
+            if (game.passed) {
+                const number = this.campaign.levelInfo(nextLevel).number;
+                this.text(`Your Access Code for Level ${String(number).padStart(3)}`, 64, 224);
+                this.text(`is ${nextCode}`, 192, 240);
+            }
+            this.records(
+                interlude?.records ??
+                    this.tables.resultMessages[resultMessageIndex(game.percent, needed)],
+            );
+        }
+        const input = { Mouse: 0, Joystick: 1, Keyboard: 2 }[inputMode];
+        this.records((game.passed ? this.tables.endingPrompts : this.tables.retryPrompts)[input]);
+        this.records(this.tables.resultMenuPrompts[input]);
         this.present();
     }
     completionResults(game, inputMode) {

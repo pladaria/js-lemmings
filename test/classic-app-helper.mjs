@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { ClassicGame } from "../src/engines/classic/game.mjs";
 
 /** Run an edition's real screen/input lifecycle with filesystem assets and a minimal canvas. */
-export async function withClassicApp(definition, check) {
+export async function withClassicApp(definition, check, { skipGreeting = true } = {}) {
     const names = [
         "window",
         "document",
@@ -73,6 +73,10 @@ export async function withClassicApp(definition, check) {
             );
         await app.start();
         settle();
+        if (skipGreeting && app.screen === "greeting") {
+            app.onKey({ key: "Enter", code: "Enter", preventDefault() {} });
+            settle();
+        }
         await check({ app, canvas, storage, settle, pointer, presentations: () => presentations });
     } finally {
         app?.destroy();

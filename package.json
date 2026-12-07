@@ -7,7 +7,7 @@
         "start": "node scripts/serve.mjs",
         "publish": "node scripts/publish.mjs",
         "test": "node --test test/*.test.mjs",
-        "extract-tables": "python3 scripts/extract-tables.py && python3 scripts/extract-xmas-1991-tables.py && python3 scripts/extract-oh-no-more-lemmings-tables.py && prettier --write src/games/*/tables.generated.mjs",
+        "extract-tables": "python3 scripts/extract-tables.py && python3 scripts/extract-xmas-1991-tables.py && python3 scripts/extract-oh-no-more-lemmings-tables.py && python3 scripts/extract-xmas-1992-tables.py && python3 scripts/extract-holiday-1993-tables.py && python3 scripts/extract-holiday-1994-tables.py && prettier --write src/games/*/tables.generated.mjs",
         "format": "prettier --write .",
         "format:check": "prettier --check ."
     },
