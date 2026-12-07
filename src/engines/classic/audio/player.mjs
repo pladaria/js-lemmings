@@ -14,15 +14,10 @@ export class AdlibPlayer {
         this.reset();
     }
     reset() {
-        // Music occupies channels 0–3. Scale their output after FM synthesis to preserve timbre.
-        this.synth = new Opl2Synth(this.sampleRate, {
-            channelGains: [
-                ...Array(4).fill(this.musicVolume),
-                1,
-                ...Array(4).fill(this.effectsVolume),
-            ],
-        });
+        const musicInstruments = this.sequencer?.musicInstruments ?? 0;
+        this.synth = new Opl2Synth(this.sampleRate);
         this.sequencer = new AdlibSequencer(this.bank, (r, v) => this.synth.write(r, v));
+        this.sequencer.musicInstruments = musicInstruments;
         this.samplesUntilTick = 0;
     }
     command(message) {
@@ -56,6 +51,13 @@ export class AdlibPlayer {
         for (let i = 0; i < output.length; i++) {
             if (this.samplesUntilTick <= 0) {
                 this.sequencer.tick();
+                // Editions use four, five or six music voices; a free voice can become an effect.
+                // Scale each role after FM synthesis to preserve the instrument's timbre.
+                this.sequencer.channels.forEach((channel, index) => {
+                    this.synth.channels[index].gain = channel.effect
+                        ? this.effectsVolume
+                        : this.musicVolume;
+                });
                 this.samplesUntilTick += this.sampleRate / ADLIB_TICK_HZ;
             }
             output[i] = this.synth.sample();

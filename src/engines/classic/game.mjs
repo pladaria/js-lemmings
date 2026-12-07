@@ -534,6 +534,7 @@ export class ClassicGame {
     }
     next() {
         if (this.game.passed && this.game.level.index === this.campaign.levelCount - 1) {
+            if (this.definition.ending?.completionInResults) return this.preview(0);
             this.setScreen("congratulations");
             return;
         }
@@ -728,7 +729,13 @@ export class ClassicGame {
                       this.progress.value.variant,
                   )
                 : "";
-        this.setScreen("results");
+        const completed =
+            this.game.passed && this.game.level.index === this.campaign.levelCount - 1;
+        this.setScreen(
+            completed && this.definition.ending?.showResults === false
+                ? "congratulations"
+                : "results",
+        );
     }
     tick() {
         if (this.fade.active || this.screen !== "game") return;
@@ -767,6 +774,16 @@ export class ClassicGame {
         if (pressed && !this.gamepadPressed) this.click(0);
         this.gamepadPressed = pressed;
     }
+    simulationSpeed() {
+        let frequency = RULES.ticksPerSecond;
+        if (this.screen === "game") {
+            if (this.game.level.superLemming)
+                frequency = this.definition.levels.superLemmingUpdatesPerSecond ?? frequency;
+            if (this.fastForwardPointer !== null)
+                frequency = Math.max(frequency, FAST_FORWARD_UPDATES_PER_SECOND);
+        }
+        return frequency / RULES.ticksPerSecond;
+    }
     frame(now) {
         if (this.disposed) return;
         try {
@@ -774,14 +791,7 @@ export class ClassicGame {
                 this.advanceTransition(now);
                 this.repeatReleaseRate(now);
                 if (this.fade.active) this.clock.reset();
-                else
-                    this.clock.advance(
-                        now,
-                        () => this.tick(),
-                        this.screen === "game" && this.fastForwardPointer !== null
-                            ? FAST_FORWARD_UPDATES_PER_SECOND / RULES.ticksPerSecond
-                            : 1,
-                    );
+                else this.clock.advance(now, () => this.tick(), this.simulationSpeed());
                 this.renderScreen(now);
             }
         } catch (error) {
@@ -802,10 +812,11 @@ export class ClassicGame {
                 fastForward: this.fastForwardPointer !== null,
                 elapsed: now - this.fastForwardStartedAt,
             });
-        else if (this.screen === "results") this.renderer.results(this.game, this.nextCode);
+        else if (this.screen === "results")
+            this.renderer.results(this.game, this.nextCode, this.inputMode);
         else if (this.screen === "code") this.renderer.code(this, now);
         else if (this.screen === "input") this.renderer.input(this);
-        else if (this.screen === "congratulations") this.renderer.congratulations();
+        else if (this.screen === "congratulations") this.renderer.congratulations(this.inputMode);
         else if (this.screen === "quit") {
             this.renderer.begin(640, 350);
             this.renderer.text(`Thanks for playing ${this.definition.title}`, 320, 160, {

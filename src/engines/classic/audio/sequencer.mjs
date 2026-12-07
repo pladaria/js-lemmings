@@ -27,6 +27,7 @@ export class AdlibSequencer {
     constructor(bank, writeRegister) {
         this.bank = bank;
         this.instrumentCommandBase = bank.layout.instrumentCommandBase ?? 0xc0;
+        this.volumeCommand = bank.layout.volumeCommand ?? null;
         this.volumeCommandBase = Object.hasOwn(bank.layout, "volumeCommandBase")
             ? bank.layout.volumeCommandBase
             : 0xb0;
@@ -35,13 +36,14 @@ export class AdlibSequencer {
         this.tempo = 1;
         this.tempoRemaining = 1;
         this.song = null;
+        this.musicInstruments = 0;
         this.pendingEffect = null;
         this.ticks = 0;
         this.resetChip();
     }
     resetChip() {
         this.write(0x01, 0x20);
-        this.write(0xbd, 0xc0);
+        this.write(0xbd, this.bank.layout.rhythmControl ?? 0xc0);
         this.write(0x08, 0);
         for (let i = 0; i < 9; i++) this.write(0xb0 + i, 0);
     }
@@ -62,6 +64,7 @@ export class AdlibSequencer {
         this.stop();
         this.resetChip();
         this.song = song;
+        this.musicInstruments = song.instruments;
         this.tempo = song.tempo;
         this.tempoRemaining = 1;
         song.channelLists.forEach((start, i) => {
@@ -95,9 +98,11 @@ export class AdlibSequencer {
         }
     }
     loadInstrument(channel, id) {
-        const patch = channel.effect
+        const effectBank =
+            channel.effect && channel.index >= (this.bank.layout.effectInstrumentFirstChannel ?? 5);
+        const patch = effectBank
             ? this.bank.effectInstrument(id)
-            : this.bank.instrument(this.song.instruments, id);
+            : this.bank.instrument(this.musicInstruments, id);
         channel.instrument = patch;
         channel.transpose = patch.transpose;
         channel.volume = patch.volume;
@@ -165,7 +170,10 @@ export class AdlibSequencer {
             if (command >= 0xe0) channel.duration = command - 0xdf;
             else if (command >= this.instrumentCommandBase)
                 this.loadInstrument(channel, command - this.instrumentCommandBase);
-            else if (this.volumeCommandBase !== null && command >= this.volumeCommandBase) {
+            else if (
+                command === this.volumeCommand ||
+                (this.volumeCommandBase !== null && command >= this.volumeCommandBase)
+            ) {
                 channel.volume = this.bank.byte(channel.position++);
                 this.updateVolume(channel);
             } else

@@ -6,6 +6,7 @@ export class Lemming {
         this.y = y;
         this.direction = 1;
         this.state = "falling";
+        this.animationState = null;
         this.frame = 0;
         this.alive = true;
         this.climber = false;
@@ -22,6 +23,7 @@ export class Lemming {
         if (this.state === "blocking" && state !== "blocking")
             game.interactions.removeBlocker(this);
         this.state = state;
+        this.animationState = null;
         this.frame = 0;
         this.motionStep = 0;
         if (state === "falling") this.fallDistance = 3;

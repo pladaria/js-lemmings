@@ -247,7 +247,15 @@ export class Renderer {
         this.text(`Current: ${app.inputMode}`, 320, 272, { center: true });
         this.present();
     }
-    results(game, nextCode) {
+    results(game, nextCode, inputMode = "Mouse") {
+        if (
+            this.definition.ending?.completionInResults &&
+            game.passed &&
+            game.level.index === this.campaign.levelCount - 1
+        ) {
+            this.completionResults(game, inputMode);
+            return;
+        }
         this.begin(640, 350);
         this.background();
         const needed = Math.floor((game.level.required * 100) / game.level.total),
@@ -301,10 +309,27 @@ export class Renderer {
         this.text("Press Return for menu", 320, 320, { center: true });
         this.present();
     }
-    congratulations() {
+    completionResults(game, inputMode) {
+        this.begin(640, 350);
+        this.background();
+        const needed = Math.floor((game.level.required * 100) / game.level.total);
+        // Xmas 1991's completion replaces the result commentary, retaining the summary above it.
+        this.records(this.tables.resultHeadings[game.remaining === 0 ? 0 : 1]);
+        this.text(`You rescued ${String(game.percent).padStart(3)}%`, 192, 48);
+        this.text(`You needed  ${String(needed).padStart(3)}%`, 192, 64);
+        this.records(this.tables.congratulations);
+        const input = { Mouse: 0, Joystick: 1, Keyboard: 2 }[inputMode];
+        this.records(this.tables.endingPrompts[input]);
+        this.records(this.tables.resultMenuPrompts[input]);
+        this.present();
+    }
+    congratulations(inputMode = "Mouse") {
         this.begin(640, 350);
         this.background();
         this.records(this.tables.congratulations);
+        const prompt =
+            this.tables.endingPrompts?.[{ Mouse: 0, Joystick: 1, Keyboard: 2 }[inputMode]];
+        if (prompt) this.records(prompt);
         this.present();
     }
     hudText(text, x, y, palette) {
@@ -486,7 +511,7 @@ export class Renderer {
                 this.drawExplosionParticles(l, game);
                 continue;
             }
-            const a = ANIMATION[l.state],
+            const a = ANIMATION[l.animationState ?? l.state],
                 frames = this.animations[a.name];
             const index = (l.frame + (l.direction < 0 ? a.directions : 0)) % frames.length;
             this.surface.draw(frames[index], l.x + (a.offsetX ?? -8) - game.view, l.y + a.offsetY);

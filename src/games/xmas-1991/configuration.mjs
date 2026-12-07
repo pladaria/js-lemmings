@@ -13,6 +13,8 @@ export default {
         filename: (file) => `level${String(file).padStart(3, "0")}.dat`,
     },
     graphics: { styles: [0, 2] },
+    mechanics: { climberCancelsShrug: false },
+    ending: { completionInResults: true },
     menu: CLASSIC_MENU_LAYOUT,
     audio: {
         filename: "adlib.dat",

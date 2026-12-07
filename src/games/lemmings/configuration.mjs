@@ -17,6 +17,7 @@ export default {
         alternateHeaders: "oddtable.dat",
     },
     graphics: { styles: [0, 1, 2, 3, 4] },
+    mechanics: { climberCancelsShrug: true },
     menu: CLASSIC_MENU_LAYOUT,
     audio: {
         filename: "adlib.dat",

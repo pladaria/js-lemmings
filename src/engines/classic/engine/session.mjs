@@ -3,7 +3,7 @@ import { readArchive } from "../assets/archive.mjs";
 import { readSpecial } from "../assets/special.mjs";
 import { Terrain } from "../graphics/terrain.mjs";
 
-import { Lemming } from "./lemming.mjs";
+import { ANIMATION, Lemming } from "./lemming.mjs";
 import { InteractionMap, LevelObject, Trigger } from "./objects.mjs";
 import { releaseInterval, RULES } from "./rules.mjs";
 import { updateLemming } from "./states.mjs";
@@ -20,11 +20,12 @@ export const SKILLS = [
 ];
 export const TICKS_PER_SECOND = RULES.ticksPerSecond;
 const WORKING_STATES = {
-    Blocker: ["walking", "digging", "building", "bashing", "mining"],
-    Builder: ["walking", "digging", "bashing", "mining"],
-    Basher: ["walking", "digging", "building", "mining"],
-    Miner: ["walking", "digging", "building", "bashing"],
-    Digger: ["walking", "building", "bashing", "mining"],
+    // The DOS shrug animation has the same assignment eligibility as a walker.
+    Blocker: ["walking", "shrugging", "digging", "building", "bashing", "mining"],
+    Builder: ["walking", "shrugging", "digging", "bashing", "mining"],
+    Basher: ["walking", "shrugging", "digging", "building", "mining"],
+    Miner: ["walking", "shrugging", "digging", "building", "bashing"],
+    Digger: ["walking", "shrugging", "building", "bashing", "mining"],
 };
 export class GameSession {
     static async create(repository, level, main, audio) {
@@ -43,7 +44,13 @@ export class GameSession {
                 ...special.palette.slice(1),
             ]);
         }
-        const game = new GameSession(level, graphics, readTerrainMasks(main[1].data), audio);
+        const game = new GameSession(
+            level,
+            graphics,
+            readTerrainMasks(main[1].data),
+            audio,
+            repository.definition.mechanics,
+        );
         if (special) {
             for (let s = 0; s < 4; s++)
                 game.terrain.stamp(special.strips[s], 320, s * 40, game.palette);
@@ -59,11 +66,12 @@ export class GameSession {
             }
         return game;
     }
-    constructor(level, graphics, masks, audio) {
+    constructor(level, graphics, masks, audio, mechanics = {}) {
         this.level = level;
         this.graphics = graphics;
         this.masks = masks;
         this.audio = audio;
+        this.mechanics = mechanics;
         this.terrain = new Terrain();
         this.palette = graphics.metadata.palette;
         this.lemmings = [];
@@ -156,10 +164,20 @@ export class GameSession {
             if (lemming[ability] || ["blocking", "splatting", "exploding"].includes(lemming.state))
                 return false;
             lemming[ability] = true;
+            if (
+                name === "Climber" &&
+                lemming.state === "shrugging" &&
+                this.mechanics.climberCancelsShrug
+            ) {
+                // Lemmings clears the gesture flag but retains its sprite and animation phase.
+                // Xmas 1991 and Oh No! preserve the gesture flag when granting this ability.
+                lemming.state = "walking";
+                lemming.animationState = "shrugging";
+            }
         } else if (name === "Bomber") {
             if (
                 lemming.bombTicks !== null ||
-                ["splatting", "exploding", "exiting", "frying"].includes(lemming.state)
+                ["splatting", "exploding", "ohno", "frying"].includes(lemming.state)
             )
                 return false;
             lemming.bombTicks = RULES.bombCountdownTicks;
@@ -174,18 +192,17 @@ export class GameSession {
                     Math.floor(lemming.x / 4) * 4 + lemming.direction * 8,
                     Math.floor(lemming.y / 4) * 4 - 8,
                 ).type;
-                if (name === "Builder" && lemming.y - 13 <= -6) return false;
-                if (name === "Digger" && body === Trigger.STEEL) {
-                    this.audio.effect("steel");
+                // DOS checks the current sprite's top before changing to the builder sprite.
+                if (name === "Builder" && lemming.y + ANIMATION[lemming.state].offsetY <= -6)
                     return false;
-                }
+                if (["Digger", "Miner"].includes(name) && body === Trigger.STEEL) return false;
                 if (
                     ["Basher", "Miner"].includes(name) &&
                     (ahead === Trigger.STEEL ||
                         (ahead === Trigger.ONE_WAY_LEFT && lemming.direction > 0) ||
                         (ahead === Trigger.ONE_WAY_RIGHT && lemming.direction < 0))
                 ) {
-                    this.audio.effect("steel");
+                    if (ahead === Trigger.STEEL) this.audio.effect("steel");
                     return false;
                 }
                 lemming.transition(
