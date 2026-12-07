@@ -157,7 +157,7 @@ test("canvas screens connect gameplay, codes and persistence", async () => {
         assert.equal(app.game.saved, 10);
         assert.equal(app.levelIndex, 1);
         assert.equal(canvas.image.width, 640);
-        assert.equal(JSON.parse(storage.get("lemmings.vga.progress.v1")).level, 1);
+        assert.equal(JSON.parse(storage.get("js-lemmings.progress.lemmings")).level, 1);
         await app.preview(1);
         settle();
         assert.equal(app.audio.track, null);

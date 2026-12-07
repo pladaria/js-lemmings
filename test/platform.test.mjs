@@ -38,7 +38,8 @@ test("progress survives storage recreation and corrupt storage falls back", () =
     assert.equal(second.value.level, 30);
     assert.equal(second.value.best[29], 100);
     assert.equal(second.value.unlocked, 30);
-    values.set("lemmings.vga.progress.v1", "invalid");
+    values.set("js-lemmings.progress.lemmings", "invalid");
+    values.set("lemmings.vga.progress.v1", JSON.stringify({ version: 1, level: 29 }));
     assert.equal(new ProgressStore(progressOptions, storage).value.level, 0);
 });
 test("17 logical updates occur regardless of display refresh rate", () => {
@@ -61,7 +62,7 @@ test("temporary fast forward runs at 60 updates per second and restores the orig
     assert.equal(count, 94);
 });
 
-test("the original save key is preserved and remains isolated between editions", () => {
+test("the original save migrates to the new key and remains isolated between editions", () => {
     const values = new Map();
     const storage = {
         getItem: (key) => values.get(key),
@@ -79,7 +80,8 @@ test("the original save key is preserved and remains isolated between editions",
     const original = new ProgressStore(progressOptions, storage);
     assert.equal(original.value.level, 29);
     assert.equal(original.value.best[28], 100);
-    assert.equal(values.has("js-lemmings.progress.lemmings"), false);
+    assert.equal(JSON.parse(values.get("js-lemmings.progress.lemmings")).musicIndex, 5);
+    assert.deepEqual(JSON.parse(values.get("js-lemmings.progress.lemmings")).best, { 28: 100 });
     assert.equal(values.get("lemmings.vga.progress.v1"), legacy);
     const holidayOptions = { gameId: "holiday-1993", levelCount: 32, musicCount: 3 };
     const holiday = new ProgressStore(holidayOptions, storage);
@@ -91,21 +93,27 @@ test("the original save key is preserved and remains isolated between editions",
     assert.equal(new ProgressStore(holidayOptions, storage).value.best[31], 100);
     assert.equal(new ProgressStore(progressOptions, storage).value.level, 29);
     original.select(30);
-    assert.equal(JSON.parse(values.get("lemmings.vga.progress.v1")).level, 30);
+    assert.equal(JSON.parse(values.get("js-lemmings.progress.lemmings")).level, 30);
+    assert.equal(values.get("lemmings.vga.progress.v1"), legacy);
 });
 
-test("the original save takes priority over the temporary restructuring key", () => {
+test("the new save takes priority over the old key and all further writes use the new key", () => {
     const values = new Map();
     const storage = {
         getItem: (key) => values.get(key),
         setItem: (key, value) => values.set(key, value),
     };
-    const transitional = JSON.stringify({ version: 1, level: 29, musicIndex: 5 });
-    values.set("js-lemmings.progress.lemmings", transitional);
+    const legacy = JSON.stringify({ version: 1, level: 10, musicIndex: 2 });
+    values.set("lemmings.vga.progress.v1", legacy);
+    values.set(
+        "js-lemmings.progress.lemmings",
+        JSON.stringify({ version: 1, level: 29, musicIndex: 5 }),
+    );
     const restored = new ProgressStore(progressOptions, storage);
     assert.equal(restored.value.level, 29);
-    assert.equal(JSON.parse(values.get("lemmings.vga.progress.v1")).musicIndex, 5);
+    assert.equal(restored.value.musicIndex, 5);
     restored.select(31);
     assert.equal(new ProgressStore(progressOptions, storage).value.level, 31);
-    assert.equal(values.get("js-lemmings.progress.lemmings"), transitional);
+    assert.equal(JSON.parse(values.get("js-lemmings.progress.lemmings")).level, 31);
+    assert.equal(values.get("lemmings.vga.progress.v1"), legacy);
 });

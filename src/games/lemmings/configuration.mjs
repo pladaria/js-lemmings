@@ -7,8 +7,8 @@ export default {
     title: "Lemmings",
     assetsURL: new URL("../../../assets/lemmings/", import.meta.url),
     progress: {
-        key: "lemmings.vga.progress.v1",
-        legacyKey: "js-lemmings.progress.lemmings",
+        key: "js-lemmings.progress.lemmings",
+        legacyKey: "lemmings.vga.progress.v1",
     },
     ratings: ["Fun", "Tricky", "Taxing", "Mayhem"].map((name) => ({ name, levels: 30 })),
     tables,

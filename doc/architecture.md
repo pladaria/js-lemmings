@@ -85,11 +85,11 @@ Extracted tables contain data only; the engine does not execute DOS code.
 
 ## Persistence
 
-Display options use `js-lemmings.settings`, migrating `lemmings.vga.display.v1` when necessary.
-Lemmings retains its original `lemmings.vga.progress.v1` save key. If that key is absent, it can
-read the temporary `js-lemmings.progress.lemmings` key used during the repository reorganization and
-save back to the original key. An existing original save takes precedence. Other games use
-`js-lemmings.progress.<id>` and never read another edition's progress.
+Display options use `js-lemmings.settings`, migrating `lemmings.vga.display.v1` when necessary. All
+games save progress under `js-lemmings.progress.<id>`. If `js-lemmings.progress.lemmings` is absent,
+Lemmings reads its original `lemmings.vga.progress.v1` key and migrates a valid save to the new key.
+An existing new key takes precedence. Subsequent writes use only the new key; the old save is left
+untouched. Other editions never read the original Lemmings save.
 
 `JsonStore` only handles storage and JSON. Each engine owns the schema and validation of its
 progress, allowing Lemmings 2 to use a different model. Fullscreen is never restored automatically.
