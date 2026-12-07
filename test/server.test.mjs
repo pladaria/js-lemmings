@@ -25,11 +25,31 @@ async function request(url) {
 }
 test("static routing serves the complete project and refuses paths outside it", async () => {
     assert.match((await request("/")).body, /type="module"/);
-    assert.match((await request("/src/engine/session.mjs")).headers["Content-Type"], /javascript/);
-    assert.equal((await request("/assets/oddtable.dat")).status, 200);
+    assert.match(
+        (await request("/src/engines/classic/engine/session.mjs")).headers["Content-Type"],
+        /javascript/,
+    );
+    assert.equal((await request("/assets/lemmings/oddtable.dat")).status, 200);
     const icon = await request("/src/ui/icons/settings.svg");
     assert.equal(icon.status, 200);
     assert.equal(icon.headers["Content-Type"], "image/svg+xml");
     assert.match(icon.body, /<svg/);
-    assert.equal((await request("/%2e%2e%2fdos/vgalemmi.exe")).status, 404);
+    assert.equal((await request("/%2e%2e%2fdos/lemmings/vgalemmi.exe")).status, 404);
+});
+
+test("each implemented game has a direct HTML entry and a canonical directory URL", async () => {
+    for (const id of ["lemmings", "xmas-1991"]) {
+        const redirect = await request(`/${id}?test=1`);
+        assert.equal(redirect.status, 308);
+        assert.equal(redirect.headers.Location, `/${id}/?test=1`);
+        for (const path of [`/${id}/`, `/${id}/index.html`]) {
+            const page = await request(path);
+            assert.equal(page.status, 200);
+            assert.match(page.body, /<base href="\.\.\/"/);
+            assert.ok(page.body.includes(`<body data-game="${id}">`));
+            assert.match(page.body, /src="index.mjs"/);
+        }
+    }
+    assert.equal((await request("/xmas-1992/")).status, 404);
+    assert.equal((await request("/unknown-game/")).status, 404);
 });

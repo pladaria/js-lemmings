@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { LemmingsApp } from "../src/app.mjs";
+import { ClassicGame } from "../src/engines/classic/game.mjs";
 import { CanvasDisplay, canvasDisplaySize } from "../src/platform/display.mjs";
 
 test("display sizes fit menus and gameplay with independent aspect and integer options", () => {
@@ -26,7 +26,7 @@ test("display sizes fit menus and gameplay with independent aspect and integer o
             clientX: rect.left + (236.5 * size.width) / width,
             clientY: rect.top + (185.5 * size.height) / height,
         };
-        const position = LemmingsApp.prototype.pointerPosition.call({ canvas }, client);
+        const position = ClassicGame.prototype.pointerPosition.call({ canvas }, client);
         assert.deepEqual(position, { x: 236, y: 185 });
     }
     for (const aspectRatio of [false, true]) {
@@ -166,7 +166,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         document.fullscreenElement = null;
         document.dispatchEvent(new Event("fullscreenchange"));
         assert.equal(inputs[2].checked, false);
-        assert.deepEqual(JSON.parse(stored.get("lemmings.vga.display.v1")), {
+        assert.deepEqual(JSON.parse(stored.get("js-lemmings.settings")), {
             aspectRatio: false,
             integerScale: true,
             crtEffect: true,
@@ -195,7 +195,25 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         });
         assert.equal(fullscreenRequests, 2);
         restored.destroy();
-        stored.set("lemmings.vga.display.v1", "invalid json");
+        stored.delete("js-lemmings.settings");
+        stored.set(
+            "lemmings.vga.display.v1",
+            JSON.stringify({
+                aspectRatio: false,
+                integerScale: true,
+                crtEffect: false,
+            }),
+        );
+        const migrated = new CanvasDisplay(canvas, controls);
+        displays.push(migrated);
+        assert.deepEqual(migrated.settings, {
+            aspectRatio: false,
+            integerScale: true,
+            crtEffect: false,
+        });
+        assert.deepEqual(JSON.parse(stored.get("js-lemmings.settings")), migrated.settings);
+        migrated.destroy();
+        stored.set("js-lemmings.settings", "invalid json");
         const corrupt = new CanvasDisplay(canvas, controls);
         displays.push(corrupt);
         assert.deepEqual(corrupt.settings, {

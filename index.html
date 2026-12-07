@@ -2,6 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" />
+        <base href="./" />
         <meta
             name="viewport"
             content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
@@ -39,10 +40,12 @@
                     <input type="checkbox" name="crtEffect" checked />
                     CRT effect
                 </label>
+                <button type="button" name="gameSelection" hidden>Back to game selection</button>
             </div>
         </div>
         <main>
-            <canvas width="640" height="350" tabindex="0" aria-label="JS Lemmings"></canvas>
+            <section id="game-selector" aria-label="Game selection"></section>
+            <canvas width="640" height="350" tabindex="0" aria-label="JS Lemmings" hidden></canvas>
         </main>
         <script type="module" src="index.mjs"></script>
     </body>

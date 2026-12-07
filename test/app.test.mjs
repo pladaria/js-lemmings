@@ -2,168 +2,287 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { LemmingsApp } from "../src/app.mjs";
+import { GAMES } from "../src/catalog.mjs";
 
-import { repository } from "./helpers.mjs";
+class Element extends EventTarget {
+    constructor(document) {
+        super();
+        this.ownerDocument = document;
+        this.children = [];
+        this.style = {};
+        this.attributes = {};
+        this.focusCount = 0;
+    }
+    append(...children) {
+        this.children.push(...children);
+    }
+    replaceChildren(...children) {
+        this.children = children;
+    }
+    setAttribute(name, value) {
+        this.attributes[name] = value;
+    }
+    focus() {
+        this.focusCount++;
+    }
+}
+function deferred() {
+    let resolve;
+    const promise = new Promise((done) => (resolve = done));
+    return { promise, resolve };
+}
+async function application(games, engineLoader, { navigation = null, initialGame = null } = {}) {
+    const document = { createElement: () => new Element(document) };
+    const canvas = new Element(document);
+    const launcher = new Element(document);
+    const button = new Element(document);
+    const controls = { querySelector: () => button };
+    const effect = {
+        enabled: true,
+        suspended: false,
+        setSuspended(value) {
+            this.suspended = value;
+        },
+        destroy() {
+            this.destroyed = true;
+        },
+    };
+    const app = new LemmingsApp(canvas, {
+        launcher,
+        controls,
+        effect,
+        games,
+        engineLoader,
+        navigation,
+    });
+    app.display = {
+        resize() {},
+        setOpen() {},
+        destroy() {
+            this.destroyed = true;
+        },
+    };
+    await app.start(initialGame);
+    return { app, canvas, launcher, button, effect };
+}
+function gameEntry(id, load = async () => ({ id })) {
+    return { id, title: id, year: 1991, engine: "test", supported: true, load };
+}
+function engineInstances(start = async () => {}) {
+    const instances = [];
+    class Engine {
+        constructor(canvas, options) {
+            this.canvas = canvas;
+            this.options = options;
+            this.pointer = {};
+            this.destroyCount = 0;
+            instances.push(this);
+        }
+        start() {
+            return start(this);
+        }
+        destroy() {
+            this.destroyCount++;
+        }
+        updateBrowserCursor() {
+            return { x: 10, y: 20 };
+        }
+    }
+    return { Engine, instances };
+}
 
-test("canvas screens connect gameplay, codes and persistence", async () => {
-    const old = Object.fromEntries(
-        [
-            "window",
-            "document",
-            "ImageData",
-            "requestAnimationFrame",
-            "cancelAnimationFrame",
-            "localStorage",
-        ].map((k) => [k, globalThis[k]]),
+test("the catalog registers all editions without enabling unimplemented games", () => {
+    assert.equal(new Set(GAMES.map(({ id }) => id)).size, 7);
+    assert.deepEqual(
+        GAMES.filter(({ supported }) => supported).map(({ id }) => id),
+        ["lemmings", "xmas-1991"],
+    );
+    assert.equal(GAMES.find(({ id }) => id === "lemmings-2").engine, "tribes");
+    for (const game of GAMES.filter(({ id }) => id !== "lemmings-2"))
+        assert.equal(game.engine, "classic");
+});
+
+test("the selector loads lazily and switching games preserves the shared presentation", async () => {
+    let loads = 0;
+    const games = [
+        gameEntry("first", async () => {
+            loads++;
+            return { id: "first" };
+        }),
+        {
+            id: "pending",
+            title: "Pending",
+            year: 1994,
+            engine: "test",
+            supported: false,
+        },
+    ];
+    const { Engine, instances } = engineInstances();
+    const { app, canvas, launcher, button, effect } = await application(games, async () => Engine);
+    try {
+        assert.equal(loads, 0);
+        assert.equal(canvas.hidden, true);
+        assert.equal(launcher.hidden, false);
+        assert.equal(app.launcher.buttons.get("pending").button.disabled, true);
+        assert.equal(await app.launch("pending"), false);
+        assert.equal(loads, 0);
+        assert.equal(await app.launch("first"), true);
+        assert.equal(instances.length, 1);
+        assert.equal(instances[0].options.definition.id, "first");
+        assert.equal(instances[0].options.effect, effect);
+        assert.equal(instances[0].options.musicVolume, 0.5);
+        assert.equal(canvas.hidden, false);
+        assert.equal(launcher.hidden, true);
+        assert.equal(effect.suspended, false);
+        assert.equal(button.hidden, false);
+        app.refreshPointer();
+        assert.deepEqual(instances[0].pointer, { x: 10, y: 20 });
+        button.dispatchEvent(new Event("click"));
+        assert.equal(instances[0].destroyCount, 1);
+        assert.equal(canvas.hidden, true);
+        assert.equal(effect.suspended, true);
+        assert.equal(effect.enabled, true);
+        assert.equal(effect.destroyed, undefined);
+        assert.equal(button.hidden, true);
+        assert.equal(await app.launch("first"), true);
+        assert.equal(instances.length, 2);
+        const selectedButton = app.launcher.buttons.get("first").button;
+        const previousFocus = selectedButton.focusCount;
+        // A callback retained by the previous engine cannot close the current game.
+        instances[0].options.onExit();
+        assert.equal(app.currentGame, instances[1]);
+        instances[1].options.onExit();
+        assert.equal(app.currentGame, null);
+        assert.equal(canvas.hidden, true);
+        assert.equal(launcher.hidden, false);
+        assert.equal(effect.suspended, true);
+        assert.equal(selectedButton.focusCount, previousFocus + 1);
+    } finally {
+        app.destroy();
+    }
+    assert.equal(instances[1].destroyCount, 1);
+    assert.equal(effect.destroyed, true);
+    assert.equal(app.display.destroyed, true);
+});
+
+test("cancelled and superseded edition loads cannot install a stale game", async () => {
+    const first = deferred();
+    const second = deferred();
+    const { Engine, instances } = engineInstances();
+    const { app } = await application(
+        [gameEntry("first", () => first.promise), gameEntry("second", () => second.promise)],
+        async () => Engine,
     );
     try {
-        globalThis.window = new EventTarget();
-        globalThis.document = Object.assign(new EventTarget(), { hidden: false });
-        globalThis.ImageData = class {
-            constructor(data, width, height) {
-                this.data = data;
-                this.width = width;
-                this.height = height;
-            }
-        };
-        globalThis.requestAnimationFrame = () => 1;
-        globalThis.cancelAnimationFrame = () => {};
-        const storage = new Map();
-        globalThis.localStorage = {
-            getItem: (k) => storage.get(k),
-            setItem: (k, v) => storage.set(k, v),
-        };
-        const canvas = Object.assign(new EventTarget(), {
-            width: 640,
-            height: 350,
-            style: {},
-            focus() {},
-            getContext() {
-                return {
-                    putImageData(image) {
-                        canvas.image = image;
-                    },
-                };
-            },
-            getBoundingClientRect() {
-                const scale = Math.min(640 / canvas.width, 350 / canvas.height);
-                const width = canvas.width * scale;
-                const height = canvas.height * scale;
-                return { left: (640 - width) / 2, top: (350 - height) / 2, width, height };
-            },
-        });
-        const app = new LemmingsApp(canvas);
-        assert.equal(app.audio.musicVolume, 0.5);
-        assert.equal(app.audio.effectsVolume, 1);
-        const customAudio = new LemmingsApp(canvas, {
-            musicVolume: 0.4,
-            effectsVolume: 0.8,
-        });
-        assert.equal(customAudio.audio.musicVolume, 0.4);
-        assert.equal(customAudio.audio.effectsVolume, 0.8);
-        for (const name of ["musicVolume", "effectsVolume"]) {
-            for (const value of [-0.1, 1.1, NaN, Infinity]) {
-                assert.throws(() => new LemmingsApp(canvas, { [name]: value }), RangeError);
-            }
-        }
-        app.repository.read = repository.read;
-        let now = 0;
-        const settle = () => {
-            for (let i = 0; app.fade.active && i < 5; i++) {
-                app.frame(now);
-                now += 500;
-            }
-            assert.equal(app.fade.active, false);
-        };
-        await app.start();
-        settle();
-        assert.equal(app.screen, "menu");
-        assert.equal(canvas.image.width, 640);
-        canvas.dispatchEvent(
-            Object.assign(new Event("pointerenter"), { clientX: 320, clientY: 175 }),
-        );
-        assert.deepEqual(app.renderer.menuPointer(), { x: 320, y: 175 });
-        assert.equal(canvas.style.cursor, "none");
-        // The stationary mouse is remapped when switching between menu and game resolutions.
-        canvas.width = 320;
-        canvas.height = 200;
-        assert.deepEqual(app.renderer.menuPointer(), { x: 160, y: 100 });
-        // The centered canvas leaves black bars where the browser cursor remains visible.
-        app.movePointer({ clientX: 20, clientY: 175 });
-        assert.equal(canvas.style.cursor, "default");
-        app.movePointer({ clientX: 320, clientY: 175 });
-        assert.equal(canvas.style.cursor, "none");
-        canvas.width = 640;
-        canvas.height = 350;
-        canvas.dispatchEvent(new Event("pointerleave"));
-        assert.equal(app.renderer.menuPointer(), null);
-        assert.equal(canvas.style.cursor, "default");
-        app.pointer = { x: 330, y: 210 };
-        app.click(0);
-        settle();
-        assert.equal(app.screen, "input");
-        app.setInput("Mouse");
-        settle();
-        app.pointer = { x: 200, y: 140 };
-        app.click(0);
-        settle();
-        assert.equal(app.screen, "code");
-        app.code = "AAAAAAAAAA";
-        app.enterCode();
-        assert.equal(app.codeError, true);
-        await app.preview(0);
-        settle();
-        assert.equal(app.screen, "preview");
-        assert.equal(app.audio.track, null);
-        app.click(0);
-        app.tick();
-        assert.equal(app.game.tickCount, 0);
-        settle();
-        assert.equal(app.screen, "game");
-        app.movePointer({ clientX: 320, clientY: 175 });
-        assert.equal(app.renderer.menuPointer(), null);
-        window.dispatchEvent(new Event("blur"));
-        assert.equal(app.pointerClient, null);
-        assert.equal(app.audio.track, 6);
-        assert.equal(app.game.tickCount, 0);
-        assert.equal(canvas.image.width, 320);
-        for (let i = 0; i < 70; i++) app.tick();
-        assert.ok(app.game.assign(app.game.entities()[0], 7));
-        for (let i = 0; i < 2000 && !app.game.ended; i++) app.tick();
-        settle();
-        assert.equal(app.screen, "results");
-        assert.equal(app.game.saved, 10);
-        assert.equal(app.levelIndex, 1);
-        assert.equal(canvas.image.width, 640);
-        assert.equal(JSON.parse(storage.get("lemmings.vga.progress.v1")).level, 1);
-        await app.preview(1);
-        settle();
-        assert.equal(app.audio.track, null);
-        app.click(0);
-        settle();
-        assert.equal(app.audio.track, 7);
-        app.finish();
-        settle();
-        await app.preview(1);
-        settle();
-        app.click(0);
-        settle();
-        // The DOS selector returns to the first ordinary tune after a failed attempt.
-        assert.equal(app.audio.track, 6);
-        await app.preview(21);
-        settle();
-        assert.equal(app.game.level.special, 4);
-        app.click(0);
-        assert.equal(app.fade.maximum, 60);
-        settle();
-        assert.equal(app.audio.track, 2);
-        app.setScreen("menu");
-        settle();
-        assert.equal(app.audio.track, null);
-        app.destroy();
+        const oldLaunch = app.launch("first");
+        const newLaunch = app.launch("second");
+        second.resolve({ id: "second" });
+        assert.equal(await newLaunch, true);
+        first.resolve({ id: "first" });
+        assert.equal(await oldLaunch, false);
+        assert.equal(instances.length, 1);
+        assert.equal(app.currentGame.options.definition.id, "second");
+        app.returnToLauncher();
+        assert.equal(instances[0].destroyCount, 1);
     } finally {
-        for (const [k, v] of Object.entries(old))
-            if (v === undefined) delete globalThis[k];
-            else globalThis[k] = v;
+        app.destroy();
+    }
+});
+
+test("direct pages launch immediately and selector links preserve native modified clicks", async () => {
+    const navigation = {
+        url: (id) => `https://example.test/js-lemmings/${id}/`,
+        start(onChange) {
+            this.onChange = onChange;
+        },
+        open(id = null) {
+            this.last = this.onChange(id);
+            return this.last;
+        },
+        destroy() {
+            this.destroyed = true;
+        },
+    };
+    const { Engine, instances } = engineInstances();
+    const { app, launcher, canvas } = await application(
+        [gameEntry("first"), gameEntry("second")],
+        async () => Engine,
+        { navigation, initialGame: "second" },
+    );
+    try {
+        assert.equal(app.currentGame, instances[0]);
+        assert.equal(instances[0].options.definition.id, "second");
+        instances[0].options.onExit();
+        assert.equal(launcher.hidden, false);
+        assert.equal(canvas.hidden, true);
+        const link = app.launcher.buttons.get("first").button;
+        assert.equal(link.href, "https://example.test/js-lemmings/first/");
+        const modified = Object.assign(new Event("click", { cancelable: true }), {
+            button: 0,
+            ctrlKey: true,
+        });
+        link.dispatchEvent(modified);
+        assert.equal(modified.defaultPrevented, false);
+        assert.equal(app.currentGame, null);
+        const click = Object.assign(new Event("click", { cancelable: true }), { button: 0 });
+        link.dispatchEvent(click);
+        await navigation.last;
+        assert.equal(click.defaultPrevented, true);
+        assert.equal(app.currentGame.options.definition.id, "first");
+        assert.equal(instances[0].destroyCount, 1);
+    } finally {
+        app.destroy();
+    }
+    assert.equal(navigation.destroyed, true);
+});
+
+test("returning during engine startup stops it and does not refocus the hidden canvas", async () => {
+    const started = deferred();
+    const finish = deferred();
+    const { Engine, instances } = engineInstances(async () => {
+        started.resolve();
+        await finish.promise;
+    });
+    const { app, canvas } = await application([gameEntry("first")], async () => Engine);
+    try {
+        const launch = app.launch("first");
+        await started.promise;
+        app.returnToLauncher();
+        finish.resolve();
+        assert.equal(await launch, false);
+        assert.equal(instances[0].destroyCount, 1);
+        assert.equal(canvas.hidden, true);
+        assert.equal(canvas.focusCount, 0);
+        assert.equal(app.currentGame, null);
+    } finally {
+        app.destroy();
+    }
+});
+
+test("load errors return to the selector and are reported only in the console", async () => {
+    const error = new Error("Missing game assets");
+    const errors = [];
+    const previousError = console.error;
+    const { app, launcher, canvas } = await application(
+        [
+            gameEntry("broken", async () => {
+                throw error;
+            }),
+        ],
+        async () => {
+            throw error;
+        },
+    );
+    console.error = (...args) => errors.push(args);
+    try {
+        assert.equal(await app.launch("broken"), false);
+        assert.equal(canvas.hidden, true);
+        assert.equal(launcher.hidden, false);
+        assert.equal(app.launcher.buttons.get("broken").button.disabled, false);
+        assert.equal(errors.length, 1);
+        assert.equal(errors[0][1], error);
+    } finally {
+        console.error = previousError;
+        app.destroy();
     }
 });

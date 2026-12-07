@@ -9,11 +9,16 @@ export class CrtEffect {
     constructor(canvas) {
         this.canvas = canvas;
         this.enabled = false;
+        this.suspended = false;
         this.supported = null;
         this.lost = false;
     }
     get active() {
-        return this.enabled && Boolean(this.gl) && !this.lost;
+        return this.enabled && !this.suspended && Boolean(this.gl) && !this.lost;
+    }
+    setSuspended(suspended) {
+        this.suspended = suspended;
+        this.updateVisibility();
     }
     setEnabled(enabled) {
         this.enabled = enabled;

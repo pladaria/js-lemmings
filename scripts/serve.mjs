@@ -1,8 +1,9 @@
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { gamePages, renderGamePage } from "./game-pages.mjs";
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const types = {
     ".html": "text/html; charset=utf-8",
@@ -15,6 +16,23 @@ export async function serve(request, response) {
     try {
         const url = new URL(request.url, "http://localhost");
         let path = decodeURIComponent(url.pathname);
+        const game = gamePages.find((entry) =>
+            [`/${entry.id}`, `/${entry.id}/`, `/${entry.id}/index.html`].includes(path),
+        );
+        if (game) {
+            if (path === `/${game.id}`) {
+                response.writeHead(308, { Location: `/${game.id}/${url.search}` }).end();
+            } else {
+                const template = await readFile(resolve(root, "index.html"), "utf8");
+                response
+                    .writeHead(200, {
+                        "Content-Type": types[".html"],
+                        "Cache-Control": "no-cache",
+                    })
+                    .end(renderGamePage(template, game));
+            }
+            return;
+        }
         if (path === "/") path = "/index.html";
         const file = resolve(root, "." + path),
             ext = extname(file);

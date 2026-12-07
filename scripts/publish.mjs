@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import ghpages from "gh-pages";
+import { writeGamePages } from "./game-pages.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
@@ -16,10 +17,12 @@ export async function prepareSite(directory) {
         "README.md",
         "src",
         "assets",
+        "doc",
     ];
     await Promise.all(
         files.map((file) => cp(join(root, file), join(directory, file), { recursive: true })),
     );
+    await writeGamePages(directory);
 }
 
 export function publishSite(directory, options = {}) {

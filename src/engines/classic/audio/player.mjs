@@ -1,4 +1,4 @@
-import { Opl2Synth } from "./opl2.mjs";
+import { Opl2Synth } from "../../../audio/opl2.mjs";
 import { AdlibSequencer, ADLIB_TICK_HZ } from "./sequencer.mjs";
 
 /** Sample-clock transport shared by the AudioWorklet and offline audio tests. */

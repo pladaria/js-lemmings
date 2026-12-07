@@ -1,4 +1,4 @@
-import { OPERATOR_OFFSETS } from "./sequencer.mjs";
+import { OPERATOR_OFFSETS } from "./registers.mjs";
 
 const CHIP_RATE = 3579545 / 72;
 const MULTIPLIERS = [0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 12, 12, 15, 15];

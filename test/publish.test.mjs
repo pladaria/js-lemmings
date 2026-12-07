@@ -8,9 +8,31 @@ import { test } from "node:test";
 
 import ghpages from "gh-pages";
 
-import { publishSite } from "../scripts/publish.mjs";
+import { prepareSite, publishSite } from "../scripts/publish.mjs";
 
 const exec = promisify(execFile);
+
+test("the published site contains game HTML entries that work under a project prefix", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "lemmings-page-entries-"));
+    try {
+        await prepareSite(directory);
+        const root = await readFile(join(directory, "index.html"), "utf8");
+        assert.match(root, /<base href="\.\/"/);
+        assert.ok(!root.includes("data-game="));
+        for (const id of ["lemmings", "xmas-1991"]) {
+            const page = await readFile(join(directory, id, "index.html"), "utf8");
+            assert.ok(page.includes(`<body data-game="${id}">`));
+            const base = new URL("../", `https://example.test/js-lemmings/${id}/`);
+            for (const name of ["index.mjs", "styles.css", "src/ui/icons/settings.svg"]) {
+                assert.equal(new URL(name, base).pathname, `/js-lemmings/${name}`);
+                assert.ok((await readFile(join(directory, name))).length > 0);
+            }
+        }
+        await assert.rejects(readFile(join(directory, "xmas-1992", "index.html")));
+    } finally {
+        await rm(directory, { recursive: true, force: true });
+    }
+});
 
 test("publishing includes assets despite inherited ignore rules, keeping main untouched", async () => {
     const directory = await mkdtemp(join(tmpdir(), "lemmings-publish-test-"));
@@ -21,14 +43,14 @@ test("publishing includes assets despite inherited ignore rules, keeping main un
     const git = async (...args) => (await exec("git", args, { cwd: source })).stdout.trim();
     try {
         await mkdir(source);
-        await mkdir(join(site, "assets"), { recursive: true });
+        await mkdir(join(site, "assets", "lemmings"), { recursive: true });
         await exec("git", ["init", "--bare", remote]);
         await git("init", "--initial-branch=main");
         await git("config", "user.name", user.name);
         await git("config", "user.email", user.email);
         await git("config", "core.hooksPath", "/dev/null");
         await git("remote", "add", "origin", remote);
-        const ignore = "/assets/*\n!/assets/README.txt\n";
+        const ignore = "/assets/**\n!/assets/**/\n!/assets/**/README.txt\n";
         await writeFile(join(source, ".gitignore"), ignore);
         await writeFile(join(source, "index.html"), "<title>Old site</title>\n");
         await git("add", ".");
@@ -38,10 +60,10 @@ test("publishing includes assets despite inherited ignore rules, keeping main un
 
         const asset = Buffer.from([0x4c, 0x45, 0x4d, 0x00, 0xff]);
         await writeFile(join(site, "index.html"), "<title>Published site</title>\n");
-        await writeFile(join(site, "assets", "main.dat"), asset);
+        await writeFile(join(site, "assets", "lemmings", "main.dat"), asset);
         await publishSite(site, { repo: remote, user });
         await git("fetch", "origin");
-        const published = await exec("git", ["show", "origin/gh-pages:assets/main.dat"], {
+        const published = await exec("git", ["show", "origin/gh-pages:assets/lemmings/main.dat"], {
             cwd: source,
             encoding: "buffer",
         });
@@ -51,7 +73,7 @@ test("publishing includes assets despite inherited ignore rules, keeping main un
         await assert.rejects(git("show", "origin/gh-pages:.gitignore"));
         assert.equal(await git("rev-parse", "origin/main"), originalMain);
         assert.equal(await readFile(join(source, ".gitignore"), "utf8"), ignore);
-        await assert.rejects(git("show", "origin/main:assets/main.dat"));
+        await assert.rejects(git("show", "origin/main:assets/lemmings/main.dat"));
     } finally {
         await rm(ghpages.getCacheDir(remote), { recursive: true, force: true });
         await rm(directory, { recursive: true, force: true });

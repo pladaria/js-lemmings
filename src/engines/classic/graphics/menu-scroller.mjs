@@ -1,6 +1,5 @@
 import { bitmap } from "../assets/bitmap.mjs";
-import tables from "../assets/tables.generated.mjs";
-import { FixedClock } from "../platform/clock.mjs";
+import { FixedClock } from "../../../platform/clock.mjs";
 
 const WIDTH = 560;
 const HEIGHT = 16;
@@ -10,14 +9,17 @@ const ANIMATION_HZ = 30;
 
 /** The original credit conveyor: a moving ribbon and two synchronized crank operators. */
 export class MenuScroller {
-    constructor(data, palette) {
+    constructor(data, palette, definition) {
+        this.messages = definition.tables.scroller;
+        this.fontOffset = definition.menu.fontOffset;
+        const layout = definition.menu.scroller;
         this.data = data;
         this.palette = palette;
         this.clock = new FixedClock(ANIMATION_HZ);
         this.glyphs = new Map();
         // Routines 7d8d and 7e2f select these bitmaps in the menu's second resource bank.
-        this.ribbon = bitmap(data, 16, 16, 4, 0x14c10, palette);
-        this.cranks = [0x11c10, 0x13410].map((offset) =>
+        this.ribbon = bitmap(data, 16, 16, 4, layout.ribbonOffset, palette);
+        this.cranks = layout.crankOffsets.map((offset) =>
             Array.from({ length: 16 }, (_, frame) =>
                 bitmap(data, 48, 16, 4, offset + frame * 384, palette),
             ),
@@ -50,19 +52,19 @@ export class MenuScroller {
         }
     }
     nextCharacter() {
-        let message = tables.scroller[this.messageIndex];
+        let message = this.messages[this.messageIndex];
         if (this.characterIndex === message.text.length) {
             this.pauseTicks = message.pauseTicks;
-            this.messageIndex = (this.messageIndex + 1) % tables.scroller.length;
+            this.messageIndex = (this.messageIndex + 1) % this.messages.length;
             this.characterIndex = 0;
-            message = tables.scroller[this.messageIndex];
+            message = this.messages[this.messageIndex];
         }
         return message.text[this.characterIndex++];
     }
     insertCharacter(char) {
         if (char === " ") return;
         if (!this.glyphs.has(char)) {
-            const offset = 0x15bc0 + (char.charCodeAt(0) - 33) * 96;
+            const offset = this.fontOffset + (char.charCodeAt(0) - 33) * 96;
             this.glyphs.set(
                 char,
                 bitmap(this.data, 16, 16, 2, offset, this.palette.slice(4, 8), offset + 64),

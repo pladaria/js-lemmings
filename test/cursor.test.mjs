@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import tables from "../src/assets/tables.generated.mjs";
-import { Lemming } from "../src/engine/lemming.mjs";
-import { Renderer, Surface } from "../src/graphics/renderer.mjs";
+import tables from "../src/games/lemmings/tables.generated.mjs";
+import { Lemming } from "../src/engines/classic/engine/lemming.mjs";
+import { Renderer } from "../src/engines/classic/graphics/renderer.mjs";
+import { Surface } from "../src/graphics/surface.mjs";
 
-import { createGame, main } from "./helpers.mjs";
+import { definition, createGame, main } from "./helpers.mjs";
 
 // Independent transcriptions of the original 16x16 patterns at DS:52bc and DS:531c.
 // Dots preserve the background; '+' adds the green palette bit without clearing other bits.
@@ -127,7 +128,7 @@ test("cursor shapes, palette colors, hotspot and clipping match the original pat
                 const surface = new Surface(20, 20);
                 surface.rect(0, 0, 20, 20, palette[background]);
                 Renderer.prototype.drawCursor.call(
-                    { surface },
+                    { surface, tables },
                     pointer,
                     name === "selected",
                     palette,
@@ -159,7 +160,11 @@ test("the game switches to the selected cursor using the same lemming and input 
     const lemming = new Lemming(0, game.view + 160, 100);
     lemming.state = "walking";
     game.lemmings.push(lemming);
-    const view = new Renderer({ width: 320, height: 200, getContext: () => ({}) }, main);
+    const view = new Renderer(
+        { width: 320, height: 200, getContext: () => ({}) },
+        main,
+        definition,
+    );
     view.present = () => {};
     const choices = [];
     view.drawCursor = (pointer, selected, palette) => choices.push({ selected, palette });

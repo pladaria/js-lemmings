@@ -1,13 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { MenuScroller } from "../src/graphics/menu-scroller.mjs";
-import { Renderer, Surface } from "../src/graphics/renderer.mjs";
+import { MenuScroller } from "../src/engines/classic/graphics/menu-scroller.mjs";
+import { Renderer } from "../src/engines/classic/graphics/renderer.mjs";
+import { Surface } from "../src/graphics/surface.mjs";
 
-import { main } from "./helpers.mjs";
+import { definition, main } from "./helpers.mjs";
 
 function renderer() {
-    const view = new Renderer({ width: 640, height: 350, getContext: () => ({}) }, main);
+    const view = new Renderer(
+        { width: 640, height: 350, getContext: () => ({}) },
+        main,
+        definition,
+    );
     view.present = () => {};
     return view;
 }
@@ -103,7 +108,7 @@ test("credit pauses stop both the letters and cranks for 100 updates before resu
 test("ribbon timing is independent of browser frame rate and resets when the menu returns", () => {
     const view = renderer();
     const whole = view.menuScroller;
-    const chunks = new MenuScroller(view.menuData, view.menuPalette);
+    const chunks = new MenuScroller(view.menuData, view.menuPalette, definition);
     whole.advance(0);
     chunks.advance(0);
     whole.advance(1000);
@@ -124,7 +129,7 @@ test("ribbon timing is independent of browser frame rate and resets when the men
     assert.equal(whole.scrollPixels, 4);
     assert.equal(whole.messageIndex, 0);
     assert.equal(whole.characterIndex, 0);
-    const initial = new MenuScroller(view.menuData, view.menuPalette);
+    const initial = new MenuScroller(view.menuData, view.menuPalette, definition);
     assert.deepEqual(whole.buffer, initial.buffer);
 });
 

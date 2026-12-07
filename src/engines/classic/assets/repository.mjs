@@ -1,11 +1,14 @@
+import { ClassicCampaign } from "../campaign.mjs";
 import { readArchive } from "./archive.mjs";
 import { GraphicsSet, readGround } from "./ground.mjs";
 
 export class AssetRepository {
     #cache = new Map();
 
-    constructor(baseURL = new URL("../../assets/", import.meta.url)) {
-        this.baseURL = baseURL;
+    constructor(definition) {
+        this.definition = definition;
+        this.campaign = new ClassicCampaign(definition.ratings);
+        this.baseURL = definition.assetsURL;
     }
 
     async read(name) {
@@ -15,14 +18,18 @@ export class AssetRepository {
     }
 
     async loadGraphicsSet(id) {
-        if (!Number.isInteger(id) || id < 0 || id > 4) throw new Error("Invalid VGA graphics set");
+        if (!this.definition.graphics.styles.includes(id))
+            throw new Error("Invalid VGA graphics set");
         if (!this.#cache.has(id)) {
             const pending = Promise.all([
                 this.read(`ground${id}o.dat`),
                 this.read(`vgagr${id}.dat`),
             ]).then(
                 ([metadata, archive]) =>
-                    new GraphicsSet(readGround(metadata), readArchive(archive)),
+                    new GraphicsSet(
+                        readGround(metadata, this.definition.tables.gamePalette),
+                        readArchive(archive),
+                    ),
             );
             this.#cache.set(id, pending);
             pending.catch(() => this.#cache.delete(id));

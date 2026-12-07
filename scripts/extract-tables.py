@@ -5,7 +5,7 @@ The browser consumes semantic tables and the original .dat resources.
 """
 import pathlib,json
 root=pathlib.Path(__file__).resolve().parents[1]
-image=(root/'disasm/vgalemmi.bin').read_bytes()
+image=(root/'disasm/lemmings/vgalemmi.bin').read_bytes()
 data=image[0x9a90:]
 def words(start,end):return [int.from_bytes(image[i:i+2],'little') for i in range(start,end,2)]
 def records(start):
@@ -101,7 +101,7 @@ def render_tables(value):
             output.append(indentation + json.dumps(chunk, ensure_ascii=False) + (' +' if text else comma))
     return '\n'.join(output)
 
-(root/'src/assets/tables.generated.mjs').write_text(
+(root/'src/games/lemmings/tables.generated.mjs').write_text(
     '// Immutable VGA resource tables. Regenerate with scripts/extract-tables.py.\n'
     'export default ' + render_tables(result) + ';\n'
 )

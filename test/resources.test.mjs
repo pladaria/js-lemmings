@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { readAnimations, readTerrainMasks } from "../src/assets/animations.mjs";
-import { readArchive } from "../src/assets/archive.mjs";
-import { loadLevel } from "../src/assets/levels.mjs";
+import { readAnimations, readTerrainMasks } from "../src/engines/classic/assets/animations.mjs";
+import { readArchive } from "../src/engines/classic/assets/archive.mjs";
+import { loadLevel } from "../src/engines/classic/assets/levels.mjs";
 
 import { createGame, main, repository, step } from "./helpers.mjs";
 

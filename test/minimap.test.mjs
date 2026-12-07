@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { LemmingsApp } from "../src/app.mjs";
+import { ClassicGame } from "../src/engines/classic/game.mjs";
 
-import { createGame, repository } from "./helpers.mjs";
+import { definition, createGame, repository } from "./helpers.mjs";
 
 async function withApp(check) {
     const saved = new Map(
@@ -46,7 +46,7 @@ async function withApp(check) {
                 );
             },
         });
-        app = new LemmingsApp(canvas);
+        app = new ClassicGame(canvas, { definition });
         app.repository.read = repository.read;
         await app.start();
         app.fade.cancel();

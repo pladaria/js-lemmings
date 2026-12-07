@@ -1,6 +1,7 @@
+import { ClassicCampaign } from "../campaign.mjs";
+import { Surface } from "../../../graphics/surface.mjs";
 import { readAnimations } from "../assets/animations.mjs";
 import { bitmap } from "../assets/bitmap.mjs";
-import tables from "../assets/tables.generated.mjs";
 import { ANIMATION } from "../engine/lemming.mjs";
 import { MenuScroller } from "./menu-scroller.mjs";
 import { MINIMAP, minimapViewportX } from "./minimap.mjs";
@@ -31,63 +32,19 @@ const MENU_ARROW = [
     ".......000......",
 ];
 
-export class Surface {
-    constructor(width, height) {
-        this.width = width;
-        this.height = height;
-        this.rgba = new Uint8ClampedArray(width * height * 4);
-        this.clear();
-    }
-    clear() {
-        this.rgba.fill(0);
-        for (let i = 3; i < this.rgba.length; i += 4) this.rgba[i] = 255;
-    }
-    pixel(x, y, color) {
-        if (x < 0 || y < 0 || x >= this.width || y >= this.height) return;
-        const i = (y * this.width + x) * 4;
-        this.rgba.set(color, i);
-        this.rgba[i + 3] = 255;
-    }
-    rect(x, y, width, height, color) {
-        for (let py = Math.max(0, y); py < Math.min(this.height, y + height); py++)
-            for (let px = Math.max(0, x); px < Math.min(this.width, x + width); px++)
-                this.pixel(px, py, color);
-    }
-    draw(
-        image,
-        x,
-        y,
-        {
-            flip = false,
-            shadow = false,
-            terrain = null,
-            terrainX = 0,
-            onlyTerrain = false,
-            behind = false,
-        } = {},
-    ) {
-        x = Math.round(x);
-        y = Math.round(y);
-        for (let py = 0; py < image.height; py++)
-            for (let px = 0; px < image.width; px++) {
-                const p = ((flip ? image.height - 1 - py : py) * image.width + px) * 4;
-                if (!image.rgba[p + 3]) continue;
-                const solid = terrain?.has(terrainX + x + px, y + py);
-                if ((onlyTerrain && !solid) || (behind && solid)) continue;
-                this.pixel(x + px, y + py, shadow ? [12, 0, 16] : image.rgba.subarray(p, p + 3));
-            }
-    }
-}
 export class Renderer {
-    constructor(canvas, main) {
+    constructor(canvas, main, definition) {
+        this.definition = definition;
+        this.tables = definition.tables;
+        this.campaign = new ClassicCampaign(definition.ratings);
         this.canvas = canvas;
         this.context = canvas.getContext("2d", { alpha: false });
         this.main = main;
-        this.menuPalette = rgbPalette(tables.menuPalette);
-        this.menuData = new Uint8Array(0x18000);
+        this.menuPalette = rgbPalette(this.tables.menuPalette);
+        this.menuData = new Uint8Array(definition.menu.bufferSize);
         this.menuData.set(main[3].data);
-        this.menuData.set(main[4].data, 0xf210);
-        this.menuScroller = new MenuScroller(this.menuData, this.menuPalette);
+        this.menuData.set(main[4].data, definition.menu.secondBankOffset);
+        this.menuScroller = new MenuScroller(this.menuData, this.menuPalette, definition);
         this.cache = new Map();
         this.animationGame = null;
     }
@@ -163,7 +120,7 @@ export class Renderer {
             if (char === " ") continue;
             const code = char.charCodeAt(0);
             if (code < 33 || code > 126) continue;
-            const offset = 0x15bc0 + (code - 33) * 96,
+            const offset = this.definition.menu.fontOffset + (code - 33) * 96,
                 key = `glyph/${code}/${color ?? "violet"}`;
             if (!this.cache.has(key)) {
                 // The glyph mask is also color plane 2, selecting menu entries 4–7.
@@ -181,24 +138,33 @@ export class Renderer {
     menu(app, time) {
         this.begin(640, 350);
         this.background();
-        const logo = this.asset(0x2080, 632, 94);
+        const logo = this.asset(this.definition.menu.logoOffset, 632, 94);
         this.surface.draw(logo, 0, 20, { shadow: true });
         this.surface.draw(logo, 8, 10);
         for (let i = 0; i < 6; i++) {
             const x = i < 4 ? 68 + i * 128 : 196 + (i - 4) * 128,
                 y = i < 4 ? 120 : 197;
-            const icon = this.asset(tables.icons[i], 120, 61);
+            const icon = this.asset(this.tables.icons[i], 120, 61);
             this.surface.draw(icon, x - 8, y + 8, { shadow: true });
             this.surface.draw(icon, x, y);
         }
-        this.surface.draw(this.asset(tables.ratings[app.rating], 72, 27), 486, 145);
+        if (this.tables.ratings.length)
+            this.surface.draw(this.asset(this.tables.ratings[app.rating], 72, 27), 486, 145);
         if (app.audio.mode !== 0)
             this.surface.draw(
-                this.asset(app.audio.mode & 2 ? 0xea50 : 0xee30, 64, 31, 4, false),
+                this.asset(
+                    app.audio.mode & 2
+                        ? this.definition.menu.musicOnOffset
+                        : this.definition.menu.effectsOnlyOffset,
+                    64,
+                    31,
+                    4,
+                    false,
+                ),
                 351,
                 146,
             );
-        for (const animation of tables.menuAnimations) {
+        for (const animation of this.tables.menuAnimations) {
             if (animation.delay === 32768) continue;
             const elapsed = Math.floor((time * 70) / 1000) - animation.delay;
             const phase = elapsed < 0 ? -1 : elapsed % (animation.period + 17);
@@ -209,7 +175,7 @@ export class Renderer {
                     animation.y,
                 );
         }
-        this.records(tables.credits);
+        this.records(this.tables.credits);
         if (this.fade?.active) this.menuScroller.resetClock();
         else this.menuScroller.advance(time);
         this.menuScroller.draw(this.surface);
@@ -256,19 +222,19 @@ export class Renderer {
         const field = app.code.padEnd(10, ".") + (Math.floor(time / 300) % 2 ? "_" : " ");
         this.text(field, 240, 160);
         if (app.codeResult)
-            this.text(`Code for Level ${(app.codeResult.level % 30) + 1}`, 320, 224, {
-                center: true,
-            });
+            this.text(
+                `Code for Level ${this.campaign.levelInfo(app.codeResult.level).number}`,
+                320,
+                224,
+                {
+                    center: true,
+                },
+            );
         if (app.codeError) this.text("Incorrect Code", 320, 224, { center: true });
         if (app.codeResult)
-            this.text(
-                `Rating ${
-                    ["Fun", "Tricky", "Taxing", "Mayhem"][Math.floor(app.codeResult.level / 30)]
-                }`,
-                320,
-                256,
-                { center: true },
-            );
+            this.text(`Rating ${this.campaign.levelInfo(app.codeResult.level).rating}`, 320, 256, {
+                center: true,
+            });
         this.present();
     }
     input(app) {
@@ -312,13 +278,18 @@ export class Renderer {
                             : p < needed + 20
                               ? 6
                               : 7;
-        const lines = tables.resultMessages[index];
+        const lines = this.tables.resultMessages[index];
         for (let i = 0; i < lines.length; i++)
             this.text(lines[i].text, 320, 144 + i * 32, { center: true });
-        if (game.passed && game.level.index < 119) {
-            this.text(`Your Access Code for Level ${((game.level.index + 1) % 30) + 1}`, 320, 224, {
-                center: true,
-            });
+        if (game.passed && game.level.index < this.campaign.levelCount - 1) {
+            this.text(
+                `Your Access Code for Level ${this.campaign.levelInfo(game.level.index + 1).number}`,
+                320,
+                224,
+                {
+                    center: true,
+                },
+            );
             this.text(`is ${nextCode}`, 320, 256, { center: true });
         }
         this.text(
@@ -333,7 +304,7 @@ export class Renderer {
     congratulations() {
         this.begin(640, 350);
         this.background();
-        this.records(tables.congratulations);
+        this.records(this.tables.congratulations);
         this.present();
     }
     hudText(text, x, y, palette) {
@@ -439,7 +410,7 @@ export class Renderer {
         }
     }
     drawExplosionParticles(lemming, game) {
-        const particles = tables.explosionFrames[lemming.explosionAge - 1];
+        const particles = this.tables.explosionFrames[lemming.explosionAge - 1];
         if (!particles) return;
         const originX = lemming.x - game.view;
         for (const [offsetX, offsetY, paletteIndex] of particles) {
@@ -450,7 +421,7 @@ export class Renderer {
         }
     }
     drawCursor(pointer, selected, palette) {
-        const shape = tables.cursorShapes[selected ? "selected" : "crosshair"];
+        const shape = this.tables.cursorShapes[selected ? "selected" : "crosshair"];
         const left = pointer.x - 8;
         const top = pointer.y - 8;
         for (let y = 0; y < 16; y++) {

@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { Renderer } from "../src/graphics/renderer.mjs";
-import { Terrain } from "../src/graphics/terrain.mjs";
+import { Renderer } from "../src/engines/classic/graphics/renderer.mjs";
+import { Terrain } from "../src/engines/classic/graphics/terrain.mjs";
 
-import { main, repository } from "./helpers.mjs";
+import { definition, main, repository } from "./helpers.mjs";
 
 function renderer() {
-    return new Renderer({ width: 320, height: 200, getContext: () => ({}) }, main);
+    return new Renderer({ width: 320, height: 200, getContext: () => ({}) }, main, definition);
 }
 function game(palette) {
     return {

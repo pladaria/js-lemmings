@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
 
-import tables from "../src/assets/tables.generated.mjs";
-import { Lemming } from "../src/engine/lemming.mjs";
-import { InteractionMap } from "../src/engine/objects.mjs";
-import { Renderer, Surface } from "../src/graphics/renderer.mjs";
+import tables from "../src/games/lemmings/tables.generated.mjs";
+import { Lemming } from "../src/engines/classic/engine/lemming.mjs";
+import { InteractionMap } from "../src/engines/classic/engine/objects.mjs";
+import { Renderer } from "../src/engines/classic/graphics/renderer.mjs";
+import { Surface } from "../src/graphics/surface.mjs";
 
 import { createGame, step } from "./helpers.mjs";
 
@@ -30,7 +31,7 @@ test("explosion particles match the original positions, colors and playfield cli
     assert.equal(tables.explosionFrames[0].length, 80);
     assert.equal(tables.explosionFrames[50].length, 20);
     for (const [explosionAge, x, y, view, expected] of references) {
-        const renderer = { surface: new Surface(320, 200) };
+        const renderer = { surface: new Surface(320, 200), tables };
         Renderer.prototype.drawExplosionParticles.call(
             renderer,
             { explosionAge, x, y },
@@ -52,6 +53,7 @@ test("the initial flash is followed by particles in the gameplay renderer", () =
         paused: false,
     };
     const renderer = Object.assign(Object.create(Renderer.prototype), {
+        tables,
         canvas: { width: 320, height: 200 },
         context: {},
         animationGame: game,

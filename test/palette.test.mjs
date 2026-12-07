@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { readAnimations } from "../src/assets/animations.mjs";
-import { readArchive } from "../src/assets/archive.mjs";
-import { readSpecial } from "../src/assets/special.mjs";
+import { readAnimations } from "../src/engines/classic/assets/animations.mjs";
+import { readArchive } from "../src/engines/classic/assets/archive.mjs";
+import { readSpecial } from "../src/engines/classic/assets/special.mjs";
 import { PaletteFade } from "../src/graphics/palette-fade.mjs";
-import { Surface } from "../src/graphics/renderer.mjs";
+import { Surface } from "../src/graphics/surface.mjs";
 
 import { createGame, main, repository } from "./helpers.mjs";
 

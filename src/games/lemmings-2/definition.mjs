@@ -1,0 +1,7 @@
+export default Object.freeze({
+    id: "lemmings-2",
+    title: "Lemmings 2: The Tribes",
+    year: 1993,
+    engine: "tribes",
+    supported: false,
+});

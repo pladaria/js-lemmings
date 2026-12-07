@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { AdlibBank } from "../src/audio/bank.mjs";
+import { AdlibBank } from "../src/engines/classic/audio/bank.mjs";
 import { Opl2Synth } from "../src/audio/opl2.mjs";
-import { AdlibPlayer } from "../src/audio/player.mjs";
-import { ADLIB_TICK_HZ, AdlibSequencer } from "../src/audio/sequencer.mjs";
-import { AdlibAudio } from "../src/platform/audio.mjs";
-import { Lemming } from "../src/engine/lemming.mjs";
-import { LevelObject, Trigger } from "../src/engine/objects.mjs";
-import { createGame, repository, step } from "./helpers.mjs";
+import { AdlibPlayer } from "../src/engines/classic/audio/player.mjs";
+import { ADLIB_TICK_HZ, AdlibSequencer } from "../src/engines/classic/audio/sequencer.mjs";
+import { AdlibAudio } from "../src/engines/classic/audio/output.mjs";
+import { Lemming } from "../src/engines/classic/engine/lemming.mjs";
+import { LevelObject, Trigger } from "../src/engines/classic/engine/objects.mjs";
+import { definition, createGame, repository, step } from "./helpers.mjs";
 
-const bank = new AdlibBank(await repository.read("adlib.dat"));
+const bank = new AdlibBank(await repository.read("adlib.dat"), definition.audio.bank);
 
 function peak(samples) {
     let value = 0;
@@ -205,6 +205,7 @@ test("audio initialization retains current state and discards stale events", asy
         }
     }
     const audio = new AdlibAudio({
+        definition: definition.audio,
         Context,
         Node,
         onError: (e) => errors.push(e),
@@ -223,6 +224,7 @@ test("audio initialization retains current state and discards stale events", asy
     await audio.pending;
     assert.equal(processorOptions.musicVolume, 0.4);
     assert.equal(processorOptions.effectsVolume, 0.8);
+    assert.deepEqual(processorOptions.bankLayout, definition.audio.bank);
     assert.deepEqual(messages, [
         { type: "mode", mode: 1 },
         { type: "pause", paused: true },
@@ -241,6 +243,46 @@ test("audio initialization retains current state and discards stale events", asy
     assert.equal(closed, true);
     assert.equal(disconnected, true);
     assert.deepEqual(errors, []);
+});
+
+test("leaving a game ignores aborted audio startup while live failures remain visible", async () => {
+    for (const leave of [false, true]) {
+        const errors = [];
+        let rejectModule, rejectResume;
+        class Context {
+            audioWorklet = {
+                addModule: () =>
+                    new Promise((resolve, reject) => {
+                        rejectModule = reject;
+                    }),
+            };
+            resume() {
+                return new Promise((resolve, reject) => {
+                    rejectResume = reject;
+                });
+            }
+            close() {
+                return Promise.resolve();
+            }
+        }
+        const audio = new AdlibAudio({
+            definition: definition.audio,
+            Context,
+            Node: class {},
+            onError: (error) => errors.push(error),
+        });
+        await audio.load(repository);
+        audio.unlock();
+        const pending = audio.pending;
+        if (leave) audio.destroy();
+        const abort = new Error("Audio startup cancelled");
+        rejectResume(abort);
+        rejectModule(abort);
+        await pending;
+        assert.deepEqual(errors, leave ? [] : [abort, abort]);
+        assert.equal(audio.node, undefined);
+        if (!leave) audio.destroy();
+    }
 });
 
 test("game events play entrance cues and original trap-specific sound IDs", async () => {

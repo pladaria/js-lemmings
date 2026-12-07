@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { LemmingsApp } from "../src/app.mjs";
+import { ClassicGame } from "../src/engines/classic/game.mjs";
 import { CrtEffect } from "../src/graphics/crt-effect.mjs";
-import { Renderer, Surface } from "../src/graphics/renderer.mjs";
+import { Renderer } from "../src/engines/classic/graphics/renderer.mjs";
+import { Surface } from "../src/graphics/surface.mjs";
 import { serenitySourcePoint } from "../src/graphics/shaders/serenity-preset.mjs";
 
 test("CRT input mapping follows the curved image and falls back when disabled", () => {
@@ -18,10 +19,10 @@ test("CRT input mapping follows the curved image and falls back when disabled", 
     effect.enabled = true;
     const app = { canvas, effect };
     const client = { clientX: 10 + 640 * 0.9, clientY: 20 + 480 * 0.9 };
-    assert.deepEqual(LemmingsApp.prototype.pointerPosition.call(app, client), { x: 291, y: 182 });
+    assert.deepEqual(ClassicGame.prototype.pointerPosition.call(app, client), { x: 291, y: 182 });
     assert.deepEqual(effect.sourcePoint(-0.2, 0.5), { x: -0.2, y: 0.5 });
     effect.lost = true;
-    assert.deepEqual(LemmingsApp.prototype.pointerPosition.call(app, client), { x: 288, y: 180 });
+    assert.deepEqual(ClassicGame.prototype.pointerPosition.call(app, client), { x: 288, y: 180 });
     effect.lost = false;
     effect.setEnabled(false);
     assert.equal(canvas.style.opacity, "");

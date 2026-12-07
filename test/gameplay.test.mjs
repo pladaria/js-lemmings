@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { Lemming } from "../src/engine/lemming.mjs";
-import { InteractionMap, Trigger } from "../src/engine/objects.mjs";
-import { updateLemming } from "../src/engine/states.mjs";
-import { Terrain } from "../src/graphics/terrain.mjs";
+import { Lemming } from "../src/engines/classic/engine/lemming.mjs";
+import { InteractionMap, Trigger } from "../src/engines/classic/engine/objects.mjs";
+import { updateLemming } from "../src/engines/classic/engine/states.mjs";
+import { Terrain } from "../src/engines/classic/graphics/terrain.mjs";
 
 import { createGame, step } from "./helpers.mjs";
 

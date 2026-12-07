@@ -1,7 +1,5 @@
 import { readArchive } from "./archive.mjs";
-import tables from "./tables.generated.mjs";
 
-export const RATINGS = ["Fun", "Tricky", "Taxing", "Mayhem"];
 export function parseLevel(bytes) {
     if (bytes.length !== 2048) throw new Error("Expected a 2048-byte level");
     const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength),
@@ -49,15 +47,16 @@ export function parseLevel(bytes) {
     };
 }
 export async function loadLevel(repository, index) {
-    if (!Number.isInteger(index) || index < 0 || index >= 120)
-        throw new RangeError("Level must be between 0 and 119");
-    const entry = tables.levelOrder[index] - 1,
-        file = entry >>> 4,
-        section = (entry >>> 1) & 7;
-    const blocks = readArchive(await repository.read(`level${String(file).padStart(3, "0")}.dat`));
+    repository.campaign.checkLevel(index);
+    const definition = repository.definition;
+    const sequential = definition.levels.layout === "sequential";
+    const entry = sequential ? index : definition.tables.levelOrder[index] - 1,
+        file = entry >>> (sequential ? 3 : 4),
+        section = sequential ? entry & 7 : (entry >>> 1) & 7;
+    const blocks = readArchive(await repository.read(definition.levels.filename(file)));
     const bytes = blocks[section].data.slice();
-    if (entry & 1) {
-        const odd = await repository.read("oddtable.dat"),
+    if (!sequential && entry & 1) {
+        const odd = await repository.read(definition.levels.alternateHeaders),
             offset = (entry >>> 1) * 56;
         bytes.set(odd.subarray(offset, offset + 24));
         bytes.set(odd.subarray(offset + 24, offset + 56), 2016);
@@ -65,7 +64,6 @@ export async function loadLevel(repository, index) {
     return {
         ...parseLevel(bytes),
         index,
-        rating: RATINGS[Math.floor(index / 30)],
-        number: (index % 30) + 1,
+        ...repository.campaign.levelInfo(index),
     };
 }
