@@ -3604,6 +3604,76 @@ export default {
             text: "Mouse, Joystick and Keyboard support",
         },
     ],
+    resultHeadings: [
+        [
+            {
+                x: 192,
+                y: 16,
+                color: 0,
+                text: "Your time is up!",
+            },
+        ],
+        [
+            {
+                x: 96,
+                y: 16,
+                color: 0,
+                text: "All lemmings accounted for.",
+            },
+        ],
+    ],
+    endingPrompts: [
+        [
+            {
+                x: 16,
+                y: 288,
+                color: 0,
+                text: "Press left mouse button for next level",
+            },
+        ],
+        [
+            {
+                x: 80,
+                y: 288,
+                color: 0,
+                text: "Press button 1 for next level",
+            },
+        ],
+        [
+            {
+                x: 112,
+                y: 288,
+                color: 0,
+                text: "Press Space for next level",
+            },
+        ],
+    ],
+    resultMenuPrompts: [
+        [
+            {
+                x: 48,
+                y: 304,
+                color: 0,
+                text: "Press right mouse button for menu",
+            },
+        ],
+        [
+            {
+                x: 96,
+                y: 304,
+                color: 0,
+                text: "Press button 2 for menu",
+            },
+        ],
+        [
+            {
+                x: 144,
+                y: 304,
+                color: 0,
+                text: "Press Return for menu",
+            },
+        ],
+    ],
     resultMessages: [
         [
             {

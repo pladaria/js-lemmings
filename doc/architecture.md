@@ -1,7 +1,7 @@
 # Supporting multiple games
 
-The application selects and runs one game at a time. Lemmings and Xmas 1991 are playable. Oh No!
-More Lemmings, Xmas 1992, Holiday 1993/1994 and Lemmings 2 have catalog entries but remain disabled
+The application selects and runs one game at a time. Lemmings, Oh No! More Lemmings and Xmas 1991
+are playable. Xmas 1992, Holiday 1993/1994 and Lemmings 2 have catalog entries but remain disabled
 until their original resources and behavior have been verified. Copying assets alone does not enable
 a game.
 
@@ -74,6 +74,10 @@ tables. Xmas supplies a sequential four-level campaign, two graphics styles and 
 bank. The sequencer accepts the bank's instrument-command encoding and channel limit; it does not
 execute the embedded driver. See [the Xmas notes](xmas-1991.md) for the checked differences.
 
+Oh No! supplies an ordered 100-level campaign, a larger menu font bank, six music voices and its own
+completion screen flow. Its SUPERLEMMING flag selects a distinct simulation cadence without changing
+the shared rules' update units. See [the Oh No! notes](oh-no-more-lemmings.md).
+
 `ClassicCampaign` owns level numbering, and `ProgressStore` validates against that campaign's
 bounds. The simulation rules and classic screen geometry still reflect the verified original engine.
 Any differences found in another edition must be checked against its binary and covered by focused
@@ -106,6 +110,5 @@ progress, allowing Lemmings 2 to use a different model. Fullscreen is never rest
 5. Set `supported: true` and provide `load()` once the edition can run. Register a new engine loader
    only when the edition needs a separate engine.
 
-`npm run extract-tables` regenerates both supported editions' `tables.generated.mjs` files from
-`disasm/lemmings/vgalemmi.bin` and `disasm/xmas-1991/vgal.bin`. The extraction scripts copy data
-only.
+`npm run extract-tables` regenerates the supported editions' `tables.generated.mjs` files from their
+recovered images in `disasm/<id>/`. The extraction scripts copy data only.

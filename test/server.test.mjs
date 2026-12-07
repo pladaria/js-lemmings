@@ -38,7 +38,7 @@ test("static routing serves the complete project and refuses paths outside it", 
 });
 
 test("each implemented game has a direct HTML entry and a canonical directory URL", async () => {
-    for (const id of ["lemmings", "xmas-1991"]) {
+    for (const id of ["lemmings", "oh-no-more-lemmings", "xmas-1991"]) {
         const redirect = await request(`/${id}?test=1`);
         assert.equal(redirect.status, 308);
         assert.equal(redirect.headers.Location, `/${id}/?test=1`);

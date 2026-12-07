@@ -92,6 +92,10 @@ tables = {
     "credits": records(0x4bca),
     # Routine 3a49 uses these demo completion records, not the unused Mayhem ending at 5562.
     "congratulations": records(0x4e75),
+    "resultHeadings": [records(0x4d1a), records(0x4d2f)],
+    # Routine 3ad1 selects Mouse, Joystick or Keyboard records from CS-relative tables.
+    "endingPrompts": [records(p) for p in words(0x3951, 3)],
+    "resultMenuPrompts": [records(p) for p in words(0x3b68, 3)],
     "resultMessages": [records(p) for p in words(0x3bcd, 9)],
     "scroller": [
         {"text": chunk.decode("ascii"), "pauseTicks": 100 if i < len(message) - 1 else 0}

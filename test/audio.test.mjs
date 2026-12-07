@@ -108,17 +108,12 @@ test("music and overlapping builder warnings preserve their independent volume s
         [48000, { musicVolume: 1, effectsVolume: 0 }],
         [48000, { musicVolume: 0, effectsVolume: 0 }],
     ]) {
-        const music = new AdlibPlayer(bank, sampleRate);
-        const effects = new AdlibPlayer(bank, sampleRate);
+        const music = new AdlibPlayer(bank, sampleRate, { musicVolume: 1, effectsVolume: 1 });
+        const effects = new AdlibPlayer(bank, sampleRate, { musicVolume: 1, effectsVolume: 1 });
         const mixed = new AdlibPlayer(bank, sampleRate, volumes);
         // A mode change rebuilds the synth and must retain the configured mix.
         mixed.command({ type: "mode", mode: 1 });
         mixed.command({ type: "mode", mode: 3 });
-        // Use unattenuated synths as references for both original signal amplitudes.
-        for (const reference of [music, effects]) {
-            reference.synth = new Opl2Synth(sampleRate);
-            reference.sequencer.resetChip();
-        }
         music.command({ type: "music", id: 6 });
         mixed.command({ type: "music", id: 6 });
         for (let part = 0; part < 4; part++) {

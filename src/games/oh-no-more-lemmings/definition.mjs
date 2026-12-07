@@ -3,5 +3,6 @@ export default Object.freeze({
     title: "Oh No! More Lemmings",
     year: 1991,
     engine: "classic",
-    supported: false,
+    supported: true,
+    load: async () => (await import("./configuration.mjs")).default,
 });

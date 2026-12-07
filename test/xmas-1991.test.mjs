@@ -14,11 +14,101 @@ import { AccessCodes } from "../src/engines/classic/engine/codes.mjs";
 import { GameSession } from "../src/engines/classic/engine/session.mjs";
 import { ClassicGame } from "../src/engines/classic/game.mjs";
 import { main as originalMain } from "./helpers.mjs";
+import { withClassicApp } from "./classic-app-helper.mjs";
 
 const repository = new AssetRepository(definition);
 repository.read = async (name) => new Uint8Array(await readFile(new URL(name, repository.baseURL)));
 const main = readArchive(await repository.read("main.dat"));
 const bank = new AdlibBank(await repository.read("adlib.dat"), definition.audio.bank);
+
+test("Xmas completion stays in results and restarts the demo without a separate ending", async () => {
+    await withClassicApp(definition, async ({ app, settle, pointer }) => {
+        const messages = [];
+        const text = app.renderer.text.bind(app.renderer);
+        app.renderer.text = (message, x, y, options) => {
+            messages.push({ message, x, y });
+            text(message, x, y, options);
+        };
+        for (const [mode, nextPrompt, menuPrompt] of [
+            [
+                "Mouse",
+                "Press left mouse button for next level",
+                "Press right mouse button for menu",
+            ],
+            ["Joystick", "Press button 1 for next level", "Press button 2 for menu"],
+            ["Keyboard", "Press Space for next level", "Press Return for menu"],
+        ]) {
+            app.inputMode = mode;
+            await app.preview(3);
+            settle();
+            app.game.saved = app.game.level.total;
+            app.finish();
+            settle();
+            assert.equal(app.screen, "results");
+            assert.equal(app.levelIndex, 0);
+            assert.equal(app.rating, 0);
+            assert.equal(app.progress.value.level, 0);
+            messages.length = 0;
+            app.renderScreen(0);
+            assert.ok(
+                messages.some(({ message, y }) => message === "You rescued 100%" && y === 48),
+            );
+            assert.ok(
+                messages.some(({ message, y }) => message.startsWith("You needed") && y === 64),
+            );
+            assert.ok(
+                messages.some(
+                    ({ message, x, y }) =>
+                        message === "CONGRATULATIONS You have completed all" &&
+                        x === 0 &&
+                        y === 112,
+                ),
+            );
+            assert.ok(
+                messages.some(({ message }) => message === "Buy Oh! No More Lemmings to try"),
+            );
+            assert.ok(messages.some(({ message, y }) => message === nextPrompt && y === 288));
+            assert.ok(messages.some(({ message, y }) => message === menuPrompt && y === 304));
+            assert.ok(!messages.some(({ message }) => message.includes("Access Code")));
+            assert.ok(!messages.some(({ message }) => message.startsWith("Superb!")));
+            // Return to the title without losing the reset selection.
+            app.onKey({ code: "Enter", key: "Enter", preventDefault() {} });
+            settle();
+            assert.equal(app.screen, "menu");
+            assert.equal(app.levelIndex, 0);
+        }
+        // A left click continues directly to the first level, with no second results/ending page.
+        app.inputMode = "Mouse";
+        await app.preview(3);
+        settle();
+        app.game.saved = app.game.level.required;
+        app.finish();
+        settle();
+        const next = app.next.bind(app);
+        let continuation;
+        app.next = () => (continuation = next());
+        pointer("pointerdown", 320, 288);
+        pointer("pointerup", 320, 288);
+        await continuation;
+        app.next = next;
+        settle();
+        assert.equal(app.screen, "preview");
+        assert.equal(app.game.level.index, 0);
+
+        // Failure must keep the last level available for retry, without the completion text.
+        await app.preview(3);
+        settle();
+        app.finish();
+        settle();
+        messages.length = 0;
+        app.renderScreen(0);
+        assert.equal(app.screen, "results");
+        assert.ok(!messages.some(({ message }) => message.startsWith("CONGRATULATIONS")));
+        await app.next();
+        settle();
+        assert.equal(app.game.level.index, 3);
+    });
+});
 
 test("Xmas loads the four original sections, snow and rock styles without alternate headers", async () => {
     const names = [
@@ -256,11 +346,13 @@ test("Xmas menus, codes, progression and shared input improvements work through 
         app.game.saved = 50;
         app.finish();
         settle();
-        app.next();
-        settle();
-        assert.equal(app.screen, "congratulations");
+        assert.equal(app.screen, "results");
         assert.equal(app.progress.value.level, 0);
         assert.equal(app.progress.value.unlocked, 3);
+        await app.next();
+        settle();
+        assert.equal(app.screen, "preview");
+        assert.equal(app.game.level.index, 0);
         const restored = new ClassicGame(canvas, { definition });
         assert.equal(restored.progress.value.best[3], 100);
         restored.destroy();

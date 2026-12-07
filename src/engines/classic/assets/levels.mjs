@@ -41,6 +41,7 @@ export function parseLevel(bytes) {
         startX: word(24) + 16,
         style: word(26),
         special: word(28),
+        superLemming: word(30) === 0xffff,
         objects,
         terrain,
         name: new TextDecoder("ascii").decode(bytes.subarray(2016, 2048)).trim(),
@@ -50,7 +51,7 @@ export async function loadLevel(repository, index) {
     repository.campaign.checkLevel(index);
     const definition = repository.definition;
     const sequential = definition.levels.layout === "sequential";
-    const entry = sequential ? index : definition.tables.levelOrder[index] - 1,
+    const entry = definition.tables.levelOrder ? definition.tables.levelOrder[index] - 1 : index,
         file = entry >>> (sequential ? 3 : 4),
         section = sequential ? entry & 7 : (entry >>> 1) & 7;
     const blocks = readArchive(await repository.read(definition.levels.filename(file)));

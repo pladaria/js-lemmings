@@ -19,7 +19,7 @@ test("the published site contains game HTML entries that work under a project pr
         const root = await readFile(join(directory, "index.html"), "utf8");
         assert.match(root, /<base href="\.\/"/);
         assert.ok(!root.includes("data-game="));
-        for (const id of ["lemmings", "xmas-1991"]) {
+        for (const id of ["lemmings", "oh-no-more-lemmings", "xmas-1991"]) {
             const page = await readFile(join(directory, id, "index.html"), "utf8");
             assert.ok(page.includes(`<body data-game="${id}">`));
             const base = new URL("../", `https://example.test/js-lemmings/${id}/`);
