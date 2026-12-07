@@ -4,8 +4,13 @@
 <img src="doc/level1.png" alt="Level 1 screenshot" />
 </div>
 
-A native JavaScript port of the original DOS Lemmings game, using the original VGA assets. Progress
-and settings are saved locally in the browser using `localStorage`.
+A native JavaScript port of DOS Lemmings Games Series, using each game's original VGA assets.
+Progress and settings are saved locally in the browser using `localStorage`.
+
+Ported games so far:
+
+- Lemmings (1991)
+- Xmas Lemmings 1991 (1991)
 
 The engine is developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing. Music and sound effects use the original AdLib data, sequenced and synthesized
@@ -16,7 +21,7 @@ Try it at https://pladaria.github.io/js-lemmings/
 
 ## Improvements
 
-Improvements over the original DOS game include:
+Both games share these improvements over the original DOS releases:
 
 - During gameplay, hold the right mouse button to fast-forward (~3X).
 - Scroll the level using the middle mouse button or two fingers on a touchscreen.
@@ -32,7 +37,12 @@ Improvements over the original DOS game include:
 
 ## Run locally
 
-Place the original DOS VGA data files in `assets/`; these files are not included in the repository.
+Place the original DOS VGA data files in the matching game directory; Use lowercase filenames.
+
+| Game               | Asset directory     |
+| ------------------ | ------------------- |
+| Lemmings           | `assets/lemmings/`  |
+| Xmas Lemmings 1991 | `assets/xmas-1991/` |
 
 From the repository root, start the local server:
 
@@ -55,9 +65,8 @@ To publish to GitHub Pages from your local checkout:
 npm run publish
 ```
 
-The command copies the site and local assets into a temporary directory, publishes them to the
-`gh-pages` branch on `origin`, and removes the temporary directory. Assets remain excluded from
-`main`, but are included in the published branch. A `.nojekyll` file disables Jekyll processing.
+The command publishes the site and local assets to the `gh-pages` branch on `origin`. Assets remain
+excluded from `main`.
 
 After the first publish, open the repository's **Settings > Pages**, choose **Deploy from a
 branch**, and select **gh-pages** with **/ (root)**. The site will be available at
@@ -75,7 +84,7 @@ branch**, and select **gh-pages** with **/ (root)**. The site will be available 
 | F4                 | Choose Mouse (1), Joystick (2) or Keyboard (3) input. |
 | Right arrow or +   | Select the next difficulty rating.                    |
 | Left arrow or -    | Select the previous difficulty rating.                |
-| Escape             | Exit to the closing screen.                           |
+| Escape             | Return to the game selector.                          |
 
 Menu buttons can also be clicked. In the access-code screen, type the ten-letter code and press
 Enter to validate it. Press Enter again to return to the menu with that level selected. Backspace or
@@ -127,7 +136,7 @@ is provided without any warranty; see [LICENSE](LICENSE) for the full text.
 
 This license does not grant rights to the original Lemmings game, binaries, disassembly, graphics,
 levels, music, sound effects or extracted game data, including the contents of
-`src/assets/tables.generated.mjs`. These materials remain subject to their respective owners'
+`src/games/*/tables.generated.mjs`. These materials remain subject to their respective owners'
 rights; original game assets must be supplied separately.
 
 Third-party materials retain their own rights and licenses. The Google Material settings icon is

@@ -13,9 +13,9 @@ void main() {
 export const SERENITY_SETTINGS = Object.freeze({
     scanlineIntensity: 0.22,
     adaptiveIntensity: 0.5,
-    brightness: 1.5,
-    contrast: 1.02,
-    saturation: 1.1,
+    brightness: 1.3,
+    contrast: 1.2,
+    saturation: 1.2,
     bloomIntensity: 0.1,
     bloomThreshold: 0.5,
     rgbShift: 0.57,

@@ -1,5 +1,6 @@
+import { OPERATOR_OFFSETS } from "../../../audio/registers.mjs";
+
 export const ADLIB_TICK_HZ = 1193182 / 16384;
-export const OPERATOR_OFFSETS = [0, 1, 2, 8, 9, 10, 16, 17, 18];
 
 class AdlibChannel {
     constructor(index) {
@@ -25,6 +26,10 @@ class AdlibChannel {
 export class AdlibSequencer {
     constructor(bank, writeRegister) {
         this.bank = bank;
+        this.instrumentCommandBase = bank.layout.instrumentCommandBase ?? 0xc0;
+        this.volumeCommandBase = Object.hasOwn(bank.layout, "volumeCommandBase")
+            ? bank.layout.volumeCommandBase
+            : 0xb0;
         this.write = writeRegister;
         this.channels = Array.from({ length: 9 }, (_, i) => new AdlibChannel(i));
         this.tempo = 1;
@@ -158,8 +163,9 @@ export class AdlibSequencer {
                 return;
             }
             if (command >= 0xe0) channel.duration = command - 0xdf;
-            else if (command >= 0xc0) this.loadInstrument(channel, command - 0xc0);
-            else if (command >= 0xb0) {
+            else if (command >= this.instrumentCommandBase)
+                this.loadInstrument(channel, command - this.instrumentCommandBase);
+            else if (this.volumeCommandBase !== null && command >= this.volumeCommandBase) {
                 channel.volume = this.bank.byte(channel.position++);
                 this.updateVolume(channel);
             } else

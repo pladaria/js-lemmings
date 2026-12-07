@@ -1,4 +1,6 @@
-const STORAGE_KEY = "lemmings.vga.display.v1";
+import { JsonStore } from "./storage.mjs";
+
+const STORAGE_KEY = "js-lemmings.settings";
 
 export function canvasDisplaySize(width, height, availableWidth, availableHeight, settings) {
     const aspect = settings.aspectRatio ? 4 / 3 : width / height;
@@ -21,14 +23,15 @@ export class CanvasDisplay {
         };
         this.listeners = [];
         try {
-            this.storage = globalThis.localStorage;
-            const saved = JSON.parse(this.storage?.getItem(STORAGE_KEY) ?? "null");
+            this.store = new JsonStore(STORAGE_KEY, { legacyKey: "lemmings.vga.display.v1" });
+            const saved = this.store.read();
             for (const key of Object.keys(this.settings)) {
                 if (typeof this.settings[key] === "boolean" && typeof saved?.[key] === "boolean")
                     this.settings[key] = saved[key];
             }
             if (typeof saved?.crtEffect !== "boolean" && typeof saved?.crtCurvature === "boolean")
                 this.settings.crtEffect = saved.crtCurvature;
+            if (this.store.legacy) this.store.save(this.settings);
         } catch {
             // Display options remain usable when storage is unavailable or corrupt.
         }
@@ -46,7 +49,7 @@ export class CanvasDisplay {
                 this.settings[input.name] = input.checked;
                 this.resize();
                 try {
-                    this.storage?.setItem(STORAGE_KEY, JSON.stringify(this.settings));
+                    this.store.save(this.settings);
                 } catch {
                     // A storage failure must not interrupt the game.
                 }

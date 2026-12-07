@@ -1,5 +1,4 @@
 import { decodePlanar } from "../graphics/planar.mjs";
-import tables from "./tables.generated.mjs";
 
 const OBJECT_COUNT = 16;
 const OBJECT_RECORD_SIZE = 28;
@@ -17,7 +16,7 @@ function paletteAt(bytes, offset) {
     });
 }
 
-export function readGround(bytes) {
+export function readGround(bytes, gamePalette) {
     if (bytes.byteLength !== 1056) throw new Error("Unexpected GROUND table size");
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const word = (offset) => view.getUint16(offset, true);
@@ -58,7 +57,7 @@ export function readGround(bytes) {
     }
     const custom = paletteAt(bytes, PALETTE_TABLE + 24);
     // The game fades toward its fixed bank at DS:25b8, not GROUND's preview bank.
-    const standard = tables.gamePalette.map((color) =>
+    const standard = gamePalette.map((color) =>
         color.map((component) => Math.round((component * 255) / 63)),
     );
     // The VGA driver copies terrain color 0 into sprite color 7 (0000:5377).

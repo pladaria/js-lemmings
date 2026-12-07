@@ -1,23 +1,9 @@
-import { AdlibBank } from "../audio/bank.mjs";
-
-const EFFECTS = Object.freeze({
-    "select-skill": 1,
-    entrance: 2,
-    letsgo: 3,
-    assign: 4,
-    ohno: 5,
-    splat: 8,
-    steel: 10,
-    explode: 12,
-    fire: 13,
-    exit: 16,
-    water: 17,
-    "builder-warning": 18,
-});
+import { AdlibBank } from "./bank.mjs";
 
 /** Browser audio boundary. The original resource is data; all playback is native JavaScript. */
 export class AdlibAudio {
     constructor({
+        definition,
         Context = globalThis.AudioContext,
         Node = globalThis.AudioWorkletNode,
         onError = () => {},
@@ -30,6 +16,7 @@ export class AdlibAudio {
             )
         )
             throw new RangeError("Audio volumes must be between 0 and 1");
+        this.definition = definition;
         this.Context = Context;
         this.Node = Node;
         this.onError = onError;
@@ -41,9 +28,9 @@ export class AdlibAudio {
         this.disposed = false;
     }
     async load(repository) {
-        this.archive = await repository.read("adlib.dat");
+        this.archive = await repository.read(this.definition.filename);
         // Validate early so a missing or incompatible resource is reported at startup.
-        new AdlibBank(this.archive);
+        new AdlibBank(this.archive, this.definition.bank);
     }
     get mode() {
         return this.currentMode;
@@ -61,18 +48,20 @@ export class AdlibAudio {
         try {
             this.context ??= new this.Context({ latencyHint: "interactive" });
             // Resume synchronously from the gesture, before awaiting module loading.
-            this.context.resume().catch((error) => this.onError(error));
+            this.context.resume().catch((error) => {
+                if (!this.disposed) this.onError(error);
+            });
             if (!this.pending)
                 this.pending = this.createNode().catch((error) => {
                     this.pending = null;
-                    this.onError(error);
+                    if (!this.disposed) this.onError(error);
                 });
         } catch (error) {
             this.onError(error);
         }
     }
     async createNode() {
-        await this.context.audioWorklet.addModule(new URL("../audio/worklet.mjs", import.meta.url));
+        await this.context.audioWorklet.addModule(new URL("./worklet.mjs", import.meta.url));
         if (this.disposed) return;
         this.node = new this.Node(this.context, "lemmings-adlib", {
             numberOfInputs: 0,
@@ -80,6 +69,7 @@ export class AdlibAudio {
             outputChannelCount: [1],
             processorOptions: {
                 archive: this.archive,
+                bankLayout: this.definition.bank,
                 musicVolume: this.musicVolume,
                 effectsVolume: this.effectsVolume,
             },
@@ -91,8 +81,9 @@ export class AdlibAudio {
         this.node.connect(this.context.destination);
     }
     effect(name) {
-        const id = typeof name === "number" ? name : EFFECTS[name];
-        if (this.mode && id >= 1 && id <= 18) this.send({ type: "effect", id });
+        const id = typeof name === "number" ? name : this.definition.effects[name];
+        if (this.mode && id >= 1 && id <= this.definition.bank.effectCount)
+            this.send({ type: "effect", id });
     }
     playMusic(track) {
         this.track = track;

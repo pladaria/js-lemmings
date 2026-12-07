@@ -11,7 +11,7 @@ body {
     height: 100%;
     margin: 0;
     overflow: hidden;
-    touch-action: none;
+    touch-action: pan-y;
 }
 main {
     position: relative;
@@ -95,4 +95,93 @@ canvas {
     margin: 0;
     accent-color: #b5caff;
     cursor: pointer;
+}
+[hidden] {
+    display: none !important;
+}
+#display-settings button[name="gameSelection"] {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #303030;
+    color: #eee;
+    font: inherit;
+    cursor: pointer;
+}
+#game-selector {
+    width: min(840px, 100%);
+    max-height: 100%;
+    padding: 64px 24px 32px;
+    overflow-y: auto;
+    color: #eee;
+    font:
+        16px / 1.5 system-ui,
+        sans-serif;
+    touch-action: pan-y;
+}
+#game-selector h1 {
+    margin: 0;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+}
+#game-selector p {
+    margin: 6px 0 24px;
+    color: #aaa;
+}
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.game-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 144px;
+    padding: 20px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #191919;
+    color: #eee;
+    text-align: left;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+.game-card:not(:disabled):hover {
+    background: #232b20;
+    border-color: #9dcc80;
+}
+.game-card:focus-visible,
+#display-settings button:focus-visible {
+    outline: 2px solid #b5caff;
+    outline-offset: 3px;
+}
+.game-card:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.game-year {
+    color: #aaa;
+    font-size: 13px;
+}
+.game-title {
+    font-size: 19px;
+    font-weight: 600;
+}
+.game-status {
+    margin-top: auto;
+    color: #b6df96;
+    font-size: 13px;
+}
+@media (max-width: 520px) {
+    .game-list {
+        grid-template-columns: 1fr;
+    }
+    .game-card {
+        min-height: 120px;
+    }
 }
