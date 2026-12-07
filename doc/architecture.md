@@ -1,9 +1,9 @@
 # Supporting multiple games
 
-The application selects and runs one game at a time. Lemmings, Oh No! More Lemmings and Xmas 1991
-are playable. Xmas 1992, Holiday 1993/1994 and Lemmings 2 have catalog entries but remain disabled
-until their original resources and behavior have been verified. Copying assets alone does not enable
-a game.
+The application selects and runs one game at a time. Lemmings, Oh No! More Lemmings, Xmas 1991/1992
+and the full Holiday 1993/1994 releases are playable. Lemmings 2 has a catalog entry but remains
+disabled until its original resources and behavior have been verified. Copying assets alone does not
+enable a game.
 
 ## Ownership
 
@@ -67,6 +67,7 @@ configuration or extracted tables. Each supported edition's configuration suppli
 - The level layout (paired headers or sequential sections), order and access-code seed.
 - Menu palettes, offsets, credit messages, cursor patterns and explosion data.
 - Music selection, sound-effect IDs and the verified AdLib bank layout.
+- Verified mechanical differences and positioned result records, including campaign interludes.
 
 Lemmings and Xmas share the verified MAIN bitmap layout and effect IDs in
 `src/engines/classic/assets/layouts.mjs`. Each edition still loads its own resources and extracted
@@ -77,6 +78,13 @@ execute the embedded driver. See [the Xmas notes](xmas-1991.md) for the checked 
 Oh No! supplies an ordered 100-level campaign, a larger menu font bank, six music voices and its own
 completion screen flow. Its SUPERLEMMING flag selects a distinct simulation cadence without changing
 the shared rules' update units. See [the Oh No! notes](oh-no-more-lemmings.md).
+
+Holiday 1993 supplies two ratings and 32 sequential levels; Holiday 1994 supplies four ratings and
+64 levels. Both use their original positioned result text. The 1994 Hail/Flurry boundary has a
+specific interlude, while the final completion resets to level 1. Its AdLib resource uses the Oh No!
+dialect, but the game cycles only three songs. See the [1993](holiday-1993.md) and
+[1994](holiday-1994.md) notes. Xmas 1992 has its own four-level campaign and save; see
+[its notes](xmas-1992.md).
 
 `ClassicCampaign` owns level numbering, and `ProgressStore` validates against that campaign's
 bounds. The simulation rules and classic screen geometry still reflect the verified original engine.

@@ -201,7 +201,7 @@ export class ClassicGame {
             this.renderer?.menuScroller.resetClock();
             this.audio.pause(document.hidden);
         });
-        this.setScreen("menu");
+        this.setScreen(this.definition.greeting?.length ? "greeting" : "menu");
         this.frameId = requestAnimationFrame(this.frame);
     }
     setScreen(screen) {
@@ -547,7 +547,8 @@ export class ClassicGame {
     click(button) {
         if (this.fade.active || !this.isPointerInBounds()) return;
         const { x, y } = this.pointer;
-        if (this.screen === "menu") {
+        if (this.screen === "greeting") this.setScreen("menu");
+        else if (this.screen === "menu") {
             if (y >= 120 && y < 181) {
                 if (x >= 68 && x < 188) this.preview();
                 else if (x >= 196 && x < 316) {
@@ -637,6 +638,10 @@ export class ClassicGame {
               ? 1
               : 0;
         if (this.fade.active) return;
+        if (this.screen === "greeting") {
+            this.setScreen("menu");
+            return;
+        }
         if (this.screen === "code") {
             if (key === "Escape") {
                 this.setScreen("menu");
@@ -792,6 +797,14 @@ export class ClassicGame {
                 this.repeatReleaseRate(now);
                 if (this.fade.active) this.clock.reset();
                 else this.clock.advance(now, () => this.tick(), this.simulationSpeed());
+                if (
+                    this.screen === "greeting" &&
+                    !this.fade.active &&
+                    Array.from(globalThis.navigator?.getGamepads?.() ?? []).some((pad) =>
+                        pad?.buttons.some((button) => button.pressed),
+                    )
+                )
+                    this.setScreen("menu");
                 this.renderScreen(now);
             }
         } catch (error) {
@@ -805,7 +818,8 @@ export class ClassicGame {
             const frame = this.outgoingFrame;
             this.renderer.begin(frame.width, frame.height).rgba.set(frame.rgba);
             this.renderer.present();
-        } else if (this.screen === "menu") this.renderer.menu(this, now);
+        } else if (this.screen === "greeting") this.renderer.greeting();
+        else if (this.screen === "menu") this.renderer.menu(this, now);
         else if (this.screen === "preview") this.renderer.preview(this.game);
         else if (this.screen === "game")
             this.renderer.game(this.game, this.pointer, {
