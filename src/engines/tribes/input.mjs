@@ -1,0 +1,154 @@
+import { TribesFanPump } from "./physics/fan-pump.mjs";
+import { adjustTransport } from "./states/transports.mjs";
+
+/** Original panel rectangles in visible canvas coordinates (L2:300f/334f). */
+export function tribesPanelCommand(point) {
+    if (!point) return null;
+    for (let index = 0; index < 12; index++) {
+        const left = index < 8 ? index * 32 : index % 2 === 0 ? 256 : 288;
+        const top = index < 8 ? 170 : index < 10 ? 160 : 180;
+        const height = index < 8 ? 30 : 20;
+        if (point.x >= left && point.x <= left + 32 && point.y >= top && point.y <= top + height)
+            return index;
+    }
+    return null;
+}
+
+/** L2 input sampling, panel selection and fan winding have separate clocks from physics. */
+export class TribesGameInput {
+    constructor(simulation) {
+        this.simulation = simulation;
+        this.command = 0;
+        this.previousSkill = 0;
+        this.nukeTicks = 0;
+        this.verticalScroll = true;
+        this.fanHeld = false;
+        this.pump = new TribesFanPump(simulation.tables);
+    }
+
+    select(command) {
+        if (!Number.isInteger(command) || command < 0 || command >= 12) return false;
+        if (
+            command < 8 &&
+            (!this.simulation.world.level.skills[command] ||
+                !this.simulation.world.skillCounts[command])
+        )
+            return false;
+        if (command >= 8 && command !== 9) {
+            if (this.command === command) command = this.previousSkill;
+            else if (this.command < 8) this.previousSkill = this.command;
+        }
+        this.command = command;
+        if (command < 8) this.pump = new TribesFanPump(this.simulation.tables);
+        this.simulation.audio.playEffect(5);
+        return true;
+    }
+
+    cycle(direction) {
+        if (this.command > 7) return this.select(0);
+        for (let offset = 1; offset <= 8; offset++)
+            if (this.select((this.command + offset * direction + 8) & 7)) return true;
+        return false;
+    }
+
+    setFastForward(active) {
+        if ((this.command === 11) === active) return false;
+        return this.select(11);
+    }
+
+    /** Called at every VGA retrace, including while paused. */
+    sampleFan() {
+        // The retrace callback reads the held mask last sampled by L2:28d6's main-loop call.
+        this.pump.update(this.command === 10, this.fanHeld);
+        this.simulation.fan.strength = this.pump.strength;
+    }
+
+    step(input, { continueAfterEnd = false } = {}) {
+        const { simulation } = this;
+        const world = simulation.world;
+        this.fanHeld = !input.mapDragging && Boolean(input.leftHeld);
+        const held = input.held ?? new Set();
+        for (const key of input.codes ?? []) {
+            if (/^F[1-8]$/.test(key)) this.select(Number(key.slice(1)) - 1);
+            else if (key === "Space") this.select(10);
+            else if (key === "KeyZ") this.cycle(-1);
+            else if (key === "KeyX") this.cycle(1);
+            else if (key === "KeyS") this.verticalScroll = !this.verticalScroll;
+        }
+        const point = input.pointer;
+        const horizontal = input.mapDragging
+            ? 0
+            : held.has("ArrowLeft")
+              ? -1
+              : held.has("ArrowRight")
+                ? 1
+                : point?.x <= 0
+                  ? -1
+                  : point?.x >= 320
+                    ? 1
+                    : 0;
+        const vertical = input.mapDragging
+            ? 0
+            : held.has("ArrowUp")
+              ? -1
+              : held.has("ArrowDown")
+                ? 1
+                : this.verticalScroll && point?.y <= 0
+                  ? -1
+                  : this.verticalScroll && point?.y >= 200
+                    ? 1
+                    : 0;
+        world.scroll(horizontal, vertical);
+        let pressed = input.leftPressed && (!input.mapDragging || Boolean(input.touchPress));
+        // The first touch keeps its action even if another finger starts panning before this tick.
+        const actionPoint = pressed ? (input.touchPress?.point ?? point) : point;
+        // L2:28d6 toggles pause/fast mode before physics when the field is clicked.
+        if (pressed && actionPoint?.y < 168 && [8, 11].includes(this.command))
+            this.select(this.command);
+        if (this.command === 10 && (input.codes ?? []).includes("Space")) pressed = false;
+        const origin = world.viewportOrigin;
+        const x =
+            pressed && input.touchPress
+                ? input.touchPress.world.x
+                : (actionPoint?.x ?? -1000) + origin.x;
+        const y =
+            pressed && input.touchPress
+                ? input.touchPress.world.y
+                : (actionPoint?.y ?? -1000) + origin.y;
+        Object.assign(simulation.pointer, { x, y, leftPressed: pressed });
+        Object.assign(simulation.fan, { x, y });
+        if (actionPoint?.y < 168 && this.command < 8) {
+            const candidates = simulation.lemmingsAt(x, y);
+            if (pressed) simulation.assignSkillAt(x, y, this.command);
+            if (!candidates.length && input.leftHeld && !input.mapDragging) {
+                const cell = simulation.terrain.cellAt(x, y);
+                if (cell && (cell.attributes & 0x1800) === 0x1800 && !(cell.flags & 0x30)) {
+                    const collision = world.collisionObjects[(cell.flags & 0xfc0) >> 6];
+                    if (collision) adjustTransport(collision.object, collision.action);
+                }
+            }
+        }
+        simulation.update({
+            paused: this.command === 8,
+            fastForward: this.command === 11,
+            continueAfterEnd,
+            beforePresentation: () => {
+                // L2:04bb/2eb9: keyboard requests and panel clicks precede presentation timers.
+                if ((input.codes ?? []).includes("Enter")) this.select(11);
+                else if ((input.codes ?? []).includes("KeyP")) this.select(8);
+                if (this.nukeTicks) this.nukeTicks--;
+                const command = pressed ? tribesPanelCommand(actionPoint) : null;
+                if (command !== null) {
+                    this.select(command);
+                    if (this.command === 9 && !simulation.nuking) {
+                        if (this.nukeTicks) simulation.nuke();
+                        else this.nukeTicks = 30;
+                    }
+                }
+                return { paused: this.command === 8, fastForward: this.command === 11 };
+            },
+        });
+        if (simulation.ended) return "finish";
+        return input.escape ? "restart" : null;
+    }
+}

@@ -15,44 +15,51 @@ Ported games so far:
 - Xmas Lemmings 1992 (1992)
 - Holiday Lemmings 1993 (1993)
 - Holiday Lemmings 1994 (1994)
+- Lemmings 2: The Tribes (1993) — with Amiga 500 music and effects
 
 The engine is developed from the original game's disassembly, with the aim of preserving its
-mechanics and timing. Music and sound effects use the original AdLib data, sequenced and synthesized
-in JavaScript through an
-[AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet).
+mechanics and timing.
 
 Try it at https://pladaria.github.io/js-lemmings/
 
 ## Improvements
 
-Supported games share these improvements over the original DOS releases:
+Enhancements to the original DOS editions:
 
-- During gameplay, hold the right mouse button to fast-forward (~3X).
-- Scroll the level using the middle mouse button or two fingers on a touchscreen.
-- Scroll the level by dragging the minimap's viewport rectangle with the left mouse button.
-- Scroll the level with the mouse wheel: wheel up moves left, and wheel down moves right.
-- Scrolling at the screen edges is disabled by default (can be enabled setting `edgeScroll` to
-  `true` in `LemmingsApp`).
-- Hold the toolbar's minus or plus button to repeat release-rate changes after a short initial
-  delay.
-- Independent music and effects volumes, from `0` (muted) to `1` (full volume). By default, music is
-  0.5 and effects 1.0 (can be changed in `LemmingsApp`).
-- Optional **CRT effect**.
+**All games**
+
+- Hold the right mouse button during gameplay to fast-forward.
+- Drag with the middle mouse button or two fingers on a touchscreen to scroll.
+- Scroll with the mouse wheel: up moves left; down moves right. Lemmings 2 uses the axis with the
+  largest scrollable range (horizontal on ties).
+- Separate, configurable music and effects volumes.
+- Optional CRT effect.
+
+**Classic editions only**
+
+- Drag the minimap viewport with the left mouse button to scroll.
+- Edge scrolling is off by default; enable it with `edgeScroll: true` in `LemmingsApp`.
+- Hold the toolbar's minus or plus button to repeat release-rate changes after a short delay.
+
+**Lemmings 2 only**
+
+- Amiga 500 music and sound effects for gameplay and menus.
 
 ## Run locally
 
 Place the original DOS VGA data files in the matching game directory; Use lowercase filenames.
 
-| Game                  | Asset directory               |
-| --------------------- | ----------------------------- |
-| Lemmings              | `assets/lemmings/`            |
-| Oh No! More Lemmings  | `assets/oh-no-more-lemmings/` |
-| Xmas Lemmings 1991    | `assets/xmas-1991/`           |
-| Xmas Lemmings 1992    | `assets/xmas-1992/`           |
-| Holiday Lemmings 1993 | `assets/holiday-1993/`        |
-| Holiday Lemmings 1994 | `assets/holiday-1994/`        |
+| Game                   | Asset directory               |
+| ---------------------- | ----------------------------- |
+| Lemmings               | `assets/lemmings/`            |
+| Oh No! More Lemmings   | `assets/oh-no-more-lemmings/` |
+| Xmas Lemmings 1991     | `assets/xmas-1991/`           |
+| Xmas Lemmings 1992     | `assets/xmas-1992/`           |
+| Holiday Lemmings 1993  | `assets/holiday-1993/`        |
+| Holiday Lemmings 1994  | `assets/holiday-1994/`        |
+| Lemmings 2: The Tribes | `assets/lemmings-2/`          |
 
-From the repository root, start the local server:
+From the repository root, start the local server (no npm dependencies required):
 
 ```sh
 npm start
@@ -81,6 +88,9 @@ branch**, and select **gh-pages** with **/ (root)**. The site will be available 
 <https://pladaria.github.io/js-lemmings/>.
 
 ## Controls
+
+The controls below apply to the classic editions. See
+[Lemmings 2 controls](doc/lemmings-2.md#controls) for The Tribes.
 
 ### Main menu
 
@@ -157,10 +167,6 @@ references are acknowledged below; their licenses are not replaced by this proje
 - **DMA Design and Psygnosis** for the original Lemmings game.
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) for analysis of the original
   executable.
-- [Ralf Brown's VGA register reference](https://fd.lod.bz/rbil/ports/video/p03ce03cf.html) for the
-  original cursor's mask and color compositing rules.
-- [Microsoft Mouse Programmer's Reference (1991), p. 92, Figure 6-3](https://bitsavers.trailing-edge.com/pdf/microsoft/mouse/Microsoft_-_Microsoft_Mouse_Programmers_Reference_2nd_1991.pdf#page=103)
-  for the exact default DOS graphics arrow bitmap and hotspot used outside gameplay.
 - [Nuked-OPL3](https://github.com/nukeykt/Nuked-OPL3) by Nuke.YKT and
   [nuked](https://github.com/konsumer/nuked) by konsumer for OPL implementation references and
   research.

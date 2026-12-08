@@ -1,0 +1,138 @@
+[
+    {
+        "file": "classic.med",
+        "source": "classic/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "b4ac1d5637755fe66535e97bcf1320812aebb88c09f11de50224c9bba6d53fe7",
+        "bytes": 54198
+    },
+    {
+        "file": "beach.med",
+        "source": "beach/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "bc70a524b7b2369439188346a90057070bb562ade9978bba17ae3fd69bc0a6c2",
+        "bytes": 54882
+    },
+    {
+        "file": "cavelem.med",
+        "source": "cavelem/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "e03920c12ba4b8edc08f2d185cc200752be182efaefab93b558c54ab3c3e109b",
+        "bytes": 31920
+    },
+    {
+        "file": "circus.med",
+        "source": "circus/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "7308e019f14c094b946334489c94d04bf40c576b146b6b17e4d4988c06d45fb2",
+        "bytes": 44664
+    },
+    {
+        "file": "egyptian.med",
+        "source": "egyptian/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "50c0a0ff014fc22787847adfa285fa40fe9b87fd3d4323ca11b3db1705179cc1",
+        "bytes": 47074
+    },
+    {
+        "file": "highland.med",
+        "source": "highland/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "2b6c0da904479c69f17ddbd44cdfce6f584954eed5a55bc93f957b882e5cdb55",
+        "bytes": 48006
+    },
+    {
+        "file": "medieval.med",
+        "source": "medieval/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "8d52b37795fd8fd9f64e84ff96d13091074519ba9c629d4dcd60c2ffe60f276c",
+        "bytes": 48710
+    },
+    {
+        "file": "outdoor.med",
+        "source": "outdoor/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "38d6f5ad909fa770588b1dc2d8d1ef235d287542b22c04b98d5b01265135ad72",
+        "bytes": 43638
+    },
+    {
+        "file": "polar.med",
+        "source": "polar/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "b1025aaf8a8243be3c59f19cfb319000c403d57f3c4a11366ea3866d2eac8283",
+        "bytes": 51156
+    },
+    {
+        "file": "shadow.med",
+        "source": "shadow/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "180fbae25803b7216439b5b76a2a124f8c2d9a348b0e43606d552c6e7afd0955",
+        "bytes": 51696
+    },
+    {
+        "file": "space.med",
+        "source": "space/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "9ba0e083104342cad640c8029d6a3acfec1280635bf92cc85b5b6c53a0a646c0",
+        "bytes": 53134
+    },
+    {
+        "file": "sports.med",
+        "source": "sports/tune",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "114e1b02bcd8c2f38fa7f5ca3bf7615b309403117d70b954ae0b8f8d18129e44",
+        "bytes": 36880
+    },
+    {
+        "file": "main.med",
+        "source": "maintune",
+        "disk": 2,
+        "sourceSha256": "2c7bd93ed2c1bad612e83c5e2c749861419673139b32d1d7b2e2013c6e0007a0",
+        "sha256": "fb7322511afcc518b9bd4ad5bfb5cf072461d322a9f6b50d0980ba860fa7fff6",
+        "bytes": 156708
+    },
+    {
+        "file": "ending.med",
+        "source": "endtune",
+        "disk": 1,
+        "sourceSha256": "0a634a5a8b36206a6478fda5218653acf6523e534372c670c56f78b607163508",
+        "sha256": "143160b4b305d0f1acd6d58fe959e263b3896ef1654d6a41885a01160f57ba05",
+        "bytes": 48586
+    },
+    {
+        "file": "basic.8svx",
+        "source": "soundfx/l2basicfx",
+        "disk": 2,
+        "sourceSha256": "2c7bd93ed2c1bad612e83c5e2c749861419673139b32d1d7b2e2013c6e0007a0",
+        "sha256": "a3884b2eacf1bd9232be8171869d12e0bf71077bf0372efc5a6115466295d9a0",
+        "bytes": 62960
+    },
+    {
+        "file": "extended.8svx",
+        "source": "soundfx/l2extendedfx",
+        "disk": 2,
+        "sourceSha256": "2c7bd93ed2c1bad612e83c5e2c749861419673139b32d1d7b2e2013c6e0007a0",
+        "sha256": "3cf8e6867f05a9902a542c5445d1d0a936a3ba43c4ca446f764b36860b22ecba",
+        "bytes": 309036
+    },
+    {
+        "file": "awards.8svx",
+        "source": "l2extendedfx2",
+        "disk": 3,
+        "sourceSha256": "de1a9ef4aef4e46b5dd5f9899aaa84d0f6a9f00b72da1b9bafc0c724afcb917b",
+        "sha256": "fc1ef99db9fcaabf19da85df33dcf8260cccc4661815c4c68ea0040b0cad5054",
+        "bytes": 64186
+    }
+]

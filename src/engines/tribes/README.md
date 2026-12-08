@@ -1,13 +1,19 @@
 # Lemmings 2 engine
 
-The `tribes` engine is reserved for Lemmings 2: The Tribes and is not implemented yet. Its catalog
-entry stays disabled until it can load and run the original game.
+The `tribes` engine ports Lemmings 2: The Tribes to native JavaScript ES modules and a 320x200
+Canvas2D display using original DOS VGA resources. It is independent of the classic engine.
 
-It will provide the same browser-facing lifecycle as the classic engine:
-`new Engine(canvas, options)`, asynchronous `start()`, and idempotent `destroy()`. The application
-supplies the game definition, shared CRT effect, browser options and an `onError` callback. The
-engine owns its game resources, input listeners, frame loop and audio playback. It must stop pending
-work on destruction and must not destroy the shared CRT effect or display.
+Semantic actors, skills, terrain, collision objects and timers implement gameplay. Native scene
+controllers provide the original menus, campaigns, practice, results, saves and endings. The intro
+replays fixed artwork animation data captured offline. No DOS instructions or runtime GAL
+interpreter are used. A native MED/PCM player uses the original Amiga music and effects for levels
+and menus. The intro uses original DOS Sound Blaster PCM samples and synchronized animation cues.
 
-Use the shared `JsonStore` for game-specific progress, keeping the save format owned by this engine.
-Do not route Lemmings 2 through the classic resource readers, skill states or campaign model.
+`new TribesGame(canvas, options)` provides asynchronous `start()` and idempotent `destroy()`. The
+engine owns its resources, listeners, frame loop and cancellation. The application owns the shared
+display and CRT effect. Progress and preferences use game-specific localStorage keys; classic saves
+are untouched.
+
+See [the port notes](../../../doc/lemmings-2.md) for controls, source references, regeneration and
+validation limits. Middle-button/two-finger panning and wheel scrolling are supported; other classic
+usability additions remain deferred.

@@ -67,6 +67,8 @@ export class LemmingsApp {
             if (ticket !== this.loadId) return false;
             const game = new Engine(this.canvas, {
                 ...this.gameOptions,
+                musicVolume: definition.audio?.musicVolume ?? this.gameOptions.musicVolume,
+                effectsVolume: definition.audio?.effectsVolume ?? this.gameOptions.effectsVolume,
                 definition,
                 effect: this.effect,
                 onExit: () => {
