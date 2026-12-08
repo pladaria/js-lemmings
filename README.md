@@ -18,29 +18,30 @@ Ported games so far:
 - Lemmings 2: The Tribes (1993)
 
 The engine is developed from the original game's disassembly, with the aim of preserving its
-mechanics and timing. In the classic editions, music and sound effects use the original AdLib data,
-sequenced and synthesized in JavaScript through an
-[AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet). Lemmings 2 uses the
-Amiga version's MED music and sampled effects for levels and menus, played in native JavaScript. Its
-intro audio is deferred.
+mechanics and timing.
 
 Try it at https://pladaria.github.io/js-lemmings/
 
 ## Improvements
 
-The classic editions share these improvements over the original DOS releases:
+Usability and visual improvements over the original DOS editions:
 
-- During gameplay, hold the right mouse button to fast-forward (~3X).
-- Scroll the level using the middle mouse button or two fingers on a touchscreen.
-- Scroll the level by dragging the minimap's viewport rectangle with the left mouse button.
-- Scroll the level with the mouse wheel: wheel up moves left, and wheel down moves right.
-- Scrolling at the screen edges is disabled by default (can be enabled setting `edgeScroll` to
-  `true` in `LemmingsApp`).
-- Hold the toolbar's minus or plus button to repeat release-rate changes after a short initial
-  delay.
-- Independent music and effects volumes, from `0` (muted) to `1` (full volume). By default, music is
-  0.5 and effects 1.0 (can be changed in `LemmingsApp`).
-- Optional **CRT effect**, also available in Lemmings 2.
+- Classic Lemmings and Lemmings 2:
+    - During gameplay, hold the right mouse button to fast-forward (~3X).
+    - Scroll the level using the middle mouse button or two fingers on a touchscreen. Scroll by
+      hitting screen edges is disabled by default.
+    - Scroll the level with the mouse wheel: wheel up moves left, and wheel down moves right. In
+      Lemmings 2, the wheel follows the axis with the greatest scrollable distance; ties use the
+      horizontal axis.
+    - Independent music and effects volumes. Configurable.
+    - Optional **CRT effect**, also available in Lemmings 2.
+
+- Classic Lemmings only:
+    - Scroll the level by dragging the minimap's viewport rectangle with the left mouse button.
+    - Scrolling at the screen edges is disabled by default (can be enabled setting `edgeScroll` to
+      `true` in `LemmingsApp`).
+    - Hold the toolbar's minus or plus button to repeat release-rate changes after a short initial
+      delay.
 
 ## Run locally
 

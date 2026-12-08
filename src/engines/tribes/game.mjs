@@ -10,6 +10,7 @@ import { TribesTextGraphics } from "./graphics/text.mjs";
 import { TribesGameplayGraphics } from "./graphics/gameplay.mjs";
 import { TribesPaletteFade } from "./graphics/palette.mjs";
 import { createTribesScene } from "./frontend/index.mjs";
+import { TribesMapDrag } from "./input/map-drag.mjs";
 
 // BIOS mode 13h's 25.175 MHz dot clock, 800 clocks/line and 449 lines/retrace.
 // L2:03ea waits four retraces per presentation; the countdown separately divides by fifteen.
@@ -53,11 +54,24 @@ export class TribesGame {
             pointer: null,
             leftHeld: false,
             leftPressed: false,
+            touchPress: null,
+            mapDragging: false,
             escape: false,
             keys: [],
             codes: [],
             held: new Set(),
         };
+        this.primaryPointer = null;
+        this.fastForwardPointer = null;
+        this.mapDrag = new TribesMapDrag(canvas, {
+            enabled: () =>
+                !this.disposed && this.screen === "game" && !this.loading && !this.transition,
+            position: (event) => this.pointerPosition(event),
+            getView: () => this.world.camera,
+            setView: ({ x, y }) => this.world.panTo(x, y),
+            limits: () => this.world.level.bounds,
+            releasePointer: (pointerId) => this.releasePointer(pointerId),
+        });
         this.untilStep = 1;
         this.frame = this.frame.bind(this);
     }
@@ -101,7 +115,23 @@ export class TribesGame {
             this.updateBrowserCursor();
         };
         this.listen(this.canvas, "pointerenter", move);
-        this.listen(this.canvas, "pointermove", move);
+        this.listen(this.canvas, "pointermove", (event) => {
+            move(event);
+            this.updateFastForward(event);
+            // Mouse button chords arrive as pointermove rather than a second pointerdown.
+            if (
+                event.pointerType !== "touch" &&
+                event.button === 1 &&
+                event.buttons & 4 &&
+                !this.mapDrag.active &&
+                this.mapDrag.start(event)
+            ) {
+                this.input.leftHeld = false;
+                this.gameInput.fanHeld = false;
+            }
+            this.mapDrag.move(event);
+            this.input.mapDragging = this.mapDrag.panning;
+        });
         this.listen(this.canvas, "pointerleave", () => {
             this.pointerClient = null;
             this.updateBrowserCursor();
@@ -111,18 +141,75 @@ export class TribesGame {
             event.preventDefault();
             this.canvas.focus();
             move(event);
-            if (event.button !== 0) return;
+            this.updateFastForward(event);
+            if (event.button === 2) return;
+            const firstTouch = event.pointerType === "touch" && !this.mapDrag.active;
+            if (this.mapDrag.start(event)) {
+                this.input.mapDragging = this.mapDrag.panning;
+                if (!firstTouch) {
+                    this.input.leftHeld = false;
+                    this.gameInput.fanHeld = false;
+                    return;
+                }
+            }
+            if (event.button !== 0 || this.primaryPointer !== null || !this.input.pointer) return;
+            this.primaryPointer = event.pointerId;
             this.input.leftHeld = true;
             this.input.leftPressed = true;
+            if (event.pointerType === "touch" && this.screen === "game") {
+                const point = { ...this.input.pointer },
+                    origin = this.world.viewportOrigin;
+                this.input.touchPress = {
+                    point,
+                    world: { x: point.x + origin.x, y: point.y + origin.y },
+                };
+            }
             this.canvas.setPointerCapture(event.pointerId);
         });
+        const end = (event) => {
+            this.mapDrag.end(event);
+            this.input.mapDragging = this.mapDrag.panning;
+            if (!(event.buttons & 2) || event.type !== "pointerup") this.stopFastForward(event);
+            if (
+                this.primaryPointer === event.pointerId &&
+                (!(event.buttons & 1) || event.type !== "pointerup")
+            ) {
+                this.primaryPointer = null;
+                this.input.leftHeld = false;
+                if (!this.mapDrag.ownsPointer(event.pointerId))
+                    this.mapDrag.release(event.pointerId);
+            }
+        };
         for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
-            this.listen(this.canvas, type, (event) => {
-                if (!(event.buttons & 1) || type !== "pointerup") this.input.leftHeld = false;
-                if (type !== "lostpointercapture" && this.canvas.hasPointerCapture(event.pointerId))
-                    this.canvas.releasePointerCapture(event.pointerId);
-            });
+            this.listen(this.canvas, type, end);
+        this.listen(window, "pointerup", end);
         this.listen(this.canvas, "contextmenu", (event) => event.preventDefault());
+        this.listen(this.canvas, "auxclick", (event) => {
+            if (event.button === 1) event.preventDefault();
+        });
+        this.listen(
+            this.canvas,
+            "wheel",
+            (event) => {
+                if (
+                    this.screen !== "game" ||
+                    this.loading ||
+                    this.transition ||
+                    event.ctrlKey ||
+                    !event.deltaY
+                )
+                    return;
+                move(event);
+                if (!this.input.pointer) return;
+                event.preventDefault();
+                const { x, y } = this.world.camera;
+                const { left, right, top, bottom } = this.world.level.bounds;
+                const distance = Math.sign(event.deltaY) * 32;
+                if (bottom - top > right - left) this.world.panTo(x, y + distance);
+                else this.world.panTo(x + distance, y);
+            },
+            { passive: false },
+        );
         this.listen(window, "keydown", (event) => {
             if (
                 event.target !== this.canvas &&
@@ -148,42 +235,94 @@ export class TribesGame {
 
     clearInput(all = false) {
         this.input.leftPressed = false;
+        this.input.touchPress = null;
         this.input.escape = false;
         this.input.keys = [];
         this.input.codes = [];
         if (all) {
-            this.input.leftHeld = false;
+            this.cancelPointers();
             this.input.held.clear();
             this.pointerClient = null;
             this.updateBrowserCursor();
         }
     }
 
-    updateBrowserCursor() {
+    cancelPointers() {
+        this.stopFastForward();
+        this.mapDrag.cancel();
+        const pointerId = this.primaryPointer;
+        this.primaryPointer = null;
+        this.input.leftHeld = false;
+        this.input.leftPressed = false;
+        this.input.touchPress = null;
+        this.input.mapDragging = false;
+        if (this.gameInput) this.gameInput.fanHeld = false;
+        if (pointerId !== null) this.mapDrag.release(pointerId);
+    }
+
+    releasePointer(pointerId) {
+        if (
+            this.primaryPointer === pointerId ||
+            this.fastForwardPointer === pointerId ||
+            this.mapDrag.ownsPointer(pointerId)
+        )
+            return;
+        if (this.canvas.hasPointerCapture(pointerId)) this.canvas.releasePointerCapture(pointerId);
+    }
+
+    updateFastForward(event) {
+        if (event.pointerType === "touch") return;
+        if (!(event.buttons & 2)) {
+            this.stopFastForward(event);
+            return;
+        }
+        if (
+            this.fastForwardPointer !== null ||
+            this.disposed ||
+            this.screen !== "game" ||
+            this.loading ||
+            this.transition ||
+            !this.input.pointer
+        )
+            return;
+        this.fastForwardPointer = event.pointerId;
+        this.gameInput.setFastForward(true);
+        this.canvas.setPointerCapture(event.pointerId);
+    }
+
+    stopFastForward(event) {
+        const pointerId = this.fastForwardPointer;
+        if (pointerId === null || (event && event.pointerId !== pointerId)) return;
+        this.fastForwardPointer = null;
+        this.gameInput.setFastForward(false);
+        this.releasePointer(pointerId);
+    }
+
+    pointerPosition(client) {
         const bounds = this.canvas.getBoundingClientRect();
-        const client = this.pointerClient;
-        if (!client || !bounds.width || !bounds.height) {
+        if (!client || !bounds.width || !bounds.height) return null;
+        const x = (client.clientX - bounds.left) / bounds.width;
+        const y = (client.clientY - bounds.top) / bounds.height;
+        const point = this.effect?.sourcePoint(x, y) ?? { x, y };
+        return { x: point.x * 320, y: point.y * 200 };
+    }
+
+    updateBrowserCursor() {
+        const point = this.pointerPosition(this.pointerClient);
+        if (!point) {
             this.canvas.style.cursor = "default";
             this.input.pointer = null;
             return null;
         }
-        const point = this.effect?.sourcePoint(
-            (client.clientX - bounds.left) / bounds.width,
-            (client.clientY - bounds.top) / bounds.height,
-        ) ?? {
-            x: (client.clientX - bounds.left) / bounds.width,
-            y: (client.clientY - bounds.top) / bounds.height,
-        };
-        const inside = point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1;
+        const inside = point.x >= 0 && point.x <= 320 && point.y >= 0 && point.y <= 200;
         this.canvas.style.cursor = inside ? "none" : "default";
-        this.input.pointer = inside
-            ? { x: Math.floor(point.x * 320), y: Math.floor(point.y * 200) }
-            : null;
+        this.input.pointer = inside ? { x: Math.floor(point.x), y: Math.floor(point.y) } : null;
         if (this.input.pointer) Object.assign(this.pointer, this.input.pointer);
         return this.input.pointer;
     }
 
     async show(screen, data = undefined) {
+        this.cancelPointers();
         const ticket = ++this.loadId;
         this.loading = true;
         const scene = await createTribesScene(screen, {
@@ -257,6 +396,8 @@ export class TribesGame {
     }
 
     startLevel(population, practice = false) {
+        this.cancelPointers();
+        this.outlineRetraces = 0;
         this.audio.silence();
         this.audio.setTribe(this.world.level.style);
         this.loading = false;
@@ -372,6 +513,8 @@ export class TribesGame {
     }
 
     tick() {
+        if (this.screen === "game" && ++this.outlineRetraces % 4 === 0)
+            this.fade.cycleOutline(this.transition?.palette ?? this.fade.colors);
         if (this.transition) {
             if (this.transition.loading) return;
             if (this.transition.game) {
@@ -425,6 +568,7 @@ export class TribesGame {
     }
 
     change(action) {
+        this.cancelPointers();
         this.loading = true;
         if (action.screen === "briefing-level") {
             this.dispatch(action).catch((error) => this.fail(error));
@@ -511,6 +655,7 @@ export class TribesGame {
     destroy() {
         if (this.disposed) return;
         this.disposed = true;
+        this.cancelPointers();
         this.loadId++;
         if (this.frameId !== undefined) cancelAnimationFrame(this.frameId);
         for (const remove of this.listeners.splice(0)) remove();

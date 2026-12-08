@@ -76,15 +76,17 @@ export class TribesWorld {
 
     /** L2:38f5/39c2/3a72/3ade scroll by eight pixels within the level's actual limits. */
     scroll(horizontal, vertical) {
+        this.panTo(
+            this.camera.x + Math.sign(horizontal) * 8,
+            this.camera.y + Math.sign(vertical) * 8,
+        );
+    }
+
+    /** Browser drag/wheel controls may address individual pixels within the original limits. */
+    panTo(x, y) {
         const { bounds } = this.level;
-        this.camera.x = Math.max(
-            bounds.left,
-            Math.min(bounds.right, this.camera.x + Math.sign(horizontal) * 8),
-        );
-        this.camera.y = Math.max(
-            bounds.top,
-            Math.min(bounds.bottom, this.camera.y + Math.sign(vertical) * 8),
-        );
+        this.camera.x = Math.max(bounds.left, Math.min(bounds.right, Math.round(x)));
+        this.camera.y = Math.max(bounds.top, Math.min(bounds.bottom, Math.round(y)));
     }
 
     drawTerrain(surface, x = this.viewportOrigin.x, y = this.viewportOrigin.y) {

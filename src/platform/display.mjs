@@ -17,7 +17,7 @@ export class CanvasDisplay {
         this.onResize = onResize;
         this.effect = effect;
         this.settings = {
-            aspectRatio: true,
+            aspectRatio: false,
             integerScale: false,
             crtEffect: true,
         };

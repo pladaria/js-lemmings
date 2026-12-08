@@ -15,4 +15,5 @@ display and CRT effect. Progress and preferences use game-specific localStorage 
 are untouched.
 
 See [the port notes](../../../doc/lemmings-2.md) for controls, source references, regeneration and
-validation limits. Classic usability additions are deferred to a separate iteration.
+validation limits. Middle-button/two-finger panning and wheel scrolling are supported; other classic
+usability additions remain deferred.

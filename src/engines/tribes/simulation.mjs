@@ -377,9 +377,12 @@ export class TribesSimulation {
             const setting = this.tables.entrances[this.world.level.style];
             for (const entrance of this.entrances) {
                 const part = entrance.parts[0];
+                // PROCESS:0128 requests a block redraw and updates the stored background.
+                part.graphic |= 0x600;
                 if (part.frame === 0) this.audio.playEffect(8);
                 if (++part.frame === setting.frames) {
                     part.frame--;
+                    part.graphic &= ~0x200;
                     if (!this.entrancesOpen) this.audio.playTune(setting.tune);
                     this.entrancesOpen = true;
                 }

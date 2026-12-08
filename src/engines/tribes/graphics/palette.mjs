@@ -35,6 +35,14 @@ export class TribesPaletteFade {
     flashWhite() {
         this.mode = "white";
     }
+    /** VGA:36f6 rotates RGB entries 145..147 in both the fade target and current DAC colors. */
+    cycleOutline(palette = this.colors) {
+        for (const colors of palette === this.target ? [palette] : [this.target, palette]) {
+            const first = colors.slice(145 * 3, 146 * 3);
+            colors.copyWithin(145 * 3, 146 * 3, 148 * 3);
+            colors.set(first, 147 * 3);
+        }
+    }
     step() {
         let changed = false;
         for (let index = 0; index < this.colors.length; index++) {

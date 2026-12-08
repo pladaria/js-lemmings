@@ -15,6 +15,7 @@ const fetchResource = async (url) => ({
 const resources = new TribesResources(definition, { fetch: fetchResource });
 
 function browser(t) {
+    const captured = new Set();
     const installed = new Map();
     const install = (name, value) => {
         installed.set(name, Object.getOwnPropertyDescriptor(globalThis, name));
@@ -40,9 +41,25 @@ function browser(t) {
             putImageData: () => {},
         }),
         focus() {},
+        setPointerCapture: (id) => captured.add(id),
+        hasPointerCapture: (id) => captured.has(id),
+        releasePointerCapture: (id) => captured.delete(id),
         getBoundingClientRect: () => ({ left: 0, top: 0, width: 640, height: 400 }),
     });
-    return { canvas, window, pendingFrames: () => pendingFrames };
+    const pointer = (type, x, y, options = {}) => {
+        const event = Object.assign(new Event(type, { cancelable: true }), {
+            clientX: x * 2,
+            clientY: y * 2,
+            pointerId: 1,
+            pointerType: "mouse",
+            button: 0,
+            buttons: type === "pointerup" ? 0 : 1,
+            ...options,
+        });
+        canvas.dispatchEvent(event);
+        return event;
+    };
+    return { canvas, window, captured, pointer, pendingFrames: () => pendingFrames };
 }
 
 test("the native browser lifecycle loads menu, briefing and gameplay, then removes its own resources", async (t) => {
@@ -236,4 +253,264 @@ test("Escape cancels a result without recording; accepting a result commits its 
     } finally {
         game.destroy();
     }
+});
+
+async function scrollingGame(t) {
+    let game;
+    t.after(() => game?.destroy());
+    const state = browser(t);
+    game = new TribesGame(state.canvas, { definition, fetch: fetchResource });
+    await game.start();
+    game.world = await game.resources.loadLevel(11);
+    game.startLevel(60);
+    game.world.panTo(100, 80);
+    return { ...state, game };
+}
+
+test("the selected-button outline cycles every four retraces during pause and fast-forward", async (t) => {
+    const { game } = await scrollingGame(t);
+    game.fade.colors.set(game.fade.target);
+    const initial = game.fade.target.slice(435, 444);
+    game.gameInput.command = 8;
+    for (let tick = 0; tick < 3; tick++) game.tick();
+    assert.deepEqual(game.fade.colors.subarray(435, 444), initial);
+    game.tick();
+    assert.deepEqual(
+        game.fade.colors.subarray(435, 444),
+        Uint8Array.from([...initial.subarray(3), ...initial.subarray(0, 3)]),
+    );
+    assert.equal(game.simulation.ticks, 0);
+    game.gameInput.command = 11;
+    for (let tick = 0; tick < 4; tick++) game.tick();
+    assert.deepEqual(
+        game.fade.colors.subarray(435, 444),
+        Uint8Array.from([...initial.subarray(6), ...initial.subarray(0, 6)]),
+    );
+    assert.equal(game.simulation.ticks, 3);
+});
+
+test("middle-button panning uses pixel movement and cannot assign skills or press toolbar buttons", async (t) => {
+    const { game, pointer, captured } = await scrollingGame(t);
+    let assigned = 0;
+    game.simulation.assignSkillAt = () => assigned++;
+    game.gameInput.command = 8;
+    pointer("pointerdown", 160, 80, { button: 1, buttons: 4 });
+    pointer("pointermove", 159, 79, { buttons: 4 });
+    assert.deepEqual(game.world.camera, { x: 101, y: 81 });
+    pointer("pointerdown", 270, 180, { button: 0, buttons: 5 });
+    game.tick();
+    assert.equal(game.gameInput.command, 8);
+    assert.equal(assigned, 0);
+    pointer("pointerup", 270, 180, { button: 0, buttons: 4 });
+    assert.equal(game.mapDrag.panning, true);
+    pointer("pointerup", 270, 180, { button: 1, buttons: 0 });
+    assert.equal(game.mapDrag.active, false);
+    assert.equal(captured.size, 0);
+});
+
+test("a first touch retains its skill assignment when two-finger panning begins before the next tick", async (t) => {
+    const { game, pointer, captured } = await scrollingGame(t);
+    const assigned = [];
+    game.simulation.assignSkillAt = (...args) => assigned.push(args);
+    const first = { pointerType: "touch", pointerId: 1 };
+    const second = { pointerType: "touch", pointerId: 2 };
+    pointer("pointerdown", 100, 80, first);
+    pointer("pointerdown", 200, 80, second);
+    pointer("pointermove", 116, 96, first);
+    pointer("pointermove", 216, 96, second);
+    assert.deepEqual(game.world.camera, { x: 84, y: 64 });
+    assert.equal(game.input.leftHeld, false);
+    game.tick();
+    assert.deepEqual(assigned, [[216, 176, 0]]);
+    pointer("pointerup", 116, 96, first);
+    pointer("pointermove", 250, 96, second);
+    for (let tick = 0; tick < 4; tick++) game.tick();
+    assert.equal(assigned.length, 1);
+    assert.deepEqual(game.world.camera, { x: 84, y: 64 });
+    pointer("pointerup", 250, 96, second);
+    assert.equal(captured.size, 0);
+    assert.equal(game.input.mapDragging, false);
+});
+
+test("the wheel follows the longest camera range, including pause, and respects limits and Ctrl", async (t) => {
+    const { game, canvas } = await scrollingGame(t);
+    const wheel = (deltaY, ctrlKey = false) => {
+        const event = Object.assign(new Event("wheel", { cancelable: true }), {
+            deltaY,
+            ctrlKey,
+            clientX: 320,
+            clientY: 160,
+        });
+        canvas.dispatchEvent(event);
+        return event;
+    };
+    game.gameInput.command = 8;
+    for (const [bounds, axis] of [
+        [{ left: 0, right: 320, top: 0, bottom: 160 }, "x"],
+        [{ left: 80, right: 208, top: 0, bottom: 160 }, "y"],
+        [{ left: 32, right: 160, top: 16, bottom: 144 }, "x"],
+        [{ left: 0, right: 320, top: 80, bottom: 80 }, "x"],
+        [{ left: 100, right: 100, top: 0, bottom: 160 }, "y"],
+    ]) {
+        game.world.level = { ...game.world.level, bounds };
+        game.world.panTo(100, 80);
+        assert.equal(wheel(-1).defaultPrevented, true);
+        assert.deepEqual(game.world.camera, { x: 100, y: 80, [axis]: axis === "x" ? 68 : 48 });
+        wheel(1);
+        assert.deepEqual(game.world.camera, { x: 100, y: 80 });
+        assert.equal(wheel(1, true).defaultPrevented, false);
+        assert.equal(wheel(0).defaultPrevented, false);
+        assert.deepEqual(game.world.camera, { x: 100, y: 80 });
+        for (let step = 0; step < 20; step++) wheel(1);
+        assert.deepEqual(game.world.camera, {
+            x: 100,
+            y: 80,
+            [axis]: bounds[axis === "x" ? "right" : "bottom"],
+        });
+        for (let step = 0; step < 20; step++) wheel(-1);
+        assert.deepEqual(game.world.camera, {
+            x: 100,
+            y: 80,
+            [axis]: bounds[axis === "x" ? "left" : "top"],
+        });
+    }
+    await game.show("menu");
+    assert.equal(wheel(1).defaultPrevented, false);
+});
+
+test("blur, visibility changes, screen transitions and destruction cancel captured map drags", async (t) => {
+    const { game, pointer, captured, window } = await scrollingGame(t);
+    const start = () => pointer("pointerdown", 160, 80, { button: 1, buttons: 4 });
+    start();
+    window.dispatchEvent(new Event("blur"));
+    assert.equal(captured.size, 0);
+    start();
+    document.hidden = true;
+    document.dispatchEvent(new Event("visibilitychange"));
+    assert.equal(captured.size, 0);
+    document.hidden = false;
+    start();
+    game.change({ screen: "restart" });
+    assert.equal(captured.size, 0);
+    assert.equal(game.input.mapDragging, false);
+    start();
+    assert.equal(game.mapDrag.active, false);
+    game.transition = null;
+    game.loading = false;
+    start();
+    game.destroy();
+    assert.equal(captured.size, 0);
+});
+
+test("holding right selects FF and releasing restores normal speed", async (t) => {
+    const { game, pointer, captured } = await scrollingGame(t);
+    pointer("pointerdown", 160, 80, { button: 2, buttons: 2 });
+    assert.equal(game.gameInput.command, 11);
+    assert.equal(game.input.leftPressed, false);
+    assert.equal(captured.size, 1);
+    game.tick();
+    assert.equal(game.simulation.ticks, 3);
+    pointer("pointerup", 160, 80, { button: 2, buttons: 0 });
+    assert.equal(game.gameInput.command, 0);
+    assert.equal(captured.size, 0);
+    for (let tick = 0; tick < 4; tick++) game.tick();
+    assert.equal(game.simulation.ticks, 4);
+});
+
+test("right down preserves manual FF; right up switches it off", async (t) => {
+    const { game, pointer } = await scrollingGame(t);
+    const sounds = [];
+    game.audio.playEffect = (id) => sounds.push(id);
+    pointer("pointerdown", 304, 190);
+    game.tick();
+    pointer("pointerup", 304, 190);
+    assert.equal(game.gameInput.command, 11);
+    const count = sounds.length;
+    pointer("pointerdown", 160, 80, { button: 2, buttons: 2 });
+    assert.equal(game.gameInput.command, 11);
+    assert.equal(sounds.length, count);
+    pointer("pointerup", 160, 80, { button: 2, buttons: 0 });
+    assert.equal(game.gameInput.command, 0);
+    assert.equal(sounds.length, count + 1);
+});
+
+test("right release outside stops FF; unrelated pointers cannot stop it", async (t) => {
+    const { game, pointer, window, captured } = await scrollingGame(t);
+    pointer("pointerdown", 160, 80, { button: 2, buttons: 2 });
+    pointer("pointermove", 1000, 1000, { button: -1, buttons: 2 });
+    window.dispatchEvent(
+        Object.assign(new Event("pointerup"), {
+            pointerId: 2,
+            pointerType: "touch",
+            buttons: 0,
+        }),
+    );
+    assert.equal(game.gameInput.command, 11);
+    assert.equal(captured.size, 1);
+    window.dispatchEvent(Object.assign(new Event("pointerup"), { pointerId: 1, buttons: 0 }));
+    assert.equal(game.gameInput.command, 0);
+    assert.equal(captured.size, 0);
+});
+
+test("FF and middle-button panning share mouse capture in either button order", async (t) => {
+    const { game, pointer, captured } = await scrollingGame(t);
+    pointer("pointerdown", 160, 80, { button: 2, buttons: 2 });
+    pointer("pointermove", 160, 80, { button: 1, buttons: 6 });
+    pointer("pointermove", 150, 80, { button: -1, buttons: 6 });
+    assert.equal(game.mapDrag.panning, true);
+    assert.equal(game.gameInput.command, 11);
+    assert.equal(game.world.camera.x, 110);
+    pointer("pointermove", 150, 80, { button: 2, buttons: 4 });
+    assert.equal(game.gameInput.command, 0);
+    assert.equal(game.mapDrag.panning, true);
+    assert.equal(captured.size, 1);
+    pointer("pointerup", 150, 80, { button: 1, buttons: 0 });
+    assert.equal(captured.size, 0);
+
+    pointer("pointerdown", 160, 80, { button: 1, buttons: 4 });
+    pointer("pointermove", 160, 80, { button: 2, buttons: 6 });
+    assert.equal(game.gameInput.command, 11);
+    pointer("pointermove", 160, 80, { button: 1, buttons: 2 });
+    assert.equal(game.mapDrag.panning, false);
+    assert.equal(game.gameInput.command, 11);
+    assert.equal(captured.size, 1);
+    pointer("pointerup", 160, 80, { button: 2, buttons: 0 });
+    assert.equal(game.gameInput.command, 0);
+    assert.equal(captured.size, 0);
+});
+
+test("cancelled or missing right-button input cannot leave FF held", async (t) => {
+    const { game, pointer, window, captured } = await scrollingGame(t);
+    for (const reason of [
+        "pointercancel",
+        "lostpointercapture",
+        "missing-button",
+        "blur",
+        "hidden",
+    ]) {
+        pointer("pointerdown", 160, 80, { button: 2, buttons: 2 });
+        assert.equal(game.gameInput.command, 11);
+        if (reason === "missing-button") pointer("pointermove", 160, 80, { buttons: 0 });
+        else if (reason === "blur") window.dispatchEvent(new Event("blur"));
+        else if (reason === "hidden") {
+            document.hidden = true;
+            document.dispatchEvent(new Event("visibilitychange"));
+            document.hidden = false;
+        } else pointer(reason, 160, 80, { buttons: 0 });
+        assert.equal(game.gameInput.command, 0, reason);
+        assert.equal(game.fastForwardPointer, null, reason);
+        assert.equal(captured.size, 0, reason);
+    }
+    pointer("pointerdown", 160, 80, { button: 2, buttons: 2 });
+    await game.show("menu");
+    assert.equal(game.fastForwardPointer, null);
+    assert.equal(game.gameInput.command, 0);
+    assert.equal(captured.size, 0);
+    pointer("pointerdown", 160, 80, { button: 2, buttons: 2 });
+    assert.equal(game.gameInput.command, 0, "Right-click on a menu does not select FF");
+    game.startLevel(60);
+    pointer("pointerdown", 160, 80, { button: 2, buttons: 2 });
+    game.change({ screen: "restart" });
+    assert.equal(game.gameInput.command, 0);
+    assert.equal(captured.size, 0);
 });

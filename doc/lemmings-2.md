@@ -4,7 +4,9 @@ Lemmings 2 uses the separate native `tribes` engine and is available from the ga
 `/lemmings-2/`. Its 320x200 Canvas2D display uses the original DOS VGA resources. No DOS
 instructions, segmented memory, register context or executable modules run in the browser. Levels
 and menus use the original Amiga MED music and PCM effects; intro audio is deferred. Classic
-usability additions are deferred; the shared display settings and CRT effect are available.
+usability additions include pixel-level panning with the middle mouse button or two fingers, and
+wheel scrolling along the axis with the greatest travel. The shared display settings and CRT effect
+are available.
 
 ## Implemented components
 
@@ -190,23 +192,39 @@ excludes temporary captions.
 Use the original menu buttons with the mouse. Escape returns from the title to edition selection.
 Select a skill and click a lemming to assign it. Some skills then use another click to aim/fire.
 
-| Control                   | Action                                                    |
-| ------------------------- | --------------------------------------------------------- |
-| F1–F8                     | Select one of the eight skills in the panel.              |
-| Z / X                     | Select the previous / next available skill.               |
-| Space                     | Select or leave the fan; hold the left button to wind it. |
-| P                         | Pause or resume.                                          |
-| Enter                     | Toggle the original three-step fast-forward.              |
-| S                         | Toggle vertical mouse-edge scrolling.                     |
-| Arrow keys / screen edges | Scroll within the level header's limits.                  |
-| Escape during gameplay    | Restart the current level.                                |
+| Control                    | Action                                                    |
+| -------------------------- | --------------------------------------------------------- |
+| F1–F8                      | Select one of the eight skills in the panel.              |
+| Z / X                      | Select the previous / next available skill.               |
+| Space                      | Select or leave the fan; hold the left button to wind it. |
+| P                          | Pause or resume.                                          |
+| Enter                      | Toggle the original three-step fast-forward.              |
+| Right mouse held           | Activate the FF button; releasing it turns FF off.        |
+| S                          | Toggle vertical mouse-edge scrolling.                     |
+| Arrow keys / screen edges  | Scroll within the level header's limits.                  |
+| Middle mouse / two fingers | Drag the level horizontally and vertically.               |
+| Mouse wheel                | Scroll along the axis with the greatest travel.           |
+| Escape during gameplay     | Restart the current level.                                |
 
-Click the panel's nuke button twice within thirty presentation updates to end a level early.
-Practice offers the original four maps, up to eight distinct skills and twenty uses per selected
-skill. It never writes campaign results. Save names support insertion, deletion and twenty
-characters; Enter or Escape ends name editing.
+Click the panel's nuke button twice within thirty presentation updates to end a level early. The
+first touch still assigns the selected skill; begin a two-finger pan away from lemmings to avoid
+assigning one. Panning and wheel scrolling also work while paused. Practice offers the original four
+maps, up to eight distinct skills and twenty uses per selected skill. It never writes campaign
+results. Save names support insertion, deletion and twenty characters; Enter or Escape ends name
+editing.
+
+Right-button release turns fast-forward off even if it was already enabled from the toolbar or Enter
+before the button was held.
+
+Wheel scrolling compares the full horizontal and vertical camera ranges. Equal ranges use the
+horizontal axis, and reaching an edge keeps the same axis selected.
 
 ## Validation scope
+
+The selected button's original three-color border cycles every four VGA retraces, independently of
+pause and fast-forward (`L2:0650..066b`, `VGA:36f6`). Both fade palette buffers rotate entries
+145..147; the original border artwork is unchanged. Input tests cover pixel panning, touch
+centroids, the first touch's retained assignment, pointer cancellation and camera bounds.
 
 Automated checks cover every original resource bank, all 124 campaign/practice maps, selected DOS
 movement/physics comparisons, native frontend composition, complete intro playback, input phase

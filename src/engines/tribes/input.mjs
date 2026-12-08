@@ -51,6 +51,11 @@ export class TribesGameInput {
         return false;
     }
 
+    setFastForward(active) {
+        if ((this.command === 11) === active) return false;
+        return this.select(11);
+    }
+
     /** Called at every VGA retrace, including while paused. */
     sampleFan() {
         // The retrace callback reads the held mask last sampled by L2:28d6's main-loop call.
@@ -61,7 +66,7 @@ export class TribesGameInput {
     step(input, { continueAfterEnd = false } = {}) {
         const { simulation } = this;
         const world = simulation.world;
-        this.fanHeld = Boolean(input.leftHeld);
+        this.fanHeld = !input.mapDragging && Boolean(input.leftHeld);
         const held = input.held ?? new Set();
         for (const key of input.codes ?? []) {
             if (/^F[1-8]$/.test(key)) this.select(Number(key.slice(1)) - 1);
@@ -71,38 +76,51 @@ export class TribesGameInput {
             else if (key === "KeyS") this.verticalScroll = !this.verticalScroll;
         }
         const point = input.pointer;
-        const horizontal = held.has("ArrowLeft")
-            ? -1
-            : held.has("ArrowRight")
-              ? 1
-              : point?.x <= 0
-                ? -1
-                : point?.x >= 320
-                  ? 1
-                  : 0;
-        const vertical = held.has("ArrowUp")
-            ? -1
-            : held.has("ArrowDown")
-              ? 1
-              : this.verticalScroll && point?.y <= 0
-                ? -1
-                : this.verticalScroll && point?.y >= 200
-                  ? 1
-                  : 0;
+        const horizontal = input.mapDragging
+            ? 0
+            : held.has("ArrowLeft")
+              ? -1
+              : held.has("ArrowRight")
+                ? 1
+                : point?.x <= 0
+                  ? -1
+                  : point?.x >= 320
+                    ? 1
+                    : 0;
+        const vertical = input.mapDragging
+            ? 0
+            : held.has("ArrowUp")
+              ? -1
+              : held.has("ArrowDown")
+                ? 1
+                : this.verticalScroll && point?.y <= 0
+                  ? -1
+                  : this.verticalScroll && point?.y >= 200
+                    ? 1
+                    : 0;
         world.scroll(horizontal, vertical);
-        let pressed = input.leftPressed;
+        let pressed = input.leftPressed && (!input.mapDragging || Boolean(input.touchPress));
+        // The first touch keeps its action even if another finger starts panning before this tick.
+        const actionPoint = pressed ? (input.touchPress?.point ?? point) : point;
         // L2:28d6 toggles pause/fast mode before physics when the field is clicked.
-        if (pressed && point?.y < 168 && [8, 11].includes(this.command)) this.select(this.command);
+        if (pressed && actionPoint?.y < 168 && [8, 11].includes(this.command))
+            this.select(this.command);
         if (this.command === 10 && (input.codes ?? []).includes("Space")) pressed = false;
         const origin = world.viewportOrigin;
-        const x = (point?.x ?? -1000) + origin.x;
-        const y = (point?.y ?? -1000) + origin.y;
+        const x =
+            pressed && input.touchPress
+                ? input.touchPress.world.x
+                : (actionPoint?.x ?? -1000) + origin.x;
+        const y =
+            pressed && input.touchPress
+                ? input.touchPress.world.y
+                : (actionPoint?.y ?? -1000) + origin.y;
         Object.assign(simulation.pointer, { x, y, leftPressed: pressed });
         Object.assign(simulation.fan, { x, y });
-        if (point?.y < 168 && this.command < 8) {
+        if (actionPoint?.y < 168 && this.command < 8) {
             const candidates = simulation.lemmingsAt(x, y);
             if (pressed) simulation.assignSkillAt(x, y, this.command);
-            if (!candidates.length && input.leftHeld) {
+            if (!candidates.length && input.leftHeld && !input.mapDragging) {
                 const cell = simulation.terrain.cellAt(x, y);
                 if (cell && (cell.attributes & 0x1800) === 0x1800 && !(cell.flags & 0x30)) {
                     const collision = world.collisionObjects[(cell.flags & 0xfc0) >> 6];
@@ -119,7 +137,7 @@ export class TribesGameInput {
                 if ((input.codes ?? []).includes("Enter")) this.select(11);
                 else if ((input.codes ?? []).includes("KeyP")) this.select(8);
                 if (this.nukeTicks) this.nukeTicks--;
-                const command = pressed ? tribesPanelCommand(point) : null;
+                const command = pressed ? tribesPanelCommand(actionPoint) : null;
                 if (command !== null) {
                     this.select(command);
                     if (this.command === 9 && !simulation.nuking) {

@@ -115,20 +115,20 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         displays.push(display);
         assert.deepEqual(
             inputs.map((input) => input.checked),
-            [true, false, false, true],
+            [false, false, false, true],
         );
         assert.equal(inputs[2].disabled, false);
         assert.equal(fullscreenRequests, 0);
-        assert.deepEqual(canvas.style, { width: "1440px", height: "1080px" });
+        assert.deepEqual(canvas.style, { width: "1920px", height: "1050px" });
         button.dispatchEvent(new Event("click"));
         assert.equal(panel.hidden, false);
         assert.equal(button.attributes["aria-expanded"], "true");
         inputs[1].checked = true;
         inputs[1].dispatchEvent(new Event("change"));
-        assert.deepEqual(canvas.style, { width: "1280px", height: "960px" });
-        inputs[0].checked = false;
-        inputs[0].dispatchEvent(new Event("change"));
         assert.deepEqual(canvas.style, { width: "1920px", height: "1050px" });
+        inputs[0].checked = true;
+        inputs[0].dispatchEvent(new Event("change"));
+        assert.deepEqual(canvas.style, { width: "1280px", height: "960px" });
         const key = Object.assign(new Event("keydown", { cancelable: true }), { key: "Escape" });
         controls.dispatchEvent(key);
         assert.equal(key.cancelBubble, true);
@@ -142,11 +142,11 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         viewport.width = 800;
         viewport.height = 600;
         window.dispatchEvent(new Event("resize"));
-        assert.deepEqual(canvas.style, { width: "640px", height: "350px" });
+        assert.deepEqual(canvas.style, { width: "640px", height: "480px" });
         canvas.width = 320;
         canvas.height = 200;
         display.observer.callback();
-        assert.deepEqual(canvas.style, { width: "640px", height: "400px" });
+        assert.deepEqual(canvas.style, { width: "640px", height: "480px" });
         assert.equal(resized, 5);
         inputs[2].checked = true;
         inputs[2].dispatchEvent(new Event("change"));
@@ -167,7 +167,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         document.dispatchEvent(new Event("fullscreenchange"));
         assert.equal(inputs[2].checked, false);
         assert.deepEqual(JSON.parse(stored.get("js-lemmings.settings")), {
-            aspectRatio: false,
+            aspectRatio: true,
             integerScale: true,
             crtEffect: true,
         });
@@ -189,7 +189,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         const restored = new CanvasDisplay(canvas, controls);
         displays.push(restored);
         assert.deepEqual(restored.settings, {
-            aspectRatio: false,
+            aspectRatio: true,
             integerScale: true,
             crtEffect: true,
         });
@@ -217,7 +217,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         const corrupt = new CanvasDisplay(canvas, controls);
         displays.push(corrupt);
         assert.deepEqual(corrupt.settings, {
-            aspectRatio: true,
+            aspectRatio: false,
             integerScale: false,
             crtEffect: true,
         });

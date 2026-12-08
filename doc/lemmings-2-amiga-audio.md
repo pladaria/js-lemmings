@@ -168,8 +168,9 @@ not a cycle-exact analog hardware model.
 `audio.mjs` owns browser startup, cancellation, gain settings and preferences. AudioWorklet provides
 the normal stereo output. An equivalent ScriptProcessor fallback supports local-IP HTTP contexts
 where AudioWorklet is unavailable. Browsers may require a click or key before sound starts.
-Music/effects preferences use the existing localStorage data; `LemmingsApp` volume options apply to
-this engine as well. Leaving the edition closes its audio context.
+Music/effects preferences use the existing localStorage data. This edition's `configuration.mjs`
+sets `audio.musicVolume` and `audio.effectsVolume`; these override `LemmingsApp` gains. Omitted
+gains inherit the app values. Leaving the edition closes its audio context.
 
 The main tune plays on the initial title/menu visit, and stops when a menu action is accepted,
 matching Amiga `1004c` and `1d764..1d8ba`. Returning to the menu does not restart that startup tune.

@@ -31,7 +31,11 @@ function deferred() {
     const promise = new Promise((done) => (resolve = done));
     return { promise, resolve };
 }
-async function application(games, engineLoader, { navigation = null, initialGame = null } = {}) {
+async function application(
+    games,
+    engineLoader,
+    { navigation = null, initialGame = null, ...options } = {},
+) {
     const document = { createElement: () => new Element(document) };
     const canvas = new Element(document);
     const launcher = new Element(document);
@@ -48,6 +52,7 @@ async function application(games, engineLoader, { navigation = null, initialGame
         },
     };
     const app = new LemmingsApp(canvas, {
+        ...options,
         launcher,
         controls,
         effect,
@@ -171,6 +176,50 @@ test("the selector loads lazily and switching games preserves the shared present
     assert.equal(instances[1].destroyCount, 1);
     assert.equal(effect.destroyed, true);
     assert.equal(app.display.destroyed, true);
+});
+
+test("edition audio gains override app defaults without affecting the next game's gains", async () => {
+    const { Engine, instances } = engineInstances();
+    const { app } = await application(
+        [
+            gameEntry("custom", async () => ({ audio: { musicVolume: 1, effectsVolume: 1 } })),
+            gameEntry("classic"),
+        ],
+        async () => Engine,
+        { musicVolume: 0.25, effectsVolume: 0.4 },
+    );
+    try {
+        await app.launch("custom");
+        assert.equal(instances[0].options.musicVolume, 1);
+        assert.equal(instances[0].options.effectsVolume, 1);
+        await app.launch("classic");
+        assert.equal(instances[1].options.musicVolume, 0.25);
+        assert.equal(instances[1].options.effectsVolume, 0.4);
+    } finally {
+        app.destroy();
+    }
+});
+
+test("a partial edition audio override preserves the other gain and supports zero", async () => {
+    const { Engine, instances } = engineInstances();
+    const { app } = await application(
+        [
+            gameEntry("music-muted", async () => ({ audio: { musicVolume: 0 } })),
+            gameEntry("effects-muted", async () => ({ audio: { effectsVolume: 0 } })),
+        ],
+        async () => Engine,
+        { musicVolume: 0.25, effectsVolume: 0.4 },
+    );
+    try {
+        await app.launch("music-muted");
+        assert.equal(instances[0].options.musicVolume, 0);
+        assert.equal(instances[0].options.effectsVolume, 0.4);
+        await app.launch("effects-muted");
+        assert.equal(instances[1].options.musicVolume, 0.25);
+        assert.equal(instances[1].options.effectsVolume, 0);
+    } finally {
+        app.destroy();
+    }
 });
 
 test("cancelled and superseded edition loads cannot install a stale game", async () => {

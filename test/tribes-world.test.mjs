@@ -96,6 +96,22 @@ test("palette fades use VGA DAC units and report the original final confirmation
     assert.deepEqual([...fade.colors], [63, 63, 63]);
 });
 
+test("DOS CycleOutline rotates exactly palette entries 145..147 in both fade buffers", () => {
+    const palette = createGameplayPalette(new Uint8Array(768), definition.tables.gameplayColors);
+    const fade = new TribesPaletteFade(palette);
+    fade.colors.set(palette);
+    const original = palette.slice(435, 444);
+    fade.cycleOutline();
+    const expected = Uint8Array.from([...original.subarray(3), ...original.subarray(0, 3)]);
+    assert.deepEqual(fade.colors.subarray(435, 444), expected);
+    assert.deepEqual(fade.target.subarray(435, 444), expected);
+    assert.deepEqual(fade.colors.subarray(0, 435), palette.subarray(0, 435));
+    assert.deepEqual(fade.colors.subarray(444), palette.subarray(444));
+    fade.cycleOutline();
+    fade.cycleOutline();
+    assert.deepEqual(fade.colors, palette);
+});
+
 test("trimmed sprite offsets are added to their animation origin", () => {
     const surface = new IndexedSurface(8, 8);
     surface.drawFrame(
