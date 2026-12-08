@@ -6,8 +6,8 @@ import { GAMES } from "../src/catalog.mjs";
 
 import { definition, repository } from "./helpers.mjs";
 
-test("Escape and the title's exit sign request edition selection in all supported games", async () => {
-    for (const edition of GAMES.filter((entry) => entry.supported)) {
+test("Escape and the title's exit sign request edition selection in classic editions", async () => {
+    for (const edition of GAMES.filter((entry) => entry.supported && entry.engine === "classic")) {
         let exits = 0;
         const game = new ClassicGame(
             { width: 640, height: 350, style: {} },

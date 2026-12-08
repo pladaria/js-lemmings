@@ -102,6 +102,7 @@ test("the catalog registers all editions without enabling unimplemented games", 
             "xmas-1992",
             "holiday-1993",
             "holiday-1994",
+            "lemmings-2",
         ],
     );
     assert.equal(GAMES.find(({ id }) => id === "lemmings-2").engine, "tribes");

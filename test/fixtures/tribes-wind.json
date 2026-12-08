@@ -1,0 +1,3314 @@
+[
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": 378,
+            "vy": 0,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 196,
+            "y": 160,
+            "vx": -1122,
+            "vy": 398,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 158,
+            "vx": -52,
+            "vy": -144,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 159,
+            "vx": -1552,
+            "vy": 254,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 0,
+            "vy": 0,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 0,
+            "vy": 0,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": -18,
+            "vy": 47,
+            "angle": 68,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1518,
+            "vy": 444,
+            "angle": 68,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 4,
+            "vy": -3,
+            "angle": 42,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1496,
+            "vy": 394,
+            "angle": 42,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 0,
+            "vy": 0,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": -2000,
+            "vy": 530,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 0,
+            "vy": 0,
+            "angle": 9,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 9,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 197,
+            "y": 158,
+            "vx": -753,
+            "vy": -326,
+            "angle": 49,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "balloon",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 191,
+            "y": 159,
+            "vx": -2253,
+            "vy": 72,
+            "angle": 49,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 23,
+            "vy": 151,
+            "angle": 59,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 162,
+            "vx": -1381,
+            "vy": 549,
+            "angle": 59,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": -108,
+            "vy": -26,
+            "angle": 49,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 161,
+            "vx": -1608,
+            "vy": 276,
+            "angle": 49,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 19,
+            "vy": 168,
+            "angle": 71,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 162,
+            "vx": -1385,
+            "vy": 565,
+            "angle": 71,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 113,
+            "angle": 71,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 161,
+            "vx": -1404,
+            "vy": 510,
+            "angle": 71,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 90,
+            "vy": 131,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 162,
+            "vx": -1410,
+            "vy": 528,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 3,
+            "vy": 111,
+            "angle": 37,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 161,
+            "vx": -1401,
+            "vy": 508,
+            "angle": 37,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 113,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 161,
+            "vx": -1404,
+            "vy": 510,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 113,
+            "angle": 17,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 161,
+            "vx": -1404,
+            "vy": 510,
+            "angle": 17,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 68,
+            "vy": 192,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "carpet",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": -150,
+        "expected": {
+            "x": 200,
+            "y": 162,
+            "vx": -1432,
+            "vy": 589,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 18,
+            "vy": -121,
+            "angle": 52,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1386,
+            "vy": 180,
+            "angle": 52,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 24,
+            "vy": -236,
+            "angle": 52,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1476,
+            "vy": 66,
+            "angle": 52,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 15,
+            "vy": -105,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1389,
+            "vy": 197,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 0,
+            "vy": -144,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1404,
+            "vy": 158,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 93,
+            "vy": -135,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1407,
+            "vy": 167,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 2,
+            "vy": -144,
+            "angle": 38,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1402,
+            "vy": 157,
+            "angle": 38,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 0,
+            "vy": -144,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1404,
+            "vy": 158,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 0,
+            "vy": -144,
+            "angle": 15,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1404,
+            "vy": 158,
+            "angle": 15,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 159,
+            "vx": 72,
+            "vy": -84,
+            "angle": 67,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "jetpack",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 160,
+            "vx": -1428,
+            "vy": 218,
+            "angle": 67,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": 41,
+            "vy": 50,
+            "angle": 51,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 199,
+            "y": 160,
+            "vx": -1459,
+            "vy": 447,
+            "angle": 51,
+            "liftTicks": 7,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 158,
+            "vx": -117,
+            "vy": -180,
+            "angle": 57,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 199,
+            "y": 159,
+            "vx": -1617,
+            "vy": 218,
+            "angle": 57,
+            "liftTicks": 7,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": 36,
+            "vy": 89,
+            "angle": 68,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 199,
+            "y": 160,
+            "vx": -1464,
+            "vy": 486,
+            "angle": 68,
+            "liftTicks": 7,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": 0,
+            "vy": 0,
+            "angle": 68,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": -2000,
+            "vy": 530,
+            "angle": 68,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": -6,
+            "vy": 20,
+            "angle": 70,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 199,
+            "y": 160,
+            "vx": -1506,
+            "vy": 417,
+            "angle": 70,
+            "liftTicks": 7,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": 3,
+            "vy": -2,
+            "angle": 38,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 199,
+            "y": 160,
+            "vx": -1497,
+            "vy": 396,
+            "angle": 38,
+            "liftTicks": 7,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": 0,
+            "vy": 0,
+            "angle": 0,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": -2000,
+            "vy": 530,
+            "angle": 0,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": 0,
+            "vy": 0,
+            "angle": 15,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": -2000,
+            "vy": 530,
+            "angle": 15,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 201,
+            "y": 159,
+            "vx": -63,
+            "vy": 143,
+            "angle": 66,
+            "liftTicks": 7,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "icarus",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 199,
+            "y": 161,
+            "vx": -1563,
+            "vy": 540,
+            "angle": 66,
+            "liftTicks": 7,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": 6,
+            "vy": 9,
+            "angle": 59,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 162,
+            "vx": -1494,
+            "vy": 407,
+            "angle": 59,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": -51,
+            "vy": -58,
+            "angle": 49,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 162,
+            "vx": -1551,
+            "vy": 339,
+            "angle": 49,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": 5,
+            "vy": 14,
+            "angle": 71,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 162,
+            "vx": -1495,
+            "vy": 411,
+            "angle": 71,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": 0,
+            "vy": 0,
+            "angle": 71,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 162,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 71,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": -1,
+            "vy": 5,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 162,
+            "vx": -1501,
+            "vy": 402,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": 1,
+            "vy": 0,
+            "angle": 37,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 162,
+            "vx": -1499,
+            "vy": 398,
+            "angle": 37,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": 0,
+            "vy": 0,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": -2000,
+            "vy": 530,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": 0,
+            "vy": 0,
+            "angle": 17,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 162,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 17,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 161,
+            "vx": -6,
+            "vy": 20,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "hangGlider",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 162,
+            "vx": -1506,
+            "vy": 417,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 5,
+            "vy": 6,
+            "angle": 52,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1495,
+            "vy": 403,
+            "angle": 52,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": -18,
+            "vy": -22,
+            "angle": 52,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1518,
+            "vy": 375,
+            "angle": 52,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 3,
+            "vy": 10,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1497,
+            "vy": 408,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 3,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1500,
+            "vy": 400,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 38,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 38,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": -2000,
+            "vy": 530,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 15,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 15,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": -6,
+            "vy": 15,
+            "angle": 67,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "twister",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1506,
+            "vy": 413,
+            "angle": 67,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 153,
+            "vy": 59,
+            "angle": 21,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 195,
+            "y": 161,
+            "vx": -1347,
+            "vy": 456,
+            "angle": 21,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": -36,
+            "vy": -90,
+            "angle": 68,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1536,
+            "vy": 308,
+            "angle": 68,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 202,
+            "y": 160,
+            "vx": 678,
+            "vy": 131,
+            "angle": 53,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 197,
+            "y": 162,
+            "vx": -822,
+            "vy": 528,
+            "angle": 53,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 53,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 53,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": -9,
+            "vy": 22,
+            "angle": 68,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1509,
+            "vy": 420,
+            "angle": 68,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 3,
+            "vy": -1,
+            "angle": 41,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1497,
+            "vy": 396,
+            "angle": 41,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 11,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 11,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 199,
+            "y": 160,
+            "vx": -172,
+            "vy": 128,
+            "angle": 30,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "parachute",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 193,
+            "y": 162,
+            "vx": -1672,
+            "vy": 525,
+            "angle": 30,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 13,
+            "vy": 15,
+            "angle": 49,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 190,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1487,
+            "vy": 412,
+            "angle": 49,
+            "liftTicks": 8,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": -22,
+            "vy": -38,
+            "angle": 59,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 210,
+            "y": 170,
+            "strength": 51200
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1522,
+            "vy": 360,
+            "angle": 59,
+            "liftTicks": 8,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 13,
+            "vy": 30,
+            "angle": 67,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1487,
+            "vy": 428,
+            "angle": 67,
+            "liftTicks": 8,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 67,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 200,
+            "y": 140,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 67,
+            "liftTicks": 8,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": -1,
+            "vy": 5,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 240,
+            "y": 40,
+            "strength": 204800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1501,
+            "vy": 402,
+            "angle": 70,
+            "liftTicks": 8,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 1,
+            "vy": 0,
+            "angle": 39,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 80,
+            "y": 250,
+            "strength": 76800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1499,
+            "vy": 398,
+            "angle": 39,
+            "liftTicks": 8,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 0,
+            "y": 0,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": -2000,
+            "vy": 530,
+            "angle": 0,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": 0,
+            "vy": 0,
+            "angle": 14,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 74,
+            "y": 120,
+            "strength": 0
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1500,
+            "vy": 398,
+            "angle": 14,
+            "liftTicks": 8,
+            "direction": -1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": 0,
+            "vy": 0,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 200,
+            "y": 160,
+            "vx": -24,
+            "vy": 52,
+            "angle": 64,
+            "liftTicks": 8,
+            "direction": 1
+        }
+    },
+    {
+        "kind": "surfer",
+        "fan": {
+            "x": 201,
+            "y": 143,
+            "strength": 12800
+        },
+        "start": {
+            "vx": -2000,
+            "vy": 530,
+            "liftTicks": 8
+        },
+        "lift": 320,
+        "expected": {
+            "x": 194,
+            "y": 161,
+            "vx": -1524,
+            "vy": 450,
+            "angle": 64,
+            "liftTicks": 8,
+            "direction": -1
+        }
+    }
+]

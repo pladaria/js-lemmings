@@ -30,6 +30,13 @@ test("static routing serves the complete project and refuses paths outside it", 
         /javascript/,
     );
     assert.equal((await request("/assets/lemmings/oddtable.dat")).status, 200);
+    for (const resource of [
+        "frontend/gfxiffs/menu.iff",
+        "ark.anm",
+        "audio/main.med",
+        "audio/basic.8svx",
+    ])
+        assert.equal((await request(`/assets/lemmings-2/${resource}`)).status, 200);
     const icon = await request("/src/ui/icons/settings.svg");
     assert.equal(icon.status, 200);
     assert.equal(icon.headers["Content-Type"], "image/svg+xml");
@@ -45,6 +52,7 @@ test("each implemented game has a direct HTML entry and a canonical directory UR
         "xmas-1992",
         "holiday-1993",
         "holiday-1994",
+        "lemmings-2",
     ]) {
         const redirect = await request(`/${id}?test=1`);
         assert.equal(redirect.status, 308);
@@ -57,6 +65,5 @@ test("each implemented game has a direct HTML entry and a canonical directory UR
             assert.match(page.body, /src="index.mjs"/);
         }
     }
-    assert.equal((await request("/lemmings-2/")).status, 404);
     assert.equal((await request("/unknown-game/")).status, 404);
 });

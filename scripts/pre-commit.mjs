@@ -2,6 +2,8 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
+// Original-game fixtures can exceed execFile's default 1 MiB stdout limit.
+const gitOptions = { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 };
 
 let prettier;
 try {
@@ -14,9 +16,7 @@ try {
 const { stdout } = await run(
     "git",
     ["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
-    {
-        encoding: "utf8",
-    },
+    gitOptions,
 );
 const files = stdout.split("\0").filter(Boolean);
 
@@ -27,7 +27,7 @@ for (const file of files) {
         if (info.ignored || !info.inferredParser) continue;
 
         // Check the staged version, preserving any unstaged or partially staged edits.
-        const { stdout: source } = await run("git", ["show", `:${file}`], { encoding: "utf8" });
+        const { stdout: source } = await run("git", ["show", `:${file}`], gitOptions);
         const config = await prettier.resolveConfig(file);
         if (!(await prettier.check(source, { ...config, filepath: file }))) {
             console.error(`Prettier: ${file} needs formatting.`);

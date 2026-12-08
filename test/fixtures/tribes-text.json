@@ -1,0 +1,2272 @@
+[
+    {
+        "level": 0,
+        "input": {
+            "text": "Do You Remember?",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Do You Remember?",
+                "x": 167,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 1,
+        "input": {
+            "text": "Mr Lemmy Lives Next Door",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Mr Lemmy Lives",
+                "x": 178,
+                "y": 160
+            },
+            {
+                "text": "Next Door",
+                "x": 196,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 2,
+        "input": {
+            "text": "LEMTRIS",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "LEMTRIS",
+                "x": 204,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 3,
+        "input": {
+            "text": "Tension Sheet, Good Idea",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Tension Sheet, Good",
+                "x": 164,
+                "y": 160
+            },
+            {
+                "text": "Idea",
+                "x": 217,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 4,
+        "input": {
+            "text": "The Magnificent Severn",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Magnificent",
+                "x": 178,
+                "y": 160
+            },
+            {
+                "text": "Severn",
+                "x": 208,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 5,
+        "input": {
+            "text": "The Starry Threshold",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Starry",
+                "x": 194,
+                "y": 160
+            },
+            {
+                "text": "Threshold",
+                "x": 198,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 6,
+        "input": {
+            "text": "So close but so far away",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "So close but so far",
+                "x": 163,
+                "y": 160
+            },
+            {
+                "text": "away",
+                "x": 214,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 7,
+        "input": {
+            "text": "The Secret Of LEMH",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Secret Of LEMH",
+                "x": 163,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 8,
+        "input": {
+            "text": "Flying The Mad Pursuit",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Flying The Mad",
+                "x": 180,
+                "y": 160
+            },
+            {
+                "text": "Pursuit",
+                "x": 206,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 9,
+        "input": {
+            "text": "What`s it like up there?",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "What`s it like up",
+                "x": 175,
+                "y": 160
+            },
+            {
+                "text": "there?",
+                "x": 209,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 10,
+        "input": {
+            "text": "Quad Quirks on the Quay!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Quad Quirks on the",
+                "x": 164,
+                "y": 160
+            },
+            {
+                "text": "Quay!",
+                "x": 212,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 11,
+        "input": {
+            "text": "The Barley Mow....",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Barley Mow....",
+                "x": 171,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 12,
+        "input": {
+            "text": "Cannonball",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Cannonball",
+                "x": 194,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 13,
+        "input": {
+            "text": "Coastal Suction Function",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Coastal Suction",
+                "x": 178,
+                "y": 160
+            },
+            {
+                "text": "Function",
+                "x": 203,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 14,
+        "input": {
+            "text": "Sand Stone",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Sand Stone",
+                "x": 194,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 15,
+        "input": {
+            "text": "Beach Lems",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Beach Lems",
+                "x": 191,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 16,
+        "input": {
+            "text": "SAND IN YER SARNIES",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "SAND IN YER",
+                "x": 187,
+                "y": 160
+            },
+            {
+                "text": "SARNIES",
+                "x": 204,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 17,
+        "input": {
+            "text": "Beach Mania",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Beach Mania",
+                "x": 188,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 18,
+        "input": {
+            "text": "Sand Blaster",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Sand Blaster",
+                "x": 186,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 19,
+        "input": {
+            "text": "Surf Lem !",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Surf Lem !",
+                "x": 196,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 20,
+        "input": {
+            "text": "Audex Powder",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Audex Powder",
+                "x": 183,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 21,
+        "input": {
+            "text": "Successive division",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Successive division",
+                "x": 165,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 22,
+        "input": {
+            "text": "Mortal men doomed to die",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Mortal men doomed",
+                "x": 166,
+                "y": 160
+            },
+            {
+                "text": "to die",
+                "x": 212,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 23,
+        "input": {
+            "text": "A stompin` good time!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "A stompin` good",
+                "x": 178,
+                "y": 160
+            },
+            {
+                "text": "time!",
+                "x": 216,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 24,
+        "input": {
+            "text": "This Is The Pits !",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "This Is The Pits !",
+                "x": 172,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 25,
+        "input": {
+            "text": "Ain`t No Time",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Ain`t No Time",
+                "x": 188,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 26,
+        "input": {
+            "text": "Deadly Exit",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Deadly Exit",
+                "x": 191,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 27,
+        "input": {
+            "text": "Wilma!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Wilma!",
+                "x": 211,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 28,
+        "input": {
+            "text": "EVOLUTION OF LEMMINGS",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "EVOLUTION OF",
+                "x": 183,
+                "y": 160
+            },
+            {
+                "text": "LEMMINGS",
+                "x": 198,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 29,
+        "input": {
+            "text": "Ah`m No Done Yet",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Ah`m No Done Yet",
+                "x": 171,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 30,
+        "input": {
+            "text": "LIGHTLINES....",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "LIGHTLINES....",
+                "x": 188,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 31,
+        "input": {
+            "text": "Lemmings In The Family",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Lemmings In The",
+                "x": 177,
+                "y": 160
+            },
+            {
+                "text": "Family",
+                "x": 210,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 32,
+        "input": {
+            "text": "We`re Coming Home",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "We`re Coming Home",
+                "x": 168,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 33,
+        "input": {
+            "text": "`Round the Blox!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "`Round the Blox!",
+                "x": 175,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 34,
+        "input": {
+            "text": "Big Top Time",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Big Top Time",
+                "x": 190,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 35,
+        "input": {
+            "text": "HEADACHE",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "HEADACHE",
+                "x": 196,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 36,
+        "input": {
+            "text": "Circus Of Fear",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Circus Of Fear",
+                "x": 180,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 37,
+        "input": {
+            "text": "PLAY THAT FUNKY LEMMING",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "PLAY THAT FUNKY",
+                "x": 170,
+                "y": 160
+            },
+            {
+                "text": "LEMMING",
+                "x": 202,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 38,
+        "input": {
+            "text": "The Carpet Capers....",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Carpet",
+                "x": 194,
+                "y": 160
+            },
+            {
+                "text": "Capers....",
+                "x": 201,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 39,
+        "input": {
+            "text": "Swingz and Roundaboutz!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Swingz and",
+                "x": 194,
+                "y": 160
+            },
+            {
+                "text": "Roundaboutz!",
+                "x": 185,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 40,
+        "input": {
+            "text": "Two`s Company....",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Two`s Company....",
+                "x": 176,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 41,
+        "input": {
+            "text": "G1ued to the Goal!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "G1ued to the Goal!",
+                "x": 169,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 42,
+        "input": {
+            "text": "LABYRINTH OF FUN",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "LABYRINTH OF FUN",
+                "x": 166,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 43,
+        "input": {
+            "text": "Spiralling DNA",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Spiralling DNA",
+                "x": 181,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 44,
+        "input": {
+            "text": "Echo Of Light",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Echo Of Light",
+                "x": 185,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 45,
+        "input": {
+            "text": "RUPER`Z QUESTLING",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "RUPER`Z QUESTLING",
+                "x": 165,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 46,
+        "input": {
+            "text": "The Egypt Cottage!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Egypt Cottage!",
+                "x": 166,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 47,
+        "input": {
+            "text": "HEROE`Z QUEST....",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "HEROE`Z QUEST....",
+                "x": 174,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 48,
+        "input": {
+            "text": "Wave Pathway",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Wave Pathway",
+                "x": 182,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 49,
+        "input": {
+            "text": "Pyramid of Despair!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Pyramid of",
+                "x": 194,
+                "y": 160
+            },
+            {
+                "text": "Despair!",
+                "x": 202,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 50,
+        "input": {
+            "text": "CREAM OF LEMMING SOUP",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "CREAM OF LEMMING",
+                "x": 165,
+                "y": 160
+            },
+            {
+                "text": "SOUP",
+                "x": 215,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 51,
+        "input": {
+            "text": "WEE BEASTIES !!!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "WEE BEASTIES !!!",
+                "x": 173,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 52,
+        "input": {
+            "text": "Stop your ticklin` Jock!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Stop your ticklin`",
+                "x": 172,
+                "y": 160
+            },
+            {
+                "text": "Jock!",
+                "x": 214,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 53,
+        "input": {
+            "text": "A mere stone`s throw",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "A mere stone`s",
+                "x": 180,
+                "y": 160
+            },
+            {
+                "text": "throw",
+                "x": 212,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 54,
+        "input": {
+            "text": "DONALD WHARS YER LEMMING",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "DONALD WHARS YER",
+                "x": 162,
+                "y": 160
+            },
+            {
+                "text": "LEMMING",
+                "x": 202,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 55,
+        "input": {
+            "text": "Brigadoom!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Brigadoom!",
+                "x": 194,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 56,
+        "input": {
+            "text": "In memory of McAngus",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "In memory of",
+                "x": 187,
+                "y": 160
+            },
+            {
+                "text": "McAngus",
+                "x": 202,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 57,
+        "input": {
+            "text": "The White Heather Club",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The White Heather",
+                "x": 168,
+                "y": 160
+            },
+            {
+                "text": "Club",
+                "x": 217,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 58,
+        "input": {
+            "text": "TAKE A RUNNING JUMP !!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "TAKE A RUNNING",
+                "x": 174,
+                "y": 160
+            },
+            {
+                "text": "JUMP !!",
+                "x": 206,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 59,
+        "input": {
+            "text": "EAT MY SHRAPNEL !!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "EAT MY SHRAPNEL",
+                "x": 169,
+                "y": 160
+            },
+            {
+                "text": "!!",
+                "x": 227,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 60,
+        "input": {
+            "text": "LEMMING OF NOTTINGHAM",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "LEMMING OF",
+                "x": 190,
+                "y": 160
+            },
+            {
+                "text": "NOTTINGHAM",
+                "x": 190,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 61,
+        "input": {
+            "text": "SIR! I KID YE NOT",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "SIR! I KID YE NOT",
+                "x": 170,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 62,
+        "input": {
+            "text": "ALL IN A KNIGHTS WORK!!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "ALL IN A KNIGHTS",
+                "x": 171,
+                "y": 160
+            },
+            {
+                "text": "WORK!!",
+                "x": 208,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 63,
+        "input": {
+            "text": "WATCH THAT LAST STEP!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "WATCH THAT LAST",
+                "x": 173,
+                "y": 160
+            },
+            {
+                "text": "STEP!",
+                "x": 213,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 64,
+        "input": {
+            "text": "KING ARTHURS LEMMINGS",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "KING ARTHURS",
+                "x": 183,
+                "y": 160
+            },
+            {
+                "text": "LEMMINGS",
+                "x": 198,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 65,
+        "input": {
+            "text": "Let`s play twister!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Let`s play twister!",
+                "x": 167,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 66,
+        "input": {
+            "text": "UNDERGROUND",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "UNDERGROUND",
+                "x": 181,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 67,
+        "input": {
+            "text": "What shall we do now?",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "What shall we do",
+                "x": 172,
+                "y": 160
+            },
+            {
+                "text": "now?",
+                "x": 215,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 68,
+        "input": {
+            "text": "LEMMING IN DISTRESS !!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "LEMMING IN",
+                "x": 191,
+                "y": 160
+            },
+            {
+                "text": "DISTRESS !!",
+                "x": 193,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 69,
+        "input": {
+            "text": "JUST JOUSTING AROUND",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "JUST JOUSTING",
+                "x": 183,
+                "y": 160
+            },
+            {
+                "text": "AROUND",
+                "x": 204,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 70,
+        "input": {
+            "text": "Pa-tent-ly Obvious",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Pa-tent-ly Obvious",
+                "x": 166,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 71,
+        "input": {
+            "text": "Swing/Roundabout Theory",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Swing/Roundabout",
+                "x": 170,
+                "y": 160
+            },
+            {
+                "text": "Theory",
+                "x": 208,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 72,
+        "input": {
+            "text": "Glide Like The Wind",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Glide Like The Wind",
+                "x": 166,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 73,
+        "input": {
+            "text": "Deliverance ?",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Deliverance ?",
+                "x": 183,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 74,
+        "input": {
+            "text": "Friday`s Walk",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Friday`s Walk",
+                "x": 185,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 75,
+        "input": {
+            "text": "The Magic of Mushrooms",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Magic of",
+                "x": 188,
+                "y": 160
+            },
+            {
+                "text": "Mushrooms",
+                "x": 194,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 76,
+        "input": {
+            "text": "Natural Selection",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Natural Selection",
+                "x": 170,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 77,
+        "input": {
+            "text": "The Laws of Tradition",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Laws of",
+                "x": 190,
+                "y": 160
+            },
+            {
+                "text": "Tradition",
+                "x": 201,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 78,
+        "input": {
+            "text": "22934",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "22934",
+                "x": 211,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 79,
+        "input": {
+            "text": "Garden of Stone",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Garden of Stone",
+                "x": 176,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 80,
+        "input": {
+            "text": "Lem Me Out !",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Lem Me Out !",
+                "x": 187,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 81,
+        "input": {
+            "text": "Ice Ice Lemy",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Ice Ice Lemy",
+                "x": 188,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 82,
+        "input": {
+            "text": "Snow More Lems",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Snow More Lems",
+                "x": 176,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 83,
+        "input": {
+            "text": "DANGER THIN ICE !",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "DANGER THIN ICE !",
+                "x": 166,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 84,
+        "input": {
+            "text": "Take Your Best Shot !",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Take Your Best",
+                "x": 178,
+                "y": 160
+            },
+            {
+                "text": "Shot !",
+                "x": 212,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 85,
+        "input": {
+            "text": "Turn Back !",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Turn Back !",
+                "x": 191,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 86,
+        "input": {
+            "text": "SLIPPIN & SLIDING",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "SLIPPIN & SLIDING",
+                "x": 169,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 87,
+        "input": {
+            "text": "Snowed In !",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Snowed In !",
+                "x": 193,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 88,
+        "input": {
+            "text": "Its all up hill !",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Its all up hill !",
+                "x": 179,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 89,
+        "input": {
+            "text": "Stay Frosty",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Stay Frosty",
+                "x": 191,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 90,
+        "input": {
+            "text": "Land of OZ!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Land of OZ!",
+                "x": 191,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 91,
+        "input": {
+            "text": "NITRAM THE HUGE!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "NITRAM THE HUGE!",
+                "x": 168,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 92,
+        "input": {
+            "text": "Twin Bleeps",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Twin Bleeps",
+                "x": 192,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 93,
+        "input": {
+            "text": "The Pancake Factory.",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Pancake",
+                "x": 188,
+                "y": 160
+            },
+            {
+                "text": "Factory.",
+                "x": 203,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 94,
+        "input": {
+            "text": "Swingadingding",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Swingadingding",
+                "x": 181,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 95,
+        "input": {
+            "text": "The School Gate.",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The School Gate.",
+                "x": 175,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 96,
+        "input": {
+            "text": "Fritbatter Frolics!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Fritbatter Frolics!",
+                "x": 166,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 97,
+        "input": {
+            "text": "Goossen`s Inferno!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Goossen`s Inferno!",
+                "x": 167,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 98,
+        "input": {
+            "text": "SPINNY THANG....",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "SPINNY THANG....",
+                "x": 176,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 99,
+        "input": {
+            "text": "Moonswings",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Moonswings",
+                "x": 192,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 100,
+        "input": {
+            "text": "HIT THE SPACE BAR",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "HIT THE SPACE BAR",
+                "x": 165,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 101,
+        "input": {
+            "text": "Perpetual motion",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Perpetual motion",
+                "x": 173,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 102,
+        "input": {
+            "text": "THE LEMMINGS HAVE LANDED",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "THE LEMMINGS",
+                "x": 183,
+                "y": 160
+            },
+            {
+                "text": "HAVE LANDED",
+                "x": 183,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 103,
+        "input": {
+            "text": "The Vortex",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Vortex",
+                "x": 194,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 104,
+        "input": {
+            "text": "The Stainless Steel Lemm",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Stainless Steel",
+                "x": 166,
+                "y": 160
+            },
+            {
+                "text": "Lemm",
+                "x": 215,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 105,
+        "input": {
+            "text": "Lunar Olympics",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Lunar Olympics",
+                "x": 179,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 106,
+        "input": {
+            "text": "GoSh It`S fUlL oF lEmMs",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "GoSh It`S fUlL oF",
+                "x": 175,
+                "y": 160
+            },
+            {
+                "text": "lEmMs",
+                "x": 211,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 107,
+        "input": {
+            "text": "Odyssey",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Odyssey",
+                "x": 203,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 108,
+        "input": {
+            "text": "Inside The Steel Box",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Inside The Steel",
+                "x": 177,
+                "y": 160
+            },
+            {
+                "text": "Box",
+                "x": 219,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 109,
+        "input": {
+            "text": "Frontier of surreality",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Frontier of",
+                "x": 193,
+                "y": 160
+            },
+            {
+                "text": "surreality",
+                "x": 196,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 110,
+        "input": {
+            "text": "Ceci n`est pas une pipe.",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Ceci n`est pas une",
+                "x": 168,
+                "y": 160
+            },
+            {
+                "text": "pipe.",
+                "x": 216,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 111,
+        "input": {
+            "text": "School Sports Day",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "School Sports Day",
+                "x": 168,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 112,
+        "input": {
+            "text": "The Octathalon!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Octathalon!",
+                "x": 177,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 113,
+        "input": {
+            "text": "RRRACKETEERZ!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "RRRACKETEERZ!",
+                "x": 177,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 114,
+        "input": {
+            "text": "Blow Back....",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Blow Back....",
+                "x": 190,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 115,
+        "input": {
+            "text": "Double Trouble",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Double Trouble",
+                "x": 179,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 116,
+        "input": {
+            "text": "The Sun Sign Selection",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Sun Sign",
+                "x": 189,
+                "y": 160
+            },
+            {
+                "text": "Selection",
+                "x": 201,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 117,
+        "input": {
+            "text": "Run the Risk",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Run the Risk",
+                "x": 188,
+                "y": 160
+            }
+        ]
+    },
+    {
+        "level": 118,
+        "input": {
+            "text": "The Nervous Network!",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "The Nervous",
+                "x": 188,
+                "y": 160
+            },
+            {
+                "text": "Network!",
+                "x": 201,
+                "y": 172
+            }
+        ]
+    },
+    {
+        "level": 119,
+        "input": {
+            "text": "Take up Archery",
+            "x": 162,
+            "y": 160,
+            "width": 140,
+            "align": "center"
+        },
+        "expected": [
+            {
+                "text": "Take up Archery",
+                "x": 173,
+                "y": 160
+            }
+        ]
+    }
+]

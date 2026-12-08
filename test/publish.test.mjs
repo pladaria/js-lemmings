@@ -26,6 +26,7 @@ test("the published site contains game HTML entries that work under a project pr
             "xmas-1992",
             "holiday-1993",
             "holiday-1994",
+            "lemmings-2",
         ]) {
             const page = await readFile(join(directory, id, "index.html"), "utf8");
             assert.ok(page.includes(`<body data-game="${id}">`));
@@ -35,7 +36,6 @@ test("the published site contains game HTML entries that work under a project pr
                 assert.ok((await readFile(join(directory, name))).length > 0);
             }
         }
-        await assert.rejects(readFile(join(directory, "lemmings-2", "index.html")));
     } finally {
         await rm(directory, { recursive: true, force: true });
     }

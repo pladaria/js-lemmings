@@ -6,11 +6,15 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { gamePages, renderGamePage } from "./game-pages.mjs";
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const types = {
+    ".med": "application/octet-stream",
+    ".8svx": "application/octet-stream",
     ".html": "text/html; charset=utf-8",
     ".mjs": "text/javascript; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".svg": "image/svg+xml",
     ".dat": "application/octet-stream",
+    ".iff": "application/octet-stream",
+    ".anm": "application/octet-stream",
 };
 export async function serve(request, response) {
     try {

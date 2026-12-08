@@ -3,5 +3,6 @@ export default Object.freeze({
     title: "Lemmings 2: The Tribes",
     year: 1993,
     engine: "tribes",
-    supported: false,
+    supported: true,
+    load: async () => (await import("./configuration.mjs")).default,
 });

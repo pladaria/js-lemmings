@@ -1,0 +1,2306 @@
+[
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 0,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 1,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 2,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 3,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 4,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 5,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 6,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 7,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 8,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 9,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 10,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 11,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 12,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 13,
+        "expected": {
+            "phase": "active",
+            "x": 198,
+            "y": 160,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 14,
+        "expected": {
+            "phase": "active",
+            "x": 198,
+            "y": 160,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 15,
+        "expected": {
+            "phase": "active",
+            "x": 198,
+            "y": 160,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 16,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 17,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 18,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 19,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 20,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 21,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 22,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 23,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 24,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 25,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 26,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 27,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 28,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 29,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 30,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": -1,
+        "mask": 31,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 0,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 1,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 2,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 3,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 4,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 5,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 6,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 7,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 8,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 9,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 10,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 11,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 12,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 13,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 14,
+        "expected": {
+            "phase": "active",
+            "x": 202,
+            "y": 160,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 15,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 16,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 17,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 18,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 19,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 20,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 21,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 22,
+        "expected": {
+            "phase": "active",
+            "x": 202,
+            "y": 160,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 23,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 24,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 25,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 26,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 27,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 28,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 29,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 30,
+        "expected": {
+            "phase": "active",
+            "x": 202,
+            "y": 160,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 0,
+        "direction": 1,
+        "mask": 31,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 0,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 1,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 2,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 3,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 4,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 5,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 6,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 7,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 8,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 9,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 10,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 11,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 12,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 13,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 14,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 15,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 16,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 17,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 18,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 19,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 20,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 21,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 22,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 23,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 24,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 25,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 26,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 27,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 28,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 29,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 30,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": -1,
+        "mask": 31,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 0,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 1,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 2,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 3,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 4,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 5,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 6,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 7,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 8,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 9,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 10,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 11,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 12,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 13,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 14,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 15,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 16,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 17,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 18,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 19,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 20,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 21,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 22,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 23,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 24,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 25,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 26,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 27,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 28,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 29,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 30,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 1,
+        "direction": 1,
+        "mask": 31,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 0,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 1,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 2,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 3,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 4,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 5,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 6,
+        "expected": {
+            "phase": "active",
+            "x": 199,
+            "y": 161,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 7,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 8,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 9,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 10,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 11,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 12,
+        "expected": {
+            "phase": "active",
+            "x": 198,
+            "y": 160,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 13,
+        "expected": {
+            "phase": "active",
+            "x": 198,
+            "y": 160,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 14,
+        "expected": {
+            "phase": "active",
+            "x": 198,
+            "y": 160,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 15,
+        "expected": {
+            "phase": "active",
+            "x": 198,
+            "y": 160,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 16,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 17,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 18,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 19,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 20,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 21,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 22,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 23,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 24,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": -1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 25,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 26,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 27,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 28,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 29,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 30,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": -1,
+        "mask": 31,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 0,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 1,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 2,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 3,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 162,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 4,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 5,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 6,
+        "expected": {
+            "phase": "active",
+            "x": 202,
+            "y": 160,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 7,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 8,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 9,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 10,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 11,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 12,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 13,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 14,
+        "expected": {
+            "phase": "active",
+            "x": 202,
+            "y": 160,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 15,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 16,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 17,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 18,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 19,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 20,
+        "expected": {
+            "phase": "active",
+            "x": 201,
+            "y": 161,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 21,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 22,
+        "expected": {
+            "phase": "active",
+            "x": 202,
+            "y": 160,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 23,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 24,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 25,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 26,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 27,
+        "expected": {
+            "phase": "active",
+            "x": 200,
+            "y": 161,
+            "direction": 0,
+            "deposits": [[200, 161]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 28,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 29,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 30,
+        "expected": {
+            "phase": "active",
+            "x": 202,
+            "y": 160,
+            "direction": 1,
+            "deposits": []
+        }
+    },
+    {
+        "kind": 2,
+        "direction": 1,
+        "mask": 31,
+        "expected": {
+            "phase": "finishing",
+            "x": 200,
+            "y": 160,
+            "direction": 0,
+            "deposits": [[200, 160]]
+        }
+    }
+]
