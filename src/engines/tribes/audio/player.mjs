@@ -1,5 +1,6 @@
 import { MedReplay, CIA_CLOCK } from "./med.mjs";
 import { PaulaMixer } from "./mixer.mjs";
+import { SoundBlasterIntro } from "./intro.mjs";
 import tables from "../../../games/lemmings-2/audio-data.generated.mjs";
 
 /** Audio-clock transport shared by AudioWorklet, browser fallback and offline tests. */
@@ -8,6 +9,7 @@ export class TribesAudioPlayer {
         this.songs = songs;
         this.samples = new Map(samples.map((sample) => [sample.id, sample]));
         this.mixer = new PaulaMixer(sampleRate, options);
+        this.intro = new SoundBlasterIntro(options.introSamples ?? [], sampleRate, options);
         this.sampleRate = sampleRate;
         this.frames = 0;
         this.musicEnabled = true;
@@ -26,8 +28,12 @@ export class TribesAudioPlayer {
             case "effect":
                 if (this.effectsEnabled) this.effect(message.id);
                 break;
+            case "intro-effect":
+                if (this.effectsEnabled) this.intro.play(message.id);
+                break;
             case "settings":
                 this.effectsEnabled = message.effects;
+                if (!message.effects) this.intro.stop();
                 if (this.musicEnabled !== message.music) {
                     this.musicEnabled = message.music;
                     if (message.music) this.startMusic();
@@ -43,6 +49,7 @@ export class TribesAudioPlayer {
                 this.med?.stop();
                 this.pendingEffect = null;
                 this.mixer.silence();
+                this.intro.stop();
                 break;
         }
     }
@@ -90,6 +97,9 @@ export class TribesAudioPlayer {
                 this.nextEffect += 65536 / CIA_CLOCK;
             }
             this.mixer.sample(left, right, frame);
+            const intro = this.intro.sample();
+            left[frame] += intro;
+            right[frame] += intro;
         }
     }
 }

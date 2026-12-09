@@ -1,3 +1,4 @@
+import { CellFlags, CellAttributes, CollisionKind } from "./map-flags.mjs";
 import { TribesFanPump } from "./physics/fan-pump.mjs";
 import { adjustTransport } from "./states/transports.mjs";
 
@@ -122,8 +123,17 @@ export class TribesGameInput {
             if (pressed) simulation.assignSkillAt(x, y, this.command);
             if (!candidates.length && input.leftHeld && !input.mapDragging) {
                 const cell = simulation.terrain.cellAt(x, y);
-                if (cell && (cell.attributes & 0x1800) === 0x1800 && !(cell.flags & 0x30)) {
-                    const collision = world.collisionObjects[(cell.flags & 0xfc0) >> 6];
+                if (
+                    cell &&
+                    (cell.attributes & CellAttributes.COLLISION_KIND_MASK) ===
+                        CollisionKind.TRANSPORT &&
+                    !(cell.flags & CellFlags.POINT_MODE_MASK)
+                ) {
+                    const collision =
+                        world.collisionObjects[
+                            (cell.flags & CellFlags.COLLISION_INDEX_MASK) >>
+                                CellFlags.COLLISION_INDEX_SHIFT
+                        ];
                     if (collision) adjustTransport(collision.object, collision.action);
                 }
             }

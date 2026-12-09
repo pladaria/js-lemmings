@@ -8,6 +8,7 @@ const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const types = {
     ".med": "application/octet-stream",
     ".8svx": "application/octet-stream",
+    ".voc": "application/octet-stream",
     ".html": "text/html; charset=utf-8",
     ".mjs": "text/javascript; charset=utf-8",
     ".css": "text/css; charset=utf-8",

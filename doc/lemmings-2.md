@@ -3,10 +3,10 @@
 Lemmings 2 uses the separate native `tribes` engine and is available from the game selector or
 `/lemmings-2/`. Its 320x200 Canvas2D display uses the original DOS VGA resources. No DOS
 instructions, segmented memory, register context or executable modules run in the browser. Levels
-and menus use the original Amiga MED music and PCM effects; intro audio is deferred. Classic
-usability additions include pixel-level panning with the middle mouse button or two fingers, and
-wheel scrolling along the axis with the greatest travel. The shared display settings and CRT effect
-are available.
+and menus use the original Amiga MED music and PCM effects; the intro uses DOS Sound Blaster PCM.
+Classic usability additions include pixel-level panning with the middle mouse button or two fingers,
+and wheel scrolling along the axis with the greatest travel. The shared display settings and CRT
+effect are available.
 
 ## Implemented components
 
@@ -169,10 +169,15 @@ select ARK.ANM and the five credit chapters. Otherwise the original alternate en
 
 The eight intro scenes use fixed artwork poses captured offline from the original presentation
 routines: sprite/frame positions, clipping rectangles, text placement, permanent paint, palette
-samples and stub sound cues. `cinematics.generated.mjs` contains animation data, with separate
-color/monochrome palette sequences. It contains no scene instructions or executable code from DOS.
-The browser replays the artwork without an interpreter. Interactive scenes and all gameplay rules
-remain native JavaScript.
+samples and synchronized sound cues. `cinematics.generated.mjs` contains animation data, with
+separate color/monochrome palette sequences. It contains no scene instructions or executable code
+from DOS. The browser replays the artwork without an interpreter. Interactive scenes and all
+gameplay rules remain native JavaScript.
+
+The intro's Sound Blaster player reads the original `music/sblast.voc` bank, uses each sample's DSP
+time constant and replaces the single mono voice on each valid cue. Cue 79 is ignored, matching DOS.
+These sounds use the effects setting and gain; leaving the intro stops playback. The resource
+extractor copies the original bank without modifying it. See the audio notes for driver comparisons.
 
 To regenerate intro artwork data after preparing the ignored disassembly and an isolated Unicorn
 installation:
@@ -241,6 +246,20 @@ Briefing title wrapping and coordinates are compared against the original DOS GA
 120 campaign titles. The title box begins at (162,160), spans 140 pixels, and centers each line by
 subtracting its measured width before halving the remainder. The TIME label is at (192,186). These
 records isolate text layout from rasterization; they do not verify complete briefing pixels.
+
+Intro text is checked separately in `test/fixtures/tribes-intro-text.json`: all 46 text blocks use
+the original DOS GAL formatter's line positions and spacing. Leading spaces are layout data and must
+be retained. Narration captions start at Y=188 in `dayvill` and Y=190 in `talisman`, `catast` and
+`talis2`; these low positions are present in DOS. The color and monochrome text composition tests
+use the original line layouts, font and palette offsets, including clipping at the bottom of the
+320x200 surface. They do not compare a complete hardware-rendered DOS frame.
+
+Regenerate the intro text records with the ignored offline formatter tool:
+
+```sh
+PYTHONPATH=/tmp/l2-reference-tools node disasm/lemmings-2/reference-intro-text.mjs
+npx prettier --write test/fixtures/tribes-intro-text.json
+```
 
 The [Amiga audio notes](lemmings-2-amiga-audio.md) document extraction, native playback, original
 replay routines, differential tests and validation limits.

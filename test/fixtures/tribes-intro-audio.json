@@ -1,0 +1,181 @@
+{
+    "bankSha256": "cd05ce0f2aaaeb6a58b9069221447c3c1803a5ef6ef09aa2742254d79cdd44f7",
+    "driverSha256": "568137e3a2a8c603f11e22b2fca3850be27be5515b26e0045a9dd6c63b5159ff",
+    "samples": [
+        {
+            "id": 54,
+            "length": 1182,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "c562cdf25c51619501d697de60d83ce4273b7fcbaf1da0c8591369d3eb8340f1"
+        },
+        {
+            "id": 55,
+            "length": 21258,
+            "timeConstant": 166,
+            "repeats": 1,
+            "sha256": "b78301c75dee202a9e9147e603820c097d21cee6f2a76808eb66f981dc06bacb"
+        },
+        {
+            "id": 56,
+            "length": 5530,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "56a56f2fdc8c0051a638438a2ca318fd604246232f3dfb2946c9968dd963b82a"
+        },
+        {
+            "id": 57,
+            "length": 21814,
+            "timeConstant": 157,
+            "repeats": 1,
+            "sha256": "ad3f7bddf5967e2f4b7c02e2823e6fc2fcfc4acf86bf6aaa030a1e5eb1f3bc15"
+        },
+        {
+            "id": 58,
+            "length": 22896,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "7c8d9d63b09f6df829d2fb8baee20cd7ab1e094fa2b1b73cd557d27bce865c4a"
+        },
+        {
+            "id": 59,
+            "length": 10422,
+            "timeConstant": 139,
+            "repeats": 1,
+            "sha256": "f6c34d4ecb7ab2c70bc20f09ae431efa5619a6c9e7dcf64e2e4d363d0b3381a8"
+        },
+        {
+            "id": 60,
+            "length": 5638,
+            "timeConstant": 132,
+            "repeats": 1,
+            "sha256": "7e9cec7d433cf9ee3b7cbaaf921b199c79db35c7bdf7a944a805539fd15336d3"
+        },
+        {
+            "id": 61,
+            "length": 940,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "4f0a2e298b3c313792809016f9d12c5d989a3616bc9037edb798847960b36aa5"
+        },
+        {
+            "id": 62,
+            "length": 4128,
+            "timeConstant": 139,
+            "repeats": 1,
+            "sha256": "87c5debd4325a5adfc578837974abbd839977d49de98920fd4fefe960f88fb0d"
+        },
+        {
+            "id": 63,
+            "length": 5372,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "93cc333c068da09812600d64da47ff86b6fb995b486e157a65760b3b0d19b9c0"
+        },
+        {
+            "id": 64,
+            "length": 1320,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "e139ea4071583c38628053c2a0a617ffb05c677885474f2d4e16c4d3b613e28b"
+        },
+        {
+            "id": 65,
+            "length": 15798,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "0e49f242a6d5acace38266467be12b25d2964174f5215238527c2d8b5bfad548"
+        },
+        {
+            "id": 66,
+            "length": 9414,
+            "timeConstant": 57,
+            "repeats": 1,
+            "sha256": "89808c4eecfd64af05ffd0d302f0b9a088cd4c789662ea3eb0ff1197a656fdec"
+        },
+        {
+            "id": 67,
+            "length": 11032,
+            "timeConstant": 139,
+            "repeats": 1,
+            "sha256": "3bd028728049f8eaff5e04f4502d6d43a8610ec68219e64b3be356e8369b2439"
+        },
+        {
+            "id": 68,
+            "length": 5198,
+            "timeConstant": 194,
+            "repeats": 1,
+            "sha256": "72372f22cbc65c08b035d8f64055c319eb22ca5220d72802f3272ea35a51edd3"
+        },
+        {
+            "id": 69,
+            "length": 5330,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "90e01a0ed00422c212390c2c6f47bf1b05138c6ebf7923f02dae6a7e96956945"
+        },
+        {
+            "id": 70,
+            "length": 3974,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "d2cd267b507750dc47e39436ad097a549594ae87c5fb8d9fbcb1831407b951ee"
+        },
+        {
+            "id": 71,
+            "length": 17650,
+            "timeConstant": 157,
+            "repeats": 1,
+            "sha256": "8ab41dcf74afe95c136fbd0b311ff116155ca03c2681f9b86e2a0abcccfaed07"
+        },
+        {
+            "id": 72,
+            "length": 6936,
+            "timeConstant": 185,
+            "repeats": 1,
+            "sha256": "f76fcd0d9073eb29c8370de73b067220df32107fdcae48d62fb9470894d51f32"
+        },
+        {
+            "id": 73,
+            "length": 21448,
+            "timeConstant": 157,
+            "repeats": 1,
+            "sha256": "7a3adf75e654bbeb0f8e3a25e6764028615a70d33e6a30aa2dbdf068082da658"
+        },
+        {
+            "id": 74,
+            "length": 11610,
+            "timeConstant": 157,
+            "repeats": 1,
+            "sha256": "496bd3094c73f078f3cbd2dc9f1a4cd166c46c43e0b964aae2cabfaf0d96644e"
+        },
+        {
+            "id": 75,
+            "length": 9954,
+            "timeConstant": 157,
+            "repeats": 1,
+            "sha256": "c1cc184166a4af1dfe0524b72dcea580fe44a5451415a8f0182a1e5946b0d376"
+        },
+        {
+            "id": 76,
+            "length": 2458,
+            "timeConstant": 193,
+            "repeats": 1,
+            "sha256": "e78384d96be6290bfe15a377a05e8dce1fef86bd3f7e7f581ce41d8aa00ed1fc"
+        },
+        {
+            "id": 77,
+            "length": 20044,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "7e760a929ff76fb9e8f6711bc65e2f71b933414201256dd48217fca2764c3de1"
+        },
+        {
+            "id": 78,
+            "length": 4498,
+            "timeConstant": 173,
+            "repeats": 1,
+            "sha256": "aa314485896f57e91dcfdda75d9614db84a9eb5ead022d8252d745bde5b2b318"
+        }
+    ]
+}

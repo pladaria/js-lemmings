@@ -7,6 +7,7 @@ import { MedReplay } from "../src/engines/tribes/audio/med.mjs";
 import { PaulaMixer } from "../src/engines/tribes/audio/mixer.mjs";
 import { TribesAudioPlayer } from "../src/engines/tribes/audio/player.mjs";
 import { TribesAudio } from "../src/engines/tribes/audio.mjs";
+import { readIntroSamples } from "../src/engines/tribes/audio/intro.mjs";
 import tables from "../src/games/lemmings-2/audio-data.generated.mjs";
 
 const bytes = async (name) =>
@@ -28,6 +29,11 @@ const samples = (
         ].map(async ([name, id]) => readEffectBank(await bytes(`${name}.8svx`), id)),
     )
 ).flat();
+const introSamples = readIntroSamples(
+    new Uint8Array(
+        await readFile(new URL("../assets/lemmings-2/music/sblast.voc", import.meta.url)),
+    ),
+);
 const peak = (buffer) =>
     buffer.reduce((maximum, v) => {
         assert.ok(Number.isFinite(v));
@@ -276,6 +282,7 @@ test("the worklet resumes in the gesture and restores music, settings and a pend
         audio = new TribesAudio(fake);
     audio.songs = songs;
     audio.samples = samples;
+    audio.introSamples = introSamples;
     audio.configure({ music: true, effects: true });
     audio.playTune(0);
     audio.playEffect(52);
@@ -283,6 +290,7 @@ test("the worklet resumes in the gesture and restores music, settings and a pend
     assert.equal(fake.events[0], "resume");
     await audio.pending;
     assert.equal(audio.node.options.outputChannelCount[0], 2);
+    assert.deepEqual(audio.node.options.processorOptions.introSamples, introSamples);
     assert.ok(fake.sent.some((m) => m.type === "music" && m.id === "beach"));
     assert.ok(fake.sent.some((m) => m.type === "effect" && m.id === 52));
     audio.setTribe(2);
@@ -291,6 +299,10 @@ test("the worklet resumes in the gesture and restores music, settings and a pend
     const count = fake.sent.length;
     audio.playIntroEffect(12);
     assert.equal(fake.sent.length, count);
+    audio.playIntroEffect(58);
+    assert.deepEqual(fake.sent.at(-1), { type: "intro-effect", id: 58 });
+    audio.playIntroEffect(79);
+    assert.equal(fake.sent.length, count + 1);
     audio.visibility(true);
     audio.visibility(false);
     audio.destroy();
@@ -303,6 +315,7 @@ test("local-IP HTTP playback uses the same native player without AudioWorklet", 
         audio = new TribesAudio(fake);
     audio.songs = songs;
     audio.samples = samples;
+    audio.introSamples = introSamples;
     audio.playTune("main");
     audio.unlock();
     await audio.pending;
@@ -313,6 +326,42 @@ test("local-IP HTTP playback uses the same native player without AudioWorklet", 
     audio.silence();
     audio.node.onaudioprocess({ outputBuffer: { getChannelData: (i) => (i ? right : left) } });
     assert.equal(peak(left), 0);
+    audio.playIntroEffect(58);
+    audio.node.onaudioprocess({ outputBuffer: { getChannelData: (i) => (i ? right : left) } });
+    assert.ok(peak(left) > 0.001);
+    assert.deepEqual(left, right, "Sound Blaster intro remains mono in the fallback");
     audio.destroy();
     assert.throws(() => new TribesAudio({ musicVolume: 1.1 }), /between 0 and 1/);
+});
+
+test("worklet initialization retains the latest intro cue and silence cancels it", async () => {
+    const fake = browserAudio(true),
+        audio = new TribesAudio(fake);
+    audio.songs = songs;
+    audio.samples = samples;
+    audio.introSamples = introSamples;
+    audio.playIntroEffect(55);
+    audio.playIntroEffect(58);
+    audio.playIntroEffect(79);
+    audio.unlock();
+    await audio.pending;
+    assert.deepEqual(
+        fake.sent.filter((m) => m.type === "intro-effect"),
+        [{ type: "intro-effect", id: 58 }],
+    );
+    audio.configure({ effects: false });
+    const count = fake.sent.length;
+    audio.playIntroEffect(58);
+    assert.equal(fake.sent.length, count);
+    audio.destroy();
+
+    const canceled = new TribesAudio(browserAudio(true));
+    canceled.songs = songs;
+    canceled.samples = samples;
+    canceled.playIntroEffect(58);
+    canceled.silence();
+    canceled.unlock();
+    await canceled.pending;
+    assert.equal(canceled.pendingEffect, undefined);
+    canceled.destroy();
 });

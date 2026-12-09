@@ -28,7 +28,10 @@ const create = (name, data) =>
 const click = (x, y) => ({ pointer: { x, y }, leftPressed: true, leftHeld: true });
 
 test("all eight intro scenes retain their recorded durations and clean inherited backgrounds", async () => {
-    const intro = await TribesIntroScene.load(resources, text, new TribesAudio());
+    const cues = [];
+    const intro = await TribesIntroScene.load(resources, text, {
+        playIntroEffect: (id) => cues.push(id),
+    });
     const chapterStarts = [];
     let previous = -1;
     let background = null;
@@ -47,6 +50,9 @@ test("all eight intro scenes retain their recorded durations and clean inherited
     }
     assert.deepEqual(chapterStarts, [0, 3464, 6364, 7516, 8776, 10275, 12279, 12949]);
     assert.equal(ticks, 14443);
+    assert.equal(cues.length, 187);
+    assert.equal(new Set(cues).size, 22);
+    assert.deepEqual(cues.slice(0, 7), [62, 62, 62, 62, 62, 62, 79]);
     assert.deepEqual(action, { screen: "menu" });
     const mono = await TribesIntroScene.load(resources, text, new TribesAudio(), { mono: true });
     for (let tick = 0; tick < 200; tick++) mono.step();

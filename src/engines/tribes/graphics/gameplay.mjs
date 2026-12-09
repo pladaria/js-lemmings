@@ -1,3 +1,4 @@
+import { ObjectGraphicFlags } from "../map-flags.mjs";
 import { IndexedSurface } from "./indexed-surface.mjs";
 import { TribesLemmingGraphics } from "./lemmings.mjs";
 import { TribesTextGraphics } from "./text.mjs";
@@ -20,14 +21,17 @@ export class TribesGameplayGraphics {
         world.drawTerrain(this.field);
         for (const object of world.objects) {
             for (const part of object.parts) {
-                if (!(part.graphic & 0x2000)) continue;
+                if (!(part.graphic & ObjectGraphicFlags.SPRITE)) continue;
                 const bank =
-                    part.graphic & 0x8000
-                        ? part.graphic & 0x4000
+                    part.graphic & ObjectGraphicFlags.BUILTIN_BANK
+                        ? part.graphic & ObjectGraphicFlags.INTERNAL_BANK
                             ? world.common.internal
                             : world.common.masks
                         : world.style.sprites;
-                const frame = bank.animations[part.graphic & 255][part.displayFrame ?? part.frame];
+                const frame =
+                    bank.animations[part.graphic & ObjectGraphicFlags.ANIMATION_INDEX_MASK][
+                        part.displayFrame ?? part.frame
+                    ];
                 this.field.drawFrame(frame, part.x - x, part.y - y);
             }
             if (object.transport?.exhaust)

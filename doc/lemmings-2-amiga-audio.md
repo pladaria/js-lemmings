@@ -6,8 +6,8 @@ instrument found has PCM type 0; none requires a synthesizer instrument interpre
 
 The native JavaScript MED/PCM player supplies level and menu audio while graphics and gameplay
 remain based on the DOS VGA edition. No Amiga executable or CPU interpreter is shipped to the
-browser. Intro audio is deferred. Sampled audio offers a different sound from AdLib; this does not
-establish an objective quality ranking.
+browser. The intro uses original DOS Sound Blaster samples, as described below. Sampled audio offers
+a different sound from AdLib; this does not establish an objective quality ranking.
 
 ## Sources and reproducibility
 
@@ -142,7 +142,65 @@ requests. SoundPlayer restores its repeat pointer on the following timer update.
 preserve channel sharing rather than adding independent effect voices.
 
 SoundPlayer's separate bytecoded sequence programs are not required for these direct level/menu
-triggers and remain unimplemented. They must be investigated separately when adding intro audio.
+triggers and remain unimplemented. The intro uses a different player, described below.
+
+## Intro audio: Amiga and DOS
+
+The Amiga intro has its own PCM sequencer, separate from both MED and the game's SoundPlayer. It
+loads nine raw sample banks from disk 1: `Data/set1-9`, `set2`, `set2-6`, `set2-9`, `set3-5`,
+`set4`, `set5`, `set6` and `set8`. These are additional resources, not the fourteen music modules or
+the 54 direct game effects already extracted for the browser.
+
+In `analysis/intro.linked.bin` / `ghidra/intro.asm` (intro image addresses, not main-game
+addresses):
+
+- `13a56` loads the current scene's banks and selects its sound sequence.
+- `1463c` interprets sound commands: start a sample once or loop it, change channel volume or pitch,
+  wait a relative interval, or wait for a scene animation counter.
+- `14718` programs a Paula channel; `14774` commits pending DMA starts on a vertical blank.
+- `147a6` replaces completed one-shot samples with a silent repeat buffer.
+- `13af2` stops scene audio and releases its sample banks.
+
+Thus the intro's soundtrack is assembled from timed samples and loops. It does not start a MED
+background song alongside the normal game effects. Identifying which samples supply ambience,
+musical material or individual actions still requires decoding and auditioning these banks.
+
+DOS also synchronizes audio with animation. `L2:0785` stops ordinary music, initializes the intro
+driver and runs eight GAL chapters. Their `IntroPlayFX` calls (`L2:465d`) select sampled effects
+from the Sound Blaster bank, or intro-specific synthesized effects through `INTROAD`, `INTROBP`,
+`INTROTY` or `INTRORL`, depending on the selected hardware. Cue 79 is explicitly skipped by the
+sampled path; cue IDs therefore cannot all be treated as sample indexes.
+
+The native DOS VGA cinematic data preserves 187 such calls across eight chapters, using 22 distinct
+cue IDs. `TribesIntroScene.presentFrame()` dispatches them through `playIntroEffect()`. The port
+uses the original DOS Sound Blaster samples for this sequence. The Amiga intro player remains
+research material and is not used by the browser.
+
+`scripts/extract-lemmings-2-tables.py` copies `MUSIC/SBLAST.VOC` unchanged to
+`assets/lemmings-2/music/sblast.voc`. Despite its extension, this is a 512-byte offset table
+followed by individual Creative Voice files. `audio/intro.mjs` reads entries 54..78 at runtime,
+validates their bounds and exposes the unsigned mono eight-bit PCM and DSP time constants. All 25
+entries use an uncompressed type-1 sound block. Other samples in the bank are unused by this player.
+
+`L2:467d` passes DX=0100h to the driver: use each VOC's own pitch and play it once. `SBLAST:014d`
+stops the previous sound immediately, reads the first sound block, sets DSP command 40h's time
+constant and starts single-cycle DMA. Playback rate is `1,000,000 / (256 - timeConstant)`; the intro
+entries range from approximately 5.03 to 16.13 kHz. No common rounded sample rate, additional
+voices, repeat, or Paula panning/filter is applied to DOS intro samples. Cue 79 leaves the active
+sample running. Mono output is sent equally to both speakers and uses the effects gain/preference.
+Entering or leaving the intro silences audio, including a queued cue awaiting browser startup.
+
+`test/fixtures/tribes-intro-audio.json` captures all 25 lengths, time constants, repeat counts and
+PCM hashes through the original Sound Blaster driver. Regenerate it with the ignored offline tool:
+
+```sh
+PYTHONPATH=/tmp/l2-reference-tools python3 disasm/lemmings-2/reference-intro-audio.py
+```
+
+Tests compare those original parameters and sample bytes, render every sample at 44.1/48 kHz, check
+single-voice replacement and cue 79, gains, mute, completion, buffer boundaries, malformed
+resources, browser startup, HTTP fallback and exit/replay cleanup. These checks do not constitute an
+acoustic comparison with a physical Sound Blaster card or a subjective listening test.
 
 ## Native JS implementation
 
@@ -178,8 +236,8 @@ Other menus use confirmation sample 52. Level music starts with the entrance seq
 matching tribe; the cave entrance selects effect 25 instead of the common effect 8. Results and
 talisman pieces use the medal fanfares; the new piece sounds after landing. A completed campaign's
 map plays talisman strings (57), holds seventy further presentation updates, then advances to the
-ending. The ARK/credit ending uses `endtune`. Intro entry silences audio and its effect method
-remains empty.
+ending. The ARK/credit ending uses `endtune`. The intro switches to the separate DOS Sound Blaster
+player described above, then stops it before returning to the menu.
 
 ## Validation and limits
 

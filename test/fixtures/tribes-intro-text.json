@@ -1,0 +1,1077 @@
+[
+    {
+        "chapter": "intro",
+        "poseIndex": 397,
+        "input": {
+            "text": "Psygnosis  presents",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 78,
+            "originY": 135
+        },
+        "expected": [
+            {
+                "text": "Psygnosis  presents",
+                "x": 78,
+                "y": 135
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 398,
+        "input": {
+            "text": "A DMA Design game",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 82,
+            "originY": 152
+        },
+        "expected": [
+            {
+                "text": "A DMA Design game",
+                "x": 82,
+                "y": 152
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 399,
+        "input": {
+            "text": "Programmers",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 126
+        },
+        "expected": [
+            {
+                "text": "Programmers",
+                "x": 90,
+                "y": 126
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 400,
+        "input": {
+            "text": "Russell Kay\rSteven Reid\rDave Jones\rAndy Whyte",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 142
+        },
+        "expected": [
+            {
+                "text": "Russell Kay",
+                "x": 90,
+                "y": 142
+            },
+            {
+                "text": "Steven Reid",
+                "x": 90,
+                "y": 154
+            },
+            {
+                "text": "Dave Jones",
+                "x": 90,
+                "y": 166
+            },
+            {
+                "text": "Andy Whyte",
+                "x": 90,
+                "y": 178
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 401,
+        "input": {
+            "text": "Intro sequence",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 135
+        },
+        "expected": [
+            {
+                "text": "Intro sequence",
+                "x": 90,
+                "y": 135
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 402,
+        "input": {
+            "text": "John Whyte\rJamie Grant\rDavid Bryant",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 152
+        },
+        "expected": [
+            {
+                "text": "John Whyte",
+                "x": 90,
+                "y": 152
+            },
+            {
+                "text": "Jamie Grant",
+                "x": 90,
+                "y": 164
+            },
+            {
+                "text": "David Bryant",
+                "x": 90,
+                "y": 176
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 403,
+        "input": {
+            "text": "Artists",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 135
+        },
+        "expected": [
+            {
+                "text": "Artists",
+                "x": 90,
+                "y": 135
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 404,
+        "input": {
+            "text": "David Osborne\rGraeme Anderson\rMartin Good",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 152
+        },
+        "expected": [
+            {
+                "text": "David Osborne",
+                "x": 90,
+                "y": 152
+            },
+            {
+                "text": "Graeme Anderson",
+                "x": 90,
+                "y": 164
+            },
+            {
+                "text": "Martin Good",
+                "x": 90,
+                "y": 176
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 405,
+        "input": {
+            "text": "Gary Timmons\rDavid Hally\rMike Dailly",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 152
+        },
+        "expected": [
+            {
+                "text": "Gary Timmons",
+                "x": 90,
+                "y": 152
+            },
+            {
+                "text": "David Hally",
+                "x": 90,
+                "y": 164
+            },
+            {
+                "text": "Mike Dailly",
+                "x": 90,
+                "y": 176
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 406,
+        "input": {
+            "text": "Level design",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 135
+        },
+        "expected": [
+            {
+                "text": "Level design",
+                "x": 90,
+                "y": 135
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 407,
+        "input": {
+            "text": "Mark Ireland\rStacey Jamieson\rDouglas Smith",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 152
+        },
+        "expected": [
+            {
+                "text": "Mark Ireland",
+                "x": 90,
+                "y": 152
+            },
+            {
+                "text": "Stacey Jamieson",
+                "x": 90,
+                "y": 164
+            },
+            {
+                "text": "Douglas Smith",
+                "x": 90,
+                "y": 176
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 408,
+        "input": {
+            "text": "Music",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 135
+        },
+        "expected": [
+            {
+                "text": "Music",
+                "x": 90,
+                "y": 135
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 409,
+        "input": {
+            "text": "Raymond Usher\rBrian Johnson\rDavid Whittacker",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 152
+        },
+        "expected": [
+            {
+                "text": "Raymond Usher",
+                "x": 90,
+                "y": 152
+            },
+            {
+                "text": "Brian Johnson",
+                "x": 90,
+                "y": 164
+            },
+            {
+                "text": "David Whittacker",
+                "x": 90,
+                "y": 176
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 410,
+        "input": {
+            "text": "Sound fx\rAlasdair Houston",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 130
+        },
+        "expected": [
+            {
+                "text": "Sound fx",
+                "x": 90,
+                "y": 130
+            },
+            {
+                "text": "Alasdair Houston",
+                "x": 90,
+                "y": 142
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 411,
+        "input": {
+            "text": "Lemming mythos\rSteve Hammond",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 162
+        },
+        "expected": [
+            {
+                "text": "Lemming mythos",
+                "x": 90,
+                "y": 162
+            },
+            {
+                "text": "Steve Hammond",
+                "x": 90,
+                "y": 174
+            }
+        ]
+    },
+    {
+        "chapter": "intro",
+        "poseIndex": 412,
+        "input": {
+            "text": "Project supervisor\rSimon Little",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 90,
+            "originY": 152
+        },
+        "expected": [
+            {
+                "text": "Project supervisor",
+                "x": 90,
+                "y": 152
+            },
+            {
+                "text": "Simon Little",
+                "x": 90,
+                "y": 164
+            }
+        ]
+    },
+    {
+        "chapter": "waking",
+        "poseIndex": 62,
+        "input": {
+            "text": "Tell me again\rStory-Keeper",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 110,
+            "originY": 120
+        },
+        "expected": [
+            {
+                "text": "Tell me again",
+                "x": 110,
+                "y": 120
+            },
+            {
+                "text": "Story-Keeper",
+                "x": 110,
+                "y": 132
+            }
+        ]
+    },
+    {
+        "chapter": "waking",
+        "poseIndex": 65,
+        "input": {
+            "text": " Tell me of\rThe Prophecy",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 110,
+            "originY": 120
+        },
+        "expected": [
+            {
+                "text": " Tell me of",
+                "x": 110,
+                "y": 120
+            },
+            {
+                "text": "The Prophecy",
+                "x": 110,
+                "y": 132
+            }
+        ]
+    },
+    {
+        "chapter": "waking",
+        "poseIndex": 67,
+        "input": {
+            "text": "It is an ancient tale\r      little one",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 70,
+            "originY": 110
+        },
+        "expected": [
+            {
+                "text": "It is an ancient tale",
+                "x": 70,
+                "y": 110
+            },
+            {
+                "text": "      little one",
+                "x": 70,
+                "y": 122
+            }
+        ]
+    },
+    {
+        "chapter": "waking",
+        "poseIndex": 85,
+        "input": {
+            "text": "Ancient but still\r    important.",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 70,
+            "originY": 110
+        },
+        "expected": [
+            {
+                "text": "Ancient but still",
+                "x": 70,
+                "y": 110
+            },
+            {
+                "text": "    important.",
+                "x": 70,
+                "y": 122
+            }
+        ]
+    },
+    {
+        "chapter": "waking",
+        "poseIndex": 100,
+        "input": {
+            "text": "It is a tale of\r   our future",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 70,
+            "originY": 110
+        },
+        "expected": [
+            {
+                "text": "It is a tale of",
+                "x": 70,
+                "y": 110
+            },
+            {
+                "text": "   our future",
+                "x": 70,
+                "y": 122
+            }
+        ]
+    },
+    {
+        "chapter": "waking",
+        "poseIndex": 104,
+        "input": {
+            "text": "Of what is to come.",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 70,
+            "originY": 110
+        },
+        "expected": [
+            {
+                "text": "Of what is to come.",
+                "x": 70,
+                "y": 110
+            }
+        ]
+    },
+    {
+        "chapter": "waking",
+        "poseIndex": 107,
+        "input": {
+            "text": "Watch and listen\r my young friend.",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 70,
+            "originY": 110
+        },
+        "expected": [
+            {
+                "text": "Watch and listen",
+                "x": 70,
+                "y": 110
+            },
+            {
+                "text": " my young friend.",
+                "x": 70,
+                "y": 122
+            }
+        ]
+    },
+    {
+        "chapter": "dayvill",
+        "poseIndex": 380,
+        "input": {
+            "text": "             For many generations         ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 188
+        },
+        "expected": [
+            {
+                "text": "             For many generations         ",
+                "x": 0,
+                "y": 188
+            }
+        ]
+    },
+    {
+        "chapter": "dayvill",
+        "poseIndex": 813,
+        "input": {
+            "text": "    We have lived here, happy and content ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 188
+        },
+        "expected": [
+            {
+                "text": "    We have lived here, happy and content ",
+                "x": 0,
+                "y": 188
+            }
+        ]
+    },
+    {
+        "chapter": "dayvill",
+        "poseIndex": 1284,
+        "input": {
+            "text": "    Our lives have been rich and fruitful ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 188
+        },
+        "expected": [
+            {
+                "text": "    Our lives have been rich and fruitful ",
+                "x": 0,
+                "y": 188
+            }
+        ]
+    },
+    {
+        "chapter": "talisman",
+        "poseIndex": 0,
+        "input": {
+            "text": "   When the Tribes settled in these lands ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "   When the Tribes settled in these lands ",
+                "x": 0,
+                "y": 190
+            }
+        ]
+    },
+    {
+        "chapter": "talisman",
+        "poseIndex": 5,
+        "input": {
+            "text": "       Our guiding Talisman was divided   ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "       Our guiding Talisman was divided   ",
+                "x": 0,
+                "y": 190
+            }
+        ]
+    },
+    {
+        "chapter": "talisman",
+        "poseIndex": 14,
+        "input": {
+            "text": "        And each Tribe given a segment    ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "        And each Tribe given a segment    ",
+                "x": 0,
+                "y": 190
+            }
+        ]
+    },
+    {
+        "chapter": "talisman",
+        "poseIndex": 85,
+        "input": {
+            "text": "      Aided by the power of each piece    ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "      Aided by the power of each piece    ",
+                "x": 0,
+                "y": 190
+            }
+        ]
+    },
+    {
+        "chapter": "talisman",
+        "poseIndex": 146,
+        "input": {
+            "text": "        The Tribes prospered and grew     ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "        The Tribes prospered and grew     ",
+                "x": 0,
+                "y": 190
+            }
+        ]
+    },
+    {
+        "chapter": "catast",
+        "poseIndex": 0,
+        "input": {
+            "text": "     But the Talisman tells of a prophecy ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "     But the Talisman tells of a prophecy ",
+                "x": 0,
+                "y": 190
+            }
+        ]
+    },
+    {
+        "chapter": "catast",
+        "poseIndex": 1,
+        "input": {
+            "text": "    Of a great darkness soon to engulf us ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "    Of a great darkness soon to engulf us ",
+                "x": 0,
+                "y": 190
+            }
+        ]
+    },
+    {
+        "chapter": "middle",
+        "poseIndex": 10,
+        "input": {
+            "text": "Fear not little one,",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 75,
+            "originY": 115
+        },
+        "expected": [
+            {
+                "text": "Fear not little one,",
+                "x": 75,
+                "y": 115
+            }
+        ]
+    },
+    {
+        "chapter": "middle",
+        "poseIndex": 11,
+        "input": {
+            "text": "For the plan is\ralready underway",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 75,
+            "originY": 115
+        },
+        "expected": [
+            {
+                "text": "For the plan is",
+                "x": 75,
+                "y": 115
+            },
+            {
+                "text": "already underway",
+                "x": 75,
+                "y": 127
+            }
+        ]
+    },
+    {
+        "chapter": "middle",
+        "poseIndex": 15,
+        "input": {
+            "text": "Plan?",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 165,
+            "originY": 130
+        },
+        "expected": [
+            {
+                "text": "Plan?",
+                "x": 165,
+                "y": 130
+            }
+        ]
+    },
+    {
+        "chapter": "middle",
+        "poseIndex": 21,
+        "input": {
+            "text": "Our finest shipwrights have worked\r  for many seasons on an ark to\r      carry us to safety.\r",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 45,
+            "originY": 100
+        },
+        "expected": [
+            {
+                "text": "Our finest shipwrights have worked",
+                "x": 45,
+                "y": 100
+            },
+            {
+                "text": "  for many seasons on an ark to",
+                "x": 45,
+                "y": 112
+            },
+            {
+                "text": "      carry us to safety.",
+                "x": 45,
+                "y": 124
+            },
+            {
+                "text": "",
+                "x": 45,
+                "y": 136
+            }
+        ]
+    },
+    {
+        "chapter": "talis2",
+        "poseIndex": 133,
+        "input": {
+            "text": "   By the power of the reunited Talisman  ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "   By the power of the reunited Talisman  ",
+                "x": 0,
+                "y": 190
+            }
+        ]
+    },
+    {
+        "chapter": "talis2",
+        "poseIndex": 134,
+        "input": {
+            "text": "      The vessel will carry us far away   ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "      The vessel will carry us far away   ",
+                "x": 0,
+                "y": 190
+            }
+        ]
+    },
+    {
+        "chapter": "talis2",
+        "poseIndex": 135,
+        "input": {
+            "text": "      Beyond the darkness to a new land   \r",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 0,
+            "originY": 190
+        },
+        "expected": [
+            {
+                "text": "      Beyond the darkness to a new land   ",
+                "x": 0,
+                "y": 190
+            },
+            {
+                "text": "",
+                "x": 0,
+                "y": 202
+            }
+        ]
+    },
+    {
+        "chapter": "endscene",
+        "poseIndex": 8,
+        "input": {
+            "text": "That is the plan",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 62,
+            "originY": 100
+        },
+        "expected": [
+            {
+                "text": "That is the plan",
+                "x": 62,
+                "y": 100
+            }
+        ]
+    },
+    {
+        "chapter": "endscene",
+        "poseIndex": 26,
+        "input": {
+            "text": "All that remains is\r the evacuation.",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 62,
+            "originY": 100
+        },
+        "expected": [
+            {
+                "text": "All that remains is",
+                "x": 62,
+                "y": 100
+            },
+            {
+                "text": " the evacuation.",
+                "x": 62,
+                "y": 112
+            }
+        ]
+    },
+    {
+        "chapter": "endscene",
+        "poseIndex": 43,
+        "input": {
+            "text": "Evacuate all our tribes?\r         But how?  ",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 83,
+            "originY": 110
+        },
+        "expected": [
+            {
+                "text": "Evacuate all our tribes?",
+                "x": 83,
+                "y": 110
+            },
+            {
+                "text": "         But how?  ",
+                "x": 83,
+                "y": 122
+            }
+        ]
+    },
+    {
+        "chapter": "endscene",
+        "poseIndex": 51,
+        "input": {
+            "text": "The prophecy tells\r of the Guide",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 62,
+            "originY": 100
+        },
+        "expected": [
+            {
+                "text": "The prophecy tells",
+                "x": 62,
+                "y": 100
+            },
+            {
+                "text": " of the Guide",
+                "x": 62,
+                "y": 112
+            }
+        ]
+    },
+    {
+        "chapter": "endscene",
+        "poseIndex": 55,
+        "input": {
+            "text": "Who saved us once before",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 62,
+            "originY": 100
+        },
+        "expected": [
+            {
+                "text": "Who saved us once before",
+                "x": 62,
+                "y": 100
+            }
+        ]
+    },
+    {
+        "chapter": "endscene",
+        "poseIndex": 57,
+        "input": {
+            "text": "And as written,\r will do so once again.",
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "align": "left",
+            "originX": 62,
+            "originY": 100
+        },
+        "expected": [
+            {
+                "text": "And as written,",
+                "x": 62,
+                "y": 100
+            },
+            {
+                "text": " will do so once again.",
+                "x": 62,
+                "y": 112
+            }
+        ]
+    }
+]

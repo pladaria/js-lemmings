@@ -1,3 +1,5 @@
+import { CellFlags } from "./map-flags.mjs";
+
 /** Mutable indexed terrain, with separate opacity/collision and original map-cell metadata. */
 export class TribesTerrain {
     constructor(level, style) {
@@ -15,7 +17,7 @@ export class TribesTerrain {
                 (index % this.columns) * 16,
                 Math.floor(index / this.columns) * 8,
                 block,
-                !(cell.flags & 0x4000),
+                !(cell.flags & CellFlags.SCENERY),
             );
         }
         this.captureBackground();
@@ -60,7 +62,8 @@ export class TribesTerrain {
         for (let row = 0; row < 8; row++)
             for (let column = 0; column < 16; column++) {
                 const index = this.index(x + column, y + row);
-                this.solid[index] = !(cell.flags & 0x4000) && this.pixels[index] !== 0 ? 1 : 0;
+                this.solid[index] =
+                    !(cell.flags & CellFlags.SCENERY) && this.pixels[index] !== 0 ? 1 : 0;
             }
     }
 
@@ -89,10 +92,11 @@ export class TribesTerrain {
                 const index = this.index(x + column, y + row);
                 if (index < 0) continue;
                 const cell = this.cellAt(x + column, y + row);
-                const steel = (cell.flags & 0x1000) !== 0;
+                const steel = (cell.flags & CellFlags.STEEL) !== 0;
                 if (erase) {
                     if (steel && cell.block !== 0) continue;
-                    this.pixels[index] = cell.flags & 0x4000 ? this.background[index] : 0;
+                    this.pixels[index] =
+                        cell.flags & CellFlags.SCENERY ? this.background[index] : 0;
                     this.solid[index] = 0;
                 } else {
                     // VGA:0ffe protects steel graphics; 0f1a still updates the collision mask.
@@ -108,7 +112,7 @@ export class TribesTerrain {
         for (let top = Math.floor(y / 8) * 8; top < y + height; top += 8)
             for (let left = Math.floor(x / 16) * 16; left < x + width; left += 16) {
                 const cell = this.cellAt(left, top);
-                if (!cell || !(cell.flags & 0x1000) || cell.block === 0) continue;
+                if (!cell || !(cell.flags & CellFlags.STEEL) || cell.block === 0) continue;
                 for (let row = 0; row < 8; row++)
                     this.solid.fill(
                         1,

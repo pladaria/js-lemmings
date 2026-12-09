@@ -325,6 +325,7 @@ export class TribesGame {
         this.cancelPointers();
         const ticket = ++this.loadId;
         this.loading = true;
+        if (screen === "intro" || this.screen === "intro") this.audio.silence();
         const scene = await createTribesScene(screen, {
             resources: this.resources,
             text: this.text,
@@ -344,7 +345,6 @@ export class TribesGame {
             this.mainTunePlayed = true;
             this.audio.playTune("main");
         } else if (screen === "ark") this.audio.playTune("ending");
-        else if (screen === "intro") this.audio.silence();
         else if (!screen.startsWith("credits-")) this.audio.stopMusic();
         this.screen = screen;
         this.loading = false;

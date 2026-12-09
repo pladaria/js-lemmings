@@ -36,9 +36,11 @@ export class TribesTextGraphics {
     drawBox(surface, text, x, y, width, { align = "left", colorOffset = 0 } = {}) {
         const lines = [];
         for (const paragraph of text.split(/\r\n|[\r\n]/)) {
-            let line = "";
-            for (const word of paragraph.split(" ")) {
-                const candidate = line ? `${line} ${word}` : word;
+            const words = paragraph.split(" ");
+            let line = words.shift();
+            for (const word of words) {
+                // Leading spaces are original layout data, including centered intro captions.
+                const candidate = `${line} ${word}`;
                 if (line && this.width(candidate) >= width) {
                     lines.push(line);
                     line = word;

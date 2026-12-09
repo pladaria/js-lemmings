@@ -237,9 +237,12 @@ def main():
     source = ROOT / "dos/lemmings-2"
     copied = 0
     for path in sorted(source.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in (".dat", ".iff", ".gal", ".anm"):
+        if not path.is_file():
             continue
         relative = path.relative_to(source)
+        if (path.suffix.lower() not in (".dat", ".iff", ".gal", ".anm")
+                and str(relative).lower() != "music/sblast.voc"):
+            continue
         target = assets / str(relative).lower()
         target.parent.mkdir(parents=True, exist_ok=True)
         data = path.read_bytes()

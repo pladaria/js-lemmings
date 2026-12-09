@@ -1,3 +1,11 @@
+import {
+    ObjectGraphicFlags,
+    METADATA_ONLY_GRAPHIC,
+    CellFlags,
+    CellAttributes,
+    CollisionKind,
+    CollisionPointMode,
+} from "./map-flags.mjs";
 import { TribesAudio } from "./audio.mjs";
 import { TribesLemming, retainActionMomentum } from "./lemming.mjs";
 import { TribesRandom } from "./random.mjs";
@@ -243,11 +251,14 @@ export function stateAllowsSkill(tables, state, skill) {
 
 /** PROCESS:0823. The flag selects an exact point or an inclusive two/four-pixel tolerance. */
 export function matchesCollisionPoint(cell, x, y) {
-    const mode = (cell.flags >> 4) & 3;
-    if (mode === 0) return true;
-    const targetX = (cell.attributes >> 13) | ((cell.flags & 1) << 3);
-    const targetY = (cell.flags >> 1) & 7;
-    const radius = mode === 1 ? 0 : mode === 2 ? 2 : 4;
+    const mode = (cell.flags & CellFlags.POINT_MODE_MASK) >> CellFlags.POINT_MODE_SHIFT;
+    if (mode === CollisionPointMode.WHOLE_CELL) return true;
+    const targetX =
+        (cell.attributes >> CellAttributes.POINT_X_SHIFT) |
+        ((cell.flags & CellFlags.POINT_X_HIGH_BIT) << 3);
+    const targetY = (cell.flags & CellFlags.POINT_Y_MASK) >> CellFlags.POINT_Y_SHIFT;
+    const radius =
+        mode === CollisionPointMode.EXACT ? 0 : mode === CollisionPointMode.RADIUS_2 ? 2 : 4;
     return Math.abs((x & 15) - targetX) <= radius && Math.abs((y & 7) - targetY) <= radius;
 }
 
@@ -378,11 +389,11 @@ export class TribesSimulation {
             for (const entrance of this.entrances) {
                 const part = entrance.parts[0];
                 // PROCESS:0128 requests a block redraw and updates the stored background.
-                part.graphic |= 0x600;
+                part.graphic |= ObjectGraphicFlags.UPDATE_BACKGROUND | ObjectGraphicFlags.REDRAW;
                 if (part.frame === 0) this.audio.playEffect(8);
                 if (++part.frame === setting.frames) {
                     part.frame--;
-                    part.graphic &= ~0x200;
+                    part.graphic &= ~ObjectGraphicFlags.UPDATE_BACKGROUND;
                     if (!this.entrancesOpen) this.audio.playTune(setting.tune);
                     this.entrancesOpen = true;
                 }
@@ -907,7 +918,7 @@ export class TribesSimulation {
             // PROCESS:04a5 precedes both point matching and the Classic blocker grid.
             if (
                 cell &&
-                cell.flags & 0x2000 &&
+                cell.flags & CellFlags.ATTRACTOR &&
                 lemming.state === "walking" &&
                 (this.random.next() & 12) === 0
             ) {
@@ -915,9 +926,11 @@ export class TribesSimulation {
                 return;
             }
             if (cell && matchesCollisionPoint(cell, x, y)) {
-                const kind = cell.attributes & 0x1800;
-                const id = (cell.flags & 0xfc0) >> 6;
-                if (kind === 0x1000) {
+                const kind = cell.attributes & CellAttributes.COLLISION_KIND_MASK;
+                const id =
+                    (cell.flags & CellFlags.COLLISION_INDEX_MASK) >>
+                    CellFlags.COLLISION_INDEX_SHIFT;
+                if (kind === CollisionKind.ENVIRONMENT) {
                     if (id === 0 && lemming.state !== "exiting") this.enter(lemming, "exiting");
                     else if (id === 1 && lemming.state !== "drowning") {
                         if (!["swimming", "kayaking", "surfing"].includes(lemming.state))
@@ -926,7 +939,7 @@ export class TribesSimulation {
                                 lemming.abilities.swimmer ? "swimming" : "drowning",
                             );
                     } else if (id === 2) this.collideWithIce(lemming);
-                } else if (kind === 0x800) this.collideWithObject(lemming, id);
+                } else if (kind === CollisionKind.OBJECT) this.collideWithObject(lemming, id);
             }
         }
         if (this.classic && lemming.active) {
@@ -938,8 +951,16 @@ export class TribesSimulation {
 
     pureCollision(x, y) {
         const cell = this.terrain.cellAt(x, y);
-        if (!cell || (cell.attributes & 0x1800) !== 0x1000) return "other";
-        return ["exit", "water", "ice"][(cell.flags & 0xfc0) >> 6] ?? "other";
+        if (
+            !cell ||
+            (cell.attributes & CellAttributes.COLLISION_KIND_MASK) !== CollisionKind.ENVIRONMENT
+        )
+            return "other";
+        return (
+            ["exit", "water", "ice"][
+                (cell.flags & CellFlags.COLLISION_INDEX_MASK) >> CellFlags.COLLISION_INDEX_SHIFT
+            ] ?? "other"
+        );
     }
 
     /** PROCESS:b433/b462. Six reusable splashes advance once per presentation, including fast mode. */
@@ -1040,11 +1061,12 @@ export class TribesSimulation {
         if (this.paused) return false;
         let complete = true;
         for (const part of object.parts) {
-            if (part.graphic === 0x8000) continue;
+            if (part.graphic === METADATA_ONLY_GRAPHIC) continue;
             const count = this.partAnimationLength(part);
-            if (direction > 0 && count === 1 && !(part.graphic & 0x2000)) continue;
+            if (direction > 0 && count === 1 && !(part.graphic & ObjectGraphicFlags.SPRITE))
+                continue;
             part.frame += direction;
-            if (!(part.graphic & 0x2000)) part.dirty = true;
+            if (!(part.graphic & ObjectGraphicFlags.SPRITE)) part.dirty = true;
             object.lastAnimationValue = part.frame;
             if (direction > 0 ? part.frame >= count : part.frame <= 0)
                 part.frame = direction > 0 ? 0 : count - 1;
@@ -1054,39 +1076,48 @@ export class TribesSimulation {
     }
 
     partAnimationLength(part) {
-        if (!(part.graphic & 0x2000))
-            return this.world.style.animations[part.graphic & 255].frames.length;
+        if (!(part.graphic & ObjectGraphicFlags.SPRITE))
+            return this.world.style.animations[
+                part.graphic & ObjectGraphicFlags.ANIMATION_INDEX_MASK
+            ].frames.length;
         const bank =
-            part.graphic & 0x8000
-                ? part.graphic & 0x4000
+            part.graphic & ObjectGraphicFlags.BUILTIN_BANK
+                ? part.graphic & ObjectGraphicFlags.INTERNAL_BANK
                     ? this.world.common.internal
                     : this.world.common.masks
                 : this.world.style.sprites;
-        return bank.animations[part.graphic & 255].length;
+        return bank.animations[part.graphic & ObjectGraphicFlags.ANIMATION_INDEX_MASK].length;
     }
 
     advanceAutomaticObjects(steps) {
         for (const object of this.world.objects)
             for (const part of object.parts) {
-                if (part.graphic & 0x2000) {
+                if (part.graphic & ObjectGraphicFlags.SPRITE) {
                     part.displayFrame = part.frame;
-                    if (steps && part.graphic & 0x1000) {
+                    if (steps && part.graphic & ObjectGraphicFlags.AUTO_ANIMATE) {
                         if (++part.frame === this.partAnimationLength(part)) {
                             part.frame = 0;
-                            if (part.graphic & 0x800) part.graphic &= ~0x1800;
+                            if (part.graphic & ObjectGraphicFlags.PLAY_ONCE)
+                                part.graphic &= ~(
+                                    ObjectGraphicFlags.PLAY_ONCE | ObjectGraphicFlags.AUTO_ANIMATE
+                                );
                         }
                     }
                     continue;
                 }
-                if (part.graphic === 0x8000) continue;
-                if (part.graphic & 0x1000) {
+                if (part.graphic === METADATA_ONLY_GRAPHIC) continue;
+                if (part.graphic & ObjectGraphicFlags.AUTO_ANIMATE) {
                     part.frame = (part.frame + steps) % this.partAnimationLength(part);
                     part.dirty = true;
                 }
-                if (part.dirty || part.graphic & 0x400) {
+                if (part.dirty || part.graphic & ObjectGraphicFlags.REDRAW) {
                     this.world.paintObjectBlocks(part);
                     part.dirty = false;
-                    part.graphic &= ~0x700;
+                    part.graphic &= ~(
+                        ObjectGraphicFlags.PRESERVE_BLOCK_INDEX |
+                        ObjectGraphicFlags.UPDATE_BACKGROUND |
+                        ObjectGraphicFlags.REDRAW
+                    );
                 }
             }
     }
@@ -1124,7 +1155,7 @@ export class TribesSimulation {
 
 function danceAtAttractor(simulation, lemming) {
     const cell = simulation.terrain.cellAt(lemming.x, lemming.y);
-    if (!cell || !(cell.flags & 0x2000)) return simulation.enter(lemming, "walking");
+    if (!cell || !(cell.flags & CellFlags.ATTRACTOR)) return simulation.enter(lemming, "walking");
     if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
     lemming.animation.frame = (lemming.animation.frame + 1) % simulation.animationLength(lemming);
 }

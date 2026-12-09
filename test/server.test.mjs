@@ -35,8 +35,13 @@ test("static routing serves the complete project and refuses paths outside it", 
         "ark.anm",
         "audio/main.med",
         "audio/basic.8svx",
+        "music/sblast.voc",
     ])
         assert.equal((await request(`/assets/lemmings-2/${resource}`)).status, 200);
+    assert.equal(
+        (await request("/assets/lemmings-2/music/sblast.voc")).headers["Content-Type"],
+        "application/octet-stream",
+    );
     const icon = await request("/src/ui/icons/settings.svg");
     assert.equal(icon.status, 200);
     assert.equal(icon.headers["Content-Type"], "image/svg+xml");

@@ -1,5 +1,6 @@
 import { readMed, readEffectBank } from "./audio/resources.mjs";
 import { TribesAudioPlayer } from "./audio/player.mjs";
+import { readIntroSamples } from "./audio/intro.mjs";
 
 const TRIBES = [
     "classic",
@@ -18,7 +19,7 @@ const TRIBES = [
 // The DOS driver orders its first four music cues differently from the style IDs.
 const TUNES = ["beach", "cavelem", "circus", "classic", ...TRIBES.slice(4)];
 
-/** Browser boundary for the native Amiga MED/PCM player. Intro audio is deferred. */
+/** Browser boundary for Amiga level/menu audio and the DOS Sound Blaster intro. */
 export class TribesAudio {
     constructor({
         Context = globalThis.AudioContext ?? globalThis.webkitAudioContext,
@@ -52,6 +53,7 @@ export class TribesAudio {
         );
         this.songs = Object.fromEntries(songs);
         this.samples = banks.flat();
+        this.introSamples = readIntroSamples(await repository.read("music/sblast.voc"));
     }
     send(message) {
         this.node?.port?.postMessage(message);
@@ -77,7 +79,11 @@ export class TribesAudio {
         }
     }
     async createOutput() {
-        const options = { musicVolume: this.musicVolume, effectsVolume: this.effectsVolume };
+        const options = {
+            musicVolume: this.musicVolume,
+            effectsVolume: this.effectsVolume,
+            introSamples: this.introSamples,
+        };
         if (this.context.audioWorklet && this.Node) {
             await this.context.audioWorklet.addModule(
                 new URL("./audio/worklet.mjs", import.meta.url),
@@ -106,7 +112,7 @@ export class TribesAudio {
         this.send({ type: "settings", ...this.settings });
         if (this.track !== null) this.send({ type: "music", id: this.track });
         if (this.pendingEffect !== undefined) {
-            this.send({ type: "effect", id: this.pendingEffect });
+            this.send(this.pendingEffect);
             this.pendingEffect = undefined;
         }
         this.node.connect(this.context.destination);
@@ -127,14 +133,20 @@ export class TribesAudio {
         // Amiga 10272 selects a separate cave trapdoor sample.
         if (id === 8 && this.tribe === 2) id = 25;
         if (this.settings.effects) {
-            if (!this.node) this.pendingEffect = id;
+            if (!this.node) this.pendingEffect = { type: "effect", id };
             else this.send({ type: "effect", id });
         }
     }
     playFanfare(medal) {
         if (medal >= 1 && medal <= 3) this.playEffect(53 + medal);
     }
-    playIntroEffect() {}
+    playIntroEffect(id) {
+        // Cue 79 is a synthesized-only event in DOS; it must not stop a PCM sound.
+        if (!this.settings.effects || !Number.isInteger(id) || id < 54 || id > 78) return;
+        const message = { type: "intro-effect", id };
+        if (!this.node) this.pendingEffect = message;
+        else this.send(message);
+    }
     silence() {
         this.track = null;
         this.pendingEffect = undefined;

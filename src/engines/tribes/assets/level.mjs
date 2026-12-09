@@ -1,3 +1,4 @@
+import { CellAttributes, TERRAIN_BLOCK_INDEX_MASK } from "../map-flags.mjs";
 import { BinaryReader } from "./binary.mjs";
 import { findChunk } from "./iff.mjs";
 
@@ -31,7 +32,11 @@ export function readTribesLevel(form, mapSizes) {
     while (mapInput.position < mapInput.end) {
         const flags = (mapInput.u8() << 8) | mapInput.u8();
         const block = (mapInput.u8() << 8) | mapInput.u8();
-        cells.push({ flags, block: block & 0x3ff, attributes: block & 0xfc00 });
+        cells.push({
+            flags,
+            block: block & TERRAIN_BLOCK_INDEX_MASK,
+            attributes: block & CellAttributes.MASK,
+        });
     }
     const objectInput = new BinaryReader(findChunk(form, "L2BO"));
     const objects = [];

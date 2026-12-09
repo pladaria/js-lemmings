@@ -5,6 +5,7 @@ import definition from "../src/games/lemmings-2/configuration.mjs";
 import { TribesGame, TRIBES_RETRACE_HZ } from "../src/engines/tribes/game.mjs";
 import { TribesGameInput, tribesPanelCommand } from "../src/engines/tribes/input.mjs";
 import { TribesResources } from "../src/engines/tribes/assets/resources.mjs";
+import { TribesAudioPlayer } from "../src/engines/tribes/audio/player.mjs";
 import { TribesSimulation } from "../src/engines/tribes/simulation.mjs";
 import { adjustTransport, initializeTransport } from "../src/engines/tribes/states/transports.mjs";
 
@@ -13,6 +14,28 @@ const fetchResource = async (url) => ({
     arrayBuffer: async () => new Uint8Array(await readFile(url)).buffer,
 });
 const resources = new TribesResources(definition, { fetch: fetchResource });
+
+test("leaving the intro stops Sound Blaster audio before loading the next screen", async (t) => {
+    let game;
+    t.after(() => game?.destroy());
+    const state = browser(t);
+    game = new TribesGame(state.canvas, { definition, fetch: fetchResource });
+    await game.start();
+    game.audio.node = { disconnect() {} };
+    game.audio.player = new TribesAudioPlayer(game.audio.songs, game.audio.samples, 48000, {
+        introSamples: game.audio.introSamples,
+    });
+    await game.show("intro");
+    for (let tick = 0; tick < 193; tick++) game.scene.step();
+    assert.equal(game.audio.player.intro.active.id, 62);
+    assert.deepEqual(game.scene.step({ escape: true }), { screen: "menu" });
+    const showing = game.show("menu");
+    assert.equal(game.audio.player.intro.active, null);
+    await showing;
+    assert.equal(game.screen, "menu");
+    await game.show("intro");
+    assert.equal(game.audio.player.intro.active, null, "Replay starts without a stale sound");
+});
 
 function browser(t) {
     const captured = new Set();

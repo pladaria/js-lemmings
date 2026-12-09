@@ -1,3 +1,4 @@
+import { ObjectGraphicFlags } from "../map-flags.mjs";
 import { launchLemming } from "./ballistics.mjs";
 
 const word = (value) => ((value + 32768) & 65535) - 32768;
@@ -51,7 +52,7 @@ export class TribesChains {
             const force = chainFanForce(chain.x, chain.y - 38, fan, tables);
             chain.targetAmplitude = Math.min(67, force >>> 3) + 4;
             chain.object.parts[1].frame = chain.root.amplitude >>> 3;
-            chain.object.parts[1].graphic |= 0x400;
+            chain.object.parts[1].graphic |= ObjectGraphicFlags.REDRAW;
         }
         for (const chain of this.chains) {
             const root = chain.root;
