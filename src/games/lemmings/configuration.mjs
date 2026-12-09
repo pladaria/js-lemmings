@@ -1,15 +1,13 @@
 import { CLASSIC_EFFECT_IDS, CLASSIC_MENU_LAYOUT } from "../../engines/classic/assets/layouts.mjs";
 import tables from "./tables.generated.mjs";
+import game from "./definition.mjs";
 
 /** Verified resource layout of the original DOS VGA edition. */
 export default {
     id: "lemmings",
     title: "Lemmings",
     assetsURL: new URL("../../../assets/lemmings/", import.meta.url),
-    progress: {
-        key: "js-lemmings.progress.lemmings",
-        legacyKey: "lemmings.vga.progress.v1",
-    },
+    progress: game.progress,
     ratings: ["Fun", "Tricky", "Taxing", "Mayhem"].map((name) => ({ name, levels: 30 })),
     tables,
     levels: {

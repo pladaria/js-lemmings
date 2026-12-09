@@ -1,3 +1,5 @@
+import { CellFlags } from "../map-flags.mjs";
+
 /** PROCESS:3835. The steel probes run after the mask, and ignore decorative steel. */
 export function hitsSteel(simulation, lemming, points) {
     for (const [x, y] of points) {
@@ -5,7 +7,7 @@ export function hitsSteel(simulation, lemming, points) {
             lemming.x + x * lemming.direction,
             lemming.y - 1 + y,
         );
-        if (cell && cell.flags & 0x1000 && !(cell.flags & 0x4000)) {
+        if (cell && cell.flags & CellFlags.STEEL && !(cell.flags & CellFlags.SCENERY)) {
             simulation.audio.playEffect(6);
             return true;
         }

@@ -1,3 +1,5 @@
+import { CellFlags } from "../map-flags.mjs";
+
 /** PROCESS:3b0d. Attractors loop their tribe-specific performance while supported. */
 export function performAttractor(simulation, lemming) {
     if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
@@ -6,7 +8,7 @@ export function performAttractor(simulation, lemming) {
 
 /** PROCESS:08ba/097e. Mark the original sixteen-by-ten cell stencil around each performer. */
 export function rebuildAttractors(simulation) {
-    for (const cell of simulation.terrain.cells) cell.flags &= ~0x2000;
+    for (const cell of simulation.terrain.cells) cell.flags &= ~CellFlags.ATTRACTOR;
     for (const lemming of simulation.lemmings) {
         if (!lemming.active || lemming.state !== "attracting") continue;
         const left = Math.max(0, lemming.x - 128);
@@ -20,7 +22,7 @@ export function rebuildAttractors(simulation) {
                     left + (column - skipped) * 16,
                     top + row * 8,
                 );
-                if (cell) cell.flags |= 0x2000;
+                if (cell) cell.flags |= CellFlags.ATTRACTOR;
             }
         }
     }

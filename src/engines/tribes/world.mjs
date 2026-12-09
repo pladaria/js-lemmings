@@ -1,3 +1,4 @@
+import { ObjectGraphicFlags, CellFlags } from "./map-flags.mjs";
 import { createTribesObjects } from "./objects.mjs";
 import { TribesTerrain } from "./terrain.mjs";
 
@@ -46,9 +47,14 @@ export class TribesWorld {
 
     /** VGA:0938/0534 changes the animated background without rebuilding the level's solid mask. */
     paintObjectBlocks(part) {
-        const animation = this.style.animations[part.graphic & 255];
+        const animation =
+            this.style.animations[part.graphic & ObjectGraphicFlags.ANIMATION_INDEX_MASK];
         const frame = animation.frames[part.frame];
-        const storeBlock = !(part.graphic & 0x1100) || part.graphic & 0x200;
+        const storeBlock =
+            !(
+                part.graphic &
+                (ObjectGraphicFlags.PRESERVE_BLOCK_INDEX | ObjectGraphicFlags.AUTO_ANIMATE)
+            ) || part.graphic & ObjectGraphicFlags.UPDATE_BACKGROUND;
         for (let row = 0; row < animation.height; row++)
             for (let column = 0; column < animation.width; column++) {
                 const block = frame[row * animation.width + column];
@@ -61,9 +67,9 @@ export class TribesWorld {
                 for (let dy = 0; dy < 8; dy++)
                     for (let dx = 0; dx < 16; dx++) {
                         const index = this.terrain.index(x + dx, y + dy);
-                        if (cell.flags & 0x4000 && this.terrain.solid[index]) continue;
+                        if (cell.flags & CellFlags.SCENERY && this.terrain.solid[index]) continue;
                         this.terrain.pixels[index] = image.pixels[dy * 16 + dx];
-                        if (part.graphic & 0x200)
+                        if (part.graphic & ObjectGraphicFlags.UPDATE_BACKGROUND)
                             this.terrain.background[index] = image.pixels[dy * 16 + dx];
                     }
             }

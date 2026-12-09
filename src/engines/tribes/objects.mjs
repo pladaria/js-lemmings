@@ -1,3 +1,5 @@
+import { ObjectPartFlags, ObjectGraphicFlags, CellFlags, CellAttributes } from "./map-flags.mjs";
+
 const swapWord = (value) => ((value & 255) << 8) | (value >> 8);
 
 /** Expand original placements into semantic objects/parts using L2:172d..18e8. */
@@ -22,28 +24,34 @@ export function createTribesObjects(level, style, terrain) {
                 workX = x;
                 workY = y;
                 let collisionId = null;
-                if (part.flags & 0x400) {
+                if (part.flags & ObjectPartFlags.REUSE_PREVIOUS_COLLISION) {
                     collisionId = collisionObjects.length - 1;
-                } else if (part.flags & 0x800) {
+                } else if (part.flags & ObjectPartFlags.REGISTER_COLLISION) {
                     collisionId = collisionObjects.length;
-                    collisionObjects.push({ object, action: part.flags & 255 });
+                    collisionObjects.push({
+                        object,
+                        action: part.flags & ObjectPartFlags.COLLISION_ACTION_MASK,
+                    });
                 }
                 const output = {
                     x: placement.x + x,
                     y: placement.y + y,
                     graphic: part.graphic,
                     frame: distributedFrame,
-                    flags: swapWord(part.collision) | (collisionId === null ? 0 : collisionId << 6),
+                    flags:
+                        swapWord(part.collision) |
+                        (collisionId === null ? 0 : collisionId << CellFlags.COLLISION_INDEX_SHIFT),
                     attributes: swapWord(part.attributes),
                     collisionId,
                 };
                 object.parts.push(output);
-                if (output.graphic & 0x2000) return;
-                if (output.graphic & 0x8000) {
+                if (output.graphic & ObjectGraphicFlags.SPRITE) return;
+                if (output.graphic & ObjectGraphicFlags.BUILTIN_BANK) {
                     writeCellMetadata(terrain, output);
                     return;
                 }
-                const animation = style.animations[output.graphic & 255];
+                const animation =
+                    style.animations[output.graphic & ObjectGraphicFlags.ANIMATION_INDEX_MASK];
                 if (!animation) throw new RangeError(`Unknown object graphic ${output.graphic}`);
                 if (definition.type === 6)
                     distributedFrame = (distributedFrame + 1) % animation.frames.length;
@@ -58,31 +66,36 @@ export function createTribesObjects(level, style, terrain) {
                         terrain.cells[index] = {
                             flags: output.flags,
                             block,
-                            attributes: output.attributes & 0xfc00,
+                            attributes: output.attributes & CellAttributes.MASK,
                         };
-                        terrain.writeBlock(x, y, style.blocks[block], !(output.flags & 0x4000));
+                        terrain.writeBlock(
+                            x,
+                            y,
+                            style.blocks[block],
+                            !(output.flags & CellFlags.SCENERY),
+                        );
                     }
             };
             const emitRow = (y) => {
-                if (!(part.flags & 0x2000)) {
-                    emit(part.x + (part.flags & 0x8000 ? workX : 0), y);
+                if (!(part.flags & ObjectPartFlags.REPEAT_X)) {
+                    emit(part.x + (part.flags & ObjectPartFlags.RELATIVE_X ? workX : 0), y);
                     return;
                 }
                 let x = workX;
                 for (let repeat = 0; repeat <= placement.repeatX; repeat++) {
-                    if (part.flags & 0x8000) x += part.x;
+                    if (part.flags & ObjectPartFlags.RELATIVE_X) x += part.x;
                     emit(x, y);
                 }
             };
-            if (!(part.flags & 0x1000)) {
-                emitRow(part.y + (part.flags & 0x4000 ? workY : 0));
+            if (!(part.flags & ObjectPartFlags.REPEAT_Y)) {
+                emitRow(part.y + (part.flags & ObjectPartFlags.RELATIVE_Y ? workY : 0));
             } else {
                 let y = workY;
                 for (let repeat = 0; repeat <= placement.repeatY; repeat++) {
                     const previousX = workX;
                     emitRow(y);
                     workX = previousX;
-                    if (part.flags & 0x4000) y += part.y;
+                    if (part.flags & ObjectPartFlags.RELATIVE_Y) y += part.y;
                 }
                 workY = y;
             }
@@ -103,6 +116,6 @@ function writeCellMetadata(terrain, part) {
     if (index < 0) return;
     const cell = terrain.cells[index];
     cell.flags = part.flags;
-    cell.attributes = part.attributes & 0xfc00;
+    cell.attributes = part.attributes & CellAttributes.MASK;
     terrain.refreshCollision(part.x, part.y);
 }

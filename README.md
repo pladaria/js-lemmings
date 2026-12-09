@@ -20,7 +20,7 @@ Ported games so far:
 The engine is developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing.
 
-Try it at https://pladaria.github.io/js-lemmings/
+👉 Try it at https://pladaria.github.io/js-lemmings/
 
 ## Improvements
 
@@ -89,34 +89,12 @@ branch**, and select **gh-pages** with **/ (root)**. The site will be available 
 
 ## Controls
 
-The controls below apply to the classic editions. See
-[Lemmings 2 controls](doc/lemmings-2.md#controls) for The Tribes.
-
-### Main menu
-
-| Control            | Action                                                |
-| ------------------ | ----------------------------------------------------- |
-| F1, Space or Enter | Open the selected level's preview.                    |
-| F2                 | Enter an access code.                                 |
-| F3                 | Cycle audio: off, effects only, music and effects.    |
-| F4                 | Choose Mouse (1), Joystick (2) or Keyboard (3) input. |
-| Right arrow or +   | Select the next difficulty rating.                    |
-| Left arrow or -    | Select the previous difficulty rating.                |
-| Escape             | Return to the game selector.                          |
-
-Menu buttons can also be clicked. In the access-code screen, type the ten-letter code and press
-Enter to validate it. Press Enter again to return to the menu with that level selected. Backspace or
-Delete removes the last letter; Escape returns to the menu.
-
-### Level preview and results
-
-In the preview, press Space or Enter, or click the left mouse button, to start. Escape or the right
-mouse button returns to the menu.
-
-On the results screen, Space or the left mouse button advances after success or retries after
-failure. Enter, Escape or the right mouse button returns to the menu.
+Gameplay keys for both engines are listed below. See
+[Lemmings 2 controls](doc/lemmings-2.md#controls) for more details.
 
 ### Gameplay
+
+**Classic editions**
 
 Click a skill in the toolbar, then click a lemming to assign it. Click the minimap to move the
 viewport, or scroll with the mouse wheel: wheel up moves left, and wheel down moves right.
@@ -134,7 +112,7 @@ viewport, or scroll with the mouse wheel: wheel up moves left, and wheel down mo
 | F10                | Select Digger.                                                   |
 | Z / X              | Select the previous / next skill.                                |
 | Space              | Assign the selected skill to the lemming under the cursor.       |
-| Right mouse held   | Run at 60 simulation updates per second until released.          |
+| Right mouse held   | Fast-forward.                                                    |
 | Shift              | Restrict selection to walkers while held.                        |
 | Left / right arrow | Restrict selection to lemmings facing that direction while held. |
 | F11 or P           | Pause or resume.                                                 |
@@ -143,6 +121,25 @@ viewport, or scroll with the mouse wheel: wheel up moves left, and wheel down mo
 
 The toolbar also provides release-rate, pause and nuke buttons. Double-click the nuke button to
 activate it. Hold minus or plus to change the release rate repeatedly.
+
+**Lemmings 2: The Tribes**
+
+Click a skill, then a lemming to assign it. Some skills require another click to aim or fire.
+
+| Key              | Action                                      |
+| ---------------- | ------------------------------------------- |
+| F1–F8            | Select a skill slot in the toolbar.         |
+| Z / X            | Select the previous / next available skill. |
+| Space            | Select or leave the fan.                    |
+| P                | Pause or resume.                            |
+| Enter            | Toggle fast-forward.                        |
+| Right mouse held | Fast-forward.                               |
+| S                | Toggle vertical mouse-edge scrolling.       |
+| Arrow keys       | Scroll the level.                           |
+| Escape           | Restart the current level.                  |
+
+With the fan selected, hold the left mouse button to wind it. Double-click the toolbar's nuke button
+to end the level early.
 
 ## License
 
