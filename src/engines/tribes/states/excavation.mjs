@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { CellFlags } from "../map-flags.mjs";
 
 /** PROCESS:3835. The steel probes run after the mask, and ignore decorative steel. */
@@ -27,11 +28,11 @@ export function digDown(simulation, lemming) {
             [4, 0],
         ])
     )
-        return simulation.enter(lemming, "walking");
+        return simulation.enter(lemming, LemmingState.WALKING);
     lemming.y++;
     for (let x = lemming.x; x <= lemming.x + 4; x++)
         if (simulation.terrain.has(x, lemming.y)) return;
-    simulation.enter(lemming, "falling");
+    simulation.enter(lemming, LemmingState.FALLING);
 }
 
 /** PROCESS:5cb1. The second swing does not repeat the frame-five empty-wall test. */
@@ -53,7 +54,7 @@ export function bashHorizontally(simulation, lemming) {
                 [0, -9],
             ])
         )
-            return simulation.enter(lemming, "walking");
+            return simulation.enter(lemming, LemmingState.WALKING);
         if (
             frame === 5 &&
             [8, 9, 10].every(
@@ -64,7 +65,7 @@ export function bashHorizontally(simulation, lemming) {
                     ),
             )
         )
-            simulation.enter(lemming, "walking");
+            simulation.enter(lemming, LemmingState.WALKING);
         return;
     }
     if (phase < 11) return;
@@ -73,7 +74,7 @@ export function bashHorizontally(simulation, lemming) {
         if (simulation.terrain.has(lemming.x, lemming.y)) return;
         lemming.y++;
     }
-    simulation.enter(lemming, "falling");
+    simulation.enter(lemming, LemmingState.FALLING);
 }
 
 /** PROCESS:5dbc. Two cutting frames, two advancing phases and an asymmetric vertical step. */
@@ -96,11 +97,12 @@ export function mineDiagonally(simulation, lemming) {
                 [6, -1],
             ])
         )
-            simulation.enter(lemming, "walking");
+            simulation.enter(lemming, LemmingState.WALKING);
     } else if (frame === 3 || frame === 15) {
         if (frame === 3) lemming.y++;
         lemming.x += lemming.direction * 2;
-        if (!simulation.terrain.has(lemming.x, lemming.y)) simulation.enter(lemming, "falling");
+        if (!simulation.terrain.has(lemming.x, lemming.y))
+            simulation.enter(lemming, LemmingState.FALLING);
     }
 }
 
@@ -114,7 +116,7 @@ export function fenceDiagonally(simulation, lemming) {
                 [6, -10],
             ])
         )
-            return simulation.enter(lemming, "walking");
+            return simulation.enter(lemming, LemmingState.WALKING);
         simulation.removeMaskedTerrain(
             4,
             lemming.direction < 0 ? 1 : 0,
@@ -124,7 +126,7 @@ export function fenceDiagonally(simulation, lemming) {
     } else if (frame === 11) {
         const x = lemming.x + lemming.direction + (lemming.direction < 0 ? -12 : 10);
         if (![0, 1, 2].some((offset) => simulation.terrain.has(x + offset, lemming.y - 3)))
-            simulation.enter(lemming, "walking");
+            simulation.enter(lemming, LemmingState.WALKING);
     } else if ([4, 7, 12, 15].includes(frame)) {
         const x = lemming.x + lemming.direction;
         let y = lemming.y;
@@ -137,7 +139,7 @@ export function fenceDiagonally(simulation, lemming) {
                 }
             }
             lemming.direction = -lemming.direction;
-            simulation.enter(lemming, "walking");
+            simulation.enter(lemming, LemmingState.WALKING);
         } else {
             for (let drop = 0; drop < 2; drop++) {
                 if (simulation.terrain.has(x, ++y)) {
@@ -147,7 +149,7 @@ export function fenceDiagonally(simulation, lemming) {
                 }
             }
             lemming.x = x;
-            simulation.enter(lemming, "falling");
+            simulation.enter(lemming, LemmingState.FALLING);
         }
     }
 }
@@ -163,17 +165,18 @@ export function stompDown(simulation, lemming) {
             [3, 0],
         ])
     )
-        return simulation.enter(lemming, "walking");
+        return simulation.enter(lemming, LemmingState.WALKING);
     simulation.removeMaskedTerrain(3, 0, lemming.x - 8, lemming.y - 6);
     lemming.y += 2;
-    if (!simulation.terrain.has(lemming.x, lemming.y)) simulation.enter(lemming, "falling");
+    if (!simulation.terrain.has(lemming.x, lemming.y))
+        simulation.enter(lemming, LemmingState.FALLING);
 }
 
 /** PROCESS:5305. A scooper cuts six poses, then steps down at the end of its cycle. */
 export function scoopDiagonally(simulation, lemming) {
     const frame = (lemming.animation.frame = (lemming.animation.frame + 1) % 20);
     if (frame < 17 && !simulation.terrain.has(lemming.x, lemming.y))
-        return simulation.enter(lemming, "falling");
+        return simulation.enter(lemming, LemmingState.FALLING);
     const [dx, dy] = simulation.tables.scooperSteps[frame];
     lemming.x += dx * lemming.direction;
     lemming.y += dy;
@@ -191,14 +194,15 @@ export function scoopDiagonally(simulation, lemming) {
             [7, -7],
         ])
     )
-        simulation.enter(lemming, "walking");
+        simulation.enter(lemming, LemmingState.WALKING);
 }
 
 /** PROCESS:6db8. Fifteen cutting updates; the standing pose itself does not advance. */
 export function burnTerrain(simulation, lemming) {
-    if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
+    if (!simulation.terrain.has(lemming.x, lemming.y))
+        return simulation.enter(lemming, LemmingState.FALLING);
     lemming.flame.cycle = (lemming.flame.cycle + 1) & 15;
-    if (!lemming.flame.cycle) return simulation.enter(lemming, "walking");
+    if (!lemming.flame.cycle) return simulation.enter(lemming, LemmingState.WALKING);
     simulation.removeMaskedTerrain(
         11,
         lemming.direction < 0 ? 1 : 0,
@@ -210,7 +214,8 @@ export function burnTerrain(simulation, lemming) {
 /** PROCESS:5ef6. Laser length is rechecked once per sixteen cuts, ending on a repeated length. */
 export function laserTerrain(simulation, lemming) {
     lemming.animation.frame = (lemming.animation.frame + 1) & 1;
-    if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
+    if (!simulation.terrain.has(lemming.x, lemming.y))
+        return simulation.enter(lemming, LemmingState.FALLING);
     const x = lemming.x + lemming.animation.offsetX + 2 * lemming.direction;
     const y = lemming.y - 17;
     if (lemming.laser.cycle === 0) {
@@ -228,7 +233,8 @@ export function laserTerrain(simulation, lemming) {
                 break;
             if (top - 8 < 0) break;
         }
-        if (length === lemming.laser.previousLength) return simulation.enter(lemming, "walking");
+        if (length === lemming.laser.previousLength)
+            return simulation.enter(lemming, LemmingState.WALKING);
         lemming.laser.previousLength = length;
     }
     lemming.laser.cycle = (lemming.laser.cycle + 1) & 15;
@@ -248,7 +254,7 @@ export function bashWithClub(simulation, lemming) {
     if (frame >= 3 && frame <= 9) {
         const phase = frame - 3;
         if (hitsSteel(simulation, lemming, simulation.tables.clubSteelProbes[phase]))
-            return simulation.enter(lemming, "walking");
+            return simulation.enter(lemming, LemmingState.WALKING);
         const [dx, dy] = simulation.tables.clubMaskOffsets[phase];
         simulation.removeMaskedTerrain(
             6,
@@ -266,7 +272,7 @@ export function bashWithClub(simulation, lemming) {
                     supported = true;
                     break;
                 }
-            if (!supported) return simulation.enter(lemming, "falling");
+            if (!supported) return simulation.enter(lemming, LemmingState.FALLING);
         }
         lemming.x = x;
         lemming.y = y;
@@ -276,7 +282,7 @@ export function bashWithClub(simulation, lemming) {
                 simulation.terrain.has(x + (lemming.direction < 0 ? -13 : 10) + offset, y - 6),
             )
         )
-            return simulation.enter(lemming, "walking");
+            return simulation.enter(lemming, LemmingState.WALKING);
     }
     const [dx, dy] = simulation.tables.clubHandOffsets[frame];
     lemming.attachment = {

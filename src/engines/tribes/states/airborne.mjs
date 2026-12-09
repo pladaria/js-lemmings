@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import {
     advanceBallistics,
     correctFallDistance,
@@ -23,7 +24,7 @@ export function advanceJumpingBody(simulation, lemming, onCeiling) {
     if (hit.kind === "clear") {
         commitPosition(lemming, hit);
         if (lemming.fall.distance <= 39) simulation.catchNearbyChain(lemming);
-        else simulation.enter(lemming, "launched");
+        else simulation.enter(lemming, LemmingState.LAUNCHED);
         return;
     }
     correctFallDistance(lemming, target.y, hit.y);
@@ -31,7 +32,7 @@ export function advanceJumpingBody(simulation, lemming, onCeiling) {
         if (onCeiling) return onCeiling(hit);
         commitPosition(lemming, hit.lastFree);
         lemming.motion.vx = lemming.motion.vy = 0;
-        return simulation.enter(lemming, "launched");
+        return simulation.enter(lemming, LemmingState.LAUNCHED);
     }
     const landing = findLanding(simulation.terrain, lemming, hit);
     if (landing) {
@@ -54,8 +55,9 @@ export function moveLaunchedLemming(simulation, lemming) {
     if (hit.kind === "clear") {
         if (lemming.motion.vy >= 0 && Math.abs(lemming.motion.vx) < 2) {
             // This state gives the floater priority, opposite to normal free fall.
-            if (lemming.abilities.floater) simulation.enter(lemming, "floating");
-            else if (lemming.abilities.parachuter) simulation.enter(lemming, "parachuting");
+            if (lemming.abilities.floater) simulation.enter(lemming, LemmingState.FLOATING);
+            else if (lemming.abilities.parachuter)
+                simulation.enter(lemming, LemmingState.PARACHUTING);
         }
         return;
     }
@@ -66,7 +68,7 @@ export function moveLaunchedLemming(simulation, lemming) {
             commitPosition(lemming, hit.lastFree);
             if (hit.lastFree.y + 1 === target.y) {
                 lemming.y++;
-                return simulation.enter(lemming, "falling");
+                return simulation.enter(lemming, LemmingState.FALLING);
             }
         }
         lemming.motion.vx = lemming.motion.vy = 0;
@@ -90,8 +92,9 @@ export function resolveLaunchedFootContact(simulation, lemming, hit) {
 
 /** PROCESS:53dc. Ground contact has three anticipation frames before the next hop. */
 export function prepareHop(simulation, lemming) {
-    if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
-    if (++lemming.animation.frame >= 3) simulation.enter(lemming, "hopAirborne");
+    if (!simulation.terrain.has(lemming.x, lemming.y))
+        return simulation.enter(lemming, LemmingState.FALLING);
+    if (++lemming.animation.frame >= 3) simulation.enter(lemming, LemmingState.HOP_AIRBORNE);
 }
 
 /** PROCESS:5414. A hopper repeats its takeoff after a safe landing, retaining its skill. */
@@ -104,20 +107,23 @@ export function hopLemming(simulation, lemming) {
     if (hit.kind === "clear") {
         commitPosition(lemming, hit);
         if (lemming.fall.distance <= 39) simulation.catchNearbyChain(lemming);
-        else simulation.enter(lemming, "launched");
+        else simulation.enter(lemming, LemmingState.LAUNCHED);
         return;
     }
     correctFallDistance(lemming, target.y, hit.y);
     if (hit.kind === "head") {
         commitPosition(lemming, hit.lastFree);
         lemming.motion.vx = lemming.motion.vy = 0;
-        return simulation.enter(lemming, "launched");
+        return simulation.enter(lemming, LemmingState.LAUNCHED);
     }
     // Unlike jumping/launching, a blocked pixel behind the head keeps this collision position.
     const landing = findLanding(simulation.terrain, lemming, hit, hit);
     commitPosition(lemming, landing ?? hit);
     if (landing)
-        return simulation.enter(lemming, lemming.fall.distance <= 99 ? "hopping" : "splatting");
+        return simulation.enter(
+            lemming,
+            lemming.fall.distance <= 99 ? LemmingState.HOPPING : LemmingState.SPLATTING,
+        );
     if (attachToWall(simulation, lemming)) return;
     lemming.x -= lemming.direction;
     lemming.motion.vy = Math.floor(lemming.motion.vy / 2);
@@ -137,16 +143,18 @@ export function runLemming(simulation, lemming) {
         );
         commitPosition(lemming, ground);
         if (ground.kind === "wall") {
-            if (lemming.abilities.rockClimber) return simulation.enter(lemming, "rockClimbing");
-            if (lemming.abilities.climber) return simulation.enter(lemming, "climbing");
-            if (lemming.walking.turnedLastTick) return simulation.enter(lemming, "stuck");
+            if (lemming.abilities.rockClimber)
+                return simulation.enter(lemming, LemmingState.ROCK_CLIMBING);
+            if (lemming.abilities.climber) return simulation.enter(lemming, LemmingState.CLIMBING);
+            if (lemming.walking.turnedLastTick)
+                return simulation.enter(lemming, LemmingState.STUCK);
             lemming.direction = -lemming.direction;
             lemming.walking.turnedLastTick = true;
             return;
         }
         if (ground.kind === "drop") {
-            if (lemming.abilities.slider) return simulation.enter(lemming, "sliding");
-            simulation.enter(lemming, "jumping");
+            if (lemming.abilities.slider) return simulation.enter(lemming, LemmingState.SLIDING);
+            simulation.enter(lemming, LemmingState.JUMPING);
             lemming.y -= 4;
             lemming.animation.frame = 1;
             lemming.jump.pose = 4;
@@ -156,7 +164,7 @@ export function runLemming(simulation, lemming) {
         }
         if (step === 0) {
             simulation.checkCollisions(lemming);
-            if (!lemming.active || lemming.state !== "running") return;
+            if (!lemming.active || lemming.state !== LemmingState.RUNNING) return;
         } else lemming.walking.turnedLastTick = false;
     }
 }
@@ -187,17 +195,17 @@ function landLemming(simulation, lemming, safeDistance) {
     simulation.enter(
         lemming,
         lemming.fall.distance <= safeDistance
-            ? "walking"
+            ? LemmingState.WALKING
             : lemming.fall.distance <= 99
-              ? "stunned"
-              : "splatting",
+              ? LemmingState.STUNNED
+              : LemmingState.SPLATTING,
     );
 }
 
 function attachToWall(simulation, lemming) {
-    if (lemming.abilities.rockClimber) simulation.enter(lemming, "rockClimbing");
-    else if (lemming.abilities.climber) simulation.enter(lemming, "climbing");
-    else if (lemming.abilities.slider) simulation.enter(lemming, "sliding");
+    if (lemming.abilities.rockClimber) simulation.enter(lemming, LemmingState.ROCK_CLIMBING);
+    else if (lemming.abilities.climber) simulation.enter(lemming, LemmingState.CLIMBING);
+    else if (lemming.abilities.slider) simulation.enter(lemming, LemmingState.SLIDING);
     else return false;
     return true;
 }

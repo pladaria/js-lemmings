@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { advanceWindMotion, moveWindBody } from "../physics/wind.mjs";
 import { traceBallistics } from "../physics/ballistics.mjs";
 import { hitsSteel } from "./excavation.mjs";
@@ -28,7 +29,7 @@ export function flyCarpet(simulation, lemming) {
     const point = moveWindBody(simulation.terrain, lemming, target);
     const stopped = lemming.x === point.x && lemming.y === point.y;
     commit(lemming, point);
-    if (stopped) simulation.enter(lemming, "falling");
+    if (stopped) simulation.enter(lemming, LemmingState.FALLING);
 }
 
 /** PROCESS:6eaf. Jetpacks use a stronger near-ground lift and expire after 150 updates. */
@@ -38,7 +39,7 @@ export function flyJetpack(simulation, lemming) {
     const target = advanceWindMotion(lemming, simulation.fan, simulation.tables, "jetpack", lift);
     if (target.y < 0) return simulation.remove(lemming);
     commit(lemming, moveWindBody(simulation.terrain, lemming, target));
-    if (--lemming.flight.fuel === 0) return simulation.enter(lemming, "falling");
+    if (--lemming.flight.fuel === 0) return simulation.enter(lemming, LemmingState.FALLING);
     lemming.flight.cycle = (lemming.flight.cycle + 1) & 7;
     let frame = lemming.animation.frame;
     if (lemming.x === target.x) lemming.animation.frame = 4;
@@ -56,7 +57,7 @@ export function flyIcarus(simulation, lemming) {
     commit(lemming, hit);
     if (hit.kind !== "clear") {
         lemming.x -= lemming.direction;
-        simulation.enter(lemming, "falling");
+        simulation.enter(lemming, LemmingState.FALLING);
     }
 }
 
@@ -65,10 +66,10 @@ export function hangGlide(simulation, lemming) {
     const target = advanceWindMotion(lemming, simulation.fan, simulation.tables, "hangGlider");
     const hit = traceBallistics(simulation.terrain, lemming.x, lemming.y, target, 7);
     commit(lemming, hit);
-    if (hit.kind === "head") simulation.enter(lemming, "falling");
+    if (hit.kind === "head") simulation.enter(lemming, LemmingState.FALLING);
     else if (hit.kind === "feet") {
         lemming.x -= lemming.direction;
-        simulation.enter(lemming, "walking");
+        simulation.enter(lemming, LemmingState.WALKING);
     }
 }
 
@@ -80,7 +81,8 @@ export function surfWater(simulation, lemming) {
     }
     const target = advanceWindMotion(lemming, simulation.fan, simulation.tables, "surfer");
     if (target.x === lemming.x) {
-        if (--lemming.surfing.idleTicksLeft === 0) return simulation.enter(lemming, "drowning");
+        if (--lemming.surfing.idleTicksLeft === 0)
+            return simulation.enter(lemming, LemmingState.DROWNING);
         if (++lemming.animation.frame >= 20) lemming.animation.frame = 11;
         return;
     }
@@ -89,7 +91,7 @@ export function surfWater(simulation, lemming) {
     lemming.surfing.idleTicksLeft = 45;
     if (simulation.terrain.has(lemming.x + 10 * lemming.direction, lemming.y)) {
         lemming.y--;
-        simulation.enter(lemming, "jumping");
+        simulation.enter(lemming, LemmingState.JUMPING);
     }
 }
 
@@ -105,7 +107,7 @@ export function parachuteDown(simulation, lemming) {
         y += Math.sign(target.y - y);
         if (simulation.terrain.has(x, y)) {
             commit(lemming, previous);
-            return simulation.enter(lemming, "walking");
+            return simulation.enter(lemming, LemmingState.WALKING);
         }
     }
     commit(lemming, target);
@@ -129,7 +131,7 @@ export function twistTerrain(simulation, lemming) {
         lemming.y + lemming.animation.offsetY,
     );
     if (groundDistance(simulation.terrain, lemming.x, lemming.y, 5) === null)
-        return simulation.enter(lemming, "falling");
+        return simulation.enter(lemming, LemmingState.FALLING);
     if (
         hitsSteel(simulation, lemming, [
             [0, 0],
@@ -138,12 +140,12 @@ export function twistTerrain(simulation, lemming) {
             [-4, -6],
         ])
     )
-        simulation.enter(lemming, "walking");
+        simulation.enter(lemming, LemmingState.WALKING);
 }
 
 /** PROCESS:51ca. Balloon contact probes follow the point motion, separate from the body. */
 export function flyBalloon(simulation, lemming) {
-    if (lemming.attachment?.sprite === 1) return simulation.enter(lemming, "falling");
+    if (lemming.attachment?.sprite === 1) return simulation.enter(lemming, LemmingState.FALLING);
     if (++lemming.animation.frame === 17) lemming.animation.frame = 9;
     if (lemming.animation.frame > 7) {
         const target = advanceWindMotion(lemming, simulation.fan, simulation.tables, "balloon");
@@ -167,7 +169,7 @@ export function flyBalloon(simulation, lemming) {
                 y: lemming.y - 56,
             });
             simulation.audio.playEffect(3);
-            return simulation.enter(lemming, "falling");
+            return simulation.enter(lemming, LemmingState.FALLING);
         }
     }
     const pose = simulation.tables.balloonPoses[lemming.animation.frame];

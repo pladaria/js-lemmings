@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 const NEIGHBORS = [
     [1, 0, 1],
     [1, 1, 2],
@@ -121,6 +122,6 @@ export function pourFiller(simulation, lemming) {
             return;
         if (system.count === 0) system.phase = "inactive";
     }
-    if (++frame >= 11) return simulation.enter(lemming, "walking");
+    if (++frame >= 11) return simulation.enter(lemming, LemmingState.WALKING);
     lemming.animation.frame = frame;
 }

@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 const FORWARD = [
     [1, 0],
     [0, 1],
@@ -110,5 +111,5 @@ function dropFromSurface(simulation, lemming) {
     showSurfacePose(simulation, lemming, lemming, lemming.magnetic.orientation);
     const index = lemming.magnetic.orientation + (lemming.direction < 0 ? 8 : 0);
     if (simulation.tables.magneticFallFacing[index] !== 1) lemming.direction = -lemming.direction;
-    simulation.enter(lemming, "falling");
+    simulation.enter(lemming, LemmingState.FALLING);
 }

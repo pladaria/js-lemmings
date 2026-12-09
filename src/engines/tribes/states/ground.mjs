@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 /** PROCESS:4e7f. Probe the next walking column, including the original five-pixel step limit. */
 export function probeWalkingGround(terrain, x, y, direction) {
     x += direction;
@@ -17,17 +18,20 @@ export function walkLemming(world, lemming) {
     lemming.x = ground.x;
     lemming.y = ground.y;
     if (ground.kind === "wall") {
-        if (lemming.abilities.rockClimber) return world.enter(lemming, "rockClimbing");
-        if (lemming.abilities.climber) return world.enter(lemming, "climbing");
+        if (lemming.abilities.rockClimber) return world.enter(lemming, LemmingState.ROCK_CLIMBING);
+        if (lemming.abilities.climber) return world.enter(lemming, LemmingState.CLIMBING);
         if (lemming.walking.turnedLastTick) {
             lemming.x += lemming.direction;
-            return world.enter(lemming, "stuck");
+            return world.enter(lemming, LemmingState.STUCK);
         }
         lemming.direction = -lemming.direction;
         lemming.walking.turnedLastTick = true;
         lemming.x += lemming.direction;
     } else if (ground.kind === "drop") {
-        return world.enter(lemming, lemming.abilities.slider ? "sliding" : "falling");
+        return world.enter(
+            lemming,
+            lemming.abilities.slider ? LemmingState.SLIDING : LemmingState.FALLING,
+        );
     } else {
         lemming.walking.turnedLastTick = false;
     }
@@ -44,14 +48,17 @@ export function fallLemming(world, lemming) {
         lemming.fall.distance++;
         if (world.terrain.has(lemming.x, nextY)) {
             lemming.y = nextY;
-            if (lemming.fall.distance <= 64) return world.enter(lemming, "walking");
-            return world.enter(lemming, lemming.fall.distance <= 99 ? "stunned" : "splatting");
+            if (lemming.fall.distance <= 64) return world.enter(lemming, LemmingState.WALKING);
+            return world.enter(
+                lemming,
+                lemming.fall.distance <= 99 ? LemmingState.STUNNED : LemmingState.SPLATTING,
+            );
         }
     }
     if (lemming.fall.distance >= 16) {
         // The slow-fall transition is initialized at the old Y before committing this tick's Y.
-        if (lemming.abilities.parachuter) world.enter(lemming, "parachuting");
-        else if (lemming.abilities.floater) world.enter(lemming, "floating");
+        if (lemming.abilities.parachuter) world.enter(lemming, LemmingState.PARACHUTING);
+        else if (lemming.abilities.floater) world.enter(lemming, LemmingState.FLOATING);
     }
     lemming.y = nextY;
     world.catchNearbyChain(lemming);
@@ -78,28 +85,29 @@ export function buildStairs(world, lemming) {
         if (!world.terrain.has(x, y - 1)) {
             lemming.building.bricksLeft--;
             lemming.x = x;
-            if (lemming.building.bricksLeft === 0) return world.enter(lemming, "builderShrug");
+            if (lemming.building.bricksLeft === 0)
+                return world.enter(lemming, LemmingState.BUILDER_SHRUG);
             if (!world.terrain.has(x + direction * 2, y - 9)) return;
         }
     }
     lemming.direction = -direction;
     lemming.x = x;
-    world.enter(lemming, "walking");
+    world.enter(lemming, LemmingState.WALKING);
 }
 
 /** PROCESS:3c1f/3c05. Shrugs can lose their support before their animation finishes. */
 export function shrugLemming(world, lemming) {
-    if (!world.terrain.has(lemming.x, lemming.y)) return world.enter(lemming, "falling");
+    if (!world.terrain.has(lemming.x, lemming.y)) return world.enter(lemming, LemmingState.FALLING);
     lemming.animation.frame++;
-    const length = lemming.state === "builderShrug" ? 8 : 10;
-    if (lemming.animation.frame >= length) world.enter(lemming, "walking");
+    const length = lemming.state === LemmingState.BUILDER_SHRUG ? 8 : 10;
+    if (lemming.animation.frame >= length) world.enter(lemming, LemmingState.WALKING);
 }
 
 /** PROCESS:7584. The optional recovery loop runs from frame eight through frame 21. */
 export function recoverFromFall(world, lemming) {
-    if (!world.terrain.has(lemming.x, lemming.y)) return world.enter(lemming, "falling");
+    if (!world.terrain.has(lemming.x, lemming.y)) return world.enter(lemming, LemmingState.FALLING);
     let frame = lemming.animation.frame + 1;
     if (frame === 22 && --lemming.recovery.loopsLeft !== 0) frame = 8;
     lemming.animation.frame = frame;
-    if (frame === 35) world.enter(lemming, "walking");
+    if (frame === 35) world.enter(lemming, LemmingState.WALKING);
 }

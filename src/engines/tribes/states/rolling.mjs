@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import {
     advanceBallistics,
     correctFallDistance,
@@ -36,7 +37,7 @@ function slopeResponse(rolling, speed, verticalSpeed) {
 
 /** PROCESS:5534/65d7. Roller and skier acceleration differs on flat and rising ground. */
 export function rollOnTerrain(simulation, lemming) {
-    const ski = lemming.state === "skiing";
+    const ski = lemming.state === LemmingState.SKIING;
     const rolling = lemming.rolling;
     rolling.vx = clamp(rolling.vx, 80);
     rolling.vy = clamp(rolling.vy, 80);
@@ -54,7 +55,7 @@ export function rollOnTerrain(simulation, lemming) {
             commit(lemming, previous);
             if (speed >= (ski ? 3 : 4)) {
                 lemming.y++;
-                return simulation.enter(lemming, "stunned");
+                return simulation.enter(lemming, LemmingState.STUNNED);
             }
             rolling.slopes.fill(0);
             lemming.direction = -lemming.direction;
@@ -68,7 +69,7 @@ export function rollOnTerrain(simulation, lemming) {
         }
         if (simulation.pureCollision(point.x, point.y + 1) === "exit") {
             commit(lemming, { x: point.x, y: point.y + 1 });
-            return simulation.enter(lemming, "exiting");
+            return simulation.enter(lemming, LemmingState.EXITING);
         }
     }
     commit(lemming, point);
@@ -84,7 +85,7 @@ export function rollOnTerrain(simulation, lemming) {
     }
     if (Math.abs(integer(rolling.vx)) < 2) {
         lemming.y++;
-        return simulation.enter(lemming, "walking");
+        return simulation.enter(lemming, LemmingState.WALKING);
     }
     rolling.vx = clamp(rolling.vx, 80);
     rolling.vy = clamp(rolling.vy, 80);
@@ -120,7 +121,7 @@ function leaveSlope(simulation, lemming, ski, remainingSteps) {
     moveRollingAirborne(simulation, lemming, ski);
     lemming.motion.vx = Math.abs(vx) * lemming.direction;
     lemming.motion.vy = vy;
-    simulation.enter(lemming, ski ? "skiAirborne" : "rollerAirborne");
+    simulation.enter(lemming, ski ? LemmingState.SKI_AIRBORNE : LemmingState.ROLLER_AIRBORNE);
     if (!ski) {
         chooseRollerPose(simulation, lemming, false);
         lemming.y++;
@@ -130,7 +131,7 @@ function leaveSlope(simulation, lemming, ski, remainingSteps) {
 
 /** PROCESS:56e2/678a. Airborne rolling retains the equipment until a wall or a hard landing. */
 export function moveRollingAirborne(simulation, lemming, skiing) {
-    const ski = skiing ?? lemming.state === "skiAirborne";
+    const ski = skiing ?? lemming.state === LemmingState.SKI_AIRBORNE;
     const target = advanceBallistics(lemming, simulation.tables.gravityDelays);
     const hit = traceBallistics(simulation.terrain, lemming.x, lemming.y - 1, target);
     if (hit.kind === "clear") {
@@ -142,7 +143,7 @@ export function moveRollingAirborne(simulation, lemming, skiing) {
         commit(lemming, hit.lastFree);
         lemming.motion.vx = 0;
         lemming.motion.vy = ski ? Math.max(0, lemming.motion.vy) >> 1 : 0;
-        return simulation.enter(lemming, "launched");
+        return simulation.enter(lemming, LemmingState.LAUNCHED);
     }
     const { terrain } = simulation;
     const wall =
@@ -160,7 +161,7 @@ export function moveRollingAirborne(simulation, lemming, skiing) {
     commit(lemming, hit.lastFree);
     if (lemming.fall.distance > 99) {
         lemming.y++;
-        return simulation.enter(lemming, "splatting");
+        return simulation.enter(lemming, LemmingState.SPLATTING);
     }
     const rolling = lemming.rolling;
     const vx = (lemming.motion.vx + lemming.direction) * 16;
@@ -170,7 +171,7 @@ export function moveRollingAirborne(simulation, lemming, skiing) {
     rolling.vy = 0;
     rolling.normalized = true;
     lemming.y += ski ? 2 : 1;
-    simulation.enter(lemming, ski ? "skiing" : "rolling");
+    simulation.enter(lemming, ski ? LemmingState.SKIING : LemmingState.ROLLING);
 }
 
 function finishAirPose(simulation, lemming, ski) {

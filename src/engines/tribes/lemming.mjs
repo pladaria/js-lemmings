@@ -1,3 +1,4 @@
+import { LemmingState } from "./lemming-states.mjs";
 /** Simulation data, with positions at the lemming's feet in the original map coordinates. */
 export class TribesLemming {
     constructor(id, x, y, direction = 1) {
@@ -93,27 +94,27 @@ export function hasPermanentSkill(lemming) {
  */
 export function retainActionMomentum(lemming) {
     const { state, motion } = lemming;
-    if (["building", "stacking", "platforming"].includes(state))
+    if ([LemmingState.BUILDING, LemmingState.STACKING, LemmingState.PLATFORMING].includes(state))
         motion.vx = lemming.building.bricksLeft;
-    else if (state === "floating") motion.vx = lemming.fall.cycle * 2;
+    else if (state === LemmingState.FLOATING) motion.vx = lemming.fall.cycle * 2;
     else if (
         [
-            "ballooning",
-            "flyingCarpet",
-            "jetpacking",
-            "twisting",
-            "flyingIcarus",
-            "parachuting",
-            "hangGliding",
+            LemmingState.BALLOONING,
+            LemmingState.FLYING_CARPET,
+            LemmingState.JETPACKING,
+            LemmingState.TWISTING,
+            LemmingState.FLYING_ICARUS,
+            LemmingState.PARACHUTING,
+            LemmingState.HANG_GLIDING,
         ].includes(state)
     ) {
         motion.vx = lemming.flight.vx;
         motion.vy = lemming.flight.vy;
         motion.dragTicks = lemming.flight.angle & 255;
         motion.gravityTicks = lemming.flight.angle >> 8;
-    } else if (state === "walking" || state === "running") {
+    } else if (state === LemmingState.WALKING || state === LemmingState.RUNNING) {
         // Turning replaces only the low byte, including after a leftward airborne velocity.
         motion.vx = Math.floor(motion.vx / 256) * 256 + Number(lemming.walking.turnedLastTick);
-    } else if (state === "stunned")
+    } else if (state === LemmingState.STUNNED)
         motion.vx = Math.floor(motion.vx / 256) * 256 + lemming.recovery.loopsLeft;
 }

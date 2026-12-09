@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 const signed = (value) => (value & 0x8000 ? value - 0x10000 : value);
 
 /** L2:3d9b..3ddc. Button numbering and valve registration are independent. */
@@ -57,19 +58,19 @@ export function pressValveButton(simulation, lemming, object) {
     valve.parameters[0] ^= 255;
     valve.triggered = valve.parameters[0] !== 0;
     valve.parts[0].graphic = valve.parameters[valve.parameters[0] === 255 ? 5 : 4];
-    simulation.enter(lemming, "pressingValve", { object });
+    simulation.enter(lemming, LemmingState.PRESSING_VALVE, { object });
     simulation.audio.playEffect(42);
 }
 
 /** PROCESS:06be. Registered teleporters are paired in placement order. */
 export function enterTeleporter(simulation, lemming, object) {
-    if (lemming.state === "teleporting") return;
+    if (lemming.state === LemmingState.TELEPORTING) return;
     const index = simulation.teleporters.indexOf(object);
     if (index < 0) return;
     const destination = simulation.teleporters[index ^ 1];
     if (!destination) throw new RangeError("Unpaired Tribes teleporter");
     object.triggered = true;
-    simulation.enter(lemming, "teleporting", { object: destination });
+    simulation.enter(lemming, LemmingState.TELEPORTING, { object: destination });
     simulation.audio.playEffect(44);
 }
 
@@ -81,7 +82,9 @@ export function teleportLemming(simulation, lemming) {
         lemming.x += lemming.direction;
         return simulation.enter(
             lemming,
-            teleport.previousState === "magnetizing" ? "magnetizing" : "walking",
+            teleport.previousState === LemmingState.MAGNETIZING
+                ? LemmingState.MAGNETIZING
+                : LemmingState.WALKING,
         );
     }
     if (++lemming.animation.frame !== simulation.animationLength(lemming)) return;
@@ -98,16 +101,19 @@ export function finishValvePress(simulation, lemming) {
     if (++lemming.animation.frame !== simulation.animationLength(lemming)) return;
     lemming.interaction.object.parameters[1] = 0;
     lemming.x += lemming.direction;
-    simulation.enter(lemming, "walking");
+    simulation.enter(lemming, LemmingState.WALKING);
 }
 
 /** PROCESS:0590. A spring catches a lemming only during its oscillating interval. */
 export function collideWithSpring(simulation, lemming, object) {
-    if (lemming.state === "springCaught") return;
+    if (lemming.state === LemmingState.SPRING_CAUGHT) return;
     if (object.springState === 1) object.springState = 2;
     else if (object.springState === 4) object.springState = 5;
     else if (object.springState === 3)
-        simulation.enter(lemming, "springCaught", { object, sprite: object.parameters[4] });
+        simulation.enter(lemming, LemmingState.SPRING_CAUGHT, {
+            object,
+            sprite: object.parameters[4],
+        });
 }
 
 /** L2:3f37. Extension, twenty oscillations and retraction each have distinct rearming rules. */

@@ -11,6 +11,7 @@ import { TribesGameplayGraphics } from "./graphics/gameplay.mjs";
 import { TribesPaletteFade } from "./graphics/palette.mjs";
 import { createTribesScene } from "./frontend/index.mjs";
 import { TribesMapDrag } from "./input/map-drag.mjs";
+import { WheelScroll } from "../../platform/wheel-scroll.mjs";
 
 // BIOS mode 13h's 25.175 MHz dot clock, 800 clocks/line and 449 lines/retrace.
 // L2:03ea waits four retraces per presentation; the countdown separately divides by fifteen.
@@ -71,6 +72,11 @@ export class TribesGame {
             setView: ({ x, y }) => this.world.panTo(x, y),
             limits: () => this.world.level.bounds,
             releasePointer: (pointerId) => this.releasePointer(pointerId),
+        });
+        this.wheelScroll = new WheelScroll(canvas, {
+            getView: () => this.world.camera,
+            setView: ({ x, y }) => this.world.panTo(x, y),
+            limits: () => this.world.level.bounds,
         });
         this.untilStep = 1;
         this.frame = this.frame.bind(this);
@@ -196,17 +202,13 @@ export class TribesGame {
                     this.loading ||
                     this.transition ||
                     event.ctrlKey ||
-                    !event.deltaY
+                    (!event.deltaX && !event.deltaY)
                 )
                     return;
                 move(event);
                 if (!this.input.pointer) return;
                 event.preventDefault();
-                const { x, y } = this.world.camera;
-                const { left, right, top, bottom } = this.world.level.bounds;
-                const distance = Math.sign(event.deltaY) * 32;
-                if (bottom - top > right - left) this.world.panTo(x, y + distance);
-                else this.world.panTo(x + distance, y);
+                this.wheelScroll.scroll(event);
             },
             { passive: false },
         );
@@ -250,6 +252,7 @@ export class TribesGame {
     cancelPointers() {
         this.stopFastForward();
         this.mapDrag.cancel();
+        this.wheelScroll.reset();
         const pointerId = this.primaryPointer;
         this.primaryPointer = null;
         this.input.leftHeld = false;

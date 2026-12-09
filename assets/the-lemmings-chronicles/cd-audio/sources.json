@@ -1,0 +1,74 @@
+{
+    "codec": "opus",
+    "container": "ogg",
+    "bitrateKbps": 192,
+    "vbr": true,
+    "sampleRate": 48000,
+    "channels": 2,
+    "tracks": [
+        {
+            "track": 2,
+            "file": "track02.opus",
+            "source": "dos/the-lemmings-chronicles/cd-audio/track02.wav",
+            "sourceSha256": "fb6d6144450fd2826b778a26e8030c05899a9f68adcd2045fdb23ee40b40d126",
+            "sha256": "5564cc71ea9cf906b3184a1e5526daabb5e34f8cc72d068393f92807d247e488",
+            "bytes": 9234170
+        },
+        {
+            "track": 3,
+            "file": "track03.opus",
+            "source": "dos/the-lemmings-chronicles/cd-audio/track03.wav",
+            "sourceSha256": "49ff4d20db9037fe9abdc4c10f390632944a47b96639950d3e42c2864240a101",
+            "sha256": "2adccbd719f7142c0d54f7067f0cfa6e563fc8e5727b5dd5413f436aac9a255e",
+            "bytes": 10572594
+        },
+        {
+            "track": 4,
+            "file": "track04.opus",
+            "source": "dos/the-lemmings-chronicles/cd-audio/track04.wav",
+            "sourceSha256": "61aaeca213eecaff3ce6cd2df488a942a29830185e02d9069281fcc7d2ad80e6",
+            "sha256": "4647ca00409c5923db067e0cd45a6cd0873a528567331738f251dc86faefc6bd",
+            "bytes": 5765996
+        },
+        {
+            "track": 5,
+            "file": "track05.opus",
+            "source": "dos/the-lemmings-chronicles/cd-audio/track05.wav",
+            "sourceSha256": "59cfb9c6f4bf043da41238f98310d61503bbbef9042a5dd7484bf058ad3ad181",
+            "sha256": "b34a401854531b5b02ce25082fd8a5ee50507ad25a7ea8d5eae342054e317946",
+            "bytes": 9638211
+        },
+        {
+            "track": 6,
+            "file": "track06.opus",
+            "source": "dos/the-lemmings-chronicles/cd-audio/track06.wav",
+            "sourceSha256": "d3124ecfaf3b004de1380aefbf59b75e154fbb33a01efb75dba0b43bd204e03d",
+            "sha256": "e5fc8c21aa381095e4a229c6eaf478841226a3974e8ae421e8ddd9f080735886",
+            "bytes": 4264379
+        },
+        {
+            "track": 7,
+            "file": "track07.opus",
+            "source": "dos/the-lemmings-chronicles/cd-audio/track07.wav",
+            "sourceSha256": "d18d0f7cc32490aa47eb89f0f7405d2bd50d8333cc5afed13db8b2900f823109",
+            "sha256": "4bff852b88864ae2fd4de0b6796334fc19a86b25bf33fb7be28e9a25badfa192",
+            "bytes": 8326732
+        },
+        {
+            "track": 8,
+            "file": "track08.opus",
+            "source": "dos/the-lemmings-chronicles/cd-audio/track08.wav",
+            "sourceSha256": "a03af59393887b9931127090a7b059959202ec80d00d0f30f2ffc8b42ea35abf",
+            "sha256": "e3fc08bee814feb87afd2f0b1cf6c64adc534cc37cac524e3333d4987b47a535",
+            "bytes": 8382694
+        },
+        {
+            "track": 9,
+            "file": "track09.opus",
+            "source": "dos/the-lemmings-chronicles/cd-audio/track09.wav",
+            "sourceSha256": "21172897ef02178a71991e8829d0276f4255d37dc42dd80f6cdf8214bae8b082",
+            "sha256": "b3fd781fd7a14fa3000766392e45ac1c725e292dba8e2753d22b762305b9dc6e",
+            "bytes": 5583451
+        }
+    ]
+}

@@ -5,8 +5,16 @@ Lemmings 2 uses the separate native `tribes` engine and is available from the ga
 instructions, segmented memory, register context or executable modules run in the browser. Levels
 and menus use the original Amiga MED music and PCM effects; the intro uses DOS Sound Blaster PCM.
 Classic usability additions include pixel-level panning with the middle mouse button or two fingers,
-and wheel scrolling along the axis with the greatest travel. The shared display settings and CRT
-effect are available.
+and horizontal wheel scrolling, falling back to vertical for levels without horizontal travel. The
+shared display settings and CRT effect are available.
+
+Trackpad scrolling moves both axes using the gesture distance, with subpixel accumulation and
+scaling to the displayed canvas. Detection is experimental: an event with no horizontal delta and an
+integer vertical delta whose absolute value exceeds 100 uses the mouse-wheel behavior; other events
+use two-axis trackpad scrolling. Ctrl-wheel/pinch zoom events are ignored by map scrolling.
+
+Both engines use the shared `src/platform/wheel-scroll.mjs` controller, with trackpad sensitivity
+set to 0.75. Classic levels use its horizontal axis; Lemmings 2 supports both axes.
 
 ## Implemented components
 
@@ -197,19 +205,20 @@ excludes temporary captions.
 Use the original menu buttons with the mouse. Escape returns from the title to edition selection.
 Select a skill and click a lemming to assign it. Some skills then use another click to aim/fire.
 
-| Control                    | Action                                                    |
-| -------------------------- | --------------------------------------------------------- |
-| F1–F8                      | Select one of the eight skills in the panel.              |
-| Z / X                      | Select the previous / next available skill.               |
-| Space                      | Select or leave the fan; hold the left button to wind it. |
-| P                          | Pause or resume.                                          |
-| Enter                      | Toggle the original three-step fast-forward.              |
-| Right mouse held           | Activate the FF button; releasing it turns FF off.        |
-| S                          | Toggle vertical mouse-edge scrolling.                     |
-| Arrow keys / screen edges  | Scroll within the level header's limits.                  |
-| Middle mouse / two fingers | Drag the level horizontally and vertically.               |
-| Mouse wheel                | Scroll along the axis with the greatest travel.           |
-| Escape during gameplay     | Restart the current level.                                |
+| Control                    | Action                                                     |
+| -------------------------- | ---------------------------------------------------------- |
+| F1–F8                      | Select one of the eight skills in the panel.               |
+| Z / X                      | Select the previous / next available skill.                |
+| Space                      | Select or leave the fan; hold the left button to wind it.  |
+| P                          | Pause or resume.                                           |
+| Enter                      | Toggle the original three-step fast-forward.               |
+| Right mouse held           | Activate the FF button; releasing it turns FF off.         |
+| S                          | Toggle vertical mouse-edge scrolling.                      |
+| Arrow keys / screen edges  | Scroll within the level header's limits.                   |
+| Middle mouse / two fingers | Drag the level horizontally and vertically.                |
+| Mouse wheel                | Scroll horizontally, or vertically if horizontal is fixed. |
+| Trackpad                   | Scroll both axes with a two-finger gesture.                |
+| Escape during gameplay     | Restart the current level.                                 |
 
 Click the panel's nuke button twice within thirty presentation updates to end a level early. The
 first touch still assigns the selected skill; begin a two-finger pan away from lemmings to avoid

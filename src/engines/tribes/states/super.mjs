@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { launchLemming } from "../physics/ballistics.mjs";
 import {
     advanceRasterPath,
@@ -28,7 +29,7 @@ export function controlSuperLemming(simulation, lemming) {
         case "opening":
             if (!simulation.terrain.has(lemming.x, lemming.y)) {
                 control.phase = "inactive";
-                return simulation.enter(lemming, "falling");
+                return simulation.enter(lemming, LemmingState.FALLING);
             }
             if (lemming.animation.frame < 19) {
                 lemming.animation.frame++;
@@ -81,7 +82,7 @@ export function controlSuperLemming(simulation, lemming) {
         case "closing":
             if (--lemming.animation.frame >= 0) return;
             control.phase = "inactive";
-            return simulation.enter(lemming, "walking");
+            return simulation.enter(lemming, LemmingState.WALKING);
     }
 }
 
@@ -173,13 +174,13 @@ function crashFlight(simulation, lemming, control) {
     lemming.direction = 1;
     if (simulation.pureCollision(point.x, point.y - 1) === "water") {
         lemming.y--;
-        return simulation.enter(lemming, "drowning");
+        return simulation.enter(lemming, LemmingState.DROWNING);
     }
     if (control.vy < 0) {
         for (let drop = 1; drop <= 9; drop++)
             if (simulation.terrain.has(point.x, point.y + drop)) {
                 lemming.y += drop;
-                return simulation.enter(lemming, "stunned");
+                return simulation.enter(lemming, LemmingState.STUNNED);
             }
         lemming.y += 9;
     }
@@ -187,5 +188,5 @@ function crashFlight(simulation, lemming, control) {
     const vx = control.vx < 0 ? control.vx >> 3 : -(-control.vx >> 3);
     const vy = control.vy < 0 ? control.vy >> 3 : -(-control.vy >> 3);
     launchLemming(lemming, vx, vy, simulation.tables.gravityDelays);
-    simulation.enter(lemming, "launched");
+    simulation.enter(lemming, LemmingState.LAUNCHED);
 }
