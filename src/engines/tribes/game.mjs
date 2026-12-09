@@ -203,10 +203,10 @@ export class TribesGame {
                 if (!this.input.pointer) return;
                 event.preventDefault();
                 const { x, y } = this.world.camera;
-                const { left, right, top, bottom } = this.world.level.bounds;
+                const { left, right } = this.world.level.bounds;
                 const distance = Math.sign(event.deltaY) * 32;
-                if (bottom - top > right - left) this.world.panTo(x, y + distance);
-                else this.world.panTo(x + distance, y);
+                if (right > left) this.world.panTo(x + distance, y);
+                else this.world.panTo(x, y + distance);
             },
             { passive: false },
         );

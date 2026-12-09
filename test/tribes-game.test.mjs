@@ -355,7 +355,7 @@ test("a first touch retains its skill assignment when two-finger panning begins 
     assert.equal(game.input.mapDragging, false);
 });
 
-test("the wheel follows the longest camera range, including pause, and respects limits and Ctrl", async (t) => {
+test("the wheel prefers horizontal scrolling, including pause, and respects limits and Ctrl", async (t) => {
     const { game, canvas } = await scrollingGame(t);
     const wheel = (deltaY, ctrlKey = false) => {
         const event = Object.assign(new Event("wheel", { cancelable: true }), {
@@ -370,7 +370,7 @@ test("the wheel follows the longest camera range, including pause, and respects 
     game.gameInput.command = 8;
     for (const [bounds, axis] of [
         [{ left: 0, right: 320, top: 0, bottom: 160 }, "x"],
-        [{ left: 80, right: 208, top: 0, bottom: 160 }, "y"],
+        [{ left: 32, right: 160, top: 0, bottom: 320 }, "x"],
         [{ left: 32, right: 160, top: 16, bottom: 144 }, "x"],
         [{ left: 0, right: 320, top: 80, bottom: 80 }, "x"],
         [{ left: 100, right: 100, top: 0, bottom: 160 }, "y"],

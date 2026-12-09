@@ -22,16 +22,14 @@ mechanics and timing.
 
 👉 Try it at https://pladaria.github.io/js-lemmings/
 
-## Improvements
-
-Enhancements to the original DOS editions:
+## Enhancements to the original DOS editions
 
 **All games**
 
 - Hold the right mouse button during gameplay to fast-forward.
 - Drag with the middle mouse button or two fingers on a touchscreen to scroll.
-- Scroll with the mouse wheel: up moves left; down moves right. Lemmings 2 uses the axis with the
-  largest scrollable range (horizontal on ties).
+- Scroll with the mouse wheel: up moves left; down moves right. In Lemmings 2, levels without
+  horizontal scrolling use vertical scrolling instead.
 - Separate, configurable music and effects volumes.
 - Optional CRT effect.
 
@@ -43,7 +41,9 @@ Enhancements to the original DOS editions:
 
 **Lemmings 2 only**
 
-- Amiga 500 music and sound effects for gameplay and menus.
+- Original [Commodore Amiga](https://en.wikipedia.org/wiki/Amiga_500) music and sound effects for
+  gameplay and menus, reproducing the
+  [Paula](https://en.wikipedia.org/wiki/Amiga_Original_Chip_Set#Paula) chip's sampled stereo sound.
 
 ## Run locally
 
