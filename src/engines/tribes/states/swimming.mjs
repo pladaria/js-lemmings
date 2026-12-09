@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 /** PROCESS:4b95. Shore probes are four pixels ahead of the swimming step. */
 export function swimLemming(simulation, lemming) {
     lemming.animation.frame = (lemming.animation.frame + 1) & 15;
@@ -11,16 +12,16 @@ export function swimLemming(simulation, lemming) {
         lemming.x = probeX;
         lemming.y--;
         lemming.swimming.shortExit = true;
-        return simulation.enter(lemming, "leavingWater");
+        return simulation.enter(lemming, LemmingState.LEAVING_WATER);
     }
     lemming.x = probeX;
     if (!simulation.terrain.has(probeX, lemming.y - 9)) {
         lemming.y -= 9;
         lemming.swimming.shortExit = false;
-        return simulation.enter(lemming, "leavingWater");
+        return simulation.enter(lemming, LemmingState.LEAVING_WATER);
     }
-    if (lemming.abilities.rockClimber) return simulation.enter(lemming, "rockClimbing");
-    if (lemming.abilities.climber) return simulation.enter(lemming, "climbing");
+    if (lemming.abilities.rockClimber) return simulation.enter(lemming, LemmingState.ROCK_CLIMBING);
+    if (lemming.abilities.climber) return simulation.enter(lemming, LemmingState.CLIMBING);
     // The original subtracts four here regardless of the swimming direction.
     lemming.x -= 4;
     lemming.direction = -lemming.direction;
@@ -30,7 +31,7 @@ export function swimLemming(simulation, lemming) {
 export function leaveWater(simulation, lemming) {
     const frame = ++lemming.animation.frame;
     if (frame >= 13 || (lemming.swimming.shortExit && frame === 3))
-        return simulation.enter(lemming, "walking");
+        return simulation.enter(lemming, LemmingState.WALKING);
     lemming.animation.offsetY =
         simulation.tables.swimExitOffsets[frame - 1] - (lemming.swimming.shortExit ? 8 : 0);
 }
@@ -68,15 +69,18 @@ export function paddleKayak(simulation, lemming) {
     if (lemming.swimming.shortExit) {
         lemming.x += 4 * lemming.direction;
         lemming.y--;
-        return simulation.enter(lemming, "leavingWater");
+        return simulation.enter(lemming, LemmingState.LEAVING_WATER);
     }
     lemming.x += ahead;
     if (!simulation.terrain.has(lemming.x, lemming.y - 9)) {
         lemming.y -= 9;
-        return simulation.enter(lemming, "leavingWater");
+        return simulation.enter(lemming, LemmingState.LEAVING_WATER);
     }
-    if (lemming.abilities.rockClimber) return simulation.enter(lemming, "rockClimbing");
-    if (lemming.abilities.climber) return simulation.enter(lemming, "climbing");
+    if (lemming.abilities.rockClimber) return simulation.enter(lemming, LemmingState.ROCK_CLIMBING);
+    if (lemming.abilities.climber) return simulation.enter(lemming, LemmingState.CLIMBING);
     lemming.x -= ahead;
-    simulation.enter(lemming, lemming.abilities.swimmer ? "swimming" : "drowning");
+    simulation.enter(
+        lemming,
+        lemming.abilities.swimmer ? LemmingState.SWIMMING : LemmingState.DROWNING,
+    );
 }

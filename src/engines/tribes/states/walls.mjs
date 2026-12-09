@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 /** PROCESS:7401. Include the starting pixel and each upward probe. */
 export function hasVerticalTerrain(terrain, x, y, steps) {
     for (let rise = 0; rise <= steps; rise++) if (terrain.has(x, y - rise)) return true;
@@ -15,14 +16,14 @@ export function slideDownWall(simulation, lemming) {
     for (let drop = 0; drop < steps; drop++, y++) {
         if (simulation.terrain.has(lemming.x, y)) {
             lemming.y = y;
-            return simulation.enter(lemming, "walking");
+            return simulation.enter(lemming, LemmingState.WALKING);
         }
     }
     lemming.y = y;
     if (!simulation.terrain.has(lemming.x - lemming.direction, y - 6)) {
         lemming.x -= lemming.direction;
         lemming.y += 2;
-        simulation.enter(lemming, "releasingWall");
+        simulation.enter(lemming, LemmingState.RELEASING_WALL);
     }
 }
 
@@ -49,7 +50,7 @@ export function climbRock(simulation, lemming) {
     } else if (wall) step = 0;
     else if (!terrain.has(x + direction, y)) {
         lemming.y = y + 1;
-        return simulation.enter(lemming, "climbingOver");
+        return simulation.enter(lemming, LemmingState.CLIMBING_OVER);
     } else step = -1;
     // The DOS slope accumulator adds only its low byte, retaining the new slope's sign byte.
     const sum = (step < 0 ? -256 : 0) + ((step + lemming.wall.previousStep) & 255);
@@ -57,7 +58,7 @@ export function climbRock(simulation, lemming) {
     lemming.x = x;
     if (sum <= -1) {
         lemming.y = y + 1;
-        return simulation.enter(lemming, "climbingOver");
+        return simulation.enter(lemming, LemmingState.CLIMBING_OVER);
     }
     lemming.wall.previousStep = step & 255;
     lemming.y = y + 8;
@@ -68,7 +69,7 @@ export function climbRock(simulation, lemming) {
 function releaseRock(simulation, lemming, x, y) {
     lemming.x = x;
     lemming.y = y + 10;
-    simulation.enter(lemming, "releasingWall");
+    simulation.enter(lemming, LemmingState.RELEASING_WALL);
 }
 
 /** PROCESS:3c7a. Letting go can finish on a ledge or turn into a short fall. */
@@ -77,7 +78,7 @@ export function releaseWall(simulation, lemming) {
     if (hasVerticalTerrain(terrain, lemming.x, lemming.y, 4)) {
         lemming.y++;
         lemming.direction = -lemming.direction;
-        return simulation.enter(lemming, "walking");
+        return simulation.enter(lemming, LemmingState.WALKING);
     }
     let finish = hasVerticalTerrain(terrain, lemming.x, lemming.y - 4, 4);
     if (!finish && terrain.has(lemming.x, lemming.y - 10)) {
@@ -91,7 +92,7 @@ export function releaseWall(simulation, lemming) {
     if (hasVerticalTerrain(terrain, lemming.x + lemming.direction, lemming.y + 3, 4)) {
         lemming.y++;
         lemming.direction = -lemming.direction;
-        return simulation.enter(lemming, "walking");
+        return simulation.enter(lemming, LemmingState.WALKING);
     }
-    simulation.enter(lemming, "falling");
+    simulation.enter(lemming, LemmingState.FALLING);
 }

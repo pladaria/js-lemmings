@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { advanceBallistics, correctFallDistance, traceBallistics } from "../physics/ballistics.mjs";
 import { resolveLaunchedFootContact } from "./airborne.mjs";
 
@@ -37,7 +38,7 @@ export function adjustTransport(object, action) {
 /** PROCESS:04f1/0524. Capture requires the exact pipe coordinate and an idle mechanism. */
 export function catchTransport(simulation, lemming, object, grab) {
     if (
-        lemming.state === (grab ? "grabbed" : "suctionTransport") ||
+        lemming.state === (grab ? LemmingState.GRABBED : LemmingState.SUCTION_TRANSPORT) ||
         (lemming.stateId >= 67 && lemming.stateId <= 77)
     )
         return;
@@ -46,7 +47,9 @@ export function catchTransport(simulation, lemming, object, grab) {
     if (grab) lemming.x--;
     transport.busy = true;
     transport.delay = grab ? 52 : 46;
-    simulation.enter(lemming, grab ? "grabbed" : "suctionTransport", { object });
+    simulation.enter(lemming, grab ? LemmingState.GRABBED : LemmingState.SUCTION_TRANSPORT, {
+        object,
+    });
 }
 
 /** L2:3ece/3f10. A delay tick never advances the transport sprite, including the final tick. */
@@ -101,16 +104,17 @@ export function travelSuction(simulation, lemming) {
         lemming.y = target.y;
         if (frame === 45) {
             if (lemming.motion.vy < 0) lemming.animation.frame = 46;
-        } else if (++lemming.animation.frame === 53) simulation.enter(lemming, "launched");
+        } else if (++lemming.animation.frame === 53)
+            simulation.enter(lemming, LemmingState.LAUNCHED);
         return;
     }
     correctFallDistance(lemming, target.y, hit.y);
     if (hit.kind === "head") {
         Object.assign(lemming, hit.lastFree);
         lemming.motion.vx = lemming.motion.vy = 0;
-        return simulation.enter(lemming, "launched");
+        return simulation.enter(lemming, LemmingState.LAUNCHED);
     }
-    simulation.enter(lemming, "launched");
+    simulation.enter(lemming, LemmingState.LAUNCHED);
     Object.assign(lemming, { x: hit.x, y: hit.y });
     resolveLaunchedFootContact(simulation, lemming, hit);
 }
@@ -120,7 +124,7 @@ export function travelGrabber(simulation, lemming) {
     lemming.animation.frame++;
     placeInTransport(simulation, lemming, true);
     if (lemming.animation.frame !== 57) return;
-    simulation.enter(lemming, "launched");
+    simulation.enter(lemming, LemmingState.LAUNCHED);
     fixedReleaseImpulse(lemming, -8);
     simulation.audio.playEffect(1);
 }

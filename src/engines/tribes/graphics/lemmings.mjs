@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { hasPermanentSkill } from "../lemming.mjs";
 
 /** VGA:1ef3/1f5c. Both sprite artwork and optimized walking poses use original palette roles. */
@@ -37,7 +38,7 @@ export class TribesLemmingGraphics {
         // PROCESS:3d44 retains frame 27 for the arrival update. Its original extra frame pointer
         // aliases the LM81 header and yields a zero-width shape; the actor is invisible that tick.
         if (
-            lemming.state === "teleporting" &&
+            lemming.state === LemmingState.TELEPORTING &&
             lemming.teleport.arriving &&
             animation.frame === frames.length
         )
@@ -52,7 +53,7 @@ export class TribesLemmingGraphics {
     /** PROCESS:0a6f..0bbb. Auxiliary sprites and particles are independent of actor visibility. */
     drawEffects(surface, lemming, originX = 0, originY = 0) {
         if (!lemming.active) return;
-        if (lemming.state === "skiing" || lemming.state === "skiAirborne") {
+        if (lemming.state === LemmingState.SKIING || lemming.state === LemmingState.SKI_AIRBORNE) {
             for (const [dx, dy] of this.skiPaths[lemming.rolling.lean]) {
                 const px = lemming.x + (dx - 7) * lemming.direction - originX;
                 const py = lemming.y - 8 + dy - originY;
@@ -60,13 +61,13 @@ export class TribesLemmingGraphics {
                     surface.pixels[py * surface.width + px] = 4;
             }
         }
-        if (lemming.state === "jetpacking")
+        if (lemming.state === LemmingState.JETPACKING)
             surface.drawFrame(
                 this.internal.animations[22][lemming.flight.cycle],
                 lemming.x - 7 - originX,
                 lemming.y - 2 - originY,
             );
-        if (lemming.state === "flameThrowing")
+        if (lemming.state === LemmingState.FLAME_THROWING)
             surface.drawFrame(
                 this.internal.animations[17][
                     (lemming.flame.cycle & 3) + (lemming.direction < 0 ? 4 : 0)
@@ -74,7 +75,7 @@ export class TribesLemmingGraphics {
                 lemming.x - (lemming.direction < 0 ? 32 : 0) - originX,
                 lemming.y - 12 - originY,
             );
-        if (lemming.state === "poleVaulting")
+        if (lemming.state === LemmingState.POLE_VAULTING)
             for (const { x, y } of lemming.pole.pixels) {
                 const px = x - originX;
                 const py = y - originY;
@@ -85,7 +86,7 @@ export class TribesLemmingGraphics {
             const { sprite, frame, x, y } = lemming.attachment;
             surface.drawFrame(this.internal.animations[sprite][frame], x - originX, y - originY);
         }
-        if (lemming.state === "lasering" && lemming.laser.beam) {
+        if (lemming.state === LemmingState.LASERING && lemming.laser.beam) {
             const { x, y, length, frame } = lemming.laser.beam;
             for (let segment = 0; segment < length; segment++)
                 surface.drawFrame(
@@ -97,14 +98,17 @@ export class TribesLemmingGraphics {
         const { animation, bomb, x, y } = lemming;
         if (bomb.ticksLeft !== null) {
             const frame = this.internal.animations[15][bomb.ticksLeft >> 4];
-            const offset = lemming.state === "walking" || lemming.state === "falling" ? 6 : 0;
+            const offset =
+                lemming.state === LemmingState.WALKING || lemming.state === LemmingState.FALLING
+                    ? 6
+                    : 0;
             surface.drawFrame(
                 frame,
                 x + animation.offsetX - offset - originX,
                 y + animation.offsetY - 7 - originY,
             );
         }
-        if (lemming.state !== "exploding" || animation.frame < 16) return;
+        if (lemming.state !== LemmingState.EXPLODING || animation.frame < 16) return;
         if (animation.frame === 16) {
             surface.drawFrame(this.internal.animations[10][0], x - 13 - originX, y - 14 - originY);
             return;

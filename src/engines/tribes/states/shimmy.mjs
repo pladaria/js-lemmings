@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { advanceJumpingBody } from "./airborne.mjs";
 import { hasVerticalTerrain } from "./walls.mjs";
 
@@ -43,7 +44,7 @@ function advanceAlongCeiling(simulation, lemming, followSlope) {
     if (hasVerticalTerrain(terrain, x, lemming.y, 7)) {
         x -= lemming.direction;
         lemming.x = x;
-        if (terrain.has(x, lemming.y)) return simulation.enter(lemming, "walking");
+        if (terrain.has(x, lemming.y)) return simulation.enter(lemming, LemmingState.WALKING);
         lemming.x += lemming.direction;
         return loseCeiling(simulation, lemming);
     }
@@ -58,9 +59,9 @@ function advanceAlongCeiling(simulation, lemming, followSlope) {
         if (rise === undefined) {
             lemming.x = x - 4 * lemming.direction;
             if (lemming.abilities.rockClimber || lemming.abilities.climber)
-                return simulation.enter(lemming, "shimmyToWall");
+                return simulation.enter(lemming, LemmingState.SHIMMY_TO_WALL);
             lemming.direction = -lemming.direction;
-            return simulation.enter(lemming, "releasingWall");
+            return simulation.enter(lemming, LemmingState.RELEASING_WALL);
         }
         lemming.shimmy.reachSteps = rise - 9;
     } else if (!terrain.has(x, lemming.y - 8)) lemming.shimmy.reachSteps = 0;
@@ -77,9 +78,9 @@ function advanceAlongCeiling(simulation, lemming, followSlope) {
 }
 
 function loseCeiling(simulation, lemming) {
-    if (lemming.abilities.slider) return simulation.enter(lemming, "sliding");
+    if (lemming.abilities.slider) return simulation.enter(lemming, LemmingState.SLIDING);
     lemming.x -= 2 * lemming.direction;
-    simulation.enter(lemming, "releasingWall");
+    simulation.enter(lemming, LemmingState.RELEASING_WALL);
 }
 
 function resetReach(lemming) {
@@ -95,13 +96,13 @@ function nextPose(lemming) {
 /** PROCESS:3cdf. A climber's final ceiling pose precedes its wall attachment. */
 export function shimmyToWall(simulation, lemming) {
     if (!simulation.terrain.has(lemming.x, lemming.y - 9))
-        return simulation.enter(lemming, "falling");
+        return simulation.enter(lemming, LemmingState.FALLING);
     if (lemming.animation.frame + 1 < 5) {
         lemming.animation.frame++;
         return;
     }
     lemming.direction = -lemming.direction;
-    if (lemming.abilities.rockClimber) return simulation.enter(lemming, "rockClimbing");
+    if (lemming.abilities.rockClimber) return simulation.enter(lemming, LemmingState.ROCK_CLIMBING);
     lemming.y--;
-    if (lemming.abilities.climber) simulation.enter(lemming, "climbing");
+    if (lemming.abilities.climber) simulation.enter(lemming, LemmingState.CLIMBING);
 }

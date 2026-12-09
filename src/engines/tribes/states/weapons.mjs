@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { probeWalkingGround } from "./ground.mjs";
 import { projectileHeading } from "../physics/projectile-motion.mjs";
 
@@ -13,11 +14,12 @@ export function aimBow(simulation, lemming) {
     }
     if (archer.phase === "recovering") {
         if (lemming.animation.frame < 58) lemming.animation.frame += 13;
-        else if (--archer.recoveryTicks === 0) finishBow(simulation, lemming, "walking");
+        else if (--archer.recoveryTicks === 0) finishBow(simulation, lemming, LemmingState.WALKING);
         return;
     }
     if (simulation.pointer.leftPressed) {
-        if (--archer.attemptsLeft === 0) return finishBow(simulation, lemming, "walking");
+        if (--archer.attemptsLeft === 0)
+            return finishBow(simulation, lemming, LemmingState.WALKING);
         if (
             !simulation.projectiles.aim(
                 "arrow",
@@ -30,7 +32,7 @@ export function aimBow(simulation, lemming) {
         simulation.audio.playEffect(2);
     }
     if (!simulation.terrain.has(lemming.x, lemming.y))
-        return finishBow(simulation, lemming, "falling");
+        return finishBow(simulation, lemming, LemmingState.FALLING);
     showBowAim(simulation, lemming);
 }
 
@@ -50,9 +52,10 @@ function finishBow(simulation, lemming, state) {
 
 /** PROCESS:41fe. Raise and lower the mortar around its single firing frame. */
 export function fireMortar(simulation, lemming) {
-    if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
+    if (!simulation.terrain.has(lemming.x, lemming.y))
+        return simulation.enter(lemming, LemmingState.FALLING);
     let frame = lemming.animation.frame + lemming.weapon.motion;
-    if (frame < 0) return simulation.enter(lemming, "walking");
+    if (frame < 0) return simulation.enter(lemming, LemmingState.WALKING);
     if (frame === 13) {
         frame = 9;
         lemming.weapon.motion = -lemming.weapon.motion;
@@ -60,7 +63,7 @@ export function fireMortar(simulation, lemming) {
     lemming.animation.frame = frame;
     if (frame !== 12) return;
     const projectile = simulation.projectiles.reserve("explosive");
-    if (!projectile) return simulation.enter(lemming, "walking");
+    if (!projectile) return simulation.enter(lemming, LemmingState.WALKING);
     if (
         !simulation.projectiles.release(
             projectile,
@@ -70,18 +73,19 @@ export function fireMortar(simulation, lemming) {
             -5,
         )
     )
-        simulation.enter(lemming, "walking");
+        simulation.enter(lemming, LemmingState.WALKING);
 }
 
 /** PROCESS:4250. Bazooka recoil keeps its own 27-frame sequence. */
 export function fireBazooka(simulation, lemming) {
-    if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
+    if (!simulation.terrain.has(lemming.x, lemming.y))
+        return simulation.enter(lemming, LemmingState.FALLING);
     const frame = lemming.animation.frame + 1;
-    if (frame >= 27) return simulation.enter(lemming, "walking");
+    if (frame >= 27) return simulation.enter(lemming, LemmingState.WALKING);
     lemming.animation.frame = frame;
     if (frame !== 10) return;
     const projectile = simulation.projectiles.reserve("explosive");
-    if (!projectile) return simulation.enter(lemming, "walking");
+    if (!projectile) return simulation.enter(lemming, LemmingState.WALKING);
     simulation.projectiles.release(
         projectile,
         lemming.x - (lemming.direction > 0 ? 2 : 5),
@@ -93,13 +97,13 @@ export function fireBazooka(simulation, lemming) {
 
 /** PROCESS:4093/4297. A running throw snapshots the runner ability when assigned. */
 export function throwProjectile(simulation, lemming) {
-    const spear = lemming.state === "throwingSpear";
+    const spear = lemming.state === LemmingState.THROWING_SPEAR;
     const weapon = lemming.weapon;
     const projectile = weapon.projectile;
     if (spear) projectile.heading = lemming.direction > 0 ? 15 : 1;
     else if (!simulation.terrain.has(lemming.x, lemming.y)) {
         cancelHeldProjectile(projectile);
-        return simulation.enter(lemming, "falling");
+        return simulation.enter(lemming, LemmingState.FALLING);
     }
     let frame = lemming.animation.frame + 1;
     if (weapon.running && frame === 25 && --weapon.loopsLeft !== 0) frame = 21;
@@ -115,7 +119,7 @@ export function throwProjectile(simulation, lemming) {
                 spear ? -4 : -5,
             )
         )
-            simulation.enter(lemming, "walking");
+            simulation.enter(lemming, LemmingState.WALKING);
         return;
     }
     if (weapon.running) {
@@ -135,13 +139,13 @@ export function throwProjectile(simulation, lemming) {
                 }
                 if (point.kind !== "ground") {
                     cancelHeldProjectile(projectile);
-                    return simulation.enter(lemming, "walking");
+                    return simulation.enter(lemming, LemmingState.WALKING);
                 }
             }
             lemming.x = point.x;
             lemming.y = point.y;
         }
-        if (frame === 40) simulation.enter(lemming, "walking");
+        if (frame === 40) simulation.enter(lemming, LemmingState.WALKING);
         return;
     }
     if (projectile.phase === "held" && (!spear || frame < 13)) {
@@ -154,9 +158,9 @@ export function throwProjectile(simulation, lemming) {
     }
     if (spear && !simulation.terrain.has(lemming.x, lemming.y)) {
         if (frame < 13) cancelHeldProjectile(projectile);
-        return simulation.enter(lemming, "falling");
+        return simulation.enter(lemming, LemmingState.FALLING);
     }
-    if (frame >= 21) simulation.enter(lemming, "walking");
+    if (frame >= 21) simulation.enter(lemming, LemmingState.WALKING);
 }
 
 function cancelHeldProjectile(projectile) {

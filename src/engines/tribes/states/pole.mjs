@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { launchLemming, traceBallistics } from "../physics/ballistics.mjs";
 import { probeWalkingGround } from "./ground.mjs";
 
@@ -8,7 +9,7 @@ export function vaultWithPole(simulation, lemming) {
     const pole = lemming.pole;
     const phase = pole.phase;
     if (pole.blocked) {
-        if (phase < 25) return simulation.enter(lemming, "failedVault");
+        if (phase < 25) return simulation.enter(lemming, LemmingState.FAILED_VAULT);
         if (phase !== 54 || pole.contactedPixels > 16) return releasePole(simulation, lemming);
     }
     if (phase < 24) {
@@ -17,12 +18,12 @@ export function vaultWithPole(simulation, lemming) {
             point = probeWalkingGround(simulation.terrain, point.x, point.y, lemming.direction);
             if (point.kind !== "ground") {
                 commit(lemming, point);
-                return simulation.enter(lemming, "walking");
+                return simulation.enter(lemming, LemmingState.WALKING);
             }
         }
         commit(lemming, point);
         if (phase === 19 && !simulation.terrain.has(lemming.x + 68 * lemming.direction, lemming.y))
-            return simulation.enter(lemming, "failedVault");
+            return simulation.enter(lemming, LemmingState.FAILED_VAULT);
     }
     const pose = simulation.tables.polePoses[phase];
     pole.phase++;
@@ -49,12 +50,12 @@ function releasePole(simulation, lemming) {
         -pose.rise || 0,
         simulation.tables.gravityDelays,
     );
-    simulation.enter(lemming, "launched");
+    simulation.enter(lemming, LemmingState.LAUNCHED);
 }
 
 /** PROCESS:0b37, VGA:38aa. The drawn pole feeds its first terrain contact into the next update. */
 export function presentPole(simulation, lemming) {
-    if (lemming.state !== "poleVaulting") return;
+    if (lemming.state !== LemmingState.POLE_VAULTING) return;
     const pole = lemming.pole;
     const path = simulation.tables.polePaths[pole.path];
     pole.pixels = [];
@@ -74,5 +75,5 @@ export function presentPole(simulation, lemming) {
 
 /** PROCESS:3b88. A failed planting has a fixed recovery animation rather than an actual jump. */
 export function recoverFailedVault(simulation, lemming) {
-    if (++lemming.animation.frame === 21) simulation.enter(lemming, "walking");
+    if (++lemming.animation.frame === 21) simulation.enter(lemming, LemmingState.WALKING);
 }

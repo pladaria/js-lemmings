@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { launchLemming } from "./ballistics.mjs";
 
 const signedVelocity = (value) => (value < 0x8000 ? value : value - 0x10000);
@@ -17,10 +18,13 @@ export function collideWithLauncher(simulation, lemming, object) {
 /** PROCESS:063e. The trampoline's center gives a stronger impulse than its outer two pixels. */
 export function collideWithTrampoline(simulation, lemming, object) {
     if (object.triggered) return;
-    if (lemming.state === "falling") {
-        simulation.enter(lemming, "jumping");
+    if (lemming.state === LemmingState.FALLING) {
+        simulation.enter(lemming, LemmingState.JUMPING);
         launchLemming(lemming, lemming.direction * 2, 3, simulation.tables.gravityDelays);
-    } else if (!["jumping", "launched", "hopping"].includes(lemming.state)) return;
+    } else if (
+        ![LemmingState.JUMPING, LemmingState.LAUNCHED, LemmingState.HOPPING].includes(lemming.state)
+    )
+        return;
     const edgeDistance = Math.min(lemming.x & 15, 15 - (lemming.x & 15));
     const forward = edgeDistance <= 1 ? 1 : 2;
     const rise = edgeDistance <= 1 ? 4 : edgeDistance <= 4 ? 5 : 6;

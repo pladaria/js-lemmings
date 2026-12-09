@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 /** PROCESS:52cc/0c93. A tribal bomb launches every nearby actor, including its owner. */
 export function blastLemmings(simulation, x, y) {
     simulation.removeMaskedTerrain(1, 0, x - 11, y - 15);
@@ -8,7 +9,7 @@ export function blastLemmings(simulation, x, y) {
 
 export function launchBlastWave(simulation, x, y) {
     for (const lemming of simulation.lemmings) {
-        if (!lemming.active || lemming.state === "magnetizing") continue;
+        if (!lemming.active || lemming.state === LemmingState.MAGNETIZING) continue;
         const dx = lemming.x - x;
         if (Math.abs(dx) >= 48 || Math.abs(lemming.y - y) >= 48) continue;
         const vx = dx === 0 ? 0 : Math.sign(dx) * (6 - (Math.abs(dx) >> 3));

@@ -1,3 +1,4 @@
+import { LemmingState } from "./lemming-states.mjs";
 import {
     ObjectGraphicFlags,
     METADATA_ONLY_GRAPHIC,
@@ -94,142 +95,145 @@ import {
     leaveTightSpace,
 } from "./states/special.mjs";
 
-const STATES = {
-    walking: { id: 0, update: walkLemming },
-    jumping: { id: 1, update: jumpLemming },
-    running: { id: 2, update: runLemming },
-    filling: { id: 3, update: pourFiller },
-    ballooning: { id: 4, update: flyBalloon },
-    archery: { id: 5, update: aimBow },
-    attracting: { id: 6, update: performAttractor },
-    bombing: { id: 7, update: detonateBomb },
-    scooping: { id: 8, update: scoopDiagonally },
-    hopping: { id: 9, update: prepareHop },
-    skating: { id: 10, update: skateLemming },
-    kayaking: { id: 11, update: paddleKayak },
-    swimming: { id: 12, update: swimLemming },
-    rolling: { id: 13, update: rollOnTerrain },
-    flyingCarpet: { id: 14, update: flyCarpet },
-    clubBashing: { id: 15, update: bashWithClub },
-    throwing: { id: 16, update: throwProjectile },
-    digging: { id: 17, update: digDown },
-    climbing: { id: 18, update: climbWall },
-    building: { id: 19, update: buildStairs },
-    bashing: { id: 20, update: bashHorizontally },
-    mining: { id: 21, update: mineDiagonally },
-    floating: { id: 22, update: floatDown },
-    lasering: { id: 23, update: laserTerrain },
-    exploding: { id: 24, update: explodeClassic },
-    magnetizing: { id: 25, update: walkMagneticSurface },
-    bazooka: { id: 26, update: fireBazooka },
-    throwingSpear: { id: 27, update: throwProjectile },
-    fencing: { id: 28, update: fenceDiagonally },
-    stomping: { id: 29, update: stompDown },
-    skiing: { id: 30, update: rollOnTerrain },
-    stacking: { id: 31, update: stackBricks },
-    poleVaulting: { id: 32, update: vaultWithPole },
-    mortar: { id: 33, update: fireMortar },
-    platforming: { id: 34, update: buildPlatform },
-    diving: { id: 35, update: diveLemming },
-    flameThrowing: { id: 36, update: burnTerrain },
-    superLemming: { id: 37, update: controlSuperLemming },
-    surfing: { id: 38, update: surfWater },
-    planting: { id: 39, update: plantLemming },
-    parachuting: { id: 40, update: parachuteDown },
-    sliding: { id: 41, update: slideDownWall },
-    rockClimbing: { id: 42, update: climbRock },
-    jetpacking: { id: 43, update: flyJetpack },
-    shimming: { id: 44, update: shimmyLemming },
-    roping: { id: 45, update: operateRoper },
-    twisting: { id: 46, update: twistTerrain },
-    pouringSand: { id: 47, update: pourFiller },
-    pouringGlue: { id: 48, update: pourFiller },
-    flyingIcarus: { id: 49, update: flyIcarus },
-    hangGliding: { id: 50, update: hangGlide },
-    blocking: { id: 51, update: blockLemmings },
-    dancing: { id: 53, update: danceAtAttractor },
-    falling: { id: 64, update: fallLemming },
-    launched: { id: 65, update: moveLaunchedLemming },
-    stunned: { id: 66, update: recoverFromFall },
-    holdingChain: { id: 79, update: followChain },
-    exiting: { id: 80, update: finishExitAnimation },
-    suctionTransport: { id: 92, update: travelSuction },
-    drowning: { id: 93, update: drownLemming },
-    splatting: { id: 94, update: finishDeathAnimation },
-    burning: { id: 95, update: finishDeathAnimation },
-    stuck: { id: 107, update: leaveTightSpace },
-    failedVault: { id: 108, update: recoverFailedVault },
-    turningOnIce: { id: 109, update: turnOnIce },
-    grabbed: { id: 110, update: travelGrabber },
-    slidingOnIce: { id: 111, update: slideOnIce },
-    builderShrug: { id: 123, update: shrugLemming },
-    platformerShrug: { id: 124, update: shrugLemming },
-    climbingOver: { id: 125, update: climbOverLedge },
-    teleporting: { id: 129, update: teleportLemming },
-    pressingValve: { id: 130, update: finishValvePress },
-    leavingWater: { id: 131, update: leaveWater },
-    releasingWall: { id: 132, update: releaseWall },
-    shimmyToWall: { id: 133, update: shimmyToWall },
-    hopAirborne: { id: 134, update: hopLemming },
-    skiAirborne: { id: 135, update: moveRollingAirborne },
-    rollerAirborne: { id: 136, update: moveRollingAirborne },
-    trapCaught: { id: 137, update: (simulation, lemming) => simulation.remove(lemming) },
-    springCaught: { id: 138, update: finishDeathAnimation },
+const STATE_HANDLERS = {
+    [LemmingState.WALKING]: { id: 0, update: walkLemming },
+    [LemmingState.JUMPING]: { id: 1, update: jumpLemming },
+    [LemmingState.RUNNING]: { id: 2, update: runLemming },
+    [LemmingState.FILLING]: { id: 3, update: pourFiller },
+    [LemmingState.BALLOONING]: { id: 4, update: flyBalloon },
+    [LemmingState.ARCHERY]: { id: 5, update: aimBow },
+    [LemmingState.ATTRACTING]: { id: 6, update: performAttractor },
+    [LemmingState.BOMBING]: { id: 7, update: detonateBomb },
+    [LemmingState.SCOOPING]: { id: 8, update: scoopDiagonally },
+    [LemmingState.HOPPING]: { id: 9, update: prepareHop },
+    [LemmingState.SKATING]: { id: 10, update: skateLemming },
+    [LemmingState.KAYAKING]: { id: 11, update: paddleKayak },
+    [LemmingState.SWIMMING]: { id: 12, update: swimLemming },
+    [LemmingState.ROLLING]: { id: 13, update: rollOnTerrain },
+    [LemmingState.FLYING_CARPET]: { id: 14, update: flyCarpet },
+    [LemmingState.CLUB_BASHING]: { id: 15, update: bashWithClub },
+    [LemmingState.THROWING]: { id: 16, update: throwProjectile },
+    [LemmingState.DIGGING]: { id: 17, update: digDown },
+    [LemmingState.CLIMBING]: { id: 18, update: climbWall },
+    [LemmingState.BUILDING]: { id: 19, update: buildStairs },
+    [LemmingState.BASHING]: { id: 20, update: bashHorizontally },
+    [LemmingState.MINING]: { id: 21, update: mineDiagonally },
+    [LemmingState.FLOATING]: { id: 22, update: floatDown },
+    [LemmingState.LASERING]: { id: 23, update: laserTerrain },
+    [LemmingState.EXPLODING]: { id: 24, update: explodeClassic },
+    [LemmingState.MAGNETIZING]: { id: 25, update: walkMagneticSurface },
+    [LemmingState.BAZOOKA]: { id: 26, update: fireBazooka },
+    [LemmingState.THROWING_SPEAR]: { id: 27, update: throwProjectile },
+    [LemmingState.FENCING]: { id: 28, update: fenceDiagonally },
+    [LemmingState.STOMPING]: { id: 29, update: stompDown },
+    [LemmingState.SKIING]: { id: 30, update: rollOnTerrain },
+    [LemmingState.STACKING]: { id: 31, update: stackBricks },
+    [LemmingState.POLE_VAULTING]: { id: 32, update: vaultWithPole },
+    [LemmingState.MORTAR]: { id: 33, update: fireMortar },
+    [LemmingState.PLATFORMING]: { id: 34, update: buildPlatform },
+    [LemmingState.DIVING]: { id: 35, update: diveLemming },
+    [LemmingState.FLAME_THROWING]: { id: 36, update: burnTerrain },
+    [LemmingState.SUPER_LEMMING]: { id: 37, update: controlSuperLemming },
+    [LemmingState.SURFING]: { id: 38, update: surfWater },
+    [LemmingState.PLANTING]: { id: 39, update: plantLemming },
+    [LemmingState.PARACHUTING]: { id: 40, update: parachuteDown },
+    [LemmingState.SLIDING]: { id: 41, update: slideDownWall },
+    [LemmingState.ROCK_CLIMBING]: { id: 42, update: climbRock },
+    [LemmingState.JETPACKING]: { id: 43, update: flyJetpack },
+    [LemmingState.SHIMMYING]: { id: 44, update: shimmyLemming },
+    [LemmingState.ROPING]: { id: 45, update: operateRoper },
+    [LemmingState.TWISTING]: { id: 46, update: twistTerrain },
+    [LemmingState.POURING_SAND]: { id: 47, update: pourFiller },
+    [LemmingState.POURING_GLUE]: { id: 48, update: pourFiller },
+    [LemmingState.FLYING_ICARUS]: { id: 49, update: flyIcarus },
+    [LemmingState.HANG_GLIDING]: { id: 50, update: hangGlide },
+    [LemmingState.BLOCKING]: { id: 51, update: blockLemmings },
+    [LemmingState.DANCING]: { id: 53, update: danceAtAttractor },
+    [LemmingState.FALLING]: { id: 64, update: fallLemming },
+    [LemmingState.LAUNCHED]: { id: 65, update: moveLaunchedLemming },
+    [LemmingState.STUNNED]: { id: 66, update: recoverFromFall },
+    [LemmingState.HOLDING_CHAIN]: { id: 79, update: followChain },
+    [LemmingState.EXITING]: { id: 80, update: finishExitAnimation },
+    [LemmingState.SUCTION_TRANSPORT]: { id: 92, update: travelSuction },
+    [LemmingState.DROWNING]: { id: 93, update: drownLemming },
+    [LemmingState.SPLATTING]: { id: 94, update: finishDeathAnimation },
+    [LemmingState.BURNING]: { id: 95, update: finishDeathAnimation },
+    [LemmingState.STUCK]: { id: 107, update: leaveTightSpace },
+    [LemmingState.FAILED_VAULT]: { id: 108, update: recoverFailedVault },
+    [LemmingState.TURNING_ON_ICE]: { id: 109, update: turnOnIce },
+    [LemmingState.GRABBED]: { id: 110, update: travelGrabber },
+    [LemmingState.SLIDING_ON_ICE]: { id: 111, update: slideOnIce },
+    [LemmingState.BUILDER_SHRUG]: { id: 123, update: shrugLemming },
+    [LemmingState.PLATFORMER_SHRUG]: { id: 124, update: shrugLemming },
+    [LemmingState.CLIMBING_OVER]: { id: 125, update: climbOverLedge },
+    [LemmingState.TELEPORTING]: { id: 129, update: teleportLemming },
+    [LemmingState.PRESSING_VALVE]: { id: 130, update: finishValvePress },
+    [LemmingState.LEAVING_WATER]: { id: 131, update: leaveWater },
+    [LemmingState.RELEASING_WALL]: { id: 132, update: releaseWall },
+    [LemmingState.SHIMMY_TO_WALL]: { id: 133, update: shimmyToWall },
+    [LemmingState.HOP_AIRBORNE]: { id: 134, update: hopLemming },
+    [LemmingState.SKI_AIRBORNE]: { id: 135, update: moveRollingAirborne },
+    [LemmingState.ROLLER_AIRBORNE]: { id: 136, update: moveRollingAirborne },
+    [LemmingState.TRAP_CAUGHT]: {
+        id: 137,
+        update: (simulation, lemming) => simulation.remove(lemming),
+    },
+    [LemmingState.SPRING_CAUGHT]: { id: 138, update: finishDeathAnimation },
 };
 
 const SKILLS = new Map([
-    [0, "walking"],
-    [1, "jumping"],
-    [2, "running"],
-    [3, "filling"],
-    [4, "ballooning"],
-    [5, "archery"],
-    [6, "attracting"],
-    [7, "bombing"],
-    [8, "scooping"],
-    [9, "hopping"],
-    [10, "skating"],
-    [11, "kayaking"],
-    [12, "swimming"],
-    [13, "rolling"],
-    [14, "flyingCarpet"],
-    [15, "clubBashing"],
-    [16, "throwing"],
-    [17, "digging"],
-    [18, "climbing"],
-    [19, "building"],
-    [20, "bashing"],
-    [21, "mining"],
-    [22, "floating"],
-    [23, "lasering"],
-    [24, "exploding"],
-    [25, "magnetizing"],
-    [26, "bazooka"],
-    [27, "throwingSpear"],
-    [28, "fencing"],
-    [29, "stomping"],
-    [30, "skiing"],
-    [31, "stacking"],
-    [32, "poleVaulting"],
-    [33, "mortar"],
-    [34, "platforming"],
-    [35, "diving"],
-    [36, "flameThrowing"],
-    [37, "superLemming"],
-    [38, "surfing"],
-    [39, "planting"],
-    [40, "parachuting"],
-    [41, "sliding"],
-    [42, "rockClimbing"],
-    [43, "jetpacking"],
-    [44, "shimming"],
-    [45, "roping"],
-    [46, "twisting"],
-    [47, "pouringSand"],
-    [48, "pouringGlue"],
-    [49, "flyingIcarus"],
-    [50, "hangGliding"],
-    [51, "blocking"],
+    [0, LemmingState.WALKING],
+    [1, LemmingState.JUMPING],
+    [2, LemmingState.RUNNING],
+    [3, LemmingState.FILLING],
+    [4, LemmingState.BALLOONING],
+    [5, LemmingState.ARCHERY],
+    [6, LemmingState.ATTRACTING],
+    [7, LemmingState.BOMBING],
+    [8, LemmingState.SCOOPING],
+    [9, LemmingState.HOPPING],
+    [10, LemmingState.SKATING],
+    [11, LemmingState.KAYAKING],
+    [12, LemmingState.SWIMMING],
+    [13, LemmingState.ROLLING],
+    [14, LemmingState.FLYING_CARPET],
+    [15, LemmingState.CLUB_BASHING],
+    [16, LemmingState.THROWING],
+    [17, LemmingState.DIGGING],
+    [18, LemmingState.CLIMBING],
+    [19, LemmingState.BUILDING],
+    [20, LemmingState.BASHING],
+    [21, LemmingState.MINING],
+    [22, LemmingState.FLOATING],
+    [23, LemmingState.LASERING],
+    [24, LemmingState.EXPLODING],
+    [25, LemmingState.MAGNETIZING],
+    [26, LemmingState.BAZOOKA],
+    [27, LemmingState.THROWING_SPEAR],
+    [28, LemmingState.FENCING],
+    [29, LemmingState.STOMPING],
+    [30, LemmingState.SKIING],
+    [31, LemmingState.STACKING],
+    [32, LemmingState.POLE_VAULTING],
+    [33, LemmingState.MORTAR],
+    [34, LemmingState.PLATFORMING],
+    [35, LemmingState.DIVING],
+    [36, LemmingState.FLAME_THROWING],
+    [37, LemmingState.SUPER_LEMMING],
+    [38, LemmingState.SURFING],
+    [39, LemmingState.PLANTING],
+    [40, LemmingState.PARACHUTING],
+    [41, LemmingState.SLIDING],
+    [42, LemmingState.ROCK_CLIMBING],
+    [43, LemmingState.JETPACKING],
+    [44, LemmingState.SHIMMYING],
+    [45, LemmingState.ROPING],
+    [46, LemmingState.TWISTING],
+    [47, LemmingState.POURING_SAND],
+    [48, LemmingState.POURING_GLUE],
+    [49, LemmingState.FLYING_ICARUS],
+    [50, LemmingState.HANG_GLIDING],
+    [51, LemmingState.BLOCKING],
 ]);
 
 /** An explicit analysis gap must never become an approximate or silently idle state. */
@@ -413,7 +417,7 @@ export class TribesSimulation {
     spawn(x, y, direction = 1) {
         const lemming = new TribesLemming(this.lemmings.length, x, y, direction);
         this.lemmings.push(lemming);
-        this.enter(lemming, "falling");
+        this.enter(lemming, LemmingState.FALLING);
         return lemming;
     }
 
@@ -421,7 +425,7 @@ export class TribesSimulation {
         this.inactive = 0;
         for (const lemming of this.lemmings) {
             if (lemming.active) {
-                const state = STATES[lemming.state];
+                const state = STATE_HANDLERS[lemming.state];
                 if (!state) throw new UnportedTribesBehavior(`state ${lemming.state}`);
                 state.update(this, lemming);
                 this.checkCollisions(lemming);
@@ -442,41 +446,43 @@ export class TribesSimulation {
     }
 
     enter(lemming, name, { assigning = false, object = null, sprite = null } = {}) {
-        if (name === "walking" && lemming.abilities.runner) name = "running";
+        if (name === LemmingState.WALKING && lemming.abilities.runner) name = LemmingState.RUNNING;
         const previous = lemming.state;
-        if (name === "kayaking" && this.pureCollision(lemming.x, lemming.y) !== "water")
+        if (name === LemmingState.KAYAKING && this.pureCollision(lemming.x, lemming.y) !== "water")
             return false;
-        if (name === "lasering" && this.laserOwner !== null) return false;
-        if (name === "archery" && !this.archerAvailable) return false;
-        if (name === "roping" && !this.roperAvailable) return false;
-        if (name === "shimmyToWall") {
+        if (name === LemmingState.LASERING && this.laserOwner !== null) return false;
+        if (name === LemmingState.ARCHERY && !this.archerAvailable) return false;
+        if (name === LemmingState.ROPING && !this.roperAvailable) return false;
+        if (name === LemmingState.SHIMMY_TO_WALL) {
             const free = [0, 1, 2, 3, 4].find(
                 (step) => !this.terrain.has(lemming.x + step * lemming.direction, lemming.y - 9),
             );
             if (free === undefined) {
                 lemming.y--;
-                return this.enter(lemming, "releasingWall");
+                return this.enter(lemming, LemmingState.RELEASING_WALL);
             }
             lemming.x += (free - 1) * lemming.direction;
         } else if (
-            name === "shimming" &&
-            previous !== "releasingWall" &&
+            name === LemmingState.SHIMMYING &&
+            previous !== LemmingState.RELEASING_WALL &&
             hasVerticalTerrain(this.terrain, lemming.x, lemming.y - 1, 10)
         )
             return false;
         if (
-            previous === "magnetizing" &&
+            previous === LemmingState.MAGNETIZING &&
             lemming.animation.frame > 7 &&
-            !["drowning", "exploding", "springCaught"].includes(name)
+            ![LemmingState.DROWNING, LemmingState.EXPLODING, LemmingState.SPRING_CAUGHT].includes(
+                name,
+            )
         )
             return false;
-        if (name === "rockClimbing") {
+        if (name === LemmingState.ROCK_CLIMBING) {
             if (hasVerticalTerrain(this.terrain, lemming.x - lemming.direction, lemming.y - 1, 6)) {
                 lemming.x -= lemming.direction;
                 lemming.direction = -lemming.direction;
                 return false;
             }
-        } else if (name === "releasingWall") {
+        } else if (name === LemmingState.RELEASING_WALL) {
             if (
                 this.terrain.has(lemming.x, lemming.y) ||
                 this.terrain.has(lemming.x, lemming.y + 1)
@@ -484,30 +490,36 @@ export class TribesSimulation {
                 if (this.terrain.has(lemming.x, lemming.y)) lemming.y--;
                 else lemming.y++;
                 lemming.direction = -lemming.direction;
-                return this.enter(lemming, "walking");
+                return this.enter(lemming, LemmingState.WALKING);
             }
         }
-        if (name === "hopping" && previous !== "hopAirborne") {
+        if (name === LemmingState.HOPPING && previous !== LemmingState.HOP_AIRBORNE) {
             if (this.jumpIsObstructed(lemming)) return false;
-            name = "hopAirborne";
+            name = LemmingState.HOP_AIRBORNE;
         }
-        const state = STATES[name];
+        const state = STATE_HANDLERS[name];
         if (!state) throw new UnportedTribesBehavior(`state ${name}`);
         let heldProjectile;
         let fillSystem;
-        if (["filling", "pouringSand", "pouringGlue"].includes(name)) {
+        if (
+            [LemmingState.FILLING, LemmingState.POURING_SAND, LemmingState.POURING_GLUE].includes(
+                name,
+            )
+        ) {
             fillSystem = this.fill.reserve(
-                name === "filling" ? 0 : name === "pouringSand" ? 1 : 2,
+                name === LemmingState.FILLING ? 0 : name === LemmingState.POURING_SAND ? 1 : 2,
                 lemming.direction,
             );
             if (!fillSystem) return false;
         }
-        if (name === "throwing" || name === "throwingSpear") {
-            heldProjectile = this.projectiles.reserve(name === "throwing" ? "throw" : "spear");
+        if (name === LemmingState.THROWING || name === LemmingState.THROWING_SPEAR) {
+            heldProjectile = this.projectiles.reserve(
+                name === LemmingState.THROWING ? "throw" : "spear",
+            );
             if (!heldProjectile) return false;
-            if (name === "throwing") heldProjectile.heading = 0;
+            if (name === LemmingState.THROWING) heldProjectile.heading = 0;
         }
-        if (name === "superLemming") {
+        if (name === LemmingState.SUPER_LEMMING) {
             if (
                 this.projectiles.slots.some(
                     (entry) => entry.kind === "super" && entry.phase !== "inactive",
@@ -525,54 +537,55 @@ export class TribesSimulation {
             this.audio.playEffect(41);
         }
         retainActionMomentum(lemming);
-        if (name === "jumping") {
+        if (name === LemmingState.JUMPING) {
             // PROCESS:7eaa checks all ten pixels above the feet before applying an impulse.
-            if (this.jumpIsObstructed(lemming)) return this.enter(lemming, "launched");
-            if (previous === "stacking") lemming.y--;
+            if (this.jumpIsObstructed(lemming)) return this.enter(lemming, LemmingState.LAUNCHED);
+            if (previous === LemmingState.STACKING) lemming.y--;
             lemming.y--;
             lemming.jump.pose = -1;
             const speed = lemming.abilities.runner ? 4 : 3;
             launchLemming(lemming, speed * lemming.direction, -speed, this.tables.gravityDelays);
             this.audio.playEffect(49);
-        } else if (name === "diving") {
+        } else if (name === LemmingState.DIVING) {
             lemming.diving.pose = 0;
             lemming.x += 3 * lemming.direction;
             const speed = lemming.abilities.runner ? 3 : 2;
             launchLemming(lemming, speed * lemming.direction, -speed, this.tables.gravityDelays);
-        } else if (name === "shimming" && previous !== "releasingWall") {
-            if (previous === "stacking") lemming.y--;
+        } else if (name === LemmingState.SHIMMYING && previous !== LemmingState.RELEASING_WALL) {
+            if (previous === LemmingState.STACKING) lemming.y--;
             lemming.y--;
             lemming.shimmy.pose = -1;
             const speed = lemming.abilities.runner ? 4 : 3;
             launchLemming(lemming, speed * lemming.direction, -speed, this.tables.gravityDelays);
-        } else if (name === "hopAirborne") {
+        } else if (name === LemmingState.HOP_AIRBORNE) {
             lemming.hop.pose = -1;
             const probeY = lemming.y - (assigning ? 0 : 1);
             if (this.terrain.has(lemming.x + lemming.direction, probeY))
                 lemming.x -= lemming.direction;
             launchLemming(lemming, lemming.direction * 2, -3, this.tables.gravityDelays);
         }
-        if (name === "suctionTransport" || name === "grabbed")
-            lemming.direction = name === "grabbed" ? -1 : 1;
+        if (name === LemmingState.SUCTION_TRANSPORT || name === LemmingState.GRABBED)
+            lemming.direction = name === LemmingState.GRABBED ? -1 : 1;
         lemming.state = name;
         lemming.stateId = state.id;
         lemming.attachment = null;
         let visualId = state.id;
-        if (name === "exiting") visualId += this.world.level.style;
-        if (name === "dancing") visualId = 66 + this.world.level.style;
-        if (name === "attracting" && !this.classic) visualId = 95 + this.world.level.style;
+        if (name === LemmingState.EXITING) visualId += this.world.level.style;
+        if (name === LemmingState.DANCING) visualId = 66 + this.world.level.style;
+        if (name === LemmingState.ATTRACTING && !this.classic)
+            visualId = 95 + this.world.level.style;
         const keepAnimation =
-            name === "trapCaught" ||
-            name === "rollerAirborne" ||
-            name === "skiAirborne" ||
-            (name === "rolling" && previous === "rollerAirborne") ||
-            (name === "exploding" && lemming.fall.distance !== 0);
+            name === LemmingState.TRAP_CAUGHT ||
+            name === LemmingState.ROLLER_AIRBORNE ||
+            name === LemmingState.SKI_AIRBORNE ||
+            (name === LemmingState.ROLLING && previous === LemmingState.ROLLER_AIRBORNE) ||
+            (name === LemmingState.EXPLODING && lemming.fall.distance !== 0);
         if (!keepAnimation) this.setAnimation(lemming, visualId);
-        if (name === "suctionTransport" || name === "grabbed") {
-            lemming.direction = name === "grabbed" ? -1 : 1;
+        if (name === LemmingState.SUCTION_TRANSPORT || name === LemmingState.GRABBED) {
+            lemming.direction = name === LemmingState.GRABBED ? -1 : 1;
             lemming.interaction.object = object;
         }
-        if (name === "roping") {
+        if (name === LemmingState.ROPING) {
             this.roperAvailable = false;
             Object.assign(lemming.roper, {
                 mode: "opening",
@@ -580,24 +593,28 @@ export class TribesSimulation {
                 firedDirection: lemming.direction,
             });
         }
-        if (name === "poleVaulting") {
+        if (name === LemmingState.POLE_VAULTING) {
             lemming.pole.phase = 0;
             lemming.pole.blocked = false;
             lemming.pole.contactedPixels = 0;
-        } else if (name === "failedVault") {
+        } else if (name === LemmingState.FAILED_VAULT) {
             launchLemming(lemming, 2 * lemming.direction, -4, this.tables.gravityDelays);
         }
-        if (name === "rolling" || name === "skiing") {
+        if (name === LemmingState.ROLLING || name === LemmingState.SKIING) {
             const rolling = lemming.rolling;
-            const landing = previous === (name === "rolling" ? "rollerAirborne" : "skiAirborne");
+            const landing =
+                previous ===
+                (name === LemmingState.ROLLING
+                    ? LemmingState.ROLLER_AIRBORNE
+                    : LemmingState.SKI_AIRBORNE);
             rolling.normalized = false;
             if (!landing) {
-                rolling.vx = (name === "rolling" ? 64 : 32) * lemming.direction;
+                rolling.vx = (name === LemmingState.ROLLING ? 64 : 32) * lemming.direction;
                 rolling.vy = 0;
                 rolling.lean = 0;
                 rolling.slopes.fill(0);
-            } else if (name === "rolling") rolling.slopes.fill(0);
-        } else if (name === "rollerAirborne" || name === "skiAirborne") {
+            } else if (name === LemmingState.ROLLING) rolling.slopes.fill(0);
+        } else if (name === LemmingState.ROLLER_AIRBORNE || name === LemmingState.SKI_AIRBORNE) {
             lemming.rolling.normalized = false;
             launchLemming(
                 lemming,
@@ -606,15 +623,15 @@ export class TribesSimulation {
                 this.tables.gravityDelays,
             );
         }
-        if (name === "kayaking") {
+        if (name === LemmingState.KAYAKING) {
             lemming.y &= ~7;
             lemming.kayak.closing = false;
-        } else if (name === "surfing") {
+        } else if (name === LemmingState.SURFING) {
             lemming.flight.vx = lemming.flight.vy = 0;
             lemming.surfing.idleTicksLeft = 45;
             this.audio.playEffect(50);
         }
-        if (name === "attracting") {
+        if (name === LemmingState.ATTRACTING) {
             if (this.classic) {
                 const { animation } = lemming;
                 this.setAnimation(lemming, 0);
@@ -623,7 +640,7 @@ export class TribesSimulation {
             } else this.audio.playEffect(this.tables.attractorTunes[this.world.level.style - 1]);
         }
         if (fillSystem) lemming.filling.system = fillSystem;
-        if (name === "archery") {
+        if (name === LemmingState.ARCHERY) {
             this.archerAvailable = false;
             Object.assign(lemming.archer, { phase: "opening", recoveryTicks: 10, attemptsLeft: 6 });
         }
@@ -636,39 +653,39 @@ export class TribesSimulation {
             if (lemming.weapon.running)
                 Object.assign(lemming.animation, {
                     offsetX: -7,
-                    offsetY: name === "throwing" ? -10 : -9,
-                    height: name === "throwing" ? 10 : 9,
+                    offsetY: name === LemmingState.THROWING ? -10 : -9,
+                    height: name === LemmingState.THROWING ? 10 : 9,
                     directionFrames: 40,
                     frame: 20,
                 });
-        } else if (name === "mortar") lemming.weapon.motion = 1;
-        if (name === "magnetizing") {
+        } else if (name === LemmingState.MORTAR) lemming.weapon.motion = 1;
+        if (name === LemmingState.MAGNETIZING) {
             lemming.magnetic.orientation = 0;
             lemming.magnetic.stuckTicks = 0;
         }
-        if (previous === "lasering") this.laserOwner = null;
-        if (name === "lasering") {
+        if (previous === LemmingState.LASERING) this.laserOwner = null;
+        if (name === LemmingState.LASERING) {
             this.laserOwner = lemming;
             lemming.laser.cycle = 0;
             lemming.laser.previousLength = -1;
-        } else if (name === "flameThrowing") lemming.flame.cycle = 0;
+        } else if (name === LemmingState.FLAME_THROWING) lemming.flame.cycle = 0;
         if (
             [
-                "ballooning",
-                "flyingCarpet",
-                "jetpacking",
-                "twisting",
-                "flyingIcarus",
-                "parachuting",
-                "hangGliding",
+                LemmingState.BALLOONING,
+                LemmingState.FLYING_CARPET,
+                LemmingState.JETPACKING,
+                LemmingState.TWISTING,
+                LemmingState.FLYING_ICARUS,
+                LemmingState.PARACHUTING,
+                LemmingState.HANG_GLIDING,
             ].includes(name)
         ) {
             Object.assign(lemming.flight, { vx: 0, vy: 0, angle: 0 });
-            if (name === "flyingIcarus") lemming.flight.liftTicks = 8;
-            else if (name === "jetpacking") {
+            if (name === LemmingState.FLYING_ICARUS) lemming.flight.liftTicks = 8;
+            else if (name === LemmingState.JETPACKING) {
                 lemming.flight.fuel = 150;
                 lemming.flight.cycle = 0;
-            } else if (name === "parachuting") {
+            } else if (name === LemmingState.PARACHUTING) {
                 lemming.abilities.parachuter = true;
                 lemming.flight.vx = 2000 * lemming.direction;
                 lemming.attachment = {
@@ -678,36 +695,41 @@ export class TribesSimulation {
                     x: lemming.x - 8,
                     y: lemming.y - 17,
                 };
-            } else if (name === "hangGliding") {
+            } else if (name === LemmingState.HANG_GLIDING) {
                 lemming.flight.vx = 256 * lemming.direction;
                 lemming.flight.vy = -1500;
             }
         }
-        if (name === "walking") {
+        if (name === LemmingState.WALKING) {
             lemming.fall.distance = 0;
             lemming.walking.turnedLastTick = false;
             lemming.animation.width = 8;
             lemming.animation.frame = ((lemming.x - 2) & 7) | (lemming.direction < 0 ? 8 : 0);
-        } else if (name === "running") lemming.walking.turnedLastTick = false;
-        else if (name === "falling") lemming.fall.distance = 0;
-        else if (name === "building" || name === "stacking") {
+        } else if (name === LemmingState.RUNNING) lemming.walking.turnedLastTick = false;
+        else if (name === LemmingState.FALLING) lemming.fall.distance = 0;
+        else if (name === LemmingState.BUILDING || name === LemmingState.STACKING) {
             lemming.building.bricksLeft = 12;
-            if (name === "stacking" && lemming.direction < 0) {
+            if (name === LemmingState.STACKING && lemming.direction < 0) {
                 lemming.animation.frame = 16;
                 lemming.animation.offsetX = -8;
             }
-        } else if (name === "platforming") {
-            lemming.building.bricksLeft = previous === "platformerShrug" ? 12 : 11;
-            if (previous === "platformerShrug") {
+        } else if (name === LemmingState.PLATFORMING) {
+            lemming.building.bricksLeft = previous === LemmingState.PLATFORMER_SHRUG ? 12 : 11;
+            if (previous === LemmingState.PLATFORMER_SHRUG) {
                 lemming.animation.frame = 21;
                 lemming.animation.offsetX = lemming.direction < 0 ? -6 : -9;
             }
-        } else if (name === "floating") {
+        } else if (name === LemmingState.FLOATING) {
             lemming.abilities.floater = true;
             lemming.fall.cycle = 0;
-        } else if (name === "climbing") lemming.abilities.climber = true;
-        else if (name === "rockClimbing") lemming.wall.previousStep = 0;
-        else if (name === "sliding" && ["jumping", "hopAirborne", "shimming"].includes(previous)) {
+        } else if (name === LemmingState.CLIMBING) lemming.abilities.climber = true;
+        else if (name === LemmingState.ROCK_CLIMBING) lemming.wall.previousStep = 0;
+        else if (
+            name === LemmingState.SLIDING &&
+            [LemmingState.JUMPING, LemmingState.HOP_AIRBORNE, LemmingState.SHIMMYING].includes(
+                previous,
+            )
+        ) {
             lemming.x -= lemming.direction;
             lemming.direction = -lemming.direction;
             Object.assign(lemming.animation, {
@@ -717,10 +739,10 @@ export class TribesSimulation {
                 frame: 9,
                 directionFrames: 12,
             });
-        } else if (name === "swimming") {
+        } else if (name === LemmingState.SWIMMING) {
             lemming.y &= ~7;
             lemming.abilities.swimmer = true;
-        } else if (name === "leavingWater" && lemming.swimming.shortExit) {
+        } else if (name === LemmingState.LEAVING_WATER && lemming.swimming.shortExit) {
             Object.assign(lemming.animation, {
                 height: 11,
                 offsetY: -11,
@@ -728,8 +750,8 @@ export class TribesSimulation {
                 frame: 0,
                 directionFrames: 13,
             });
-        } else if (name === "releasingWall") lemming.wall.releaseLoops = 2;
-        else if (name === "shimming" && previous === "releasingWall") {
+        } else if (name === LemmingState.RELEASING_WALL) lemming.wall.releaseLoops = 2;
+        else if (name === LemmingState.SHIMMYING && previous === LemmingState.RELEASING_WALL) {
             lemming.direction = -lemming.direction;
             Object.assign(lemming.animation, {
                 height: 13,
@@ -740,24 +762,25 @@ export class TribesSimulation {
             });
             lemming.shimmy.anchorX = lemming.x;
             lemming.shimmy.anchorY = lemming.y - 10;
-        } else if (name === "skating") {
+        } else if (name === LemmingState.SKATING) {
             lemming.y &= ~7;
             lemming.ice.cycle = -1;
-        } else if (name === "slidingOnIce") {
+        } else if (name === LemmingState.SLIDING_ON_ICE) {
             lemming.y &= ~7;
-            if (previous !== "turningOnIce") lemming.ice.entryDirection = lemming.direction;
+            if (previous !== LemmingState.TURNING_ON_ICE)
+                lemming.ice.entryDirection = lemming.direction;
             lemming.ice.loopsLeft = 2;
-        } else if (name === "turningOnIce") {
+        } else if (name === LemmingState.TURNING_ON_ICE) {
             lemming.y &= ~7;
             lemming.ice.loopsLeft = 6;
-        } else if (name === "teleporting") {
+        } else if (name === LemmingState.TELEPORTING) {
             Object.assign(lemming.teleport, {
                 destination: object,
                 arriving: false,
                 previousState: previous,
             });
-        } else if (name === "pressingValve") lemming.interaction.object = object;
-        else if (name === "springCaught") {
+        } else if (name === LemmingState.PRESSING_VALVE) lemming.interaction.object = object;
+        else if (name === LemmingState.SPRING_CAUGHT) {
             const frames = this.world.common.lemmings.get(sprite);
             if (!frames?.length) throw new RangeError(`Missing spring animation ${sprite}`);
             const height = frames[0].y + frames[1].y;
@@ -770,25 +793,26 @@ export class TribesSimulation {
                 directionFrames: 0,
             });
             lemming.interaction.object = object;
-        } else if (name === "climbingOver") {
+        } else if (name === LemmingState.CLIMBING_OVER) {
             if (![0, 1, 2, 3].some((drop) => this.terrain.has(lemming.x, lemming.y + drop)))
-                return this.enter(lemming, "falling");
-        } else if (name === "builderShrug" && lemming.direction < 0) lemming.x++;
-        else if (name === "stunned") {
+                return this.enter(lemming, LemmingState.FALLING);
+        } else if (name === LemmingState.BUILDER_SHRUG && lemming.direction < 0) lemming.x++;
+        else if (name === LemmingState.STUNNED) {
             lemming.recovery.loopsLeft = 1;
             this.audio.playEffect(14);
-        } else if (name === "exiting") this.audio.playEffect(10);
-        else if (name === "splatting") this.audio.playEffect(15);
-        else if (name === "burning") this.audio.playEffect(51);
-        else if (name === "drowning") {
+        } else if (name === LemmingState.EXITING) this.audio.playEffect(10);
+        else if (name === LemmingState.SPLATTING) this.audio.playEffect(15);
+        else if (name === LemmingState.BURNING) this.audio.playEffect(51);
+        else if (name === LemmingState.DROWNING) {
             lemming.y &= ~7;
             this.audio.playEffect(17);
-        } else if (name === "exploding" && lemming.fall.distance !== 0) {
+        } else if (name === LemmingState.EXPLODING && lemming.fall.distance !== 0) {
             lemming.animation.frame = 16;
             lemming.animation.hidden = true;
         }
-        if (previous === "blocking") this.rebuildBlockerFields();
-        if (previous === "attracting" || name === "attracting") rebuildAttractors(this);
+        if (previous === LemmingState.BLOCKING) this.rebuildBlockerFields();
+        if (previous === LemmingState.ATTRACTING || name === LemmingState.ATTRACTING)
+            rebuildAttractors(this);
         return true;
     }
 
@@ -829,7 +853,7 @@ export class TribesSimulation {
         if (skill === 2) {
             if (lemming.abilities.runner) return false;
             lemming.abilities.runner = true;
-            if (lemming.state === "walking") this.enter(lemming, "running");
+            if (lemming.state === LemmingState.WALKING) this.enter(lemming, LemmingState.RUNNING);
         } else if ([10, 12, 18, 22, 40, 41, 42].includes(skill)) {
             const ability = {
                 10: "skater",
@@ -849,13 +873,13 @@ export class TribesSimulation {
             this.enter(lemming, name);
         } else if (!this.enter(lemming, name, { assigning: true })) return false;
         this.world.skillCounts[slot]--;
-        if (skill !== 1 || lemming.state !== "jumping") this.audio.playEffect(13);
+        if (skill !== 1 || lemming.state !== LemmingState.JUMPING) this.audio.playEffect(13);
         return true;
     }
 
     launch(lemming, vx, vy) {
         // A launcher supplies a new impulse, overriding any retained action values.
-        this.enter(lemming, "launched");
+        this.enter(lemming, LemmingState.LAUNCHED);
         launchLemming(lemming, vx, vy, this.tables.gravityDelays);
     }
 
@@ -886,7 +910,7 @@ export class TribesSimulation {
             lemming.bomb.ticksLeft = Math.max(0, lemming.bomb.ticksLeft - steps);
             if (lemming.bomb.ticksLeft !== 0) continue;
             if (this.classic) {
-                this.enter(lemming, "exploding");
+                this.enter(lemming, LemmingState.EXPLODING);
                 lemming.bomb.ticksLeft = null;
                 this.audio.playEffect(33);
             } else {
@@ -897,12 +921,13 @@ export class TribesSimulation {
     }
 
     remove(lemming) {
-        const wasBlocker = lemming.state === "blocking";
+        const wasBlocker = lemming.state === LemmingState.BLOCKING;
         lemming.active = false;
-        if (lemming.state === "superLemming") lemming.superLemming.controller.phase = "inactive";
+        if (lemming.state === LemmingState.SUPER_LEMMING)
+            lemming.superLemming.controller.phase = "inactive";
         if (this.laserOwner === lemming) this.laserOwner = null;
         if (wasBlocker) this.rebuildBlockerFields();
-        if (lemming.state === "attracting") rebuildAttractors(this);
+        if (lemming.state === LemmingState.ATTRACTING) rebuildAttractors(this);
     }
 
     checkCollisions(lemming) {
@@ -913,16 +938,16 @@ export class TribesSimulation {
             this.audio.playEffect(11);
             return this.remove(lemming);
         }
-        if (lemming.state !== "stunned" && lemming.state !== "splatting") {
+        if (lemming.state !== LemmingState.STUNNED && lemming.state !== LemmingState.SPLATTING) {
             const cell = this.terrain.cellAt(x, y);
             // PROCESS:04a5 precedes both point matching and the Classic blocker grid.
             if (
                 cell &&
                 cell.flags & CellFlags.ATTRACTOR &&
-                lemming.state === "walking" &&
+                lemming.state === LemmingState.WALKING &&
                 (this.random.next() & 12) === 0
             ) {
-                this.enter(lemming, this.classic ? "stunned" : "dancing");
+                this.enter(lemming, this.classic ? LemmingState.STUNNED : LemmingState.DANCING);
                 return;
             }
             if (cell && matchesCollisionPoint(cell, x, y)) {
@@ -931,12 +956,21 @@ export class TribesSimulation {
                     (cell.flags & CellFlags.COLLISION_INDEX_MASK) >>
                     CellFlags.COLLISION_INDEX_SHIFT;
                 if (kind === CollisionKind.ENVIRONMENT) {
-                    if (id === 0 && lemming.state !== "exiting") this.enter(lemming, "exiting");
-                    else if (id === 1 && lemming.state !== "drowning") {
-                        if (!["swimming", "kayaking", "surfing"].includes(lemming.state))
+                    if (id === 0 && lemming.state !== LemmingState.EXITING)
+                        this.enter(lemming, LemmingState.EXITING);
+                    else if (id === 1 && lemming.state !== LemmingState.DROWNING) {
+                        if (
+                            ![
+                                LemmingState.SWIMMING,
+                                LemmingState.KAYAKING,
+                                LemmingState.SURFING,
+                            ].includes(lemming.state)
+                        )
                             this.enter(
                                 lemming,
-                                lemming.abilities.swimmer ? "swimming" : "drowning",
+                                lemming.abilities.swimmer
+                                    ? LemmingState.SWIMMING
+                                    : LemmingState.DROWNING,
                             );
                     } else if (id === 2) this.collideWithIce(lemming);
                 } else if (kind === CollisionKind.OBJECT) this.collideWithObject(lemming, id);
@@ -972,7 +1006,7 @@ export class TribesSimulation {
     /** PROCESS:b69a. The strict balloon rectangle is checked after all projectile movement. */
     popBalloonsWithProjectiles() {
         for (const lemming of this.lemmings) {
-            if (!lemming.active || lemming.state !== "ballooning") continue;
+            if (!lemming.active || lemming.state !== LemmingState.BALLOONING) continue;
             for (const projectile of this.projectiles.slots) {
                 if (projectile.phase === "inactive" || projectile.kind === "throw") continue;
                 const tip = projectile.tip;
@@ -1004,8 +1038,9 @@ export class TribesSimulation {
         // PROCESS:07bc advances by one byte while comparing words; preserve that exclusion set.
         if (this.tables.iceExcludedStates.includes(lemming.stateId)) return;
         if (lemming.abilities.skater) {
-            if (lemming.state !== "skating") this.enter(lemming, "skating");
-        } else if (lemming.state !== "slidingOnIce") this.enter(lemming, "slidingOnIce");
+            if (lemming.state !== LemmingState.SKATING) this.enter(lemming, LemmingState.SKATING);
+        } else if (lemming.state !== LemmingState.SLIDING_ON_ICE)
+            this.enter(lemming, LemmingState.SLIDING_ON_ICE);
     }
 
     collideWithObject(lemming, id) {
@@ -1024,13 +1059,14 @@ export class TribesSimulation {
         if (action === 6) {
             if (object.triggered) return;
             object.triggered = true;
-            this.enter(lemming, "trapCaught");
+            this.enter(lemming, LemmingState.TRAP_CAUGHT);
             this.animateObject(object);
         } else if (action === 8) {
             const [minimum, maximum, death] = object.parameters;
             const frame = object.parts[0].frame;
             if (lemming.stateId === death || frame < minimum || frame > maximum) return;
-            const name = death === 95 ? "burning" : death === 94 ? "splatting" : null;
+            const name =
+                death === 95 ? LemmingState.BURNING : death === 94 ? LemmingState.SPLATTING : null;
             if (!name) throw new UnportedTribesBehavior(`object death ${death}`);
             this.enter(lemming, name);
         } else throw new UnportedTribesBehavior(`object collision ${action}`);
@@ -1138,7 +1174,8 @@ export class TribesSimulation {
     rebuildBlockerFields() {
         this.blockerGrid.fill(0);
         for (const lemming of this.lemmings)
-            if (lemming.active && lemming.state === "blocking") this.placeBlockerField(lemming);
+            if (lemming.active && lemming.state === LemmingState.BLOCKING)
+                this.placeBlockerField(lemming);
     }
 
     catchNearbyChain(lemming) {
@@ -1155,7 +1192,9 @@ export class TribesSimulation {
 
 function danceAtAttractor(simulation, lemming) {
     const cell = simulation.terrain.cellAt(lemming.x, lemming.y);
-    if (!cell || !(cell.flags & CellFlags.ATTRACTOR)) return simulation.enter(lemming, "walking");
-    if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
+    if (!cell || !(cell.flags & CellFlags.ATTRACTOR))
+        return simulation.enter(lemming, LemmingState.WALKING);
+    if (!simulation.terrain.has(lemming.x, lemming.y))
+        return simulation.enter(lemming, LemmingState.FALLING);
     lemming.animation.frame = (lemming.animation.frame + 1) % simulation.animationLength(lemming);
 }

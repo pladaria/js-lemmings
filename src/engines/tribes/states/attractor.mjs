@@ -1,8 +1,10 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { CellFlags } from "../map-flags.mjs";
 
 /** PROCESS:3b0d. Attractors loop their tribe-specific performance while supported. */
 export function performAttractor(simulation, lemming) {
-    if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
+    if (!simulation.terrain.has(lemming.x, lemming.y))
+        return simulation.enter(lemming, LemmingState.FALLING);
     lemming.animation.frame = (lemming.animation.frame + 1) % simulation.animationLength(lemming);
 }
 
@@ -10,7 +12,7 @@ export function performAttractor(simulation, lemming) {
 export function rebuildAttractors(simulation) {
     for (const cell of simulation.terrain.cells) cell.flags &= ~CellFlags.ATTRACTOR;
     for (const lemming of simulation.lemmings) {
-        if (!lemming.active || lemming.state !== "attracting") continue;
+        if (!lemming.active || lemming.state !== LemmingState.ATTRACTING) continue;
         const left = Math.max(0, lemming.x - 128);
         const top = Math.max(0, lemming.y - 40);
         const skipped = lemming.x < 128 ? (128 - lemming.x) >> 4 : 0;

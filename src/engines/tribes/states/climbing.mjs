@@ -1,10 +1,11 @@
+import { LemmingState } from "../lemming-states.mjs";
 /** PROCESS:403e. Wall ascent and the eight-frame ledge transition are distinct states. */
 export function climbWall(simulation, lemming) {
     const frame = (lemming.animation.frame = (lemming.animation.frame + 1) & 7);
     if (frame <= 3) {
         if (!simulation.terrain.has(lemming.x, lemming.y - 7 - frame)) {
             lemming.y -= 6 + frame;
-            simulation.enter(lemming, "climbingOver");
+            simulation.enter(lemming, LemmingState.CLIMBING_OVER);
         }
         return;
     }
@@ -12,7 +13,7 @@ export function climbWall(simulation, lemming) {
     if (simulation.terrain.has(lemming.x - lemming.direction, lemming.y - 8)) {
         lemming.direction = -lemming.direction;
         lemming.x += lemming.direction * 2;
-        simulation.enter(lemming, "falling");
+        simulation.enter(lemming, LemmingState.FALLING);
     }
 }
 
@@ -27,7 +28,7 @@ export function floatDown(simulation, lemming) {
     }
     for (let step = 0; step < fall; step++) {
         if (simulation.terrain.has(lemming.x, lemming.y))
-            return simulation.enter(lemming, "walking");
+            return simulation.enter(lemming, LemmingState.WALKING);
         lemming.y++;
     }
 }

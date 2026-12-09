@@ -1,10 +1,11 @@
+import { LemmingState } from "../lemming-states.mjs";
 /** PROCESS:3b67. A lemming trapped between walls searches upward for an empty foot position. */
 export function leaveTightSpace(simulation, lemming) {
     lemming.animation.frame = (lemming.animation.frame + 1) & 7;
     lemming.y--;
     if (!simulation.terrain.has(lemming.x, lemming.y)) {
         lemming.y++;
-        simulation.enter(lemming, "walking");
+        simulation.enter(lemming, LemmingState.WALKING);
     }
 }
 
@@ -12,15 +13,16 @@ export function leaveTightSpace(simulation, lemming) {
 export function blockLemmings(simulation, lemming) {
     lemming.animation.frame = (lemming.animation.frame + 1) & 15;
     if (!simulation.terrain.has(lemming.x, lemming.y)) {
-        simulation.enter(lemming, "walking");
+        simulation.enter(lemming, LemmingState.WALKING);
         simulation.rebuildBlockerFields();
     }
 }
 
 /** PROCESS:3beb. The original climbing-over state still checks support every update. */
 export function climbOverLedge(simulation, lemming) {
-    if (!simulation.terrain.has(lemming.x, lemming.y)) return simulation.enter(lemming, "falling");
-    if (++lemming.animation.frame >= 8) simulation.enter(lemming, "walking");
+    if (!simulation.terrain.has(lemming.x, lemming.y))
+        return simulation.enter(lemming, LemmingState.FALLING);
+    if (++lemming.animation.frame >= 8) simulation.enter(lemming, LemmingState.WALKING);
 }
 
 /** PROCESS:5fcc. Classic explosions cut on frame 15 and retain their visual tail until frame 69. */

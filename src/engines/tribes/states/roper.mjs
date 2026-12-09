@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { projectileHeading } from "../physics/projectile-motion.mjs";
 
 /** PROCESS:473e. Only one roper can aim; released ropes use the shared projectile/trail pools. */
@@ -64,7 +65,7 @@ function pointRoper(simulation, lemming) {
 function leaveRoper(simulation, lemming, walking) {
     if (walking) lemming.x -= lemming.direction;
     simulation.roperAvailable = true;
-    simulation.enter(lemming, walking ? "walking" : "falling");
+    simulation.enter(lemming, walking ? LemmingState.WALKING : LemmingState.FALLING);
 }
 
 /** PROCESS:a762 retains its Y-versus-X comparison when extending a nearby target. */

@@ -1,3 +1,4 @@
+import { LemmingState } from "../lemming-states.mjs";
 import { ObjectGraphicFlags } from "../map-flags.mjs";
 import { launchLemming } from "./ballistics.mjs";
 
@@ -131,7 +132,7 @@ export class TribesChains {
                 link.occupant = lemming;
                 lemming.chain = { chain, link };
                 followChain(this.simulation, lemming);
-                this.simulation.enter(lemming, "holdingChain");
+                this.simulation.enter(lemming, LemmingState.HOLDING_CHAIN);
                 return true;
             }
         }
@@ -147,7 +148,7 @@ export class TribesChains {
         for (const lemming of this.simulation.lemmings) {
             const attachment = lemming.chain;
             if (
-                lemming.state !== "holdingChain" ||
+                lemming.state !== LemmingState.HOLDING_CHAIN ||
                 attachment?.chain !== chain ||
                 released.has(attachment.link)
             )
@@ -160,7 +161,7 @@ export class TribesChains {
                 this.simulation.tables.gravityDelays,
             );
             this.simulation.audio.playEffect(28);
-            this.simulation.enter(lemming, "launched");
+            this.simulation.enter(lemming, LemmingState.LAUNCHED);
         }
     }
 }
