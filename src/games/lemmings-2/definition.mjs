@@ -4,5 +4,6 @@ export default Object.freeze({
     year: 1993,
     engine: "tribes",
     supported: true,
+    levelCount: 120,
     load: async () => (await import("./configuration.mjs")).default,
 });

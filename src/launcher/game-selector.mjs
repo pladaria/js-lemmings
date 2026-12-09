@@ -1,10 +1,13 @@
+import { readGameProgress } from "./progress.mjs";
+
 /** The library is independent of every game's original menus and rendering resolution. */
 export class GameSelector {
-    constructor(root, games, onSelect, gameURL = null) {
+    constructor(root, games, onSelect, gameURL = null, { storage } = {}) {
         this.root = root;
         this.buttons = new Map();
         this.listeners = [];
         this.busy = false;
+        this.storage = storage;
         const document = root.ownerDocument;
         const heading = document.createElement("h1");
         heading.textContent = "JS Lemmings";
@@ -28,7 +31,19 @@ export class GameSelector {
             const status = document.createElement("span");
             status.className = "game-status";
             status.textContent = game.supported ? "Play" : "Coming soon";
-            button.append(year, title, status);
+            button.append(year, title);
+            let progressLabel, progressBar;
+            if (readGameProgress(game, this.storage)) {
+                const progress = document.createElement("span");
+                progress.className = "game-progress";
+                progressLabel = document.createElement("span");
+                progressLabel.className = "game-progress-label";
+                progressBar = document.createElement("progress");
+                progressBar.setAttribute("aria-label", `${game.title} levels completed`);
+                progress.append(progressLabel, progressBar);
+                button.append(progress);
+            }
+            button.append(status);
             const select = (event) => {
                 if (this.busy) event.preventDefault();
                 else if (!link) onSelect(game.id);
@@ -45,10 +60,32 @@ export class GameSelector {
             };
             button.addEventListener("click", select);
             this.listeners.push(() => button.removeEventListener("click", select));
-            this.buttons.set(game.id, { button, supported: game.supported });
+            this.buttons.set(game.id, {
+                button,
+                game,
+                supported: game.supported,
+                progressLabel,
+                progressBar,
+            });
             grid.append(button);
         }
         root.replaceChildren(heading, description, grid);
+        const view = document.defaultView;
+        const refresh = () => this.refreshProgress();
+        view?.addEventListener("storage", refresh);
+        this.listeners.push(() => view?.removeEventListener("storage", refresh));
+        this.refreshProgress();
+    }
+    refreshProgress() {
+        for (const { game, progressLabel, progressBar } of this.buttons.values()) {
+            if (!progressBar) continue;
+            const { completed, total } = readGameProgress(game, this.storage);
+            progressLabel.textContent = `Levels completed: ${completed}/${total}`;
+            progressBar.max = total;
+            progressBar.value = completed;
+            progressBar.textContent = `${completed}/${total}`;
+            progressBar.setAttribute("aria-valuetext", `${completed} of ${total} levels completed`);
+        }
     }
     setBusy(busy) {
         this.busy = busy;
@@ -57,6 +94,7 @@ export class GameSelector {
             button.disabled = busy || !supported;
     }
     show(selectedId) {
+        this.refreshProgress();
         this.root.hidden = false;
         this.setBusy(false);
         const selected = this.buttons.get(selectedId);

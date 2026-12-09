@@ -4,5 +4,6 @@ export default Object.freeze({
     year: 1992,
     engine: "classic",
     supported: true,
+    levelCount: 4,
     load: async () => (await import("./configuration.mjs")).default,
 });
