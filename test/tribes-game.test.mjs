@@ -377,20 +377,20 @@ test("the wheel prefers horizontal scrolling, including pause, and respects limi
     ]) {
         game.world.level = { ...game.world.level, bounds };
         game.world.panTo(100, 80);
-        assert.equal(wheel(-1).defaultPrevented, true);
+        assert.equal(wheel(-120).defaultPrevented, true);
         assert.deepEqual(game.world.camera, { x: 100, y: 80, [axis]: axis === "x" ? 68 : 48 });
-        wheel(1);
+        wheel(120);
         assert.deepEqual(game.world.camera, { x: 100, y: 80 });
-        assert.equal(wheel(1, true).defaultPrevented, false);
+        assert.equal(wheel(120, true).defaultPrevented, false);
         assert.equal(wheel(0).defaultPrevented, false);
         assert.deepEqual(game.world.camera, { x: 100, y: 80 });
-        for (let step = 0; step < 20; step++) wheel(1);
+        for (let step = 0; step < 20; step++) wheel(120);
         assert.deepEqual(game.world.camera, {
             x: 100,
             y: 80,
             [axis]: bounds[axis === "x" ? "right" : "bottom"],
         });
-        for (let step = 0; step < 20; step++) wheel(-1);
+        for (let step = 0; step < 20; step++) wheel(-120);
         assert.deepEqual(game.world.camera, {
             x: 100,
             y: 80,
@@ -398,7 +398,44 @@ test("the wheel prefers horizontal scrolling, including pause, and respects limi
         });
     }
     await game.show("menu");
-    assert.equal(wheel(1).defaultPrevented, false);
+    assert.equal(wheel(120).defaultPrevented, false);
+});
+
+test("trackpad wheel events pan both axes smoothly without assigning skills", async (t) => {
+    const { game, canvas } = await scrollingGame(t);
+    game.world.level = {
+        ...game.world.level,
+        bounds: { left: 0, right: 320, top: 0, bottom: 160 },
+    };
+    const wheel = (deltaX, deltaY, options = {}) => {
+        const event = Object.assign(new Event("wheel", { cancelable: true }), {
+            deltaX,
+            deltaY,
+            deltaMode: 0,
+            clientX: 320,
+            clientY: 160,
+            ...options,
+        });
+        canvas.dispatchEvent(event);
+        return event;
+    };
+    assert.equal(wheel(32, 16).defaultPrevented, true);
+    assert.deepEqual(game.world.camera, { x: 112, y: 86 });
+    wheel(-32, -16);
+    assert.deepEqual(game.world.camera, { x: 100, y: 80 });
+    wheel(32, 0);
+    assert.deepEqual(game.world.camera, { x: 112, y: 80 });
+    game.gameInput.command = 8;
+    for (let event = 0; event < 16; event++) wheel(0.5, 0.5);
+    assert.deepEqual(game.world.camera, { x: 115, y: 83 });
+    assert.equal(wheel(20, 10, { ctrlKey: true }).defaultPrevented, false);
+    assert.equal(wheel(20, 10, { clientX: -10 }).defaultPrevented, false);
+    assert.deepEqual(game.world.camera, { x: 115, y: 83 });
+    assert.equal(game.input.leftPressed, false);
+    assert.equal(game.input.leftHeld, false);
+    assert.equal(game.mapDrag.active, false);
+    await game.show("menu");
+    assert.equal(wheel(20, 10).defaultPrevented, false);
 });
 
 test("blur, visibility changes, screen transitions and destruction cancel captured map drags", async (t) => {

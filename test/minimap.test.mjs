@@ -99,6 +99,43 @@ test("pointer coordinates account for centered black bars and viewport resizing"
     });
 });
 
+test("classic editions share smooth horizontal trackpad scrolling and mouse-wheel steps", async () => {
+    await withApp(({ app, pointer, rect }) => {
+        rect.width = 640;
+        rect.height = 400;
+        app.game.paused = true;
+        let assignments = 0;
+        app.game.assign = () => assignments++;
+        const wheel = (deltaX, deltaY, options = {}) =>
+            pointer("wheel", 160, 80, { deltaX, deltaY, deltaMode: 0, ...options });
+        wheel(0, 120);
+        assert.equal(app.game.view, 432);
+        wheel(0, -120);
+        assert.equal(app.game.view, 400);
+        wheel(32, 16);
+        assert.equal(app.game.view, 412);
+        wheel(0, 16);
+        assert.equal(app.game.view, 412, "Classic levels have no vertical camera travel");
+        for (let event = 0; event < 16; event++) wheel(0.5, 0.5);
+        assert.equal(app.game.view, 415, "Fractions survive fresh camera snapshots");
+        wheel(8000, 0);
+        assert.equal(app.game.view, 1280);
+        wheel(-8, 0);
+        assert.equal(app.game.view, 1277);
+        wheel(-8000, 0);
+        assert.equal(app.game.view, 16);
+        wheel(8, 0);
+        assert.equal(app.game.view, 19);
+        wheel(32, 16, { ctrlKey: true });
+        assert.equal(app.game.view, 19);
+        assert.equal(assignments, 0);
+        assert.equal(app.mapDrag.active, false);
+        app.enterScreen("menu");
+        wheel(32, 16);
+        assert.equal(app.game.view, 19);
+    });
+});
+
 test("black bars ignore clicks and wheel input while the game image remains interactive", async () => {
     await withApp(({ app, canvas, pointer, rect }) => {
         rect.width = 1200;
@@ -113,9 +150,9 @@ test("black bars ignore clicks and wheel input while the game image remains inte
         assert.equal(assignments, 0);
         app.tick();
         assert.equal(app.game.view, 400);
-        pointer("wheel", 0, 80, { ...bar, deltaY: 1 });
+        pointer("wheel", 0, 80, { ...bar, deltaY: 120 });
         assert.equal(app.game.view, 400);
-        pointer("wheel", 200, 80, { deltaY: 1 });
+        pointer("wheel", 200, 80, { deltaY: 120 });
         assert.equal(app.game.view, 432);
 
         app.enterScreen("menu");

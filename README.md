@@ -28,6 +28,7 @@ mechanics and timing.
 
 - Hold the right mouse button during gameplay to fast-forward.
 - Drag with the middle mouse button or two fingers on a touchscreen to scroll.
+- Scroll with two fingers on a trackpad.
 - Scroll with the mouse wheel: up moves left; down moves right. In Lemmings 2, levels without
   horizontal scrolling use vertical scrolling instead.
 - Separate, configurable music and effects volumes.

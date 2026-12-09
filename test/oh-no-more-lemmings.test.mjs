@@ -219,7 +219,7 @@ test("Oh No keeps its menus, ending, independent progress and shared improvement
         assert.equal(app.game.tickCount, 70);
         app.game.paused = false;
         app.game.view = 400;
-        pointer("wheel", 100, 100, { deltaY: 1 });
+        pointer("wheel", 100, 100, { deltaY: 120 });
         assert.equal(app.game.view, 432);
         pointer("pointerdown", 100, 100, { button: 1, buttons: 4 });
         pointer("pointermove", 99, 100, { buttons: 4 });

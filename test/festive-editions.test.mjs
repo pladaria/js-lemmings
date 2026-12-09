@@ -267,7 +267,7 @@ for (const { definition, names, channels } of editions) {
             app.setScreen("game");
             settle();
             app.game.view = 400;
-            pointer("wheel", 100, 100, { deltaY: 1 });
+            pointer("wheel", 100, 100, { deltaY: 120 });
             assert.equal(app.game.view, 432);
             pointer("pointerdown", 100, 100, { button: 1, buttons: 4 });
             pointer("pointermove", 99, 100, { buttons: 4 });

@@ -8,6 +8,14 @@ Classic usability additions include pixel-level panning with the middle mouse bu
 and horizontal wheel scrolling, falling back to vertical for levels without horizontal travel. The
 shared display settings and CRT effect are available.
 
+Trackpad scrolling moves both axes using the gesture distance, with subpixel accumulation and
+scaling to the displayed canvas. Detection is experimental: an event with no horizontal delta and an
+integer vertical delta whose absolute value exceeds 100 uses the mouse-wheel behavior; other events
+use two-axis trackpad scrolling. Ctrl-wheel/pinch zoom events are ignored by map scrolling.
+
+Both engines use the shared `src/platform/wheel-scroll.mjs` controller, with trackpad sensitivity
+set to 0.75. Classic levels use its horizontal axis; Lemmings 2 supports both axes.
+
 ## Implemented components
 
 - `assets/`: bounded GSCM expansion, FORM chunks, VGA planes, sprite runs and animation lists,
@@ -209,6 +217,7 @@ Select a skill and click a lemming to assign it. Some skills then use another cl
 | Arrow keys / screen edges  | Scroll within the level header's limits.                   |
 | Middle mouse / two fingers | Drag the level horizontally and vertically.                |
 | Mouse wheel                | Scroll horizontally, or vertically if horizontal is fixed. |
+| Trackpad                   | Scroll both axes with a two-finger gesture.                |
 | Escape during gameplay     | Restart the current level.                                 |
 
 Click the panel's nuke button twice within thirty presentation updates to end a level early. The

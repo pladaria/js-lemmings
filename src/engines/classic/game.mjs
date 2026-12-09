@@ -14,6 +14,7 @@ import {
 } from "./graphics/minimap.mjs";
 import { AdlibAudio } from "./audio/output.mjs";
 import { FixedClock } from "../../platform/clock.mjs";
+import { WheelScroll } from "../../platform/wheel-scroll.mjs";
 import { MapDrag } from "./input/map-drag.mjs";
 import { ProgressStore } from "./progress.mjs";
 
@@ -79,6 +80,16 @@ export class ClassicGame {
             getView: () => this.game.view,
             setView: (view) => (this.game.view = view),
             releasePointer: (pointerId) => this.releasePointer(pointerId),
+        });
+        this.wheelScroll = new WheelScroll(canvas, {
+            getView: () => ({ x: this.game.view, y: 0 }),
+            setView: ({ x }) => (this.game.view = x),
+            limits: () => ({
+                left: RULES.minimumViewX,
+                right: RULES.maximumViewX,
+                top: 0,
+                bottom: 0,
+            }),
         });
         this.held = new Set();
         this.code = "";
@@ -156,13 +167,13 @@ export class ClassicGame {
                     this.fade.active ||
                     this.screen !== "game" ||
                     event.ctrlKey ||
-                    event.deltaY === 0
+                    (!event.deltaX && !event.deltaY)
                 )
                     return;
                 this.movePointer(event);
                 if (!this.isPointerInBounds()) return;
                 event.preventDefault();
-                this.game.view += Math.sign(event.deltaY) * 32;
+                this.wheelScroll.scroll(event);
             },
             { passive: false },
         );
@@ -183,6 +194,7 @@ export class ClassicGame {
             this.stopReleaseRateHold();
             this.stopMinimapDrag();
             this.mapDrag.cancel();
+            this.wheelScroll.reset();
             this.held.clear();
             this.pointer.walkersOnly = false;
             this.pointer.direction = 0;
@@ -195,6 +207,7 @@ export class ClassicGame {
                 this.stopReleaseRateHold();
                 this.stopMinimapDrag();
                 this.mapDrag.cancel();
+                this.wheelScroll.reset();
             }
             this.clock.reset();
             this.fade.resetClock();
@@ -210,6 +223,7 @@ export class ClassicGame {
             this.stopReleaseRateHold();
             this.stopMinimapDrag();
             this.mapDrag.cancel();
+            this.wheelScroll.reset();
         }
         if (screen === "error") {
             this.pendingScreen = null;
@@ -282,6 +296,7 @@ export class ClassicGame {
             this.stopFastForward();
             this.stopReleaseRateHold();
             this.mapDrag.cancel();
+            this.wheelScroll.reset();
         }
         if (screen === "game" && this.screen !== "game") {
             const special = this.game.level.special;
@@ -851,6 +866,7 @@ export class ClassicGame {
         this.stopReleaseRateHold();
         this.stopMinimapDrag();
         this.mapDrag.cancel();
+        this.wheelScroll.reset();
         cancelAnimationFrame(this.frameId);
         for (const remove of this.listeners) remove();
         this.audio.destroy();
