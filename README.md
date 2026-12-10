@@ -15,7 +15,7 @@ Ported games so far:
 - Xmas Lemmings 1992 (1992)
 - Holiday Lemmings 1993 (1993)
 - Holiday Lemmings 1994 (1994)
-- Lemmings 2: The Tribes (1993) — with Amiga 500 music and effects
+- Lemmings 2: The Tribes (1993) - using Commodore Amiga music and effects
 
 The engine is developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing.
@@ -162,7 +162,7 @@ references are acknowledged below; their licenses are not replaced by this proje
 
 ## Credits and acknowledgements
 
-- **DMA Design and Psygnosis** for the original Lemmings game.
+- **DMA Design and Psygnosis** for the original Lemmings games.
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) for analysis of the original
   executable.
 - [Nuked-OPL3](https://github.com/nukeykt/Nuked-OPL3) by Nuke.YKT and
