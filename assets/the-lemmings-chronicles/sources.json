@@ -1,0 +1,3332 @@
+[
+    {
+        "file": "audio/gravis/1_12.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/1_12.PAT",
+        "bytes": 29507,
+        "sha256": "d08c8f52dad9017319d85b85a360592a96e20d08cfb4fcbcd7869817c1f0b4c6"
+    },
+    {
+        "file": "audio/gravis/1_14.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/1_14.PAT",
+        "bytes": 31685,
+        "sha256": "38bed9f8c2a6320391b9c2be60a9586536e98af6514ef09fcb85088b18c1c42c"
+    },
+    {
+        "file": "audio/gravis/1_2.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/1_2.PAT",
+        "bytes": 24532,
+        "sha256": "fee2ee53d21bed25317047bb0fe94b9d4537d2eda14eb45281ffb9376c7d0274"
+    },
+    {
+        "file": "audio/gravis/1_3.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/1_3.PAT",
+        "bytes": 21815,
+        "sha256": "c8dfb6dc3f9a9d18c609a1c05b20a78c9e2faff1ff26c2d50d473e8fc0b4deaa"
+    },
+    {
+        "file": "audio/gravis/1_46.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/1_46.PAT",
+        "bytes": 31778,
+        "sha256": "2c632857bca1e1a8e8e20a47d44f5dc58614c27e3f0b9b3455aec877994ee634"
+    },
+    {
+        "file": "audio/gravis/10_17.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/10_17.PAT",
+        "bytes": 29164,
+        "sha256": "25285d169dab16655177d349a473e33509a8d0793a9d9813c7b16bd4e79eec10"
+    },
+    {
+        "file": "audio/gravis/10_37.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/10_37.PAT",
+        "bytes": 21285,
+        "sha256": "272f01066e2e18557f8ad3c9a80658bca345d4c8c4525a737620cd11f76d45f8"
+    },
+    {
+        "file": "audio/gravis/10_48.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/10_48.PAT",
+        "bytes": 22525,
+        "sha256": "370ae2241f3c95c0a0b8ef30ffe65190f37f84fd3de979a0726f12eef68ea9e8"
+    },
+    {
+        "file": "audio/gravis/11_2.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/11_2.PAT",
+        "bytes": 22987,
+        "sha256": "516701956589cb02f6ab84f9834f1d59448975bd6308597824a717a60ebe7f4a"
+    },
+    {
+        "file": "audio/gravis/2_5.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/2_5.PAT",
+        "bytes": 25606,
+        "sha256": "21cdf4b584c22c20bcb1d39e089437f3279dd42560ee5dddf81c5a625b574a48"
+    },
+    {
+        "file": "audio/gravis/3_9.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/3_9.PAT",
+        "bytes": 36055,
+        "sha256": "e3a343f35fe93c9c7deb07f70194a94c21bf4d181404fb7669522803be7fe9e7"
+    },
+    {
+        "file": "audio/gravis/4_47.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/4_47.PAT",
+        "bytes": 20733,
+        "sha256": "3eda3f0a14de7636eff0d8ce8f0110a5e4e1b90ed80b30f91a42f6354883d648"
+    },
+    {
+        "file": "audio/gravis/4_48.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/4_48.PAT",
+        "bytes": 21200,
+        "sha256": "5c181d8496b1aedff990206e1ae17d0ab70bc541e197328b5cee4b5bacfaab71"
+    },
+    {
+        "file": "audio/gravis/5_15.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/5_15.PAT",
+        "bytes": 32158,
+        "sha256": "163e29ebc64933bf41280a885425342779c786a8ae2d28ee767df60368198d98"
+    },
+    {
+        "file": "audio/gravis/5_25.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/5_25.PAT",
+        "bytes": 37911,
+        "sha256": "f3a4c1d24a9db84c1225751e8c6ab6993c55427a83dc2a714e0ec8f2b121a1ef"
+    },
+    {
+        "file": "audio/gravis/5_31.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/5_31.PAT",
+        "bytes": 32953,
+        "sha256": "cad0ff29ab5990124e671621bb730aac86d1935d01b373e11c6a4103e982febb"
+    },
+    {
+        "file": "audio/gravis/5_48.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/5_48.PAT",
+        "bytes": 23703,
+        "sha256": "08656ba8d86b6585d2c14d8a014605488dfd200030ecdfa562508a4f1dffdc23"
+    },
+    {
+        "file": "audio/gravis/5_8.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/5_8.PAT",
+        "bytes": 25383,
+        "sha256": "f27260f441ae8f9765fce959f7ca18ab8069dde79e911ca9d5b5e838fc71ee07"
+    },
+    {
+        "file": "audio/gravis/6_28.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/6_28.PAT",
+        "bytes": 35897,
+        "sha256": "789f125d635e59bfd387ddad47c987d368b639fd2f1ccaf628da1c04b4864d96"
+    },
+    {
+        "file": "audio/gravis/6_45.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/6_45.PAT",
+        "bytes": 29901,
+        "sha256": "a569b1a6c5791107bbac83efa3b20adb615634d199432a38dbcfacfd2757cca2"
+    },
+    {
+        "file": "audio/gravis/6_48.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/6_48.PAT",
+        "bytes": 22519,
+        "sha256": "2f1599c91a45a7d507309819e74f18be94eddcb50e261600cd464a196e58fcb6"
+    },
+    {
+        "file": "audio/gravis/7_16.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/7_16.PAT",
+        "bytes": 24214,
+        "sha256": "eab90e6d9aeb93260e7ee129bc2a654f2e4bc054ca857c3c05f72e38d524b34c"
+    },
+    {
+        "file": "audio/gravis/7_28.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/7_28.PAT",
+        "bytes": 42305,
+        "sha256": "1aa5694fa84afe19dfd2b0390fcc5e9488f7998344d1134df867a709f6aad7aa"
+    },
+    {
+        "file": "audio/gravis/7_3.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/7_3.PAT",
+        "bytes": 26169,
+        "sha256": "c8ac2ae06ecbb66a0500af2f9929b217f236435f6aecf08f73ef1539f056993e"
+    },
+    {
+        "file": "audio/gravis/8_18.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/8_18.PAT",
+        "bytes": 44219,
+        "sha256": "ddbbac9ae03da5bb1016cc6a141122b08da58fdd1d6d8aed81e26ef7d7e02e43"
+    },
+    {
+        "file": "audio/gravis/8_47.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/8_47.PAT",
+        "bytes": 17207,
+        "sha256": "f3157579010cf56a36a000a1aa99c303aa40b2e3fac85534a3ca3279d0414569"
+    },
+    {
+        "file": "audio/gravis/9_0.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/9_0.PAT",
+        "bytes": 44903,
+        "sha256": "65937286bdf4b00724c4ebd5bffe906329ad8e0d4afbae05b85badc7f762f073"
+    },
+    {
+        "file": "audio/gravis/9_27.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/9_27.PAT",
+        "bytes": 81645,
+        "sha256": "f13aa7099a16ecaa8c5e5db8856960b98c4cb690c4c62e757eb474c70d4d2ad6"
+    },
+    {
+        "file": "audio/gravis/9_28.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/9_28.PAT",
+        "bytes": 30386,
+        "sha256": "c9882ae3ca275bb7507324fa7070481e74b7063c84b53c5c214d275e2de85bf0"
+    },
+    {
+        "file": "audio/gravis/9_47.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/9_47.PAT",
+        "bytes": 23158,
+        "sha256": "7929252c53111cc2904c6ef1de3dfa3abe8290d7d35ae7a3f8e06033d37d03b1"
+    },
+    {
+        "file": "audio/gravis/a12.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/A12.PAT",
+        "bytes": 35513,
+        "sha256": "9da85fe3449bbf76400519742332725c37098eabb679e5721d9a92d5c17ba58e"
+    },
+    {
+        "file": "audio/gravis/a41.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/A41.PAT",
+        "bytes": 43864,
+        "sha256": "aa1329faf5f53694880fd45c11dfc08ea236b8b4bf607d37112811cf125bc55d"
+    },
+    {
+        "file": "audio/gravis/a47.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/A47.PAT",
+        "bytes": 25256,
+        "sha256": "5475d4c0da6b05a871eeb015ed7bc72784fdb36dee37877c45f3dbb7539218de"
+    },
+    {
+        "file": "audio/gravis/bass10.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/BASS10.PAT",
+        "bytes": 24713,
+        "sha256": "e717415038fedbbed9a1afaa1c81d7bc45befcd9ba3daa0cbbd14b38849f8478"
+    },
+    {
+        "file": "audio/gravis/bd1.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/BD1.PAT",
+        "bytes": 16631,
+        "sha256": "89bde9da652cfbcf39f038519132c1ea8c80c9888b74e0397e421301029d2ff5"
+    },
+    {
+        "file": "audio/gravis/bongo1.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/BONGO1.PAT",
+        "bytes": 14279,
+        "sha256": "4c411564e56c37883e0922140638327d78c9b76cf38cead5178158de3949c4f6"
+    },
+    {
+        "file": "audio/gravis/claveshi.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/CLAVESHI.PAT",
+        "bytes": 27383,
+        "sha256": "a16a598a646b3122f393f082918a4e1d0a8db685df4f3ec45375b3d7064dc69a"
+    },
+    {
+        "file": "audio/gravis/claveslo.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/CLAVESLO.PAT",
+        "bytes": 19791,
+        "sha256": "444a4a1dde286f36bc079d3b2d409d2e98fe661c4935c375033fadab542af149"
+    },
+    {
+        "file": "audio/gravis/current.sts",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/CURRENT.STS",
+        "bytes": 23,
+        "sha256": "ea47bbcbd27d6440d5bd76c3c90f8ee901abf7ec1331c039e02d3cf456ae9cc5"
+    },
+    {
+        "file": "audio/gravis/custom.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/CUSTOM.INI",
+        "bytes": 601,
+        "sha256": "4c325a3ba21a56002dacf9b2c55e35b875c91c112f989a2d021c4bfe21303006"
+    },
+    {
+        "file": "audio/gravis/e1loop.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/E1LOOP.PAT",
+        "bytes": 74382,
+        "sha256": "d183dc754fe206e9baf5a3de440ba21f3f11e3dcf4b9ec3cae004aedacf00b4e"
+    },
+    {
+        "file": "audio/gravis/e2loop.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/E2LOOP.PAT",
+        "bytes": 48285,
+        "sha256": "efac6da213f1b8365957cae763c75c2747495b738d00cf4d79d9dd0dc3177529"
+    },
+    {
+        "file": "audio/gravis/hhc.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/HHC.PAT",
+        "bytes": 11122,
+        "sha256": "0868e66a7d83cc5c3f5f46c6f97e27b92f6132b1ebde501098c98809d18a7fb7"
+    },
+    {
+        "file": "audio/gravis/hho.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/HHO.PAT",
+        "bytes": 13865,
+        "sha256": "70eed3098528811a5b0a61a7e0b11bcdd329931e2855d083f92d67e17da34fb0"
+    },
+    {
+        "file": "audio/gravis/hmi.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/HMI.INI",
+        "bytes": 94,
+        "sha256": "a3ccb8c642654814140d9fbc014c1f345bde7843abef674a2273973f24058c70"
+    },
+    {
+        "file": "audio/gravis/i_.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_.PAT",
+        "bytes": 5403,
+        "sha256": "0b32f297a33d3cd9d830b7ec77274861081c45c4760132bd94e1ec3889733be6"
+    },
+    {
+        "file": "audio/gravis/i_bd.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_BD.PAT",
+        "bytes": 7199,
+        "sha256": "1264eec57db76dfae2c78b97d06f0bb1e4ada4950c3f6ca727f58a164aede1f9"
+    },
+    {
+        "file": "audio/gravis/i_choir.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_CHOIR.PAT",
+        "bytes": 25623,
+        "sha256": "a609b5872d408a41f31931e8f68d2836e65b25cbc08041efc9b82bc41fd911c7"
+    },
+    {
+        "file": "audio/gravis/i_clar.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_CLAR.PAT",
+        "bytes": 15108,
+        "sha256": "1faa82a68cc260ab7d4aa37cca73f452d50b3d284f69037b9b9a552f50768f85"
+    },
+    {
+        "file": "audio/gravis/i_crash.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_CRASH.PAT",
+        "bytes": 32705,
+        "sha256": "4ad65ac9c98047dff7192bd582ba3e0c3aeb11c507a4c7ac705dbd2b8cd350b3"
+    },
+    {
+        "file": "audio/gravis/i_door.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_DOOR.PAT",
+        "bytes": 4401,
+        "sha256": "3954f4eb476b0a40b02162a14e429ecf1398935a46fad66a10a3174233ae71a6"
+    },
+    {
+        "file": "audio/gravis/i_geron.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_GERON.PAT",
+        "bytes": 9199,
+        "sha256": "93e37379a5c8396038ed232fe0693b0c54e06054d3d6dcc2c473f61b911152ff"
+    },
+    {
+        "file": "audio/gravis/i_hhc.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_HHC.PAT",
+        "bytes": 5520,
+        "sha256": "5e6bd53360451e47caa56c567d9d420748d038e88b76943a35d12e7e41a5fa66"
+    },
+    {
+        "file": "audio/gravis/i_hho.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_HHO.PAT",
+        "bytes": 9092,
+        "sha256": "e5604e6e67c1fc1e2949c850ac6e34334b94d88049d91960630e4614344df77c"
+    },
+    {
+        "file": "audio/gravis/i_hornsh.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_HORNSH.PAT",
+        "bytes": 21215,
+        "sha256": "0aa61e346507c1bdb861e82a740c69446309f65f055f909213cbcad8090cc172"
+    },
+    {
+        "file": "audio/gravis/i_hrnlng.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_HRNLNG.PAT",
+        "bytes": 53233,
+        "sha256": "5da23e24c017e6d89ec243e0371d23c26df9de028112f472ef73a8edb2616697"
+    },
+    {
+        "file": "audio/gravis/i_lemdie.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_LEMDIE.PAT",
+        "bytes": 4289,
+        "sha256": "b324322b3de4178c2dd057d85fc4b19823e5fcd055d687abad2394961e34c84c"
+    },
+    {
+        "file": "audio/gravis/i_letsgo.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_LETSGO.PAT",
+        "bytes": 6681,
+        "sha256": "5369c9d8e7f6b701fa1dd4b689acc50b910fec82ba0777b32fd0e23ea2f80bb8"
+    },
+    {
+        "file": "audio/gravis/i_ohno.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_OHNO.PAT",
+        "bytes": 5703,
+        "sha256": "85d19b88c85ca6d6005f5da38c0fe144445a51486af74c50ae342e4bf1141c85"
+    },
+    {
+        "file": "audio/gravis/i_oing.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_OING.PAT",
+        "bytes": 3433,
+        "sha256": "0b2eb20833341e45c065438fe73f2e846b9f8e7f19e67b9750ce063464927b4f"
+    },
+    {
+        "file": "audio/gravis/i_ok.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_OK.PAT",
+        "bytes": 5447,
+        "sha256": "26ab56ffe4b650afd112c75eed7ff0e6ce82ff64a090e136f31b12b57e10852a"
+    },
+    {
+        "file": "audio/gravis/i_pluck.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_PLUCK.PAT",
+        "bytes": 14300,
+        "sha256": "0478893598f011aba8c569a2175cc47b30ae403f9a3a7fdb3dd3d5fbdbf7b481"
+    },
+    {
+        "file": "audio/gravis/i_rim.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_RIM.PAT",
+        "bytes": 5403,
+        "sha256": "0b32f297a33d3cd9d830b7ec77274861081c45c4760132bd94e1ec3889733be6"
+    },
+    {
+        "file": "audio/gravis/i_sax.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_SAX.PAT",
+        "bytes": 17532,
+        "sha256": "a7a5d70b35d47ff3421b12404f2073fae7b82832ce03cbacbc7cdc46c241a579"
+    },
+    {
+        "file": "audio/gravis/i_sn.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_SN.PAT",
+        "bytes": 8541,
+        "sha256": "0ed738639ea3f9b3d2fc894a063c1c315a590815fc81e8bca47d43466089bead"
+    },
+    {
+        "file": "audio/gravis/i_surf.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_SURF.PAT",
+        "bytes": 7101,
+        "sha256": "0dff679ba686df782eb8589c0e28950b1f6a2496763d99433b03bd01768769ad"
+    },
+    {
+        "file": "audio/gravis/i_timp.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_TIMP.PAT",
+        "bytes": 36965,
+        "sha256": "90e6053e2b6618308cb10a9370d6bec8472a7bd59be6e712f8f176473b4a2dec"
+    },
+    {
+        "file": "audio/gravis/i_trump.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_TRUMP.PAT",
+        "bytes": 12834,
+        "sha256": "59cf2ff9784504a9eeccd858a072c3ae205eb9c04a12602e695ae706ce346c05"
+    },
+    {
+        "file": "audio/gravis/i_whee.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_WHEE.PAT",
+        "bytes": 15907,
+        "sha256": "c0ba6c0693ac81066b42cdd5545f0aeca374f39ea385d5521851362b77c52b32"
+    },
+    {
+        "file": "audio/gravis/i_yipee.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/I_YIPEE.PAT",
+        "bytes": 9463,
+        "sha256": "c7517df0870bb55cd397e7f311f29221f21f0f36d57d1e163b9c27c01ff76c8b"
+    },
+    {
+        "file": "audio/gravis/marimba1.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/MARIMBA1.PAT",
+        "bytes": 28127,
+        "sha256": "f04912638b33d6ee7ebd5c9b4c697a69d1ab8743694a4de9a36dd4768280265a"
+    },
+    {
+        "file": "audio/gravis/nickel.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/NICKEL.PAT",
+        "bytes": 18526,
+        "sha256": "a9409f54bfcf1dbc8aa9c886d2ffbbd34fa1fa7553db5034e028b74478934798"
+    },
+    {
+        "file": "audio/gravis/p_a#3.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_A#3.PAT",
+        "bytes": 16737,
+        "sha256": "f131e4ab70a4e03119aa76adec9ab65013d09e893361b3bd2599cac8baa1ab33"
+    },
+    {
+        "file": "audio/gravis/p_a2.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_A2.PAT",
+        "bytes": 54623,
+        "sha256": "8a8ca7af2a33885034d6fbc210af45fb560aa5032905452d471684d97383ea04"
+    },
+    {
+        "file": "audio/gravis/p_c#3.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_C#3.PAT",
+        "bytes": 21818,
+        "sha256": "c7f7f846ff1d59f946a2a5595e5bbfa5592e03c6ad570e7b802e63769ee33cd0"
+    },
+    {
+        "file": "audio/gravis/p_c#4.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_C#4.PAT",
+        "bytes": 17750,
+        "sha256": "3b9778cc395f33f432bcd005222a903c5a231f6de0d47bbb18b7d2a349941e2b"
+    },
+    {
+        "file": "audio/gravis/p_c3.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_C3.PAT",
+        "bytes": 20108,
+        "sha256": "441e60599abb968363d6d6064b6dad8c739f5e346ec269333dde0f21cea448d5"
+    },
+    {
+        "file": "audio/gravis/p_d#3.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_D#3.PAT",
+        "bytes": 21138,
+        "sha256": "aa4c65d5a98fa910659eabdabcca9177ea4bfd78834a92d3352cc39ff2e09f22"
+    },
+    {
+        "file": "audio/gravis/p_d#4.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_D#4.PAT",
+        "bytes": 8237,
+        "sha256": "e9fd77b4d942bd65acfd75c360368216346fc2e8877bad7bc46bcb96488e6fed"
+    },
+    {
+        "file": "audio/gravis/p_d2.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_D2.PAT",
+        "bytes": 38254,
+        "sha256": "15332565b6c700e412dad04b727c8b6977d72caad8d639e1f48624d8066ce061"
+    },
+    {
+        "file": "audio/gravis/p_d3.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_D3.PAT",
+        "bytes": 19254,
+        "sha256": "d83fe4892f3a1d3d4df71e7503f00823146105f20bdb9b174b964dad65080544"
+    },
+    {
+        "file": "audio/gravis/p_e3.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_E3.PAT",
+        "bytes": 21619,
+        "sha256": "81d79e74351885a9cd27184f61c9f1c2d12b98189cd6efc21148055f9326f4d6"
+    },
+    {
+        "file": "audio/gravis/p_f#2.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_F#2.PAT",
+        "bytes": 19471,
+        "sha256": "b6718007d9da8d1ec7a84f20c4f8767ccd4de43b5e8216ce9445c2d7a3077afd"
+    },
+    {
+        "file": "audio/gravis/p_f#4.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_F#4.PAT",
+        "bytes": 9695,
+        "sha256": "38798ab55026ca2389f716f3c70662f82e2bb48344078d12ed61220ec7f42e03"
+    },
+    {
+        "file": "audio/gravis/p_g#4.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/P_G#4.PAT",
+        "bytes": 5120,
+        "sha256": "8318b5b44880be4336419c5d45b694fbc30ba743e8add272b2f7ee946ac36ede"
+    },
+    {
+        "file": "audio/gravis/sn1.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/SN1.PAT",
+        "bytes": 17863,
+        "sha256": "8f0b311bea4cb168bd852676bbcc20cd182dee45d9b0b58921e35fa905e3d8a8"
+    },
+    {
+        "file": "audio/gravis/sn2.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/SN2.PAT",
+        "bytes": 20018,
+        "sha256": "aefbc7c70811cee2cdf039d7dd5d335a7db5e8b30b750129032a0a98f12d92de"
+    },
+    {
+        "file": "audio/gravis/sn3.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/SN3.PAT",
+        "bytes": 17975,
+        "sha256": "39163ead20469bf53d8a8f7852faa87a597dc96d6872bb5179610caab6d24af7"
+    },
+    {
+        "file": "audio/gravis/spagwest.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/SPAGWEST.PAT",
+        "bytes": 25092,
+        "sha256": "66bd53a8e04ad9de4f76f12672ac777ea7e428fc65af5a3f49f875b42baa9fa7"
+    },
+    {
+        "file": "audio/gravis/tamb.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TAMB.PAT",
+        "bytes": 8557,
+        "sha256": "1379da8ad45a0502bf9063178960f247a1b380ad27845462e4f854b52dac4f35"
+    },
+    {
+        "file": "audio/gravis/tomhi.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TOMHI.PAT",
+        "bytes": 16031,
+        "sha256": "6fadc3c8c4e14e588569af7495ca8c713835ba883ec48c7b72106b718c78eca1"
+    },
+    {
+        "file": "audio/gravis/tomlo.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TOMLO.PAT",
+        "bytes": 22019,
+        "sha256": "8aca45ca569f5b4ad6f8d014177625d9b787d8d5c26308f10c4e6edd92c28524"
+    },
+    {
+        "file": "audio/gravis/tommid.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TOMMID.PAT",
+        "bytes": 17170,
+        "sha256": "314230f7eb4c6c221faebb98e44705f123e1b273eee80fef537b1c4f2f1b1d0c"
+    },
+    {
+        "file": "audio/gravis/tommidhi.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TOMMIDHI.PAT",
+        "bytes": 15910,
+        "sha256": "27f2a32a9b399f043989ddd48cf91acbc021ca56e8824ab88aab816ee8bd9fdf"
+    },
+    {
+        "file": "audio/gravis/tune002.hmi",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE002.HMI",
+        "bytes": 64887,
+        "sha256": "e774b866f30d1a71db6320572bf0e9505dab91a5f534cd84c189936eb497ddbb"
+    },
+    {
+        "file": "audio/gravis/tune002.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE002.INI",
+        "bytes": 454,
+        "sha256": "0a7ac25b3b6155e5958c8bc8ec5ee0696c96b68862e182e37889fd015030b0ee"
+    },
+    {
+        "file": "audio/gravis/tune003.hmi",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE003.HMI",
+        "bytes": 52150,
+        "sha256": "5e7720154dfc2090fd1358f1bf75a17c66b3838c0e59d0ec6543824dfc3a5d89"
+    },
+    {
+        "file": "audio/gravis/tune003.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE003.INI",
+        "bytes": 385,
+        "sha256": "69ab1265ea9f28c1df0ea767ba957e44f36d1beebeb77c49c41558c36122899d"
+    },
+    {
+        "file": "audio/gravis/tune004.hmi",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE004.HMI",
+        "bytes": 57892,
+        "sha256": "5cfe38c5d0b9f0f7e3f4ae4a36730aceaac8b472f7a5a51ae104034ec0c70572"
+    },
+    {
+        "file": "audio/gravis/tune004.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE004.INI",
+        "bytes": 313,
+        "sha256": "f9f066bbd0c76f6d4187e6542933f435f1416c6a6f3fdb7b549314daf2de000b"
+    },
+    {
+        "file": "audio/gravis/tune005.hmi",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE005.HMI",
+        "bytes": 7869,
+        "sha256": "4b6e473907d8559fe9902a0569a51eaad7ec454518b4b5d51ac951d206f80c27"
+    },
+    {
+        "file": "audio/gravis/tune005.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE005.INI",
+        "bytes": 292,
+        "sha256": "3d8cbdd2b4755bc003ae2e9667341983990cfe9213285f8b5c5ea15e443affcc"
+    },
+    {
+        "file": "audio/gravis/tune006.hmi",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE006.HMI",
+        "bytes": 13682,
+        "sha256": "aa821c4b738cc17332800b0ab89197824ea5c203f582cbb661913da671322488"
+    },
+    {
+        "file": "audio/gravis/tune006.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE006.INI",
+        "bytes": 328,
+        "sha256": "71f613ba317bdaec5eb28ad682b3590b353b1bfc1854d0608e0361069c34bb2f"
+    },
+    {
+        "file": "audio/gravis/tune007.hmi",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE007.HMI",
+        "bytes": 28973,
+        "sha256": "5cacd11f1bf2a459dd01dbfbcf6e5e4a014c29fab0e474ed16f834e416f48b06"
+    },
+    {
+        "file": "audio/gravis/tune007.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE007.INI",
+        "bytes": 255,
+        "sha256": "7bfdea2a247a54ae4bec2aab2077767efae86fd6c3f52daeeb658e234f0c94c8"
+    },
+    {
+        "file": "audio/gravis/tune008.hmi",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE008.HMI",
+        "bytes": 40279,
+        "sha256": "c3113e490ca861bf23e824104942a3b41768c6b5b3f7b5bf486dbbca600a0e5b"
+    },
+    {
+        "file": "audio/gravis/tune008.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE008.INI",
+        "bytes": 255,
+        "sha256": "3fd93d9413082591db03cbc7622942186005bb45da165e04fa9e60439c813a76"
+    },
+    {
+        "file": "audio/gravis/tune009.hmi",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE009.HMI",
+        "bytes": 16107,
+        "sha256": "2a0270068b8b9124184f3b7896d42b98b4bb52c21ad6d88a66f3b8c28aeac9f8"
+    },
+    {
+        "file": "audio/gravis/tune009.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE009.INI",
+        "bytes": 483,
+        "sha256": "93ab3b43f52c747ae4b713570d36855ded9cca89db064b7a02827e57e0b0ce93"
+    },
+    {
+        "file": "audio/gravis/tune010.hmi",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE010.HMI",
+        "bytes": 9005,
+        "sha256": "fdd60dae55ac36f18cf5ddc5ae6b57814a58b505b7ad599ac78c216e7400e9df"
+    },
+    {
+        "file": "audio/gravis/tune010.ini",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/TUNE010.INI",
+        "bytes": 663,
+        "sha256": "b0cd3dc69b165da3a27b68fcd3d2f01c70e02396ad7bbad0e03d70b5345b0660"
+    },
+    {
+        "file": "audio/gravis/wolf.pat",
+        "source": "dos/the-lemmings-chronicles/AUDIO/GRAVIS/WOLF.PAT",
+        "bytes": 25894,
+        "sha256": "f385e24f8f1f3f4f5f253a4967e1ac5fb716f241a819b17935fa7798a8c186e7"
+    },
+    {
+        "file": "audio/sfx001.ind",
+        "source": "dos/the-lemmings-chronicles/AUDIO/SFX001.IND",
+        "bytes": 160,
+        "sha256": "1acca18e5f5e34266160359b715d939cf3037e2c00baf8573b8e442bd1d39f2b"
+    },
+    {
+        "file": "audio/sfx001.raw",
+        "source": "dos/the-lemmings-chronicles/AUDIO/SFX001.RAW",
+        "bytes": 426860,
+        "sha256": "4059462ec4462c797feb842feffb41918f42f9279b590b65a5ea3e2d31d2d9f4"
+    },
+    {
+        "file": "front/ark.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/ARK.DAT",
+        "bytes": 2056,
+        "sha256": "cf6b519a40975da923f5346be1bd359c0c33fca90c84a22dff32b66670aaa657"
+    },
+    {
+        "file": "front/ark.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/ARK.PCX",
+        "bytes": 47857,
+        "sha256": "d4f9e41de666779d7f02ffe8342a640e80e5ac7b9e1d65a4b74b6799c3a3483a"
+    },
+    {
+        "file": "front/bongo.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/BONGO.DAT",
+        "bytes": 1192,
+        "sha256": "bcef0e98f0a64be940516cf7de578c95a9c513940a03ed8f1434d8a0092d2bc4"
+    },
+    {
+        "file": "front/classic.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/CLASSIC.DAT",
+        "bytes": 960,
+        "sha256": "bce46f28a0390510ec0981786bde73ff209d336dbc0d460819013d53964031e5"
+    },
+    {
+        "file": "front/dma.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/DMA.PCX",
+        "bytes": 10972,
+        "sha256": "bd12bf33d82d1fceb4d8befa918a4556b80fd65f8e6d7ce992297390eccdb8c2"
+    },
+    {
+        "file": "front/door.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/DOOR.DAT",
+        "bytes": 1616,
+        "sha256": "bca080b377397c5fb7e5283cb501c795b8af010762cdae9c78d82b0f457eb334"
+    },
+    {
+        "file": "front/egypt.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/EGYPT.DAT",
+        "bytes": 1800,
+        "sha256": "596d46fb3a327dcc420ce411d99941b8db31b9b583418a844628da88bd3e0b58"
+    },
+    {
+        "file": "front/end1.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/END1.PCX",
+        "bytes": 13400,
+        "sha256": "ba1764bbf004e2aae8178a9f6367183d78e7780e9a7fc25543c0764c5c2a37ed"
+    },
+    {
+        "file": "front/exit.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/EXIT.DAT",
+        "bytes": 1808,
+        "sha256": "32bc9900f518173f6673ffd9622b0daea3b64fe0aabff9378575e7989e32d5e6"
+    },
+    {
+        "file": "front/fail.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/FAIL.PCX",
+        "bytes": 9539,
+        "sha256": "3d34690b76004a9fa3601cb94a6500131daee896a49c7988842eb59816e1cbcb"
+    },
+    {
+        "file": "front/idol.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/IDOL.DAT",
+        "bytes": 1392,
+        "sha256": "8d3ce5680b472088c95553d14db19fbfe9c10c9ae3ea650add1a293d2fbd25b8"
+    },
+    {
+        "file": "front/inbetwee.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/INBETWEE.PCX",
+        "bytes": 13282,
+        "sha256": "c6fe1728ba1e0761cf7fd659cea2f93f5d8401f9528084c286ebb3c4c1fbce96"
+    },
+    {
+        "file": "front/logo.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/LOGO.PCX",
+        "bytes": 20845,
+        "sha256": "79fd2ca56cda24b3f175ef3f46e8530cbeb81ba7c21a2df374cd12fd4ba6a8e4"
+    },
+    {
+        "file": "front/map.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/MAP.PCX",
+        "bytes": 48455,
+        "sha256": "3b91001cb444606e7c4c76d77abfb0ea63a9a4536ce6aede75bc53cc21b451dd"
+    },
+    {
+        "file": "front/map1.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/MAP1.DAT",
+        "bytes": 1328,
+        "sha256": "8b25796df32f9c33b72cd587799eb9dcb8c172a257e772b8f1c056a5da10f7b6"
+    },
+    {
+        "file": "front/map2.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/MAP2.DAT",
+        "bytes": 2168,
+        "sha256": "94f48a0f90a8f7ccff550116b49bfab5c55ed6ace3bc11b176660bc0a1216337"
+    },
+    {
+        "file": "front/map3.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/MAP3.DAT",
+        "bytes": 2664,
+        "sha256": "cb9c64f220c91a7fe0890392f89e454be5dc7a2c37798994db4068df8820052b"
+    },
+    {
+        "file": "front/map4.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/MAP4.DAT",
+        "bytes": 768,
+        "sha256": "2565bc44b34ff33053d0fc126710dbb4e9937b37749bfde209fffa962d896bf5"
+    },
+    {
+        "file": "front/one.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/ONE.DAT",
+        "bytes": 3928,
+        "sha256": "147f9188f4f2903b89a7eb5f9d27e23c9e408de2d731ad04624322b9aa7a9494"
+    },
+    {
+        "file": "front/paper.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/PAPER.DAT",
+        "bytes": 776,
+        "sha256": "c357f4c7b7c0071b6cd79471efe1c12952abd5994910a1beecf0438b55c2b9b4"
+    },
+    {
+        "file": "front/progc.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/PROGC.PCX",
+        "bytes": 29727,
+        "sha256": "4633b3c2bd837af9f0e8cac2ef72e9b7b6b57cf0daa1eef2a8de6f74ef21b4c2"
+    },
+    {
+        "file": "front/proge.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/PROGE.PCX",
+        "bytes": 31107,
+        "sha256": "6934e89b6125e24daac1d0cba1f588b34d7788cbebbb3b070424202697558f9c"
+    },
+    {
+        "file": "front/progs.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/PROGS.PCX",
+        "bytes": 32386,
+        "sha256": "8828f3e396ad723c957bee181596c26fccf212b2c37ce59d50e29005fae991c0"
+    },
+    {
+        "file": "front/psy.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/PSY.PCX",
+        "bytes": 13602,
+        "sha256": "94f0485021dd28a8587c1e7e6c09b35521d422f4c9f7f7fc4f1a513285553b49"
+    },
+    {
+        "file": "front/sdma.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/SDMA.PCX",
+        "bytes": 32274,
+        "sha256": "94930dbf378bac6c343a43a98cf9d3c9b72fdff6cea3541780ad2fe860548fd6"
+    },
+    {
+        "file": "front/shadow.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/SHADOW.DAT",
+        "bytes": 1536,
+        "sha256": "467391a57fc65c613ad2d0e730d201154a42d14bee9ecac7d8c355c852e2a2c4"
+    },
+    {
+        "file": "front/slogo.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/SLOGO.PCX",
+        "bytes": 87824,
+        "sha256": "783385402a83ee5ecc195b9312382e0c9ef83f012dfc95b41ec05bd35476474d"
+    },
+    {
+        "file": "front/smap.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/SMAP.PCX",
+        "bytes": 211118,
+        "sha256": "c4fe161a8985b78adb2e5a1f8285fb55b2adea6c333779a0283eafdf00575c31"
+    },
+    {
+        "file": "front/spsy.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/SPSY.PCX",
+        "bytes": 22029,
+        "sha256": "439c4e592d4dbfb6e253b1304da39b79b5855d39406dd288570c477c2c73a8e8"
+    },
+    {
+        "file": "front/success.pcx",
+        "source": "dos/the-lemmings-chronicles/FRONT/SUCCESS.PCX",
+        "bytes": 15343,
+        "sha256": "3f8fe6ab32bd2bacfcc1a5b81354626e361d2b24a93eaf18f19611a8b8ed59d3"
+    },
+    {
+        "file": "front/three.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/THREE.DAT",
+        "bytes": 3576,
+        "sha256": "1bf0d5fc9e5707b625f12ca4025caab4aef2a8b6f4f8123d6384814f04c9e04a"
+    },
+    {
+        "file": "front/two.dat",
+        "source": "dos/the-lemmings-chronicles/FRONT/TWO.DAT",
+        "bytes": 3984,
+        "sha256": "7dea70e0c5119ea896124f9a4ef156b7df92fb076c997724b9902de856b1fb1d"
+    },
+    {
+        "file": "graphics/bongo.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/BONGO.DEL",
+        "bytes": 34992,
+        "sha256": "d87e9a0707d54af76b321b254ead800945072c132ea3e07f5309e99932714b8a"
+    },
+    {
+        "file": "graphics/bongo.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/BONGO.DIN",
+        "bytes": 12,
+        "sha256": "ba045ef0747331e8dbba3fdc12d0ee714c0a0a5f3c58dec15e3c17da539636db"
+    },
+    {
+        "file": "graphics/chr005.raw",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CHR005.RAW",
+        "bytes": 15296,
+        "sha256": "209b97994ca616e59cbabd47c3a375d6a80c5eeaecb229ee23f2abd9be85a3bb"
+    },
+    {
+        "file": "graphics/clasic08.fgf",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CLASIC08.FGF",
+        "bytes": 962,
+        "sha256": "ba227555408d93bb392ef4cc9dc7b2dd335111b98d1c09c7898037d050fe19dd"
+    },
+    {
+        "file": "graphics/classic.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CLASSIC.DEL",
+        "bytes": 31680,
+        "sha256": "178c814a628e09e8bdf7a0d5245440cc89694b82582c3fc0a4f1606109885d12"
+    },
+    {
+        "file": "graphics/classic.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CLASSIC.DIN",
+        "bytes": 18,
+        "sha256": "73d19148a52a224159a4ae1310fdd9e0a7d06751ff4f863645445f99e732d179"
+    },
+    {
+        "file": "graphics/cont.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CONT.DEL",
+        "bytes": 50458,
+        "sha256": "6e662fe7b96c95d47a81e046f3e508f0336329b62b7a6b43b69453f312db2302"
+    },
+    {
+        "file": "graphics/cont.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CONT.DIN",
+        "bytes": 116,
+        "sha256": "f99af4ea28d4a413f49f0e5026cc191a7705cb18e0fe265eefa46bfbb22edd20"
+    },
+    {
+        "file": "graphics/creat000.cmp",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT000.CMP",
+        "bytes": 20768,
+        "sha256": "19354f867989d248ab28319306bbd382a4461bf2f2de142bedd861c2e4bf1a05"
+    },
+    {
+        "file": "graphics/creat000.ind",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT000.IND",
+        "bytes": 42,
+        "sha256": "d55f9658eacd4f173f966bb054a41257ba7854dc6a3fdebe148d87e6e1685d3c"
+    },
+    {
+        "file": "graphics/creat000.pal",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT000.PAL",
+        "bytes": 96,
+        "sha256": "620605285a0207ec269f4385354e6e32ebce493862a16c0047faac962cd12615"
+    },
+    {
+        "file": "graphics/creat001.cmp",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT001.CMP",
+        "bytes": 37865,
+        "sha256": "baf1e02a2903289d62bea4fb412193171bcbbbcbc99c9ab23fd2c05d1b1fbed0"
+    },
+    {
+        "file": "graphics/creat001.ind",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT001.IND",
+        "bytes": 144,
+        "sha256": "6278b22814d0bbf8ff5cbeb0a96bcb8f4178211bbddc304601a2751224bcdeac"
+    },
+    {
+        "file": "graphics/creat001.pal",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT001.PAL",
+        "bytes": 96,
+        "sha256": "e229b0634ffed64289a5588f54251379780e9528901e4325ab2212fc808cc3a5"
+    },
+    {
+        "file": "graphics/creat002.cmp",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT002.CMP",
+        "bytes": 43277,
+        "sha256": "f3ff3a68d6c2ede282c6958e8d9ae8bfc21b025ba61e5a678cf91507d8764599"
+    },
+    {
+        "file": "graphics/creat002.ind",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT002.IND",
+        "bytes": 186,
+        "sha256": "c48a4001942509c49f2ff3676636416138b65901b09f1d7b93244badfa27f084"
+    },
+    {
+        "file": "graphics/creat002.pal",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT002.PAL",
+        "bytes": 96,
+        "sha256": "205a9184b92cb6c36ce2f570f96400bc3bd4d64309dca34c0d29ef5d2e0a4079"
+    },
+    {
+        "file": "graphics/creat003.cmp",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT003.CMP",
+        "bytes": 97876,
+        "sha256": "b061362e09b50792c1591ee875045d1c1158f7404fd31f6246b1f677c18e0d68"
+    },
+    {
+        "file": "graphics/creat003.ind",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT003.IND",
+        "bytes": 150,
+        "sha256": "77e8defae06a5e34f38883fcd21793261e62dd197a67d6b648b0c2fa94bd3eb9"
+    },
+    {
+        "file": "graphics/creat003.pal",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT003.PAL",
+        "bytes": 96,
+        "sha256": "3922a10affcd51d4ee4f0920a7195aa6858561ce1508dfce3db5e30915416476"
+    },
+    {
+        "file": "graphics/creat004.cmp",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT004.CMP",
+        "bytes": 52856,
+        "sha256": "ac37d63500013e64b102aee96122b4aded1eeb0d0e3da93cf9b611f8f62f948c"
+    },
+    {
+        "file": "graphics/creat004.ind",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT004.IND",
+        "bytes": 144,
+        "sha256": "a3425f3a8759fdf57accebc684f72363f03cd760308aee755009d9c24159400d"
+    },
+    {
+        "file": "graphics/creat004.pal",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREAT004.PAL",
+        "bytes": 96,
+        "sha256": "989db15b0dca89b1ed1bed4df8a223a55f38c224ce1766d6ae51078e6d247b0f"
+    },
+    {
+        "file": "graphics/credata3.dat",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CREDATA3.DAT",
+        "bytes": 6118,
+        "sha256": "f4fea6899aff8f9a7d37523903b02190bcb63f25cf13b4d1429a2ef119e58901"
+    },
+    {
+        "file": "graphics/curs.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CURS.DEL",
+        "bytes": 1280,
+        "sha256": "cf186c9b6e51e8303e948a5c455ca6a5255d604be4d9c2ba84e0a4de4d1521a8"
+    },
+    {
+        "file": "graphics/curs.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/CURS.DIN",
+        "bytes": 4,
+        "sha256": "c55f1a87fa9c162eb30eb04e9cfd51fe7e19575dbeb5af9c280dc3dc9d041da0"
+    },
+    {
+        "file": "graphics/egypt.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/EGYPT.DEL",
+        "bytes": 66780,
+        "sha256": "3545dc49727e18da63e4cba7f707718a2a33365399bbae903fded635339a03ac"
+    },
+    {
+        "file": "graphics/egypt.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/EGYPT.DIN",
+        "bytes": 18,
+        "sha256": "77d4a1afe8672f6e1b97e418cf91cb0477b520af446bec531e2d705d982fdd3d"
+    },
+    {
+        "file": "graphics/flame.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/FLAME.DEL",
+        "bytes": 1176,
+        "sha256": "a6d8d09fe6566c451c13e9eb7d4eb62bebc98b619bb41b7e79d2ef7142f6fead"
+    },
+    {
+        "file": "graphics/flame.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/FLAME.DIN",
+        "bytes": 12,
+        "sha256": "ccdca6b683fca7898b467192765e534d466898069533773607b390d8fc4dfb40"
+    },
+    {
+        "file": "graphics/font.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/FONT.DEL",
+        "bytes": 5732,
+        "sha256": "f87cf96606e0b35c33fef0a8e3bc3394fa42fd710786470d46c2fc22670ba3c4"
+    },
+    {
+        "file": "graphics/font.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/FONT.DIN",
+        "bytes": 136,
+        "sha256": "c032dedf1a99cc6ed3d8a03464182045602274af5e294a55354e60d5ee1ff9a4"
+    },
+    {
+        "file": "graphics/fpal.dat",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/FPAL.DAT",
+        "bytes": 12288,
+        "sha256": "82d967ad0c00aa126db777dc5827367c40a3b29a9f72ed9b44bdc83ffe624e5c"
+    },
+    {
+        "file": "graphics/game.pal",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/GAME.PAL",
+        "bytes": 48,
+        "sha256": "08c5e89ecbb0676d9f20926bcbc8bb91756a91758e4ff44510296bb3ba956daa"
+    },
+    {
+        "file": "graphics/lemdata3.dat",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/LEMDATA3.DAT",
+        "bytes": 24058,
+        "sha256": "7b7f6cd447539797bc9b40aa3e61bdcf0c1060bb39d83ab477739380ce8550cf"
+    },
+    {
+        "file": "graphics/pan004.raw",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/PAN004.RAW",
+        "bytes": 12800,
+        "sha256": "bc87b8f8c4644076e84537e0e07a6a36381f244bbaa6ac6818c900567a33e9ce"
+    },
+    {
+        "file": "graphics/pan004x.raw",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/PAN004X.RAW",
+        "bytes": 12800,
+        "sha256": "308b5c7d95e9c9b801b9d2e9c8b4715dabf8fa72c572407613de80d356f24a61"
+    },
+    {
+        "file": "graphics/pan005.raw",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/PAN005.RAW",
+        "bytes": 12800,
+        "sha256": "094a1a48848f7805179d8fa28501ac303c90fead04ee2a8b6cbfd7b5cd8e7458"
+    },
+    {
+        "file": "graphics/pan005x.raw",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/PAN005X.RAW",
+        "bytes": 12800,
+        "sha256": "a0f92007aa5945d65e499663e25cbd62ea287f3ca8afaa9a710af3125cd0d7d6"
+    },
+    {
+        "file": "graphics/pan010.raw",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/PAN010.RAW",
+        "bytes": 12800,
+        "sha256": "0d49534a5465f61471fc5f757c400d400d50c08be48e337511fe254f7b358447"
+    },
+    {
+        "file": "graphics/pan010x.raw",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/PAN010X.RAW",
+        "bytes": 12800,
+        "sha256": "934535ef73c5b36f00b3cfba0525867ffcf5648a38ac6a0a5be6d9119eecbac6"
+    },
+    {
+        "file": "graphics/pointer.raw",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/POINTER.RAW",
+        "bytes": 2304,
+        "sha256": "55e2547ef10f8c5f7fd2fadf905143161b6b09ee0232a398b2322058596feba2"
+    },
+    {
+        "file": "graphics/rbx005.raw",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/RBX005.RAW",
+        "bytes": 10944,
+        "sha256": "be8388e8aa25a707d93067bb88b8a591befa1a5d17b400b26c55f8d83398ae42"
+    },
+    {
+        "file": "graphics/shadow.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/SHADOW.DEL",
+        "bytes": 100920,
+        "sha256": "ec8f85f7159ed79dafa0885c553b640ee205c9a86e77017b79a22bd4c580b051"
+    },
+    {
+        "file": "graphics/shadow.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/SHADOW.DIN",
+        "bytes": 40,
+        "sha256": "699e44879ef12066e56ba26c59a0b101f53252bb54cfa1a1917893f05354e825"
+    },
+    {
+        "file": "graphics/sign.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/SIGN.DEL",
+        "bytes": 29952,
+        "sha256": "f837667514a8126783fd3b64d512b97d0b23c85efe7e6621be078bbe0b55059e"
+    },
+    {
+        "file": "graphics/sign.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/SIGN.DIN",
+        "bytes": 26,
+        "sha256": "8b974da1ab47c7b22b9535e3d12473942af1537c43f40e026c13f5c603591099"
+    },
+    {
+        "file": "graphics/snake.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/SNAKE.DEL",
+        "bytes": 16000,
+        "sha256": "bd68245692d3599b0712d958d131f533ddb4b78a83486208387213cf36196d16"
+    },
+    {
+        "file": "graphics/snake.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/SNAKE.DIN",
+        "bytes": 20,
+        "sha256": "ec553a2dba2f11180df54302d906dcca4b862ed1408e8c41d6e0edd84b7544f4"
+    },
+    {
+        "file": "graphics/tpanl004.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TPANL004.DEL",
+        "bytes": 70730,
+        "sha256": "586274b8addd6f51e8d9965d066c172258188757cd044361b0f0e5e081bd4c9f"
+    },
+    {
+        "file": "graphics/tpanl004.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TPANL004.DIN",
+        "bytes": 412,
+        "sha256": "719bb4dcf6603b1e821c262ff104a159621d0962ba983a319547a2f17f708ff8"
+    },
+    {
+        "file": "graphics/tpanl005.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TPANL005.DEL",
+        "bytes": 71587,
+        "sha256": "f9dcfbcf93ec69bb49f8c8531da462a7d5d2c341d0c9b708e6afb107f116ece0"
+    },
+    {
+        "file": "graphics/tpanl005.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TPANL005.DIN",
+        "bytes": 412,
+        "sha256": "fc158dd4ced995158ca15524b62b4b30e280e92a149dda789dd390ea0c406f19"
+    },
+    {
+        "file": "graphics/tpanl010.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TPANL010.DEL",
+        "bytes": 70780,
+        "sha256": "eda59e320e78e336451a85857d908ea17e314e70a72dbf0072c15beb301beba4"
+    },
+    {
+        "file": "graphics/tpanl010.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TPANL010.DIN",
+        "bytes": 412,
+        "sha256": "63878fd502dcef9f413d2c0d95969f85ed3a5403bfacb6228ff593c5903d16f7"
+    },
+    {
+        "file": "graphics/tribe004.aux",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE004.AUX",
+        "bytes": 64,
+        "sha256": "d180606138215b3b09e46283e26b3e1259c3aff41db47095317d8dd1a7c43a04"
+    },
+    {
+        "file": "graphics/tribe004.cmp",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE004.CMP",
+        "bytes": 205635,
+        "sha256": "c78f455eb99c1f55d0b63d52bf4747830e198ff0a516633d85b67e6036eebe68"
+    },
+    {
+        "file": "graphics/tribe004.ind",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE004.IND",
+        "bytes": 570,
+        "sha256": "9e5c9df92b6b59311e19879c093b9b4af3da5b3be80be2c1f87b575f5ba6e789"
+    },
+    {
+        "file": "graphics/tribe004.pal",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE004.PAL",
+        "bytes": 96,
+        "sha256": "f2c93102c0b5e8526cd2e88567096cac0ad14bc9ecbdfa67b77be4afd12be65b"
+    },
+    {
+        "file": "graphics/tribe005.aux",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE005.AUX",
+        "bytes": 64,
+        "sha256": "15223b6be47d682323eefb859fb8b1fda34e754bf95891ae6473d62f78e228b7"
+    },
+    {
+        "file": "graphics/tribe005.cmp",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE005.CMP",
+        "bytes": 223838,
+        "sha256": "58f5eeb413fc1307b751f3055106be43d4effc1d5ad0551a32988ef86704e49f"
+    },
+    {
+        "file": "graphics/tribe005.ind",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE005.IND",
+        "bytes": 570,
+        "sha256": "ae602a07feeb0abec146ed15379f09bb59e68c3fae4690cdb368c681c477306d"
+    },
+    {
+        "file": "graphics/tribe005.pal",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE005.PAL",
+        "bytes": 96,
+        "sha256": "3e0546ef8dc38fa80e21212953202e75419f6814e1ef260f78fbb9084ca4f9e4"
+    },
+    {
+        "file": "graphics/tribe010.aux",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE010.AUX",
+        "bytes": 64,
+        "sha256": "b1fc23cb29dfade55b068a9439cf6f8c69630c52ecdc1cba5266ef4f2f9b4c9e"
+    },
+    {
+        "file": "graphics/tribe010.cmp",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE010.CMP",
+        "bytes": 222417,
+        "sha256": "4e304c479554537077059415b46846bd45846742d956a7fea2a59e6dba74b2e5"
+    },
+    {
+        "file": "graphics/tribe010.ind",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE010.IND",
+        "bytes": 570,
+        "sha256": "bf646aa07bd79cb7bc8315411acc793dd62ae6433684bf2734542e3f3466e7e7"
+    },
+    {
+        "file": "graphics/tribe010.pal",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/TRIBE010.PAL",
+        "bytes": 96,
+        "sha256": "0739da26883b17ffed91b452e82f6013459b69ef74124a1fb2eb535c278a1b07"
+    },
+    {
+        "file": "graphics/wave.del",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/WAVE.DEL",
+        "bytes": 20250,
+        "sha256": "c094d29cc7008b5c6e61d06b8f6f7002b372ae92dbebe028ed3bf6a319c33e96"
+    },
+    {
+        "file": "graphics/wave.din",
+        "source": "dos/the-lemmings-chronicles/GRAPHICS/WAVE.DIN",
+        "bytes": 20,
+        "sha256": "4df442a4b0bde44cbcddad2fbf53ed8df5b311f0403e761f0f12ed2543050885"
+    },
+    {
+        "file": "levels/config.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/CONFIG.DAT",
+        "bytes": 20,
+        "sha256": "8d4df3358d083f9c39e8b35942c5fc336697a88f5875d127211207e6692198d8"
+    },
+    {
+        "file": "levels/level001.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL001.DAT",
+        "bytes": 30,
+        "sha256": "7f4e6fd9b04f6fbcfa4fe3fa6a563458d928ea3ce08f1664a2d633767b5e8c96"
+    },
+    {
+        "file": "levels/level002.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL002.DAT",
+        "bytes": 30,
+        "sha256": "bc269a77ebb2d145ee18b0cf2a6b03d6019043c35094dfd57f879e1da0bf92f2"
+    },
+    {
+        "file": "levels/level003.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL003.DAT",
+        "bytes": 30,
+        "sha256": "a8c0df1b5a2754a8ec452652dae5ceb63d75e53f1b2dc57af3b3af2a5d7f12fa"
+    },
+    {
+        "file": "levels/level004.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL004.DAT",
+        "bytes": 30,
+        "sha256": "ab8f2a2df7b601243cf044f2601cb599c12c973635daedbba1c6cbb915500697"
+    },
+    {
+        "file": "levels/level005.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL005.DAT",
+        "bytes": 30,
+        "sha256": "2248e31f97d606cb06a4fb80cccbd798dc6a4218188e83838f37a05f60959910"
+    },
+    {
+        "file": "levels/level006.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL006.DAT",
+        "bytes": 30,
+        "sha256": "27d87321945e9411aac1aa42f426b161f5f25fc421c397f9b8486f77bc3541d7"
+    },
+    {
+        "file": "levels/level007.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL007.DAT",
+        "bytes": 30,
+        "sha256": "3c83595c83e16da008bfddf657f3a430eba529e96c391d7542fac18a6a0a4fc9"
+    },
+    {
+        "file": "levels/level008.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL008.DAT",
+        "bytes": 30,
+        "sha256": "299b6570fc6986018909afa8f4843f5cd71a5c0857a8a726be762a90b3d4c626"
+    },
+    {
+        "file": "levels/level009.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL009.DAT",
+        "bytes": 30,
+        "sha256": "9eae010e2e31ded33d67c4eb8909944a0bb9234b22d601698798d880cbf78c2d"
+    },
+    {
+        "file": "levels/level010.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL010.DAT",
+        "bytes": 30,
+        "sha256": "638ad85e6f9a638cc1d651d08b48358e01bef5d3da2a9378ae02d983929347df"
+    },
+    {
+        "file": "levels/level011.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL011.DAT",
+        "bytes": 30,
+        "sha256": "5cec53ba8649308f1f8ab1217c341f593ea9c0e67b76b7ccf76b812dbf289f56"
+    },
+    {
+        "file": "levels/level012.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL012.DAT",
+        "bytes": 30,
+        "sha256": "ec7d6f8ecb4eee8bdf11385ed485dddf6117661e09a2a86b9f72e3d1bb5c9b42"
+    },
+    {
+        "file": "levels/level013.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL013.DAT",
+        "bytes": 30,
+        "sha256": "2368ada523785d26485004d20fd10211f0db443832d8bfda168cd1205fdf1a35"
+    },
+    {
+        "file": "levels/level014.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL014.DAT",
+        "bytes": 30,
+        "sha256": "8ce6022913930b3116916491f6ad27151bd50e6162ffcd0a1e94d7de06032ffc"
+    },
+    {
+        "file": "levels/level015.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL015.DAT",
+        "bytes": 30,
+        "sha256": "12fa2fee4174b01fd2de08aa19126cca5a85a0fbc0ebda216ba7dc5f99262e79"
+    },
+    {
+        "file": "levels/level016.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL016.DAT",
+        "bytes": 30,
+        "sha256": "f99209de3b44fc8d9e79bced9e4bfc1a1a26226c9d90f08485c498a7eadffd43"
+    },
+    {
+        "file": "levels/level017.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL017.DAT",
+        "bytes": 30,
+        "sha256": "05ecdda3b536779fbbb429be2c81ca3fa81b9637bf07ec37153956e70b08b32e"
+    },
+    {
+        "file": "levels/level018.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL018.DAT",
+        "bytes": 30,
+        "sha256": "465f589300a10f38f58eb99ba9728b634080038a50290eab12164652b00d7bb7"
+    },
+    {
+        "file": "levels/level019.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL019.DAT",
+        "bytes": 30,
+        "sha256": "28d72636b7f2843727830869056abcf4a47142234c751f37483dfaea5e402868"
+    },
+    {
+        "file": "levels/level020.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL020.DAT",
+        "bytes": 30,
+        "sha256": "f420be5c1f5e2b62926060dc16d1249a1f7c511c9af9b8efeac06fc5aef76b5d"
+    },
+    {
+        "file": "levels/level021.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL021.DAT",
+        "bytes": 30,
+        "sha256": "0e0b469082bab6c38cc86b72631ce39efefcd48ec7227a657c819bd5013718ff"
+    },
+    {
+        "file": "levels/level022.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL022.DAT",
+        "bytes": 30,
+        "sha256": "848b31aa05f055d93bdc553644e4806a1681e8441275af0baa951ea8ea3f3c00"
+    },
+    {
+        "file": "levels/level023.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL023.DAT",
+        "bytes": 30,
+        "sha256": "6db9cc41fd9ea5e6349b66b57475b5e7c983abb784660a7440b39bce9b50039f"
+    },
+    {
+        "file": "levels/level024.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL024.DAT",
+        "bytes": 30,
+        "sha256": "ee41ebb53aa3f2d8d22f06b2f51145770dd6c7e4599c9d11495c191b315e96a3"
+    },
+    {
+        "file": "levels/level025.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL025.DAT",
+        "bytes": 30,
+        "sha256": "a53e158f168e2c1f89b85868f15b81062a7e1bc148a76cbda1554eebe0b3fda4"
+    },
+    {
+        "file": "levels/level026.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL026.DAT",
+        "bytes": 30,
+        "sha256": "17ab2b1c30ba7b11d7b307c398b3e443956a5aa65b45dd9abfebdc589080da22"
+    },
+    {
+        "file": "levels/level027.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL027.DAT",
+        "bytes": 30,
+        "sha256": "839fa256eec5d8f9a59c48b40731578cc29d5fab99ff97115c350a02f2d4c780"
+    },
+    {
+        "file": "levels/level028.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL028.DAT",
+        "bytes": 30,
+        "sha256": "5befc0d948229f6a5c27ef8d42eec7cc626d24fe39649a08e376912b7588749f"
+    },
+    {
+        "file": "levels/level029.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL029.DAT",
+        "bytes": 30,
+        "sha256": "464e03a68980d741d0406cb405e51709e47cda90d4a91380a9ca5eb667bed96f"
+    },
+    {
+        "file": "levels/level030.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL030.DAT",
+        "bytes": 30,
+        "sha256": "83838e25bb2516094fd4791988c396b16362888cd7350eb34c24966207b243e0"
+    },
+    {
+        "file": "levels/level101.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL101.DAT",
+        "bytes": 30,
+        "sha256": "ee624776ad7ba103a00ff1f47e555c688c12a1301ed16c7c4ab0c747ab9919b1"
+    },
+    {
+        "file": "levels/level102.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL102.DAT",
+        "bytes": 30,
+        "sha256": "aa69e2c79f864b9201008719812b537e8c4fc91a01c7f17988cf203b943114bd"
+    },
+    {
+        "file": "levels/level103.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL103.DAT",
+        "bytes": 30,
+        "sha256": "b4efa078a983583c5c7a799a25048cc867b7051ab7d0f6c3a5b981518e7f5df1"
+    },
+    {
+        "file": "levels/level104.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL104.DAT",
+        "bytes": 30,
+        "sha256": "948577d46b436beba4fd73275a7d10ef2f9533a9c64c04eeb5e04bad73c9655a"
+    },
+    {
+        "file": "levels/level105.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL105.DAT",
+        "bytes": 30,
+        "sha256": "30f77a279c2306e0336d0b7450c9f5681d594c7890feee0f1453832d3e4a792a"
+    },
+    {
+        "file": "levels/level106.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL106.DAT",
+        "bytes": 30,
+        "sha256": "9a16a9e94700b0e827b297411f6bdffe994abe1d6c3c96a810a3ab83f44bea42"
+    },
+    {
+        "file": "levels/level107.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL107.DAT",
+        "bytes": 30,
+        "sha256": "e6ee864c342e7cf63e65047b7d1a03fcbd350d86b294ad67ecb1181a1d3badd3"
+    },
+    {
+        "file": "levels/level108.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL108.DAT",
+        "bytes": 30,
+        "sha256": "0ce2317ff01990c6072fc502fdc1ff0f89f46b6eefab68941b8fe9aa3e987496"
+    },
+    {
+        "file": "levels/level109.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL109.DAT",
+        "bytes": 30,
+        "sha256": "ba2d44e965e07fb8e023cb8ed90dff0b5fbeec11901f6f2a7379c57cdd51d873"
+    },
+    {
+        "file": "levels/level110.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL110.DAT",
+        "bytes": 30,
+        "sha256": "47a3a560590d7d939d1c8ba86b4e2c1ca6c19e6c9ce695ea5213299897dc09d1"
+    },
+    {
+        "file": "levels/level111.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL111.DAT",
+        "bytes": 30,
+        "sha256": "eb1d97afcd4ab222b69fa9507c180e6b1170d6ba463aee5a28eb4560aa29bb96"
+    },
+    {
+        "file": "levels/level112.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL112.DAT",
+        "bytes": 30,
+        "sha256": "65ce26cd152e4b40535c68a938965e16548ef00299c34af29fa6fac06d3ea5fd"
+    },
+    {
+        "file": "levels/level113.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL113.DAT",
+        "bytes": 30,
+        "sha256": "1f2ba6845895842bb9f36326d89637995a185a92e433ebd8a675965d1cd4cb00"
+    },
+    {
+        "file": "levels/level114.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL114.DAT",
+        "bytes": 30,
+        "sha256": "9fa040dfeb0855506ea0ddaa22ead354b52fb68c66a057154bd21f5bdd899452"
+    },
+    {
+        "file": "levels/level115.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL115.DAT",
+        "bytes": 30,
+        "sha256": "973fb4edd55977ce4fa330f0c0bbbeb801e36dc4c27510c6211d699590ce5058"
+    },
+    {
+        "file": "levels/level116.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL116.DAT",
+        "bytes": 30,
+        "sha256": "e4640f75cff369a7e5126efcbc5add9e486ce7a2558448e173c5ec0043d15594"
+    },
+    {
+        "file": "levels/level117.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL117.DAT",
+        "bytes": 30,
+        "sha256": "1977f1a9ddb5c5bb051d621f6dc3482f013cb04f9d4c9168a0e77726ca07b597"
+    },
+    {
+        "file": "levels/level118.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL118.DAT",
+        "bytes": 30,
+        "sha256": "ff9300c43df94afddd88ade8128aa0724e282ed3c8c65e98ff96074ba765536f"
+    },
+    {
+        "file": "levels/level119.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL119.DAT",
+        "bytes": 30,
+        "sha256": "865a628a60295bc9f98ae884ff1412bee299d91e199114f46fe62f1a959e7d85"
+    },
+    {
+        "file": "levels/level120.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL120.DAT",
+        "bytes": 30,
+        "sha256": "90eb410079211deb6585acb76c10294b54c3b333fd4a0e9bed8e110ba05562e3"
+    },
+    {
+        "file": "levels/level121.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL121.DAT",
+        "bytes": 30,
+        "sha256": "9a652da9d3805bcdc5e1c60496a47760bbe5ae3034791a7d35a21465e2f87b49"
+    },
+    {
+        "file": "levels/level122.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL122.DAT",
+        "bytes": 30,
+        "sha256": "978f568995447b283a6dcc0a189c1136beb63de37426bcd66c178b2cac82cad9"
+    },
+    {
+        "file": "levels/level123.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL123.DAT",
+        "bytes": 30,
+        "sha256": "fe46b40480d3efb87c4c178269323258a6db5022e1a617f9babd8f3600e7ccce"
+    },
+    {
+        "file": "levels/level124.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL124.DAT",
+        "bytes": 30,
+        "sha256": "021f76f59fb445cd171ec7a345359f4526b1dc0f0fbc53c4a0fb11b557a0afa6"
+    },
+    {
+        "file": "levels/level125.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL125.DAT",
+        "bytes": 30,
+        "sha256": "5c11bc7c2d2f1cb8196a80203fbed1c3ce0a3443fcbb435148be66af57e6d5bb"
+    },
+    {
+        "file": "levels/level126.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL126.DAT",
+        "bytes": 30,
+        "sha256": "125566a9579b208db9ab94f8a8c052d52c478776af2ff57417f42dba9db30f01"
+    },
+    {
+        "file": "levels/level127.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL127.DAT",
+        "bytes": 30,
+        "sha256": "f3be69f7b14f00b5e281cb9711019be134140de9ee22f95d306742ea47ac371e"
+    },
+    {
+        "file": "levels/level128.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL128.DAT",
+        "bytes": 30,
+        "sha256": "c1ac1e180d3b70139ea7924b547d5518bfc736b55d81271aae3c1f64468b95b5"
+    },
+    {
+        "file": "levels/level129.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL129.DAT",
+        "bytes": 30,
+        "sha256": "84085a4f5ed4ca98ce6139b957b38216ddfb64b01b952f0082f1c65b98d2867a"
+    },
+    {
+        "file": "levels/level130.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL130.DAT",
+        "bytes": 30,
+        "sha256": "d3b95e192c8491769d3a49ba85c9227b3a43eeda335cbf32d186872af91866c8"
+    },
+    {
+        "file": "levels/level201.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL201.DAT",
+        "bytes": 30,
+        "sha256": "8be4d280d4abff5f9d6d8088637b7a61bded5a7e0eca8bc91fd12d7e562e8bd5"
+    },
+    {
+        "file": "levels/level202.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL202.DAT",
+        "bytes": 30,
+        "sha256": "a8143b5347f000b1d98e86cb5b6769f53f8ab777886be2df41d7cec803743e08"
+    },
+    {
+        "file": "levels/level203.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL203.DAT",
+        "bytes": 30,
+        "sha256": "a56e2bc84b40edbee0fff946bdbbc54202e2fffdf062cd5b2d40971ea8951e99"
+    },
+    {
+        "file": "levels/level204.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL204.DAT",
+        "bytes": 30,
+        "sha256": "2a2f531833cffe50181499387a1d6d7100dd03f47141bea0c4bc19d445bc22a6"
+    },
+    {
+        "file": "levels/level205.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL205.DAT",
+        "bytes": 30,
+        "sha256": "0d0c4aa3bf865a9562c11045e6eca553def8040f5b62dd42639192c2033ce423"
+    },
+    {
+        "file": "levels/level206.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL206.DAT",
+        "bytes": 30,
+        "sha256": "b4b60edccc38a649d0a5f3a7e6a7f5ab8da57c77402b7eb8cf94302e718fa7ad"
+    },
+    {
+        "file": "levels/level207.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL207.DAT",
+        "bytes": 30,
+        "sha256": "c99876085889931a134b6996e508b96dafa18eefe04ad63981e074d90f7c7046"
+    },
+    {
+        "file": "levels/level208.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL208.DAT",
+        "bytes": 30,
+        "sha256": "c8db0af68c96eaecc07652b71118d971d94a5850ce1b98fa0c786e14fb10d0bc"
+    },
+    {
+        "file": "levels/level209.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL209.DAT",
+        "bytes": 30,
+        "sha256": "d9666c37a797c6ed376a5b3b23593de8e890353902783e9503030d26ae91bdbd"
+    },
+    {
+        "file": "levels/level210.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL210.DAT",
+        "bytes": 30,
+        "sha256": "6f0095e9e3ecd050eee7608d255bb8f8d41c41bfd359a3969fd3f2b931c483a4"
+    },
+    {
+        "file": "levels/level211.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL211.DAT",
+        "bytes": 30,
+        "sha256": "8ac64f06259b503328eae6ae573e7e459ba7a025cce77f657041591a2927e363"
+    },
+    {
+        "file": "levels/level212.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL212.DAT",
+        "bytes": 30,
+        "sha256": "e73898f46e76b3b00815584cbd8c44e8ed65726d27ebf8b7c80c720fe6d29889"
+    },
+    {
+        "file": "levels/level213.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL213.DAT",
+        "bytes": 30,
+        "sha256": "68932677dea3deace2a41af328d3003d6c4baf19db411cdf8177eed048d0f78d"
+    },
+    {
+        "file": "levels/level214.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL214.DAT",
+        "bytes": 30,
+        "sha256": "798190f8988f139a35735e6795ae264b306d614ad883b95b2fdd3289a5e0795b"
+    },
+    {
+        "file": "levels/level215.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL215.DAT",
+        "bytes": 30,
+        "sha256": "c8e9f30f2174e49d48b058b56a81442fda63d24c0b44e3d7691e4de365543eb1"
+    },
+    {
+        "file": "levels/level216.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL216.DAT",
+        "bytes": 30,
+        "sha256": "2d974b60f3a0f01317311bd301dd3e33631b3259cbc0d937abf9e7c7af6b60b5"
+    },
+    {
+        "file": "levels/level217.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL217.DAT",
+        "bytes": 30,
+        "sha256": "9ee72008901c237e7d067e1bde2090b67252e3d1b3b63b6a893447499268fc0b"
+    },
+    {
+        "file": "levels/level218.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL218.DAT",
+        "bytes": 30,
+        "sha256": "2af74da2487c368d5febb3177374c0cfac4dc19766b2cffba9cae434ceb433ff"
+    },
+    {
+        "file": "levels/level219.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL219.DAT",
+        "bytes": 30,
+        "sha256": "d96ebf3c8233c33d90954801ff9081983f3bca250e167f84abbc07eb0787ef29"
+    },
+    {
+        "file": "levels/level220.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL220.DAT",
+        "bytes": 30,
+        "sha256": "482ab01a8cc7ee40a3daba2ad5331c4246e9c80ee9dd478a64e265bf983a932a"
+    },
+    {
+        "file": "levels/level221.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL221.DAT",
+        "bytes": 30,
+        "sha256": "5e7081c21619fefb724657afc6811862c51df7f72f24b26b6e6082fa516f3f84"
+    },
+    {
+        "file": "levels/level222.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL222.DAT",
+        "bytes": 30,
+        "sha256": "af0b13c1862dd2f9fc6427addd5c828016db970e07ff4c2aaff0060ccdc2bc4d"
+    },
+    {
+        "file": "levels/level223.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL223.DAT",
+        "bytes": 30,
+        "sha256": "ab758a872d7344ad21ca4a76a619dfe4dfbe231b7024a020926d18dd2f0bfdc0"
+    },
+    {
+        "file": "levels/level224.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL224.DAT",
+        "bytes": 30,
+        "sha256": "4c6459be8889e1ed67f05b21614e9c47a4fd8289ccf8244ab08af5c624595cc1"
+    },
+    {
+        "file": "levels/level225.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL225.DAT",
+        "bytes": 30,
+        "sha256": "e9446df4909532bd028ed70294e594ecdc1f78fd9abcab5159124051a27ad1af"
+    },
+    {
+        "file": "levels/level226.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL226.DAT",
+        "bytes": 30,
+        "sha256": "f81b27c79f425a143c7316e1d45fbe4436cacd23f1aedf378e1454cb757636ba"
+    },
+    {
+        "file": "levels/level227.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL227.DAT",
+        "bytes": 30,
+        "sha256": "aa08964aa0a91c3f6b8c61eef9e5afaa50d18470a2397492e896d162deb762d4"
+    },
+    {
+        "file": "levels/level228.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL228.DAT",
+        "bytes": 30,
+        "sha256": "17254344123e0f4767171020a0d2a8df4ca9b0f1490d4657e181ffedd0ab8e89"
+    },
+    {
+        "file": "levels/level229.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL229.DAT",
+        "bytes": 30,
+        "sha256": "9ac56b12beeb8e5bb8ee10f375b53d49a80b4c79300c1c1130a54a805f484505"
+    },
+    {
+        "file": "levels/level230.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL230.DAT",
+        "bytes": 30,
+        "sha256": "e6c23ce6d8170a7504cb9498cc41e26479d403df6d94f43b29c9f0a21cda7703"
+    },
+    {
+        "file": "levels/level400.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL400.DAT",
+        "bytes": 30,
+        "sha256": "b8a35e797e3d066a0bf8c63dc275fafc4e9457f2c6a33b0ff3fb3cecdf6cd10b"
+    },
+    {
+        "file": "levels/level990.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL990.DAT",
+        "bytes": 30,
+        "sha256": "d4ed353cf9d5fb14509c5f16d6d10bbfa3a7f42378789e308f2ba23a3b34e0f2"
+    },
+    {
+        "file": "levels/level995.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL995.DAT",
+        "bytes": 30,
+        "sha256": "df2502b5b361aca01d55796d7c94b77ffbc87d1e715a86926a7e016b43075bc7"
+    },
+    {
+        "file": "levels/level996.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL996.DAT",
+        "bytes": 30,
+        "sha256": "f675532bb8ab1444e33c111cc589adad5df1a2ea7650c6dda55a8a108d573005"
+    },
+    {
+        "file": "levels/level997.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL997.DAT",
+        "bytes": 30,
+        "sha256": "a40a94f138e3eab305ac42eb99e781f44ecc3e8a3c865e6b1c378d76d1425124"
+    },
+    {
+        "file": "levels/level998.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL998.DAT",
+        "bytes": 30,
+        "sha256": "2e62000858df2628606bbc99713bfe3e61fb2cf2afb80d221921e2bd9ff7b6cb"
+    },
+    {
+        "file": "levels/level999.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/LEVEL999.DAT",
+        "bytes": 30,
+        "sha256": "788888c92a7587567bd3fcc4cd87a8eef3d82623d0cb476119fc9885a9c9254d"
+    },
+    {
+        "file": "levels/perm001.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM001.OBS",
+        "bytes": 246,
+        "sha256": "4aa2ad5f386265b0d32176bb1a01280c257bd85358b0fabdd88ef0a564f4c751"
+    },
+    {
+        "file": "levels/perm002.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM002.OBS",
+        "bytes": 438,
+        "sha256": "fe15dcab8ebd3aa2b8290bc3b5fde62459b7237820d0a74ee0decde336125240"
+    },
+    {
+        "file": "levels/perm003.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM003.OBS",
+        "bytes": 204,
+        "sha256": "6123e67b4d81ef02541fd8d8b821925350c06994a8ea5c838e6ff6e684280512"
+    },
+    {
+        "file": "levels/perm004.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM004.OBS",
+        "bytes": 450,
+        "sha256": "7a5784c78ae4cda3dce9c04cc84e499b2c23536b9c11de16e4e0ff833d30645b"
+    },
+    {
+        "file": "levels/perm005.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM005.OBS",
+        "bytes": 294,
+        "sha256": "3d8c58482decfb56a6d1fd1e41c3b34a499c2677c4e74bd0b62239268796072b"
+    },
+    {
+        "file": "levels/perm006.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM006.OBS",
+        "bytes": 414,
+        "sha256": "a24505c8f4fd3dbb8da156cb0e016de5d535add26fc0424f5cb14042e222884f"
+    },
+    {
+        "file": "levels/perm007.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM007.OBS",
+        "bytes": 822,
+        "sha256": "04d1cc861623938b990c1c1a05154a1bf8c1f3b62b7ee6e933f705361c87e895"
+    },
+    {
+        "file": "levels/perm008.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM008.OBS",
+        "bytes": 1344,
+        "sha256": "e00e24d6fce77d78fa5ece22e4c4c14f909e77dfede9c9705130926d24ee94cd"
+    },
+    {
+        "file": "levels/perm009.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM009.OBS",
+        "bytes": 378,
+        "sha256": "05cf49e1d05bf12cbd5c4a89d6648393293b3846fe882fd8514525767dec1f00"
+    },
+    {
+        "file": "levels/perm010.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM010.OBS",
+        "bytes": 474,
+        "sha256": "1e2aae4a354fd282d424cbc93f402e2bcd6a1a137928150f7ba3d299de1d5f44"
+    },
+    {
+        "file": "levels/perm011.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM011.OBS",
+        "bytes": 1446,
+        "sha256": "dac2fc7a2315c5bdff00c40ead57b3ba5f8dd3d84481ee508afeb9c4dafa86f6"
+    },
+    {
+        "file": "levels/perm012.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM012.OBS",
+        "bytes": 678,
+        "sha256": "e8a00d765f0f5e699b28fb4689a6858135aed3680b51eb727158584987ae7ca3"
+    },
+    {
+        "file": "levels/perm013.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM013.OBS",
+        "bytes": 618,
+        "sha256": "d98eb2b46ad5e6c17c55ac78168bacb3c58a133b6c99650e31bb4833dd70686f"
+    },
+    {
+        "file": "levels/perm014.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM014.OBS",
+        "bytes": 324,
+        "sha256": "165dcae333fad6715c58f328fd5dedcba2462332cf3137af4812df754ab44638"
+    },
+    {
+        "file": "levels/perm015.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM015.OBS",
+        "bytes": 906,
+        "sha256": "5dfba106ed4a69e980bbdbb4710d405bb955a7ce87ccbad3623f8b1c85049ba5"
+    },
+    {
+        "file": "levels/perm016.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM016.OBS",
+        "bytes": 522,
+        "sha256": "53b7e7246d352dba7a1abf52af8a3a8f858536b0a6e46961ffa9e3c70fb6aca8"
+    },
+    {
+        "file": "levels/perm017.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM017.OBS",
+        "bytes": 684,
+        "sha256": "975abbf2c1fdd21dd6b278637e0f3c4c9c629a84dc3dd3d835f1e52c8ba290ba"
+    },
+    {
+        "file": "levels/perm018.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM018.OBS",
+        "bytes": 498,
+        "sha256": "6b45889032f9c9797552ebaa7919b7d2c4eae337fb333b5d0e8e9241066b84b2"
+    },
+    {
+        "file": "levels/perm019.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM019.OBS",
+        "bytes": 1002,
+        "sha256": "6837df5a1924ee406a1cb4abc43e208e98d3d39430a0f57df6f821c8de1dc160"
+    },
+    {
+        "file": "levels/perm020.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM020.OBS",
+        "bytes": 882,
+        "sha256": "ca3416ec51dcee97e32003d541d0abcae62bdc694cadd58bf1dd3b73ed8c4887"
+    },
+    {
+        "file": "levels/perm021.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM021.OBS",
+        "bytes": 492,
+        "sha256": "22a7bd1b81b5c687d2eb00c1655a4cd4471dbc4954c4d469a90300c43640ac70"
+    },
+    {
+        "file": "levels/perm022.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM022.OBS",
+        "bytes": 942,
+        "sha256": "31a58467a1f4b36779bd02c2cb8ce9e4d8087639b118d3275175f5975ac34988"
+    },
+    {
+        "file": "levels/perm023.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM023.OBS",
+        "bytes": 618,
+        "sha256": "8641bff7c877455cada2b887d85c08e9021a9626fb079723f4f78d64c1c4d94e"
+    },
+    {
+        "file": "levels/perm024.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM024.OBS",
+        "bytes": 1284,
+        "sha256": "e507d36bb67bca5bc60055d966f62a5b0c5e3b6764377cafe769bbc6227c07a2"
+    },
+    {
+        "file": "levels/perm025.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM025.OBS",
+        "bytes": 912,
+        "sha256": "b02098a37414aefa3f7552502b697a0d5178498f0c06adec306e0659d2096bda"
+    },
+    {
+        "file": "levels/perm026.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM026.OBS",
+        "bytes": 726,
+        "sha256": "dec0639e486b14305f77bd1dcddb870d6e88c5c2544a15adb5b57a3bc3467463"
+    },
+    {
+        "file": "levels/perm027.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM027.OBS",
+        "bytes": 618,
+        "sha256": "e85160de27479360b969ad9eedc54aa0269be1f2f87fceabd9245f2f98de10dd"
+    },
+    {
+        "file": "levels/perm028.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM028.OBS",
+        "bytes": 1314,
+        "sha256": "730972bf419a9be2f7425db04d33133e4771cd29860969899b4394637f03a054"
+    },
+    {
+        "file": "levels/perm029.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM029.OBS",
+        "bytes": 750,
+        "sha256": "3876dae89cd71416dd93645460def3d0f2c81b653f0e8263f72d09adf4854f9e"
+    },
+    {
+        "file": "levels/perm030.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM030.OBS",
+        "bytes": 612,
+        "sha256": "469f4d534a4ca2b582cd32b71e738df952b1d06da063ac7bb911958e7563e955"
+    },
+    {
+        "file": "levels/perm101.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM101.OBS",
+        "bytes": 108,
+        "sha256": "a3e151b29fa7f8ec9cf37d68d87eae9f70c554b587f893b5b8e4f9045a1ae47e"
+    },
+    {
+        "file": "levels/perm102.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM102.OBS",
+        "bytes": 264,
+        "sha256": "5010b083a80853b2149e009ba28c135e418c7ba9533ad5a612e74e4f1d8e8048"
+    },
+    {
+        "file": "levels/perm103.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM103.OBS",
+        "bytes": 318,
+        "sha256": "bd56b0a39209c8b71910f9c36aff849b59de633a2ea0d04c3e25a8260ef4aa31"
+    },
+    {
+        "file": "levels/perm104.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM104.OBS",
+        "bytes": 156,
+        "sha256": "cfbfbc9f7fede71d355244e5ae8d529c59c4c1c475110abc2cf318ce257eaf9b"
+    },
+    {
+        "file": "levels/perm105.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM105.OBS",
+        "bytes": 90,
+        "sha256": "59c3d6d34460ab0d254866e8280097c5c31cb4e70c37c0157e20c6e6bebaaf85"
+    },
+    {
+        "file": "levels/perm106.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM106.OBS",
+        "bytes": 216,
+        "sha256": "508a0436b786277d997481508b75bc8a6e45b91c5294d9e8b4de92abff9c61ea"
+    },
+    {
+        "file": "levels/perm107.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM107.OBS",
+        "bytes": 210,
+        "sha256": "789ff30f151bb922d0f34d3f95804a6e9e2ebd70bd5abedb80e514e309e73dcb"
+    },
+    {
+        "file": "levels/perm108.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM108.OBS",
+        "bytes": 138,
+        "sha256": "81f840aabe7d17d6c0452566e360447dead9978a11b39bf4219c973e04dcc74f"
+    },
+    {
+        "file": "levels/perm109.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM109.OBS",
+        "bytes": 102,
+        "sha256": "66251beba1a7cc93182d8698e21cc4bb153f6cb60e1f9ecd740518953633c990"
+    },
+    {
+        "file": "levels/perm110.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM110.OBS",
+        "bytes": 210,
+        "sha256": "4fa213880753daabfd39b85331eebe4d29e73d4e41c7bb41b70997c1cd63368e"
+    },
+    {
+        "file": "levels/perm111.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM111.OBS",
+        "bytes": 156,
+        "sha256": "8105068c16d3c2218fad11d3e1ec845308ebf59d7e36c7b9048aea9e5c6f8f5e"
+    },
+    {
+        "file": "levels/perm112.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM112.OBS",
+        "bytes": 450,
+        "sha256": "eb4de4e610cd5efe6857352c4b6e9e6c6ecaf6071a52e703975e2be12a3f670f"
+    },
+    {
+        "file": "levels/perm113.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM113.OBS",
+        "bytes": 204,
+        "sha256": "70bbe9bba83c4d9b3c6acc4a7e68ae869cbc9994c8799b20bc956c7d2a6226c1"
+    },
+    {
+        "file": "levels/perm114.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM114.OBS",
+        "bytes": 240,
+        "sha256": "b2044e4419820fb31c67ba14386766a5cdea9de811082f816339d02a853390a0"
+    },
+    {
+        "file": "levels/perm115.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM115.OBS",
+        "bytes": 168,
+        "sha256": "9369a67124d437efc9608f1cbddd69d360a5ce910e1a317a0cb96d687387342e"
+    },
+    {
+        "file": "levels/perm116.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM116.OBS",
+        "bytes": 234,
+        "sha256": "ad8cd309a3da698efc165799374a65306fc4c530c94e353e79c96603aff64920"
+    },
+    {
+        "file": "levels/perm117.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM117.OBS",
+        "bytes": 246,
+        "sha256": "8c2f5567abbbd70e2b3b42a0d0c6eb69364a7b7af96d7e84ac041471a378110e"
+    },
+    {
+        "file": "levels/perm118.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM118.OBS",
+        "bytes": 210,
+        "sha256": "9bde500efcfae5cd3a5f96c6023b9f77e94478baa699ad8ddf584cbd121f6e00"
+    },
+    {
+        "file": "levels/perm119.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM119.OBS",
+        "bytes": 294,
+        "sha256": "5e356cbb31d9d2588c50b94d3633b801719ffd659a6fd9a333dc9643c33778f3"
+    },
+    {
+        "file": "levels/perm120.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM120.OBS",
+        "bytes": 312,
+        "sha256": "70665c4e1c72d86d5b931f5b75779b9cd42c87c25d6a0a4a05d45847e4df9ee6"
+    },
+    {
+        "file": "levels/perm121.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM121.OBS",
+        "bytes": 486,
+        "sha256": "003221d60798109f734fb5ce02d572755d1cd6fa962ab0efaadc3fdf5b384171"
+    },
+    {
+        "file": "levels/perm122.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM122.OBS",
+        "bytes": 252,
+        "sha256": "9e90cc31c13e4b9aa0ea8fbd7f8193caedbbc37ca087c19a7c71cfbeb92d1fb3"
+    },
+    {
+        "file": "levels/perm123.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM123.OBS",
+        "bytes": 378,
+        "sha256": "c43b17bb602cfa7158884986d927b51799e28ca3421d6511acf7dc5d5dd792bc"
+    },
+    {
+        "file": "levels/perm124.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM124.OBS",
+        "bytes": 330,
+        "sha256": "bb2bf04cfc71da9f3545048d8b7ab799a778d690366afc2d1b448ee2c639aa62"
+    },
+    {
+        "file": "levels/perm125.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM125.OBS",
+        "bytes": 342,
+        "sha256": "54eb6481e24a9b2bcd71846a6a6e6f040f6c70341f2c36e89675492922ab0440"
+    },
+    {
+        "file": "levels/perm126.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM126.OBS",
+        "bytes": 240,
+        "sha256": "ecc3e07e16824087c7690f5afc59ca6454039ba73b5fd2cd50125dc792e95257"
+    },
+    {
+        "file": "levels/perm127.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM127.OBS",
+        "bytes": 804,
+        "sha256": "ebc2d40a4e46ec2603baf20d2daad48d3457550711d7b4f5b363cc9d93dab24a"
+    },
+    {
+        "file": "levels/perm128.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM128.OBS",
+        "bytes": 204,
+        "sha256": "9a200074b8c4f5d737ffce9b55b12463da59eb3cbd8c4322fcaaa0cae402e87a"
+    },
+    {
+        "file": "levels/perm129.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM129.OBS",
+        "bytes": 486,
+        "sha256": "4289a555727d669867fcd8ebbab1bcea241d83017f800b320d98a223a60b5ef1"
+    },
+    {
+        "file": "levels/perm130.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM130.OBS",
+        "bytes": 534,
+        "sha256": "c0d9328baea7c8a5a1eedc188435e81def1e5257b296b8f77fe89907804c5e9b"
+    },
+    {
+        "file": "levels/perm201.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM201.OBS",
+        "bytes": 516,
+        "sha256": "aff9fce3afc24ee4acf5006a9ea03c6d1e30ff11c92dadd4716cc79b57d402d0"
+    },
+    {
+        "file": "levels/perm202.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM202.OBS",
+        "bytes": 852,
+        "sha256": "e8e470c08a5f6a60ff32ff9cbc3be394433e3262e944a4f380c505000ea1a8fc"
+    },
+    {
+        "file": "levels/perm203.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM203.OBS",
+        "bytes": 138,
+        "sha256": "eacc2b24d2ecde00ab5594caa8e13becf93f4500c43376dd1d61ed7fb2f7598c"
+    },
+    {
+        "file": "levels/perm204.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM204.OBS",
+        "bytes": 96,
+        "sha256": "b5b4b4a8d14246e3c66716e94d7cae619b95a9b8e383453aee2f447d8c84b6df"
+    },
+    {
+        "file": "levels/perm205.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM205.OBS",
+        "bytes": 258,
+        "sha256": "09d26e4b633aa92d5bd629c70580a7f0f289c75a6706178ed7be5d42e91727b2"
+    },
+    {
+        "file": "levels/perm206.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM206.OBS",
+        "bytes": 234,
+        "sha256": "19e8099f05a75277015eec06b39ecfa601ec52a9d76aedeea2c08a9808358943"
+    },
+    {
+        "file": "levels/perm207.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM207.OBS",
+        "bytes": 108,
+        "sha256": "ba66e82a5e3d3f24e2303b693f7f9db70d0f9c905849e45e5fb17dcd160561a9"
+    },
+    {
+        "file": "levels/perm208.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM208.OBS",
+        "bytes": 1254,
+        "sha256": "9c465909486e550ed5a470db0b4b08a5728007321a087b1e9970ea1cfe88ed01"
+    },
+    {
+        "file": "levels/perm209.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM209.OBS",
+        "bytes": 942,
+        "sha256": "d5d7aa20d0452c417610394a12f826962731809ff5df012b6b0ed0002a5fd4f7"
+    },
+    {
+        "file": "levels/perm210.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM210.OBS",
+        "bytes": 252,
+        "sha256": "c11041eaff4bc9975f5142607b906b764c003b595b2ae1910995b37a5d088ace"
+    },
+    {
+        "file": "levels/perm211.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM211.OBS",
+        "bytes": 216,
+        "sha256": "ea15d25624c259ce4a3966355150ae18b1dfe6d9f495bcbeeb62dfe02db0cf01"
+    },
+    {
+        "file": "levels/perm212.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM212.OBS",
+        "bytes": 318,
+        "sha256": "5d5574fb29f56bc38c9683591d9f5fb64e635294f4116e8ea47414028c528cdf"
+    },
+    {
+        "file": "levels/perm213.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM213.OBS",
+        "bytes": 234,
+        "sha256": "62505a83a968a3c47908e1441254752068c632544e9c5a556eca5829c28eec91"
+    },
+    {
+        "file": "levels/perm214.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM214.OBS",
+        "bytes": 282,
+        "sha256": "aadee71c66f5e6f757de30aca8ff02a8f8cfab90b897fa68566eb01c95cd152b"
+    },
+    {
+        "file": "levels/perm215.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM215.OBS",
+        "bytes": 756,
+        "sha256": "3eea46c4c743098a348b71fb604785067e91c1d845264b083465bbed7a5ce6f4"
+    },
+    {
+        "file": "levels/perm216.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM216.OBS",
+        "bytes": 516,
+        "sha256": "23c33b8a1ff3fada6fecbcfa245122adf4c3f940ea0d8d2daad2d81e5da8b006"
+    },
+    {
+        "file": "levels/perm217.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM217.OBS",
+        "bytes": 216,
+        "sha256": "0d34ee97097609faaf79ddeebc3a5e2640a5390331b063f4a2ad5a2c252ecb21"
+    },
+    {
+        "file": "levels/perm218.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM218.OBS",
+        "bytes": 786,
+        "sha256": "400904fa477187ed5df2fed2c187473bc62d6d8f85223837f7a6701c19ef2529"
+    },
+    {
+        "file": "levels/perm219.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM219.OBS",
+        "bytes": 288,
+        "sha256": "6752eb2759803f8784bffde0a07e38066edec882e7d9ae019474f74f8b88198e"
+    },
+    {
+        "file": "levels/perm220.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM220.OBS",
+        "bytes": 1032,
+        "sha256": "ff2ec03d41e672cb805a0d28b205bb77d36eab2aa2778f2e8cd5c2355553e446"
+    },
+    {
+        "file": "levels/perm221.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM221.OBS",
+        "bytes": 438,
+        "sha256": "ca7f18d1867ca611f75ad4f1714d255020c306f7913a1495fe3a01c9ec3082b3"
+    },
+    {
+        "file": "levels/perm222.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM222.OBS",
+        "bytes": 1506,
+        "sha256": "f11178a2746f8825427f6ffb1d448a865c1540ca7d487309e7308a6c3915d654"
+    },
+    {
+        "file": "levels/perm223.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM223.OBS",
+        "bytes": 210,
+        "sha256": "1f173eee4b1818127725e0f0e896e4a5bd7ace935cc90c6cb5b7a6261218c329"
+    },
+    {
+        "file": "levels/perm224.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM224.OBS",
+        "bytes": 204,
+        "sha256": "48e5dc37b22592c00767d6876fcda63f06db2c2c9bc9f7b2cf2e90344b1d3ed2"
+    },
+    {
+        "file": "levels/perm225.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM225.OBS",
+        "bytes": 606,
+        "sha256": "785739973127764f3b54401980e9631885b967a6a31c896c4e1e27dab7692a38"
+    },
+    {
+        "file": "levels/perm226.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM226.OBS",
+        "bytes": 306,
+        "sha256": "5d4b76e0c625f50a186ab2696ddb2febaffeb5c9d06ae40e30f0882ccc3412d3"
+    },
+    {
+        "file": "levels/perm227.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM227.OBS",
+        "bytes": 120,
+        "sha256": "03cf08fc9fb7cff9006513c4be3d557ed4a35f5886abb562acda110f06c3f85d"
+    },
+    {
+        "file": "levels/perm228.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM228.OBS",
+        "bytes": 306,
+        "sha256": "e1b32a7263379e355e11328204b5a5f7960d2f628500a963d3614df4eee35d1d"
+    },
+    {
+        "file": "levels/perm229.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM229.OBS",
+        "bytes": 726,
+        "sha256": "c78179aa257618241bad88bc0ed3f6985497558e26b7ece63172895c210615f7"
+    },
+    {
+        "file": "levels/perm230.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM230.OBS",
+        "bytes": 1572,
+        "sha256": "fc172583f66435798d5222f5b6c8dd50ff5cd878937d9383ca07d06df9a92af6"
+    },
+    {
+        "file": "levels/perm400.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM400.OBS",
+        "bytes": 222,
+        "sha256": "4879bf8b8caff446d5916358fe7559e420108ad6c1b443404dad4d959862626a"
+    },
+    {
+        "file": "levels/perm990.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM990.OBS",
+        "bytes": 1134,
+        "sha256": "852e42d8fe02a267e736f358d2cde56cc99c9f420b07f874952efb7010e3eac0"
+    },
+    {
+        "file": "levels/perm995.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM995.OBS",
+        "bytes": 882,
+        "sha256": "31261c8fc5a7cd940716ff27b20d5afc97becf76972343784fb8b54e720bb675"
+    },
+    {
+        "file": "levels/perm996.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM996.OBS",
+        "bytes": 150,
+        "sha256": "85835aeef26328fd61e4cf08bb4d79816e3f1f22e9bacf8772d5e1057e172138"
+    },
+    {
+        "file": "levels/perm997.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM997.OBS",
+        "bytes": 132,
+        "sha256": "0f1c1456b2324146c60460764f2ffcc7b3e56f723784d7c59027b253e1214aac"
+    },
+    {
+        "file": "levels/perm998.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM998.OBS",
+        "bytes": 306,
+        "sha256": "5b0c931cebfb6bd917cd3b3fdd84596cb75811c2498a9c8bbdad7272ebbee2be"
+    },
+    {
+        "file": "levels/perm999.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PERM999.OBS",
+        "bytes": 348,
+        "sha256": "611b8e092e069395ca61c3f823c6560e923f30908b6a136bb7434b9fe911e472"
+    },
+    {
+        "file": "levels/preconf.dat",
+        "source": "dos/the-lemmings-chronicles/LEVELS/PRECONF.DAT",
+        "bytes": 2,
+        "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+        "file": "levels/replay/level995.rep",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL995.REP",
+        "bytes": 160,
+        "sha256": "14e441dec0fdafc3e8a0d1707d81685392fb9f3791e3a97bf7838a270eb3eba6"
+    },
+    {
+        "file": "levels/replay/level995.txt",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL995.TXT",
+        "bytes": 194,
+        "sha256": "18d744b21fe8a4dbbf529f97982a6f095c68145d13bcc8794047d096886f5638"
+    },
+    {
+        "file": "levels/replay/level996.rep",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL996.REP",
+        "bytes": 144,
+        "sha256": "ce77605357e85937944b4b8863321801fa1404ef54ea2cf0cd615e5c3db01ec3"
+    },
+    {
+        "file": "levels/replay/level996.txt",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL996.TXT",
+        "bytes": 179,
+        "sha256": "5248ab04dbc6dac7112827c9f75a2dae139250d33524fc96a37f53580d7b865f"
+    },
+    {
+        "file": "levels/replay/level997.rep",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL997.REP",
+        "bytes": 432,
+        "sha256": "6c616b7bfdac2a25449d9196c46735a30d2ba3a1fc7a14e19fdbc0fbd6aed0ac"
+    },
+    {
+        "file": "levels/replay/level997.txt",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL997.TXT",
+        "bytes": 194,
+        "sha256": "204212ebb12e3673b3014dc5af1cb35816f543228c2619ad9b019b3c31d16915"
+    },
+    {
+        "file": "levels/replay/level998.rep",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL998.REP",
+        "bytes": 400,
+        "sha256": "a7e69e05bc42975016eb7649e876e3b8ffea4411100bcec87a6f40dd81f28058"
+    },
+    {
+        "file": "levels/replay/level998.txt",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL998.TXT",
+        "bytes": 215,
+        "sha256": "d4d64aca7a297dc84d2555e0a03b6b44840758a90472567d07696b5b6e1c2646"
+    },
+    {
+        "file": "levels/replay/level999.rep",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL999.REP",
+        "bytes": 320,
+        "sha256": "ee63d46b1a8894646a2dda380db2a2bbfee9c886be25a8cd5bcfe44cf5fae8a1"
+    },
+    {
+        "file": "levels/replay/level999.txt",
+        "source": "dos/the-lemmings-chronicles/LEVELS/REPLAY/LEVEL999.TXT",
+        "bytes": 186,
+        "sha256": "10684d26f194aa77d0307a68930be7b2b554788d6730b9e00414c60742e6f77f"
+    },
+    {
+        "file": "levels/temp001.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP001.OBS",
+        "bytes": 510,
+        "sha256": "bd9ba18755f0de1c18ada649fbe4545bb1bd9a65e78dbdca4ae90dbad366e5d8"
+    },
+    {
+        "file": "levels/temp002.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP002.OBS",
+        "bytes": 1260,
+        "sha256": "29980d4792f1fdc98063d5c086837988cd6e34120fca4dc29cda1f0f71f59e3b"
+    },
+    {
+        "file": "levels/temp003.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP003.OBS",
+        "bytes": 606,
+        "sha256": "6a2add789dbd242a55b6f875ced3313088fd0e08971f43a5c383d91f53d8e683"
+    },
+    {
+        "file": "levels/temp004.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP004.OBS",
+        "bytes": 864,
+        "sha256": "b31ab72e094cc3adcc36921b4fe9d4e865ad751633e25c6b83d6e89e57d283a0"
+    },
+    {
+        "file": "levels/temp005.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP005.OBS",
+        "bytes": 660,
+        "sha256": "a2a8ac18ad10ae57aa2da95f28e9e540343e5db3ee9fffad48ecdd689ba86900"
+    },
+    {
+        "file": "levels/temp006.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP006.OBS",
+        "bytes": 1026,
+        "sha256": "45cff2f8e6910addeabfef539557d69b419d3a05879ad2d5c1b490ce0ba834e1"
+    },
+    {
+        "file": "levels/temp007.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP007.OBS",
+        "bytes": 1638,
+        "sha256": "b6c831024db0336ed0eb5b14c2ce19a212277cc042dadb1e3a9a8f4e9c71575a"
+    },
+    {
+        "file": "levels/temp008.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP008.OBS",
+        "bytes": 2538,
+        "sha256": "52435143c3b165b13e0835cd0bcef267be8f07d742390f18599b36cbb10dc09d"
+    },
+    {
+        "file": "levels/temp009.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP009.OBS",
+        "bytes": 1338,
+        "sha256": "aa699c514b26b2e1cf63a41eefbe16537b25c9bc31babfd3eff8f85e0b06cff3"
+    },
+    {
+        "file": "levels/temp010.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP010.OBS",
+        "bytes": 690,
+        "sha256": "54952c7c149367ee4838935951b6901869317d92d9c54a7f89eeab51fcb2cb3f"
+    },
+    {
+        "file": "levels/temp011.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP011.OBS",
+        "bytes": 3258,
+        "sha256": "a09eb1ebfd66cc0b3fc2b0db8f5bef90f04408df2d297d09269e3bed5c892a42"
+    },
+    {
+        "file": "levels/temp012.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP012.OBS",
+        "bytes": 2064,
+        "sha256": "b268032c7b6139fc61c3e75d3bde3b785d2608c118ebdd82f60dcfd26b564290"
+    },
+    {
+        "file": "levels/temp013.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP013.OBS",
+        "bytes": 1518,
+        "sha256": "42fa2c1418ec96028be76591da7927674f4f0c77e45fcad399cbaa243cde7e3b"
+    },
+    {
+        "file": "levels/temp014.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP014.OBS",
+        "bytes": 840,
+        "sha256": "dc23926047a8f2a8678f59a0e6c141557c9fc67d133f3dae281f76a5a37bdfc5"
+    },
+    {
+        "file": "levels/temp015.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP015.OBS",
+        "bytes": 2040,
+        "sha256": "190dfdf8fb1b8a7fda93d9559b3f9372232122885222e2035ac0d061331bdc04"
+    },
+    {
+        "file": "levels/temp016.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP016.OBS",
+        "bytes": 7140,
+        "sha256": "334e9bd4cf5bd15a308a8806f8fd1ef466c938f3157b01d0e22c3b86ec4ecfa4"
+    },
+    {
+        "file": "levels/temp017.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP017.OBS",
+        "bytes": 1098,
+        "sha256": "66d18594856881901f4a709ee4a5a2960614bebe0a853e7b291bdb56a856d71b"
+    },
+    {
+        "file": "levels/temp018.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP018.OBS",
+        "bytes": 1014,
+        "sha256": "ae237a90f7d3b528182cf6dd198fbeb1ec80e24e305d889fba3b1250dc34b0c5"
+    },
+    {
+        "file": "levels/temp019.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP019.OBS",
+        "bytes": 1710,
+        "sha256": "0e97b3c405155227a6538be5b5d4d5b0ee3e611fd188395709944cc2a5e6f9ad"
+    },
+    {
+        "file": "levels/temp020.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP020.OBS",
+        "bytes": 2232,
+        "sha256": "f0e34bf6f53b05a0003cd18c270a8bc78811a1c31e45dc0aed560dd027cbba80"
+    },
+    {
+        "file": "levels/temp021.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP021.OBS",
+        "bytes": 3474,
+        "sha256": "04b15ffd13e5f0c8088c7c6b54c059b76e15f943e8d18487f68cf252b0d471fe"
+    },
+    {
+        "file": "levels/temp022.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP022.OBS",
+        "bytes": 2286,
+        "sha256": "0102c384232d8f19c6bdafde1931bc46ddf8cbbd7863c46ca51c0ac9d217c5ec"
+    },
+    {
+        "file": "levels/temp023.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP023.OBS",
+        "bytes": 1698,
+        "sha256": "6112834f0eb7e7880229a6a82668dc1d17395712413f5c66665a38cd345f5de5"
+    },
+    {
+        "file": "levels/temp024.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP024.OBS",
+        "bytes": 1068,
+        "sha256": "653050669828871dac3df892b8396a33e0aba21089524c221b3eb98bea6316d4"
+    },
+    {
+        "file": "levels/temp025.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP025.OBS",
+        "bytes": 1566,
+        "sha256": "805c8a41624427a2466fd06b8246707e35bcd107b95d7c39c2436593896e9ec0"
+    },
+    {
+        "file": "levels/temp026.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP026.OBS",
+        "bytes": 1248,
+        "sha256": "abee56d8390717bf45ae691ddd658c4d4340d27410a501d7a7a2435e187b144c"
+    },
+    {
+        "file": "levels/temp027.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP027.OBS",
+        "bytes": 2292,
+        "sha256": "88c4ceb38d306066c0cc5f31fa9e52b7d6e7972ea1f8ac061b978d3e6eabe458"
+    },
+    {
+        "file": "levels/temp028.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP028.OBS",
+        "bytes": 3234,
+        "sha256": "9a2daf574fbe0707cde26436305831f94b814695a7d544313558c6e1a10837e8"
+    },
+    {
+        "file": "levels/temp029.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP029.OBS",
+        "bytes": 2472,
+        "sha256": "ccc979c2cb250852850cd404b2603ebeae54ddcca8ceebfdad53aa5f942560a7"
+    },
+    {
+        "file": "levels/temp030.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP030.OBS",
+        "bytes": 1554,
+        "sha256": "c585468d01698f131ac71b7efc43a923f463933b992bb9a11b7bc61a2696b4fb"
+    },
+    {
+        "file": "levels/temp101.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP101.OBS",
+        "bytes": 570,
+        "sha256": "c434ad64d50f7b2be6581c4c5d295ef8bc2dbdd2909a83678aa48c88ae2c44fd"
+    },
+    {
+        "file": "levels/temp102.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP102.OBS",
+        "bytes": 456,
+        "sha256": "d0c29ff97dfe28f6a8460e3ec5213e9c4141e8fa94980a47c07d9251da8a1d53"
+    },
+    {
+        "file": "levels/temp103.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP103.OBS",
+        "bytes": 1080,
+        "sha256": "8e5f40ff514bfa4df7b8c57102f54866bcb6c04faaeae19d1857a7dfe08dc66e"
+    },
+    {
+        "file": "levels/temp104.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP104.OBS",
+        "bytes": 504,
+        "sha256": "f011364ab6d5e9b1122156f9119db39b11fcba3c7ed84904bf94529fd27d46d6"
+    },
+    {
+        "file": "levels/temp105.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP105.OBS",
+        "bytes": 738,
+        "sha256": "f29afa024c387289f4fe8c332fd08163f917557ecc47260e051bff224c48d56c"
+    },
+    {
+        "file": "levels/temp106.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP106.OBS",
+        "bytes": 780,
+        "sha256": "2778ee6c5cae4a29dcda1c0bbc6eabcbf8e629e987880e0c1636d16dbab2f7e4"
+    },
+    {
+        "file": "levels/temp107.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP107.OBS",
+        "bytes": 1404,
+        "sha256": "9adbd1c261572347e99e42338d823188299cf52eab4f6261c6519a23f4896256"
+    },
+    {
+        "file": "levels/temp108.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP108.OBS",
+        "bytes": 450,
+        "sha256": "492318857c063447f20e3f8b0d6254ae8f03b4dd7a3125d1379cdf0f0810d856"
+    },
+    {
+        "file": "levels/temp109.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP109.OBS",
+        "bytes": 900,
+        "sha256": "f90fb7d3690696813c64d976816b26ab554558a80b36458fd435f44f73788b20"
+    },
+    {
+        "file": "levels/temp110.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP110.OBS",
+        "bytes": 5046,
+        "sha256": "3d8e45d7989126760f58173d646353b54bef882398c13cdf9ed7ba432b32eac1"
+    },
+    {
+        "file": "levels/temp111.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP111.OBS",
+        "bytes": 1818,
+        "sha256": "5d4d0f4fe660a5dfa3c06e4d8983a2455dcb92748e4fd407d237419aa918a692"
+    },
+    {
+        "file": "levels/temp112.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP112.OBS",
+        "bytes": 3210,
+        "sha256": "094484a2eee6928954dc4a99726e74f96da6a9ac483991bf0ddfff89f97e1b7f"
+    },
+    {
+        "file": "levels/temp113.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP113.OBS",
+        "bytes": 1242,
+        "sha256": "00d2ba720f86c7b5c2689c8cf446d646d1d6be5babcdd8f452bb1580528fe282"
+    },
+    {
+        "file": "levels/temp114.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP114.OBS",
+        "bytes": 1452,
+        "sha256": "ecd85e47a6f66d05a34be2fef52fbbb0dab518681f9df4e350b375dbf39b4bf3"
+    },
+    {
+        "file": "levels/temp115.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP115.OBS",
+        "bytes": 1830,
+        "sha256": "b9c425e550418cba1e52c797aab2cf12d8238f7d2d70f9a7cd48b5bed0304e71"
+    },
+    {
+        "file": "levels/temp116.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP116.OBS",
+        "bytes": 1350,
+        "sha256": "be203bc73fb7e6f5bd37e9a4ee745857f89f1800bd7a7f4f858df4329b00f56b"
+    },
+    {
+        "file": "levels/temp117.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP117.OBS",
+        "bytes": 2142,
+        "sha256": "29fb77dfd8ba56e6b37b71aaa8f965e36889d23fccc7b99b3999607ab034d7dc"
+    },
+    {
+        "file": "levels/temp118.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP118.OBS",
+        "bytes": 2328,
+        "sha256": "299f9f8dc946fb31704d7e88b8ef016d19754d00e7452a75647cc5eadee48169"
+    },
+    {
+        "file": "levels/temp119.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP119.OBS",
+        "bytes": 1746,
+        "sha256": "f466cdf756b1572fae3f4b700dd7d2948f3f50ad446b8ededa05ef64df6339bb"
+    },
+    {
+        "file": "levels/temp120.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP120.OBS",
+        "bytes": 1878,
+        "sha256": "fdbb2ae5746fd2e45a9a9010c2b2ef612dccf67bedf4a273863da338c4170e15"
+    },
+    {
+        "file": "levels/temp121.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP121.OBS",
+        "bytes": 2874,
+        "sha256": "9c278b9638188050143af8f449066626a829f2c5e1d9b153f60fc871f1283448"
+    },
+    {
+        "file": "levels/temp122.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP122.OBS",
+        "bytes": 2940,
+        "sha256": "46db1e3ddf32579e8dcadb46911ede3aa90b7384b8401d32aaae4cfd19ee1543"
+    },
+    {
+        "file": "levels/temp123.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP123.OBS",
+        "bytes": 4596,
+        "sha256": "a9f127b824cb0afd2561f5e57ec77dc16fa8c3d3025f865aa418800a0ea139f2"
+    },
+    {
+        "file": "levels/temp124.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP124.OBS",
+        "bytes": 2796,
+        "sha256": "594df5bd7da2132e0c05e7c7ca8583dd97059b647300a03bb6484bbed7ceebd5"
+    },
+    {
+        "file": "levels/temp125.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP125.OBS",
+        "bytes": 1800,
+        "sha256": "c9541181bf8964d4bf3c7bf42e224ec5ba68bb3b4c77a7ce6479f2121f80ef9a"
+    },
+    {
+        "file": "levels/temp126.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP126.OBS",
+        "bytes": 1584,
+        "sha256": "7022ead223e7a30e14f0c00d478c21b1f0ee3d39f83e7360a59a5dd03902a502"
+    },
+    {
+        "file": "levels/temp127.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP127.OBS",
+        "bytes": 1242,
+        "sha256": "061a359437fe503ab12888a88e3eaf43efb4d3f7db172dfa1d71deb63d3481c2"
+    },
+    {
+        "file": "levels/temp128.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP128.OBS",
+        "bytes": 2010,
+        "sha256": "efe259afc88422a77c1f3023b4f1a3c03c863eda0b7f4cd5197fb20963e85385"
+    },
+    {
+        "file": "levels/temp129.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP129.OBS",
+        "bytes": 1680,
+        "sha256": "994115e458d9e248eaddd9e09ef26feee36149904d26a3f9b9d1ee18326a7f0a"
+    },
+    {
+        "file": "levels/temp130.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP130.OBS",
+        "bytes": 2712,
+        "sha256": "cb2d9168f98fc513701dde8b6d7ec9591030ddc62d05eff0225c6798d6c42782"
+    },
+    {
+        "file": "levels/temp201.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP201.OBS",
+        "bytes": 942,
+        "sha256": "05895a50f7f84807942d9e6154dff72658c708a563e474edb30e148e5417e10c"
+    },
+    {
+        "file": "levels/temp202.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP202.OBS",
+        "bytes": 1878,
+        "sha256": "0fc87389c9110de514152c16a2b767ef6381b8cd197c03da41412eb37c1bce48"
+    },
+    {
+        "file": "levels/temp203.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP203.OBS",
+        "bytes": 1812,
+        "sha256": "227aec1be62d6d0f773b38c1f7514f4864d2d8bf040e9c4b45ddba5c0864debf"
+    },
+    {
+        "file": "levels/temp204.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP204.OBS",
+        "bytes": 1140,
+        "sha256": "134775aa9ffe75fec148ef65acb3eb2ecddac81618cd1a8798d392336e0d5ad1"
+    },
+    {
+        "file": "levels/temp205.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP205.OBS",
+        "bytes": 552,
+        "sha256": "867db6cc24554943f12761144baca378c430b597a53387de627d58dfd0dbc15d"
+    },
+    {
+        "file": "levels/temp206.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP206.OBS",
+        "bytes": 2016,
+        "sha256": "2f1344bd3f0740dfa96d3d62a23fe5ba6a856f5e0b7b7ab76f1474e2abbf0c58"
+    },
+    {
+        "file": "levels/temp207.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP207.OBS",
+        "bytes": 744,
+        "sha256": "cc58c1919568f8c9cfcdd022f85a5cec8332ba8b451047b6e143aac1e9f0a014"
+    },
+    {
+        "file": "levels/temp208.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP208.OBS",
+        "bytes": 4668,
+        "sha256": "c3b3664ab2112f3a54a375dab3c7984bd756f01ceef6c4a30520458c97878c2e"
+    },
+    {
+        "file": "levels/temp209.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP209.OBS",
+        "bytes": 3738,
+        "sha256": "7b980189533c974da5a86e50c345839ee01c5578007ea24c6f5562d711e7b564"
+    },
+    {
+        "file": "levels/temp210.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP210.OBS",
+        "bytes": 1308,
+        "sha256": "bc3f4edb6c957fc3d1fe3764a878dfb072e1c1ffbabeb6c8a907e1362d7f020f"
+    },
+    {
+        "file": "levels/temp211.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP211.OBS",
+        "bytes": 1194,
+        "sha256": "50c08028568601b9f61dca0b291eca7491bc5eab86c9e4149da1b5affdf5828b"
+    },
+    {
+        "file": "levels/temp212.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP212.OBS",
+        "bytes": 1482,
+        "sha256": "a709782fbfcd3085b3498b7f55085048f5cc394c2306d4796680d5e952d5d81b"
+    },
+    {
+        "file": "levels/temp213.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP213.OBS",
+        "bytes": 5820,
+        "sha256": "1f313694b43d3ad028e2951f9e16d9b0ab7dd68631bad6b9963fe86f29bc5aeb"
+    },
+    {
+        "file": "levels/temp214.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP214.OBS",
+        "bytes": 6756,
+        "sha256": "184ca504b5bcb1475b6d2580d2b4ba3cda9fda9999549172e93c815e8ae584c6"
+    },
+    {
+        "file": "levels/temp215.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP215.OBS",
+        "bytes": 2526,
+        "sha256": "d9c4cf2c38a0e44caf3283beda4c724663a8e1e125b11275e165e0dafca5ff7f"
+    },
+    {
+        "file": "levels/temp216.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP216.OBS",
+        "bytes": 870,
+        "sha256": "ab19e8655330c25c611f18239d712a1745577bcada68bf6f5500fba6aae867c6"
+    },
+    {
+        "file": "levels/temp217.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP217.OBS",
+        "bytes": 5604,
+        "sha256": "a4933725b172286e51171589069f0b4db3edec1d6f64451d88602cd14f2d877a"
+    },
+    {
+        "file": "levels/temp218.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP218.OBS",
+        "bytes": 912,
+        "sha256": "87808700f0be6344e3390ce21186cf7340b8353d33c23b09e01b1c362c34dad7"
+    },
+    {
+        "file": "levels/temp219.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP219.OBS",
+        "bytes": 702,
+        "sha256": "755d789c47edc95b3f42a80d09316a4f9e3e787ff821b05a7e6ef866883e4e47"
+    },
+    {
+        "file": "levels/temp220.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP220.OBS",
+        "bytes": 2520,
+        "sha256": "142e199b85fac160127b4b3b2aeaff2b254ffdbe026577cdb7f06f5f27ab693c"
+    },
+    {
+        "file": "levels/temp221.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP221.OBS",
+        "bytes": 1614,
+        "sha256": "ed030ababefdc6a5fe0d15a61d2f2a2b002c842ebec35d69ddb6422ab8f1a83a"
+    },
+    {
+        "file": "levels/temp222.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP222.OBS",
+        "bytes": 4248,
+        "sha256": "f4b619b8076067668a8b59262e7b0f0bdfa1b752155b22f4f8f52bc60202ffba"
+    },
+    {
+        "file": "levels/temp223.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP223.OBS",
+        "bytes": 2616,
+        "sha256": "fa795a858805c8c4ef41a36a7d4741672c448f0dfdab778b8b9ab2c9bd531011"
+    },
+    {
+        "file": "levels/temp224.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP224.OBS",
+        "bytes": 3018,
+        "sha256": "30ff47431916bf6ee8ba3067d6cc8e8f76be75cf502eb0784c115ed64f1bc5e9"
+    },
+    {
+        "file": "levels/temp225.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP225.OBS",
+        "bytes": 5526,
+        "sha256": "8a02571945eadf9f5369e0a1dfc561485395db200b4e346846b7440613ac8eae"
+    },
+    {
+        "file": "levels/temp226.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP226.OBS",
+        "bytes": 1224,
+        "sha256": "4fb0d0881ff1f01f8e03567c83e22f30a51a1eb30a32bf1a7d8d3cb5934158ea"
+    },
+    {
+        "file": "levels/temp227.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP227.OBS",
+        "bytes": 2682,
+        "sha256": "87f15da6bde19adf241b79e4eb9daefd8b48eab8329e3ea8de7046cbdf316fd5"
+    },
+    {
+        "file": "levels/temp228.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP228.OBS",
+        "bytes": 1818,
+        "sha256": "852b0cb4b150e8d95f210c48406a9128498b5c948eeb6d80c9d86c32e68e41cd"
+    },
+    {
+        "file": "levels/temp229.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP229.OBS",
+        "bytes": 5082,
+        "sha256": "81e07c69de5109207aa2a88aaaae8c7f2a2cac8e27f099791b6f38ca13fc90df"
+    },
+    {
+        "file": "levels/temp230.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP230.OBS",
+        "bytes": 8856,
+        "sha256": "ea3c9566cda7cf25f234d786aee996eb31c22f843257d5b7ecf6cd54307b67aa"
+    },
+    {
+        "file": "levels/temp400.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP400.OBS",
+        "bytes": 5604,
+        "sha256": "ee385ba176de268d00a20cc242209ccdbe140f43d2936e7e37c0203dd0a65b9b"
+    },
+    {
+        "file": "levels/temp990.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP990.OBS",
+        "bytes": 1644,
+        "sha256": "4275216036ce78b20df05f68dfcaea918373fc9f629de8f8ea766cc18ce86ee6"
+    },
+    {
+        "file": "levels/temp995.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP995.OBS",
+        "bytes": 756,
+        "sha256": "995769e8f3851bf4d0094acd2fe42f237a8e5157981eb0936124cfe34c8cd8a3"
+    },
+    {
+        "file": "levels/temp996.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP996.OBS",
+        "bytes": 2370,
+        "sha256": "d4a3c73cef8fe894c43c2ae75b2e5f68bcc4b45b4c7513d77aca15ea2b8da119"
+    },
+    {
+        "file": "levels/temp997.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP997.OBS",
+        "bytes": 684,
+        "sha256": "b70f69bf65d6197b7bc17ce4b98fb1b3e0440515e0b053170fd33a1e24886627"
+    },
+    {
+        "file": "levels/temp998.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP998.OBS",
+        "bytes": 654,
+        "sha256": "52ebf801cf3551f3a6a8c0e6f48b0f2b26ac0e57d2783c18b777f9980f634102"
+    },
+    {
+        "file": "levels/temp999.obs",
+        "source": "dos/the-lemmings-chronicles/LEVELS/TEMP999.OBS",
+        "bytes": 642,
+        "sha256": "fb8cf56b7895a83e920e39bea5ed37d202c925d505ebc73f96702f38878dfe45"
+    },
+    {
+        "file": "movie/c-lev15.fli",
+        "source": "dos/the-lemmings-chronicles/MOVIE/C-LEV15.FLI",
+        "bytes": 3919822,
+        "sha256": "91a89063395603b2eaf1d71702c7a58cf2432702ec59dfd0b896d2434621d470"
+    },
+    {
+        "file": "movie/e-lev10.fli",
+        "source": "dos/the-lemmings-chronicles/MOVIE/E-LEV10.FLI",
+        "bytes": 6698570,
+        "sha256": "c676f7fe576923b2ffb12403c2d29bcaccec6e0ceaaea696b081dbacc744d763"
+    },
+    {
+        "file": "movie/intro.fli",
+        "source": "dos/the-lemmings-chronicles/MOVIE/INTRO.FLI",
+        "bytes": 46897442,
+        "sha256": "eb580c2e63289084ba6253111898601e573d3783195a4169a4314857a0435446"
+    },
+    {
+        "file": "movie/sha-walk.fli",
+        "source": "dos/the-lemmings-chronicles/MOVIE/SHA-WALK.FLI",
+        "bytes": 1290478,
+        "sha256": "d1156fd7cd5d5b923123bbaca0ccf20ceaca5774a9917a23ce82a95ddcde9f6d"
+    },
+    {
+        "file": "movie/the-end.fli",
+        "source": "dos/the-lemmings-chronicles/MOVIE/THE-END.FLI",
+        "bytes": 23235760,
+        "sha256": "16e796b5e20d76c9f29d65937e081e58ae2c07ddb005a2c9d0a53d05663dcdbd"
+    },
+    {
+        "file": "styles/data001.pal",
+        "source": "dos/the-lemmings-chronicles/STYLES/DATA001.PAL",
+        "bytes": 624,
+        "sha256": "4ef404e84efc2bb1e48db2c3b362db8ab7afa6e4b60fa360cae1e518a605f527"
+    },
+    {
+        "file": "styles/data002.pal",
+        "source": "dos/the-lemmings-chronicles/STYLES/DATA002.PAL",
+        "bytes": 624,
+        "sha256": "8b7a22c4346acc67a57109fada60d3fec1b954ea985d7c8d98264aad7c105d9b"
+    },
+    {
+        "file": "styles/data003.pal",
+        "source": "dos/the-lemmings-chronicles/STYLES/DATA003.PAL",
+        "bytes": 624,
+        "sha256": "ac12f44729ec5daf63f410a90a14870e2172b7eb05f661c637931e8806d7970f"
+    },
+    {
+        "file": "styles/objec001.cmp",
+        "source": "dos/the-lemmings-chronicles/STYLES/OBJEC001.CMP",
+        "bytes": 8626,
+        "sha256": "a09378337bc469c2d075baabfaba0d1d2126efefcf371098a6f14e20b69f5340"
+    },
+    {
+        "file": "styles/objec001.ind",
+        "source": "dos/the-lemmings-chronicles/STYLES/OBJEC001.IND",
+        "bytes": 90,
+        "sha256": "119b5a0ded1a0701d13bb40eed9363afbfa2529195089e3c9a3bebbe071f8a14"
+    },
+    {
+        "file": "styles/objec002.cmp",
+        "source": "dos/the-lemmings-chronicles/STYLES/OBJEC002.CMP",
+        "bytes": 8626,
+        "sha256": "a09378337bc469c2d075baabfaba0d1d2126efefcf371098a6f14e20b69f5340"
+    },
+    {
+        "file": "styles/objec002.ind",
+        "source": "dos/the-lemmings-chronicles/STYLES/OBJEC002.IND",
+        "bytes": 90,
+        "sha256": "119b5a0ded1a0701d13bb40eed9363afbfa2529195089e3c9a3bebbe071f8a14"
+    },
+    {
+        "file": "styles/objec003.cmp",
+        "source": "dos/the-lemmings-chronicles/STYLES/OBJEC003.CMP",
+        "bytes": 8626,
+        "sha256": "a09378337bc469c2d075baabfaba0d1d2126efefcf371098a6f14e20b69f5340"
+    },
+    {
+        "file": "styles/objec003.ind",
+        "source": "dos/the-lemmings-chronicles/STYLES/OBJEC003.IND",
+        "bytes": 90,
+        "sha256": "119b5a0ded1a0701d13bb40eed9363afbfa2529195089e3c9a3bebbe071f8a14"
+    },
+    {
+        "file": "styles/perm001.blk",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM001.BLK",
+        "bytes": 148656,
+        "sha256": "ce1229f7b9891cbd07cdb21c9d5cc53edf0772c529b5a2633d43a601585fe645"
+    },
+    {
+        "file": "styles/perm001.frl",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM001.FRL",
+        "bytes": 55869,
+        "sha256": "409ca42a2af506a7baf14130a6806c44a4a05d65277ff16b63d7317fe1b1f780"
+    },
+    {
+        "file": "styles/perm001.obj",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM001.OBJ",
+        "bytes": 2010,
+        "sha256": "92bbf4e0c58675e97539cbbf825422ab813d3d0272595110efa893840d1c53f1"
+    },
+    {
+        "file": "styles/perm001.sfx",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM001.SFX",
+        "bytes": 36,
+        "sha256": "af3a8fe37ae00df9d2b81c3c7dcb745ebbf1dfb373be7a69ef31ad4a53706ee8"
+    },
+    {
+        "file": "styles/perm002.blk",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM002.BLK",
+        "bytes": 159328,
+        "sha256": "725b0afbb9c191cb627a29613e116db2f0f476638701249796c81837918e8403"
+    },
+    {
+        "file": "styles/perm002.frl",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM002.FRL",
+        "bytes": 54099,
+        "sha256": "8dcc995130991c4d5b4eb977bf5af38535b222059384804ecb7aef27007dfeb6"
+    },
+    {
+        "file": "styles/perm002.obj",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM002.OBJ",
+        "bytes": 1275,
+        "sha256": "ec04ec940757be4bb76e06b218bc1f4d4c65e94cb6099f36ef8bdcdf5d4b24a5"
+    },
+    {
+        "file": "styles/perm002.sfx",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM002.SFX",
+        "bytes": 24,
+        "sha256": "5fa6d5ae7498ee8213f2a31b18bab01fdbd48d3efa795e0b64355902c1018cde"
+    },
+    {
+        "file": "styles/perm003.blk",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM003.BLK",
+        "bytes": 112640,
+        "sha256": "173a9e944aa293c8bd3bba178e5ee896732fa8b956e9f36b0c1f9e4eb53da268"
+    },
+    {
+        "file": "styles/perm003.frl",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM003.FRL",
+        "bytes": 62273,
+        "sha256": "5f25d974fd521d6ab5f466602b1c5154725948151b3fc88374921e71b262e8ad"
+    },
+    {
+        "file": "styles/perm003.obj",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM003.OBJ",
+        "bytes": 1485,
+        "sha256": "e3585463837703ce8431b9dc6116201e05a40b9a8fc2969a3fdca8c4ff41607f"
+    },
+    {
+        "file": "styles/perm003.sfx",
+        "source": "dos/the-lemmings-chronicles/STYLES/PERM003.SFX",
+        "bytes": 32,
+        "sha256": "3850eef4366e6b79b54183d9bd4048f45bfe05d5d89eb67d2b005cd26af30cc4"
+    },
+    {
+        "file": "styles/temp001.blk",
+        "source": "dos/the-lemmings-chronicles/STYLES/TEMP001.BLK",
+        "bytes": 42640,
+        "sha256": "95e75574ed5355f2e84d1e4c21994e9cdc16b215d9baae015383fcf046247a49"
+    },
+    {
+        "file": "styles/temp001.frl",
+        "source": "dos/the-lemmings-chronicles/STYLES/TEMP001.FRL",
+        "bytes": 8425,
+        "sha256": "013139ddfea7f08b71e4b4d0570b306064b83e6bdf95728352acb9ada4210dab"
+    },
+    {
+        "file": "styles/temp001.obj",
+        "source": "dos/the-lemmings-chronicles/STYLES/TEMP001.OBJ",
+        "bytes": 1800,
+        "sha256": "00709371e9c76ad04bda519ed795b8706e1240842896db13aab6c91af3dfa55f"
+    },
+    {
+        "file": "styles/temp002.blk",
+        "source": "dos/the-lemmings-chronicles/STYLES/TEMP002.BLK",
+        "bytes": 62656,
+        "sha256": "85ab585858de1fd9118607ff4a4bc61bb086d6d7270dfa5764080025ef600b8a"
+    },
+    {
+        "file": "styles/temp002.frl",
+        "source": "dos/the-lemmings-chronicles/STYLES/TEMP002.FRL",
+        "bytes": 24307,
+        "sha256": "20e152e8eb896d8ab6cf38be04edccfea0245bc031bbfbb954f4bf932f70b1c0"
+    },
+    {
+        "file": "styles/temp002.obj",
+        "source": "dos/the-lemmings-chronicles/STYLES/TEMP002.OBJ",
+        "bytes": 2565,
+        "sha256": "bb75eedf2ac8241d3e4a843636c31c776ccc91c983a3c3529647afecf16a96cd"
+    },
+    {
+        "file": "styles/temp003.blk",
+        "source": "dos/the-lemmings-chronicles/STYLES/TEMP003.BLK",
+        "bytes": 29840,
+        "sha256": "d0d3ad8a858b1970e6c0fc9db238f1c9b2a3bdc41a616862b87e26aeb271ecab"
+    },
+    {
+        "file": "styles/temp003.frl",
+        "source": "dos/the-lemmings-chronicles/STYLES/TEMP003.FRL",
+        "bytes": 14504,
+        "sha256": "3e5e1d8c64e69a780508f67c5950315b02bbe3dd6104575db2e7a9b975c42787"
+    },
+    {
+        "file": "styles/temp003.obj",
+        "source": "dos/the-lemmings-chronicles/STYLES/TEMP003.OBJ",
+        "bytes": 2550,
+        "sha256": "4c71292feceda1b630709efbe62a08a78ce3e004571df3e21c0fc4487d5b4448"
+    },
+    {
+        "file": "user.dat",
+        "source": "dos/the-lemmings-chronicles/USER.DAT",
+        "bytes": 20,
+        "sha256": "f0a3a3e52df26657bbbb41be21af69ce5434a13b2f85cf1466f094f107f5bd8e"
+    }
+]

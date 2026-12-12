@@ -1,0 +1,6 @@
+This tool gives the Lemming grenades.
+Grenades bounce around for...
+8 seconds before exploding.
+This is the Clock Tool.
+Each clock will give you...
+an extra minute of time.

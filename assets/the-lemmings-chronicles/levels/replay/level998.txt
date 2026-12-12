@@ -1,0 +1,7 @@
+This is the Brick Tool.
+Bricks can make bridges.
+Bricks can make steps.
+Bricks can go almost anywhere.
+This is the Umbrella tool.
+Lemmings use umbrellas as parachutes. 
+Lemmings land safely with an umbrella.

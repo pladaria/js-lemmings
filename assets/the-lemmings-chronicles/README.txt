@@ -1,5 +1,11 @@
 Original The Lemmings Chronicles resources belong in this directory.
 
+Copy the original DOS data files with lowercase names using:
+    node scripts/extract-chronicles-assets.mjs
+The extractor preserves dos/the-lemmings-chronicles and existing CD Opus assets. It excludes DOS
+executables, native audio drivers and unused instrument banks. sources.json records copied-file
+sizes and SHA-256 hashes. The native engine uses the original VGA resources, GUS patches and PCM effects.
+
 Generate browser music assets from the extracted CD tracks with:
     node scripts/convert-chronicles-cd-audio.mjs
 Requires FFmpeg with libopus. The default is 192 kb/s stereo VBR in Ogg Opus containers.

@@ -1,0 +1,6 @@
+This tool enables the Lemming to swim.
+This tool gives the Lemming a bomb.
+Once planted...
+bombs explode after 5 seconds.
+If you have 2 Swim Tools...
+the Lemming can turn around in water.

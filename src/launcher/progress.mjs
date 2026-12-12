@@ -12,6 +12,7 @@ export function readGameProgress(game, storage) {
     if (saved?.version === 1) {
         if (game.engine === "classic") completed = countClassic(saved, total);
         else if (game.engine === "tribes") completed = countTribes(saved, total);
+        else if (game.engine === "chronicles") completed = countChronicles(saved);
     }
     return { completed, total };
 }
@@ -66,4 +67,27 @@ function countTribes(saved, total) {
         return 0;
     // Match TribesProgress.completion: any recorded survivors or medal completes that level.
     return campaign.records.filter((record) => record.saved !== 0 || record.medal !== 0).length;
+}
+
+function countChronicles(saved) {
+    const tribes = saved.campaign?.tribes;
+    const validCount = (value) => Number.isInteger(value) && value >= 0 && value <= 255;
+    if (
+        !Array.isArray(tribes) ||
+        tribes.length !== 3 ||
+        !tribes.every(
+            (tribe, index) =>
+                tribe?.id === index + 1 &&
+                validCount(tribe.population) &&
+                Array.isArray(tribe.levels) &&
+                tribe.levels.length === 30 &&
+                Array.from(tribe.levels).every(validCount),
+        )
+    )
+        return 0;
+    // Named slots are snapshots. The library displays the currently loaded campaign only.
+    return tribes.reduce(
+        (total, tribe) => total + tribe.levels.filter((count) => count > 0).length,
+        0,
+    );
 }

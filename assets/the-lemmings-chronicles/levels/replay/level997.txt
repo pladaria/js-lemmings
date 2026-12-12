@@ -1,0 +1,6 @@
+This is the Sucker Tool.
+Suckers allow Lemmings to climb.
+Climbers can climb sheer rock faces.
+This is the Spade Tool.
+Diggers can burrow through rock.
+Diggers work in various directions.

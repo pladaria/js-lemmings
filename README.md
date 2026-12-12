@@ -4,7 +4,7 @@
 <img src="doc/level1.png" alt="Level 1 screenshot" />
 </div>
 
-A native JavaScript port of DOS Lemmings Games Series, using each game's original VGA assets and
+A native JavaScript port of MS-DOS Lemmings Games Series, using each game's original VGA assets and
 audio data. Progress and settings are saved locally in the browser using `localStorage`.
 
 Ported games so far:
@@ -15,22 +15,24 @@ Ported games so far:
 - Xmas Lemmings 1992 (1992)
 - Holiday Lemmings 1993 (1993)
 - Holiday Lemmings 1994 (1994)
-- Lemmings 2: The Tribes (1993) - using Commodore Amiga music and effects
+- Lemmings 2: The Tribes (1993) - using
+  [Commodore Amiga](https://en.wikipedia.org/wiki/Amiga_Original_Chip_Set#Paula) music and effects
+- The Lemmings Chronicles (1994) - using [Gravis UltraSound synthesis](doc/gravis-ultrasound.md)
 
 The engine is developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing.
 
 👉 Try it at https://pladaria.github.io/js-lemmings/
 
-## Enhancements to the original DOS editions
+## Enhancements to the original MS-DOS editions
 
 **All games**
 
 - Hold the right mouse button during gameplay to fast-forward.
 - Drag with the middle mouse button or two fingers on a touchscreen to scroll.
 - Scroll with two fingers on a trackpad.
-- Scroll with the mouse wheel: up moves left; down moves right. In Lemmings 2, levels without
-  horizontal scrolling use vertical scrolling instead.
+- Scroll with the mouse wheel: up moves left; down moves right. In Lemmings 2 and Chronicles, levels
+  without horizontal scrolling use vertical scrolling instead.
 - Separate, configurable music and effects volumes.
 - Optional CRT effect.
 
@@ -48,17 +50,19 @@ mechanics and timing.
 
 ## Run locally
 
-Place the original DOS VGA data files in the matching game directory; Use lowercase filenames.
+Place the original MS-DOS data files in the matching game directory; See README.md files in each
+`assets/*/` directory for details. The following table shows the expected asset directories:
 
-| Game                   | Asset directory               |
-| ---------------------- | ----------------------------- |
-| Lemmings               | `assets/lemmings/`            |
-| Oh No! More Lemmings   | `assets/oh-no-more-lemmings/` |
-| Xmas Lemmings 1991     | `assets/xmas-1991/`           |
-| Xmas Lemmings 1992     | `assets/xmas-1992/`           |
-| Holiday Lemmings 1993  | `assets/holiday-1993/`        |
-| Holiday Lemmings 1994  | `assets/holiday-1994/`        |
-| Lemmings 2: The Tribes | `assets/lemmings-2/`          |
+| Game                    | Asset directory                   |
+| ----------------------- | --------------------------------- |
+| Lemmings                | `assets/lemmings/`                |
+| Oh No! More Lemmings    | `assets/oh-no-more-lemmings/`     |
+| Xmas Lemmings 1991      | `assets/xmas-1991/`               |
+| Xmas Lemmings 1992      | `assets/xmas-1992/`               |
+| Holiday Lemmings 1993   | `assets/holiday-1993/`            |
+| Holiday Lemmings 1994   | `assets/holiday-1994/`            |
+| Lemmings 2: The Tribes  | `assets/lemmings-2/`              |
+| The Lemmings Chronicles | `assets/the-lemmings-chronicles/` |
 
 From the repository root, start the local server (no npm dependencies required):
 
@@ -84,14 +88,10 @@ npm run publish
 The command publishes the site and local assets to the `gh-pages` branch on `origin`. Assets remain
 excluded from `main`.
 
-After the first publish, open the repository's **Settings > Pages**, choose **Deploy from a
-branch**, and select **gh-pages** with **/ (root)**. The site will be available at
-<https://pladaria.github.io/js-lemmings/>.
-
 ## Controls
 
-Gameplay keys for both engines are listed below. See
-[Lemmings 2 controls](doc/lemmings-2.md#controls) for more details.
+Gameplay keys are listed below. See [Lemmings 2 controls](doc/lemmings-2.md#controls) for more
+details.
 
 ### Gameplay
 
@@ -142,6 +142,25 @@ Click a skill, then a lemming to assign it. Some skills require another click to
 With the fan selected, hold the left mouse button to wind it. Double-click the toolbar's nuke button
 to end the level early.
 
+**The Lemmings Chronicles**
+
+Click an action, then a lemming. Tool use may require another click to choose a direction.
+
+| Key              | Action                             |
+| ---------------- | ---------------------------------- |
+| F1–F5            | Select an action in the toolbar.   |
+| Z / X            | Select the previous / next action. |
+| P / backquote    | Pause or resume.                   |
+| Enter            | Toggle fast-forward.               |
+| Right mouse held | Fast-forward.                      |
+| R                | Replay the current attempt.        |
+| M / S            | Toggle music / sound effects.      |
+| Escape           | End the level.                     |
+
+The toolbar also provides pause, fast-forward and nuke controls. Escape at the title returns to the
+game selector. See [Chronicles](doc/the-lemmings-chronicles.md) for audio configuration and
+technical details.
+
 ## License
 
 Copyright (C) 2026 Pedro Ladaria.
@@ -156,9 +175,8 @@ levels, music, sound effects or extracted game data, including the contents of
 rights; original game assets must be supplied separately.
 
 Third-party materials retain their own rights and licenses. The Google Material settings icon is
-distributed under [Apache 2.0](src/ui/icons/LICENSE.txt). The DOS arrow pattern comes from the
-Microsoft manual cited below and is not relicensed by this project. Tools and projects consulted as
-references are acknowledged below; their licenses are not replaced by this project's license.
+distributed under [Apache 2.0](src/ui/icons/LICENSE.txt). Tools and projects consulted as references
+are acknowledged below; their licenses are not replaced by this project's license.
 
 ## Credits and acknowledgements
 
@@ -175,5 +193,8 @@ references are acknowledged below; their licenses are not replaced by this proje
   for additional resource format reference, checked against the original driver.
 - [Serenity Shader](https://github.com/gingerbeardman/webgl-crt-shader) by Matt Sephton
   (@gingerbeardman), for the CRT fragment shader.
-- [Google Material Icons](https://github.com/google/material-design-icons) for the settings SVG,
-  distributed under the Apache 2.0 license (included alongside the icon).
+- [lem3edit](https://github.com/kieranmillar/lem3edit) by Carl Reinke and Kieran Millar, for
+  resource-format code adapted for The Lemmings Chronicles readers.
+- [DOSBox Staging](https://github.com/dosbox-staging/dosbox-staging/blob/main/src/hardware/audio/gus.cpp)
+  for GF1 envelope-rate, logarithmic-volume and stereo-panning references used by the native GUS
+  synthesizer (GPL-2.0-or-later).
