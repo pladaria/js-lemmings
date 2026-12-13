@@ -1,0 +1,341 @@
+{
+    "reference": "Unchanged resident 0000 gameplay loop for one full iteration. Subsystem boundaries return immediately. Original pause/inhibit tests, clock-before-input, nuke/world order and always-called object/ground phases execute unchanged. Input boundary changes pause/inhibit values; DOS hardware, rendering and subsystem internals are excluded.",
+    "cases": [
+        {
+            "paused": false,
+            "suspended": false,
+            "newPaused": false,
+            "newSuspended": false,
+            "nuke": false,
+            "stages": [
+                "clock",
+                "release",
+                "input",
+                "regions",
+                "actors",
+                "creatures",
+                "effects",
+                "projectiles",
+                "objects",
+                "ground"
+            ]
+        },
+        {
+            "paused": false,
+            "suspended": false,
+            "newPaused": false,
+            "newSuspended": false,
+            "nuke": true,
+            "stages": [
+                "clock",
+                "release",
+                "input",
+                "nuke",
+                "regions",
+                "actors",
+                "creatures",
+                "effects",
+                "projectiles",
+                "objects",
+                "ground"
+            ]
+        },
+        {
+            "paused": false,
+            "suspended": false,
+            "newPaused": false,
+            "newSuspended": true,
+            "nuke": false,
+            "stages": ["clock", "release", "input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": false,
+            "newPaused": false,
+            "newSuspended": true,
+            "nuke": true,
+            "stages": ["clock", "release", "input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": false,
+            "newPaused": true,
+            "newSuspended": false,
+            "nuke": false,
+            "stages": ["clock", "release", "input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": false,
+            "newPaused": true,
+            "newSuspended": false,
+            "nuke": true,
+            "stages": ["clock", "release", "input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": false,
+            "newPaused": true,
+            "newSuspended": true,
+            "nuke": false,
+            "stages": ["clock", "release", "input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": false,
+            "newPaused": true,
+            "newSuspended": true,
+            "nuke": true,
+            "stages": ["clock", "release", "input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": true,
+            "newPaused": false,
+            "newSuspended": false,
+            "nuke": false,
+            "stages": [
+                "input",
+                "regions",
+                "actors",
+                "creatures",
+                "effects",
+                "projectiles",
+                "objects",
+                "ground"
+            ]
+        },
+        {
+            "paused": false,
+            "suspended": true,
+            "newPaused": false,
+            "newSuspended": false,
+            "nuke": true,
+            "stages": [
+                "input",
+                "nuke",
+                "regions",
+                "actors",
+                "creatures",
+                "effects",
+                "projectiles",
+                "objects",
+                "ground"
+            ]
+        },
+        {
+            "paused": false,
+            "suspended": true,
+            "newPaused": false,
+            "newSuspended": true,
+            "nuke": false,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": true,
+            "newPaused": false,
+            "newSuspended": true,
+            "nuke": true,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": true,
+            "newPaused": true,
+            "newSuspended": false,
+            "nuke": false,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": true,
+            "newPaused": true,
+            "newSuspended": false,
+            "nuke": true,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": true,
+            "newPaused": true,
+            "newSuspended": true,
+            "nuke": false,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": false,
+            "suspended": true,
+            "newPaused": true,
+            "newSuspended": true,
+            "nuke": true,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": false,
+            "newPaused": false,
+            "newSuspended": false,
+            "nuke": false,
+            "stages": [
+                "input",
+                "regions",
+                "actors",
+                "creatures",
+                "effects",
+                "projectiles",
+                "objects",
+                "ground"
+            ]
+        },
+        {
+            "paused": true,
+            "suspended": false,
+            "newPaused": false,
+            "newSuspended": false,
+            "nuke": true,
+            "stages": [
+                "input",
+                "nuke",
+                "regions",
+                "actors",
+                "creatures",
+                "effects",
+                "projectiles",
+                "objects",
+                "ground"
+            ]
+        },
+        {
+            "paused": true,
+            "suspended": false,
+            "newPaused": false,
+            "newSuspended": true,
+            "nuke": false,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": false,
+            "newPaused": false,
+            "newSuspended": true,
+            "nuke": true,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": false,
+            "newPaused": true,
+            "newSuspended": false,
+            "nuke": false,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": false,
+            "newPaused": true,
+            "newSuspended": false,
+            "nuke": true,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": false,
+            "newPaused": true,
+            "newSuspended": true,
+            "nuke": false,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": false,
+            "newPaused": true,
+            "newSuspended": true,
+            "nuke": true,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": true,
+            "newPaused": false,
+            "newSuspended": false,
+            "nuke": false,
+            "stages": [
+                "input",
+                "regions",
+                "actors",
+                "creatures",
+                "effects",
+                "projectiles",
+                "objects",
+                "ground"
+            ]
+        },
+        {
+            "paused": true,
+            "suspended": true,
+            "newPaused": false,
+            "newSuspended": false,
+            "nuke": true,
+            "stages": [
+                "input",
+                "nuke",
+                "regions",
+                "actors",
+                "creatures",
+                "effects",
+                "projectiles",
+                "objects",
+                "ground"
+            ]
+        },
+        {
+            "paused": true,
+            "suspended": true,
+            "newPaused": false,
+            "newSuspended": true,
+            "nuke": false,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": true,
+            "newPaused": false,
+            "newSuspended": true,
+            "nuke": true,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": true,
+            "newPaused": true,
+            "newSuspended": false,
+            "nuke": false,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": true,
+            "newPaused": true,
+            "newSuspended": false,
+            "nuke": true,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": true,
+            "newPaused": true,
+            "newSuspended": true,
+            "nuke": false,
+            "stages": ["input", "objects", "ground"]
+        },
+        {
+            "paused": true,
+            "suspended": true,
+            "newPaused": true,
+            "newSuspended": true,
+            "nuke": true,
+            "stages": ["input", "objects", "ground"]
+        }
+    ]
+}

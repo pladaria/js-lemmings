@@ -1,0 +1,13 @@
+{
+    "reference": "Original overlay 2, 2f92:7b54. No instructions are replaced. Sound calls are counted at the original resident service.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "50e42c82ee34516fb01bb1fc0ca3115726f44f1bc840bbc1d00a300f38c9a2dc",
+    "width": 640,
+    "height": 320,
+    "x": [-18, -16, -15, -1, 0, 624, 625, 639, 640],
+    "y": [-4, -2, 0, 316, 318, 320, 332, 334],
+    "sizes": [16, 24, 32],
+    "states": [1, 2, 20, 129],
+    "count": 1728,
+    "resultSha256": "daebfe71db615aebfc17e6521ac420ed0ed654e4aab6b0cc8c81f2773ec54fd8"
+}

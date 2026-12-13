@@ -227,7 +227,9 @@ test("Oh No keeps its menus, ending, independent progress and shared improvement
         pointer("pointerup", 99, 100, { button: 1 });
         const rate = app.game.releaseRate;
         pointer("pointerdown", 20, 185);
-        app.repeatReleaseRate(app.releaseRateHold.nextRepeat + 100);
+        // Use an exact deadline rather than a fractional performance.now() boundary.
+        app.releaseRateHold.nextRepeat = 1000;
+        app.repeatReleaseRate(1100);
         assert.equal(app.game.releaseRate, Math.min(99, rate + 4));
         pointer("pointerup", 20, 185);
         assert.ok(presentations() > 0);

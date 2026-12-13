@@ -1,0 +1,846 @@
+{
+    "reference": "Original resident 0000:5dfc. Collision rows are pre-mapped; no code or instructions are replaced.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "cases": [
+        {
+            "before": 0,
+            "value": 0,
+            "onlyEmpty": false,
+            "after": 0
+        },
+        {
+            "before": 0,
+            "value": 0,
+            "onlyEmpty": true,
+            "after": 0
+        },
+        {
+            "before": 0,
+            "value": 8,
+            "onlyEmpty": false,
+            "after": 0
+        },
+        {
+            "before": 0,
+            "value": 8,
+            "onlyEmpty": true,
+            "after": 0
+        },
+        {
+            "before": 0,
+            "value": 2097152,
+            "onlyEmpty": false,
+            "after": 2097152
+        },
+        {
+            "before": 0,
+            "value": 2097152,
+            "onlyEmpty": true,
+            "after": 2097152
+        },
+        {
+            "before": 0,
+            "value": 4194304,
+            "onlyEmpty": false,
+            "after": 4194304
+        },
+        {
+            "before": 0,
+            "value": 4194304,
+            "onlyEmpty": true,
+            "after": 4194304
+        },
+        {
+            "before": 0,
+            "value": 33554432,
+            "onlyEmpty": false,
+            "after": 33554432
+        },
+        {
+            "before": 0,
+            "value": 33554432,
+            "onlyEmpty": true,
+            "after": 33554432
+        },
+        {
+            "before": 0,
+            "value": 1073742080,
+            "onlyEmpty": false,
+            "after": 1073742080
+        },
+        {
+            "before": 0,
+            "value": 1073742080,
+            "onlyEmpty": true,
+            "after": 1073742080
+        },
+        {
+            "before": 0,
+            "value": 1207959552,
+            "onlyEmpty": false,
+            "after": 1207959552
+        },
+        {
+            "before": 0,
+            "value": 1207959552,
+            "onlyEmpty": true,
+            "after": 1207959552
+        },
+        {
+            "before": 0,
+            "value": 2147483648,
+            "onlyEmpty": false,
+            "after": 2147483648
+        },
+        {
+            "before": 0,
+            "value": 2147483648,
+            "onlyEmpty": true,
+            "after": 2147483648
+        },
+        {
+            "before": 0,
+            "value": 2684354816,
+            "onlyEmpty": false,
+            "after": 2684354816
+        },
+        {
+            "before": 0,
+            "value": 2684354816,
+            "onlyEmpty": true,
+            "after": 2684354816
+        },
+        {
+            "before": 0,
+            "value": 268435456,
+            "onlyEmpty": false,
+            "after": 0
+        },
+        {
+            "before": 0,
+            "value": 268435456,
+            "onlyEmpty": true,
+            "after": 0
+        },
+        {
+            "before": 4294967295,
+            "value": 0,
+            "onlyEmpty": false,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 0,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 8,
+            "onlyEmpty": false,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 8,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 2097152,
+            "onlyEmpty": false,
+            "after": 3709992959
+        },
+        {
+            "before": 4294967295,
+            "value": 2097152,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 4194304,
+            "onlyEmpty": false,
+            "after": 3712090111
+        },
+        {
+            "before": 4294967295,
+            "value": 4194304,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 33554432,
+            "onlyEmpty": false,
+            "after": 3741450239
+        },
+        {
+            "before": 4294967295,
+            "value": 33554432,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 1073742080,
+            "onlyEmpty": false,
+            "after": 4160619007
+        },
+        {
+            "before": 4294967295,
+            "value": 1073742080,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 1207959552,
+            "onlyEmpty": false,
+            "after": 4294836479
+        },
+        {
+            "before": 4294967295,
+            "value": 1207959552,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 2147483648,
+            "onlyEmpty": false,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 2147483648,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 2684354816,
+            "onlyEmpty": false,
+            "after": 4244766719
+        },
+        {
+            "before": 4294967295,
+            "value": 2684354816,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 268435456,
+            "onlyEmpty": false,
+            "after": 4294967295
+        },
+        {
+            "before": 4294967295,
+            "value": 268435456,
+            "onlyEmpty": true,
+            "after": 4294967295
+        },
+        {
+            "before": 2097152,
+            "value": 0,
+            "onlyEmpty": false,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 0,
+            "onlyEmpty": true,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 8,
+            "onlyEmpty": false,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 8,
+            "onlyEmpty": true,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 2097152,
+            "onlyEmpty": false,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 2097152,
+            "onlyEmpty": true,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 4194304,
+            "onlyEmpty": false,
+            "after": 4194304
+        },
+        {
+            "before": 2097152,
+            "value": 4194304,
+            "onlyEmpty": true,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 33554432,
+            "onlyEmpty": false,
+            "after": 33554432
+        },
+        {
+            "before": 2097152,
+            "value": 33554432,
+            "onlyEmpty": true,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 1073742080,
+            "onlyEmpty": false,
+            "after": 1075839232
+        },
+        {
+            "before": 2097152,
+            "value": 1073742080,
+            "onlyEmpty": true,
+            "after": 1075839232
+        },
+        {
+            "before": 2097152,
+            "value": 1207959552,
+            "onlyEmpty": false,
+            "after": 1210056704
+        },
+        {
+            "before": 2097152,
+            "value": 1207959552,
+            "onlyEmpty": true,
+            "after": 1210056704
+        },
+        {
+            "before": 2097152,
+            "value": 2147483648,
+            "onlyEmpty": false,
+            "after": 2149580800
+        },
+        {
+            "before": 2097152,
+            "value": 2147483648,
+            "onlyEmpty": true,
+            "after": 2149580800
+        },
+        {
+            "before": 2097152,
+            "value": 2684354816,
+            "onlyEmpty": false,
+            "after": 2684354816
+        },
+        {
+            "before": 2097152,
+            "value": 2684354816,
+            "onlyEmpty": true,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 268435456,
+            "onlyEmpty": false,
+            "after": 2097152
+        },
+        {
+            "before": 2097152,
+            "value": 268435456,
+            "onlyEmpty": true,
+            "after": 2097152
+        },
+        {
+            "before": 1073742080,
+            "value": 0,
+            "onlyEmpty": false,
+            "after": 1073742080
+        },
+        {
+            "before": 1073742080,
+            "value": 0,
+            "onlyEmpty": true,
+            "after": 1073742080
+        },
+        {
+            "before": 1073742080,
+            "value": 8,
+            "onlyEmpty": false,
+            "after": 1073742080
+        },
+        {
+            "before": 1073742080,
+            "value": 8,
+            "onlyEmpty": true,
+            "after": 1073742080
+        },
+        {
+            "before": 1073742080,
+            "value": 2097152,
+            "onlyEmpty": false,
+            "after": 1075839232
+        },
+        {
+            "before": 1073742080,
+            "value": 2097152,
+            "onlyEmpty": true,
+            "after": 1075839232
+        },
+        {
+            "before": 1073742080,
+            "value": 4194304,
+            "onlyEmpty": false,
+            "after": 1077936384
+        },
+        {
+            "before": 1073742080,
+            "value": 4194304,
+            "onlyEmpty": true,
+            "after": 1077936384
+        },
+        {
+            "before": 1073742080,
+            "value": 33554432,
+            "onlyEmpty": false,
+            "after": 1107296512
+        },
+        {
+            "before": 1073742080,
+            "value": 33554432,
+            "onlyEmpty": true,
+            "after": 1107296512
+        },
+        {
+            "before": 1073742080,
+            "value": 1073742080,
+            "onlyEmpty": false,
+            "after": 1073742080
+        },
+        {
+            "before": 1073742080,
+            "value": 1073742080,
+            "onlyEmpty": true,
+            "after": 1073742080
+        },
+        {
+            "before": 1073742080,
+            "value": 1207959552,
+            "onlyEmpty": false,
+            "after": 1207959552
+        },
+        {
+            "before": 1073742080,
+            "value": 1207959552,
+            "onlyEmpty": true,
+            "after": 1073742080
+        },
+        {
+            "before": 1073742080,
+            "value": 2147483648,
+            "onlyEmpty": false,
+            "after": 3221225728
+        },
+        {
+            "before": 1073742080,
+            "value": 2147483648,
+            "onlyEmpty": true,
+            "after": 3221225728
+        },
+        {
+            "before": 1073742080,
+            "value": 2684354816,
+            "onlyEmpty": false,
+            "after": 3758096640
+        },
+        {
+            "before": 1073742080,
+            "value": 2684354816,
+            "onlyEmpty": true,
+            "after": 3758096640
+        },
+        {
+            "before": 1073742080,
+            "value": 268435456,
+            "onlyEmpty": false,
+            "after": 1073742080
+        },
+        {
+            "before": 1073742080,
+            "value": 268435456,
+            "onlyEmpty": true,
+            "after": 1073742080
+        },
+        {
+            "before": 2147483648,
+            "value": 0,
+            "onlyEmpty": false,
+            "after": 2147483648
+        },
+        {
+            "before": 2147483648,
+            "value": 0,
+            "onlyEmpty": true,
+            "after": 2147483648
+        },
+        {
+            "before": 2147483648,
+            "value": 8,
+            "onlyEmpty": false,
+            "after": 2147483648
+        },
+        {
+            "before": 2147483648,
+            "value": 8,
+            "onlyEmpty": true,
+            "after": 2147483648
+        },
+        {
+            "before": 2147483648,
+            "value": 2097152,
+            "onlyEmpty": false,
+            "after": 2149580800
+        },
+        {
+            "before": 2147483648,
+            "value": 2097152,
+            "onlyEmpty": true,
+            "after": 2149580800
+        },
+        {
+            "before": 2147483648,
+            "value": 4194304,
+            "onlyEmpty": false,
+            "after": 2151677952
+        },
+        {
+            "before": 2147483648,
+            "value": 4194304,
+            "onlyEmpty": true,
+            "after": 2151677952
+        },
+        {
+            "before": 2147483648,
+            "value": 33554432,
+            "onlyEmpty": false,
+            "after": 2181038080
+        },
+        {
+            "before": 2147483648,
+            "value": 33554432,
+            "onlyEmpty": true,
+            "after": 2181038080
+        },
+        {
+            "before": 2147483648,
+            "value": 1073742080,
+            "onlyEmpty": false,
+            "after": 3221225728
+        },
+        {
+            "before": 2147483648,
+            "value": 1073742080,
+            "onlyEmpty": true,
+            "after": 3221225728
+        },
+        {
+            "before": 2147483648,
+            "value": 1207959552,
+            "onlyEmpty": false,
+            "after": 3355443200
+        },
+        {
+            "before": 2147483648,
+            "value": 1207959552,
+            "onlyEmpty": true,
+            "after": 3355443200
+        },
+        {
+            "before": 2147483648,
+            "value": 2147483648,
+            "onlyEmpty": false,
+            "after": 2147483648
+        },
+        {
+            "before": 2147483648,
+            "value": 2147483648,
+            "onlyEmpty": true,
+            "after": 2147483648
+        },
+        {
+            "before": 2147483648,
+            "value": 2684354816,
+            "onlyEmpty": false,
+            "after": 2684354816
+        },
+        {
+            "before": 2147483648,
+            "value": 2684354816,
+            "onlyEmpty": true,
+            "after": 2684354816
+        },
+        {
+            "before": 2147483648,
+            "value": 268435456,
+            "onlyEmpty": false,
+            "after": 2147483648
+        },
+        {
+            "before": 2147483648,
+            "value": 268435456,
+            "onlyEmpty": true,
+            "after": 2147483648
+        },
+        {
+            "before": 305419896,
+            "value": 0,
+            "onlyEmpty": false,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 0,
+            "onlyEmpty": true,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 8,
+            "onlyEmpty": false,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 8,
+            "onlyEmpty": true,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 2097152,
+            "onlyEmpty": false,
+            "after": 270554744
+        },
+        {
+            "before": 305419896,
+            "value": 2097152,
+            "onlyEmpty": true,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 4194304,
+            "onlyEmpty": false,
+            "after": 272651896
+        },
+        {
+            "before": 305419896,
+            "value": 4194304,
+            "onlyEmpty": true,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 33554432,
+            "onlyEmpty": false,
+            "after": 302012024
+        },
+        {
+            "before": 305419896,
+            "value": 33554432,
+            "onlyEmpty": true,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 1073742080,
+            "onlyEmpty": false,
+            "after": 1379139960
+        },
+        {
+            "before": 305419896,
+            "value": 1073742080,
+            "onlyEmpty": true,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 1207959552,
+            "onlyEmpty": false,
+            "after": 1513357432
+        },
+        {
+            "before": 305419896,
+            "value": 1207959552,
+            "onlyEmpty": true,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 2147483648,
+            "onlyEmpty": false,
+            "after": 2452903544
+        },
+        {
+            "before": 305419896,
+            "value": 2147483648,
+            "onlyEmpty": true,
+            "after": 2452903544
+        },
+        {
+            "before": 305419896,
+            "value": 2684354816,
+            "onlyEmpty": false,
+            "after": 2952812408
+        },
+        {
+            "before": 305419896,
+            "value": 2684354816,
+            "onlyEmpty": true,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 268435456,
+            "onlyEmpty": false,
+            "after": 305419896
+        },
+        {
+            "before": 305419896,
+            "value": 268435456,
+            "onlyEmpty": true,
+            "after": 305419896
+        },
+        {
+            "before": 4275878552,
+            "value": 0,
+            "onlyEmpty": false,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 0,
+            "onlyEmpty": true,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 8,
+            "onlyEmpty": false,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 8,
+            "onlyEmpty": true,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 2097152,
+            "onlyEmpty": false,
+            "after": 3693132440
+        },
+        {
+            "before": 4275878552,
+            "value": 2097152,
+            "onlyEmpty": true,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 4194304,
+            "onlyEmpty": false,
+            "after": 3695229592
+        },
+        {
+            "before": 4275878552,
+            "value": 4194304,
+            "onlyEmpty": true,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 33554432,
+            "onlyEmpty": false,
+            "after": 3724589720
+        },
+        {
+            "before": 4275878552,
+            "value": 33554432,
+            "onlyEmpty": true,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 1073742080,
+            "onlyEmpty": false,
+            "after": 4141613464
+        },
+        {
+            "before": 4275878552,
+            "value": 1073742080,
+            "onlyEmpty": true,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 1207959552,
+            "onlyEmpty": false,
+            "after": 4275830936
+        },
+        {
+            "before": 4275878552,
+            "value": 1207959552,
+            "onlyEmpty": true,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 2147483648,
+            "onlyEmpty": false,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 2147483648,
+            "onlyEmpty": true,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 2684354816,
+            "onlyEmpty": false,
+            "after": 4227906456
+        },
+        {
+            "before": 4275878552,
+            "value": 2684354816,
+            "onlyEmpty": true,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 268435456,
+            "onlyEmpty": false,
+            "after": 4275878552
+        },
+        {
+            "before": 4275878552,
+            "value": 268435456,
+            "onlyEmpty": true,
+            "after": 4275878552
+        }
+    ]
+}

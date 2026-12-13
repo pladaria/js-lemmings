@@ -1,0 +1,33 @@
+{
+    "reference": "Unmodified overlay 1:158c/17cb/18cf/1953. Scene branches execute; resource, drawing, campaign and capability services are substituted. Calls to resident b985/b9c8 retain fade order and selected FPAL index. Options/save overlay return to title has no palette transition.",
+    "cases": [
+        { "previous": "loading", "next": "title", "events": [["out"], ["in", 6]] },
+        { "previous": "loading", "next": "map", "events": [["out"], ["in", 7]] },
+        { "previous": "loading", "next": "smap", "events": [["out"], ["in", 8]] },
+        { "previous": "loading", "next": "tribe", "events": [["out"], ["in", 9]] },
+        { "previous": "title", "next": "title", "events": [] },
+        { "previous": "title", "next": "map", "events": [["out"], ["in", 7]] },
+        { "previous": "title", "next": "smap", "events": [["out"], ["in", 8]] },
+        { "previous": "title", "next": "tribe", "events": [["out"], ["in", 9]] },
+        { "previous": "map", "next": "title", "events": [["out"], ["in", 6]] },
+        { "previous": "map", "next": "map", "events": [] },
+        { "previous": "map", "next": "smap", "events": [] },
+        { "previous": "map", "next": "tribe", "events": [["out"], ["in", 9]] },
+        { "previous": "tribe", "next": "title", "events": [["out"], ["in", 6]] },
+        { "previous": "tribe", "next": "map", "events": [["out"], ["in", 7]] },
+        { "previous": "tribe", "next": "smap", "events": [["out"], ["in", 8]] },
+        { "previous": "tribe", "next": "tribe", "events": [] },
+        { "previous": "smap", "next": "title", "events": [["out"], ["in", 6]] },
+        { "previous": "smap", "next": "map", "events": [] },
+        { "previous": "smap", "next": "smap", "events": [] },
+        { "previous": "smap", "next": "tribe", "events": [["out"], ["in", 9]] },
+        { "previous": "slots", "next": "title", "events": [] },
+        { "previous": "slots", "next": "map", "events": [["out"], ["in", 7]] },
+        { "previous": "slots", "next": "smap", "events": [["out"], ["in", 8]] },
+        { "previous": "slots", "next": "tribe", "events": [["out"], ["in", 9]] },
+        { "previous": "options", "next": "title", "events": [] },
+        { "previous": "options", "next": "map", "events": [["out"], ["in", 7]] },
+        { "previous": "options", "next": "smap", "events": [["out"], ["in", 8]] },
+        { "previous": "options", "next": "tribe", "events": [["out"], ["in", 9]] }
+    ]
+}

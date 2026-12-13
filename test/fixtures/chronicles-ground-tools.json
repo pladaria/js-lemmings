@@ -1,0 +1,4826 @@
+{
+    "reference": "Original resident f8be/f79e/f3c0/f61e/f867 and optional f940 release. Raster services 568a,61d7,61f9 return; 622c reports visible, 63dc has already-mapped collision memory. INT 3f:2385 background redraw returns. a6d6 records object removal only, excluding object-pool cleanup. Original inventory lists, grouping, collision writes, support and water probes execute unchanged.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "width": 160,
+    "height": 160,
+    "cases": [
+        {
+            "terrain": "floor",
+            "mode": "moving",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "moving",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "moving",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "2bda35ca65b16630389ff0f1245b8c84cb41d8cf3855680ee79d125d92697974",
+            "ticks": 85,
+            "framesSha256": "4ec8643101c0455d8a419aab93e5640208ed84946e2a1c00705cc31a2d51096e",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 16,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "moving",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "11cd33a7a2ab40d2bd69470110ac18ec95ec683fb7a3c3d87b6f55db0ea45a76",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "drop",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "4e50b2896896cea06efba4480b8cc05f65fb97a85426280b0baf62ee990d4b6e",
+            "ticks": 85,
+            "framesSha256": "fa82b8d015a8217dd5f0f3bd57533bac84f662a065c1fe3278d7f96efe1b0502",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "drop",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "4e50b2896896cea06efba4480b8cc05f65fb97a85426280b0baf62ee990d4b6e",
+            "ticks": 85,
+            "framesSha256": "fa82b8d015a8217dd5f0f3bd57533bac84f662a065c1fe3278d7f96efe1b0502",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "drop",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "afc06043243bd4bf2b91759cf74f9c4189110552478dfc356e1c2215ac1f9661",
+            "ticks": 85,
+            "framesSha256": "c44c2ee3a80bb9f285511b34feae83f92c01f8f4c65fb782e5243c4ab8eab67f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 44, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 15,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "drop",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "11cd33a7a2ab40d2bd69470110ac18ec95ec683fb7a3c3d87b6f55db0ea45a76",
+            "ticks": 85,
+            "framesSha256": "2bcdd55d4bb6c9b03ab8026b0f07472f66a0826db16341694b6d4a0fa24ff283",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "946daf679dbc3ded6bddf57c75c4d468b7cca832b69ab6eb5ac5cbd9f4392dc5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "946daf679dbc3ded6bddf57c75c4d468b7cca832b69ab6eb5ac5cbd9f4392dc5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "2bda35ca65b16630389ff0f1245b8c84cb41d8cf3855680ee79d125d92697974",
+            "ticks": 85,
+            "framesSha256": "fe656ee75091a1afee0cc32cba49fb3470f72b1a8b5cc1ed0d42f0dff4238010",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 16,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "11cd33a7a2ab40d2bd69470110ac18ec95ec683fb7a3c3d87b6f55db0ea45a76",
+            "ticks": 85,
+            "framesSha256": "02c049a3e7b4747151ebf4af6214a179ee35eeea25b7bd8be9601878405a84b5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "0b77d6f41b9a2d23244cb62b17cbb03da1cc5b6dda6eba8fa720472df1c03ab7",
+            "ticks": 85,
+            "framesSha256": "07d01ae583a0aa2e7ac83be363be2e8e7fcdaa8b102193fa657c14a804f6414d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "0b77d6f41b9a2d23244cb62b17cbb03da1cc5b6dda6eba8fa720472df1c03ab7",
+            "ticks": 85,
+            "framesSha256": "07d01ae583a0aa2e7ac83be363be2e8e7fcdaa8b102193fa657c14a804f6414d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "afc06043243bd4bf2b91759cf74f9c4189110552478dfc356e1c2215ac1f9661",
+            "ticks": 85,
+            "framesSha256": "8953ae9d1ef20c1412cad3f36e0d06b7cda67c859903ac73307b5c21b44f768a",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 44, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 15,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 0]
+                    ],
+                    "moving": [[0]],
+                    "ground": [[1]]
+                },
+                {
+                    "tick": 16,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "11cd33a7a2ab40d2bd69470110ac18ec95ec683fb7a3c3d87b6f55db0ea45a76",
+            "ticks": 85,
+            "framesSha256": "204ea7ca86a249b197e26613b557bfebe9bad56463a526afff93940e93e7aef7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d52b633523c0f8bfd5ced21171966b41ee6fa6e1112c989fc73937eebee1f0f8",
+            "ticks": 85,
+            "framesSha256": "6f8acc348c9647ca50996430a18c56b243b28548999e3478dfb2ef21d1303b19",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 17,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "11cd33a7a2ab40d2bd69470110ac18ec95ec683fb7a3c3d87b6f55db0ea45a76",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "floor",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 2097152]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "020a0f8f7b34854a7e0ec534e65b8a516ee4295bfdb472eb8ff253947a21ca69",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "moving",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "moving",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "moving",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "682834f0bd4634373a76cecce095cb3a250b59be1d2e6ebb922449186dfee08c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 59,
+                    "items": [[80, 160, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 160, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "moving",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "drop",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "b8bc2bf4e87871d0a8b406031aa02d9adb124dc528524f4c747df09be4c1d0a0",
+            "ticks": 85,
+            "framesSha256": "fa82b8d015a8217dd5f0f3bd57533bac84f662a065c1fe3278d7f96efe1b0502",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "drop",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "b8bc2bf4e87871d0a8b406031aa02d9adb124dc528524f4c747df09be4c1d0a0",
+            "ticks": 85,
+            "framesSha256": "fa82b8d015a8217dd5f0f3bd57533bac84f662a065c1fe3278d7f96efe1b0502",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "drop",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "82554d69b8ee8c07a057a5135479498923f980811d639798f53ae1fc2b3f6509",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 44, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 58,
+                    "items": [[80, 160, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 160, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "drop",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "2bcdd55d4bb6c9b03ab8026b0f07472f66a0826db16341694b6d4a0fa24ff283",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "946daf679dbc3ded6bddf57c75c4d468b7cca832b69ab6eb5ac5cbd9f4392dc5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "946daf679dbc3ded6bddf57c75c4d468b7cca832b69ab6eb5ac5cbd9f4392dc5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "994aab43c6059d88e507af159dbe824e0bd9b023b60abdb6ab4b85c4baf4791a",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 59,
+                    "items": [
+                        [80, 160, 1],
+                        [80, 40, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 160, 1],
+                        [80, 40, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "02c049a3e7b4747151ebf4af6214a179ee35eeea25b7bd8be9601878405a84b5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "dd3363cea18ffb73e404d25de44f231504f3b4a70e7aa6fd53ac2aeb582346b4",
+            "ticks": 85,
+            "framesSha256": "07d01ae583a0aa2e7ac83be363be2e8e7fcdaa8b102193fa657c14a804f6414d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "dd3363cea18ffb73e404d25de44f231504f3b4a70e7aa6fd53ac2aeb582346b4",
+            "ticks": 85,
+            "framesSha256": "07d01ae583a0aa2e7ac83be363be2e8e7fcdaa8b102193fa657c14a804f6414d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "05ccba24331ba40ec1ebde59a0e6bc14fb372365ff5ab5df1608129fd0b549f7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 44, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 58,
+                    "items": [
+                        [80, 158, 0],
+                        [80, 160, 1]
+                    ],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 59,
+                    "items": [
+                        [80, 160, 1],
+                        [80, 160, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 160, 1],
+                        [80, 160, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "204ea7ca86a249b197e26613b557bfebe9bad56463a526afff93940e93e7aef7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "2844623971d479dfe8d71efb189073749ae31aff8499e1d07a8117af7dee5508",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 60,
+                    "items": [[80, 160, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 160, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "58176682ca47b72a4297df2b75117d88e3c323fd6787a134b7cfc8ede2a50962",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "gap",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d382c1909c91634895e73636f902408f85a9541dd65114ad7c20fbe99eac6e11",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "moving",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [[0, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "de9904159345741396cc02e7dbd2dba51db9c1991c38bce1c589002fdbfbca69",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "moving",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [[0, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "de9904159345741396cc02e7dbd2dba51db9c1991c38bce1c589002fdbfbca69",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "moving",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [[16, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "301712e7e02ebd7fb29d44f70a1b4e3d17ad112e09f7c7a29a9a035cbcb9a1b7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 16,
+                    "items": [[80, 72, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "moving",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "drop",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [[0, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "3a4b967a5517cb9fb96d0c1e4c6fc63a7500fedf9f0cd6be9910458b93f178c7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "drop",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [[0, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "3a4b967a5517cb9fb96d0c1e4c6fc63a7500fedf9f0cd6be9910458b93f178c7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "drop",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [[15, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "13cc39369a176fab47c3d64dd1da92365f2e6d1af430bb33d7fb7d1cd2851c7a",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 44, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 15,
+                    "items": [[80, 72, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "drop",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "2bcdd55d4bb6c9b03ab8026b0f07472f66a0826db16341694b6d4a0fa24ff283",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [[0, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "34806b62e99ced3a597c4caeaeee3fdc7cfe87cc40108ca868051454b99ef078",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 1],
+                        [80, 40, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 1],
+                        [80, 40, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [[0, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "34806b62e99ced3a597c4caeaeee3fdc7cfe87cc40108ca868051454b99ef078",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 1],
+                        [80, 40, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 1],
+                        [80, 40, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [[16, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "bb77d65e35ff787dc5b67ba341c5507e412845a6bd2ca0b62678a8ca9b47e4e6",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 16,
+                    "items": [
+                        [80, 72, 1],
+                        [80, 40, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 72, 1],
+                        [80, 40, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "02c049a3e7b4747151ebf4af6214a179ee35eeea25b7bd8be9601878405a84b5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [
+                [0, 20],
+                [0, 20]
+            ],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "652904b025ebd76ce2c269c933aec1cf185bacb6a1314760cf044fb2e563237e",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 1],
+                        [80, 42, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 1],
+                        [80, 42, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [
+                [0, 20],
+                [0, 20]
+            ],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "652904b025ebd76ce2c269c933aec1cf185bacb6a1314760cf044fb2e563237e",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 1],
+                        [80, 42, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 1],
+                        [80, 42, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [
+                [15, 20],
+                [16, 20]
+            ],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "2f0242e47eda1dca785068fe2ba4fbf73eb3680e2964bacc3c43fc6acea42c02",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 44, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 15,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 1]
+                    ],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 16,
+                    "items": [
+                        [80, 72, 1],
+                        [80, 72, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 72, 1],
+                        [80, 72, 1]
+                    ],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "204ea7ca86a249b197e26613b557bfebe9bad56463a526afff93940e93e7aef7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "c104f1b4b4af3b149131690ca13738af10f406890fec0594ec55f82b16c76a5e",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "c104f1b4b4af3b149131690ca13738af10f406890fec0594ec55f82b16c76a5e",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [[17, 20]],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "c89cb04c08d64f27ea5036bbe08c4a16490f301c6bb2d5fa277a150fd3ef0978",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 17,
+                    "items": [[80, 72, 1]],
+                    "moving": [],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 1]],
+                    "moving": [],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a536d844326ad0a7faafaab0ddc3a3922f82745a9a542a398df6d0c86ad0caad",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "c104f1b4b4af3b149131690ca13738af10f406890fec0594ec55f82b16c76a5e",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "c104f1b4b4af3b149131690ca13738af10f406890fec0594ec55f82b16c76a5e",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "c104f1b4b4af3b149131690ca13738af10f406890fec0594ec55f82b16c76a5e",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "water",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 40, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "c104f1b4b4af3b149131690ca13738af10f406890fec0594ec55f82b16c76a5e",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "moving",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "moving",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "moving",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "4a7adad11f6811593966230232e281edb30d2fc02812d9a738912a202a05762f",
+            "ticks": 85,
+            "framesSha256": "4ec8643101c0455d8a419aab93e5640208ed84946e2a1c00705cc31a2d51096e",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 16,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "moving",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "b231101a450951c47333674c1c0e54a212e87043b46fd60f2a2c539d581eb214",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "drop",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "9a6b36bd9d2d85e9d3f62b6122367b4d30efbeb03ac980267290e36bdc3ef39a",
+            "ticks": 85,
+            "framesSha256": "fa82b8d015a8217dd5f0f3bd57533bac84f662a065c1fe3278d7f96efe1b0502",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "drop",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "9a6b36bd9d2d85e9d3f62b6122367b4d30efbeb03ac980267290e36bdc3ef39a",
+            "ticks": 85,
+            "framesSha256": "fa82b8d015a8217dd5f0f3bd57533bac84f662a065c1fe3278d7f96efe1b0502",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "drop",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "43b492d621ee1371a41b0fc4210b7bff9f78645bfb6e629b27c5a852347714b3",
+            "ticks": 85,
+            "framesSha256": "c44c2ee3a80bb9f285511b34feae83f92c01f8f4c65fb782e5243c4ab8eab67f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 44, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 15,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "drop",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "b231101a450951c47333674c1c0e54a212e87043b46fd60f2a2c539d581eb214",
+            "ticks": 85,
+            "framesSha256": "2bcdd55d4bb6c9b03ab8026b0f07472f66a0826db16341694b6d4a0fa24ff283",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "946daf679dbc3ded6bddf57c75c4d468b7cca832b69ab6eb5ac5cbd9f4392dc5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "946daf679dbc3ded6bddf57c75c4d468b7cca832b69ab6eb5ac5cbd9f4392dc5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "4a7adad11f6811593966230232e281edb30d2fc02812d9a738912a202a05762f",
+            "ticks": 85,
+            "framesSha256": "fe656ee75091a1afee0cc32cba49fb3470f72b1a8b5cc1ed0d42f0dff4238010",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 16,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "b231101a450951c47333674c1c0e54a212e87043b46fd60f2a2c539d581eb214",
+            "ticks": 85,
+            "framesSha256": "02c049a3e7b4747151ebf4af6214a179ee35eeea25b7bd8be9601878405a84b5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "ff0e04509f470e95fc927edd4f3b8503b05d1148b33fbddb6305ed9e93cd711b",
+            "ticks": 85,
+            "framesSha256": "07d01ae583a0aa2e7ac83be363be2e8e7fcdaa8b102193fa657c14a804f6414d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "ff0e04509f470e95fc927edd4f3b8503b05d1148b33fbddb6305ed9e93cd711b",
+            "ticks": 85,
+            "framesSha256": "07d01ae583a0aa2e7ac83be363be2e8e7fcdaa8b102193fa657c14a804f6414d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "43b492d621ee1371a41b0fc4210b7bff9f78645bfb6e629b27c5a852347714b3",
+            "ticks": 85,
+            "framesSha256": "8953ae9d1ef20c1412cad3f36e0d06b7cda67c859903ac73307b5c21b44f768a",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 44, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 15,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 0]
+                    ],
+                    "moving": [[0]],
+                    "ground": [[1]]
+                },
+                {
+                    "tick": 16,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "b231101a450951c47333674c1c0e54a212e87043b46fd60f2a2c539d581eb214",
+            "ticks": 85,
+            "framesSha256": "204ea7ca86a249b197e26613b557bfebe9bad56463a526afff93940e93e7aef7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "0b7ed894fae0375e2d893f2d51670a41fc2204075e7b26d05929a10e763a3e22",
+            "ticks": 85,
+            "framesSha256": "6f8acc348c9647ca50996430a18c56b243b28548999e3478dfb2ef21d1303b19",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 17,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "b231101a450951c47333674c1c0e54a212e87043b46fd60f2a2c539d581eb214",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "partial-water",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [
+                [0, 80, 160, 80, 2097152],
+                [0, 40, 160, 4, 134217728]
+            ],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "177eafce3ee4cc212c4367e5055c8ce333f3b378bae2acd13fad16b758a04fbf",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "moving",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "moving",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "moving",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "8444ea9ce0793af089aafbe7fe9908245a079420f7a9f19fa13ee1999d00e4c9",
+            "ticks": 85,
+            "framesSha256": "4ec8643101c0455d8a419aab93e5640208ed84946e2a1c00705cc31a2d51096e",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 16,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "moving",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a004ddb93cdb8c7a1e8affac1c7156f3541397233144878a08106efd752f0cbf",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "drop",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d076dcb3dbfa780815ca33b9b22dcd5d18fbcea8d8d2063ca006add746b3261d",
+            "ticks": 85,
+            "framesSha256": "fa82b8d015a8217dd5f0f3bd57533bac84f662a065c1fe3278d7f96efe1b0502",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "drop",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "d076dcb3dbfa780815ca33b9b22dcd5d18fbcea8d8d2063ca006add746b3261d",
+            "ticks": 85,
+            "framesSha256": "fa82b8d015a8217dd5f0f3bd57533bac84f662a065c1fe3278d7f96efe1b0502",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "drop",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "2fb8c132508d6d01d7175b29cc34bf34fb063e3d6946d6836708d5315a62e24b",
+            "ticks": 85,
+            "framesSha256": "c44c2ee3a80bb9f285511b34feae83f92c01f8f4c65fb782e5243c4ab8eab67f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 44, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 15,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "drop",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a004ddb93cdb8c7a1e8affac1c7156f3541397233144878a08106efd752f0cbf",
+            "ticks": 85,
+            "framesSha256": "2bcdd55d4bb6c9b03ab8026b0f07472f66a0826db16341694b6d4a0fa24ff283",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 42, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "946daf679dbc3ded6bddf57c75c4d468b7cca832b69ab6eb5ac5cbd9f4392dc5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "stacked",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "946daf679dbc3ded6bddf57c75c4d468b7cca832b69ab6eb5ac5cbd9f4392dc5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "8444ea9ce0793af089aafbe7fe9908245a079420f7a9f19fa13ee1999d00e4c9",
+            "ticks": 85,
+            "framesSha256": "fe656ee75091a1afee0cc32cba49fb3470f72b1a8b5cc1ed0d42f0dff4238010",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 16,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "stacked",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 1,
+                    "quantity": 3
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a004ddb93cdb8c7a1e8affac1c7156f3541397233144878a08106efd752f0cbf",
+            "ticks": 85,
+            "framesSha256": "02c049a3e7b4747151ebf4af6214a179ee35eeea25b7bd8be9601878405a84b5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 40, 0]
+                    ],
+                    "moving": [[0, 1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "41a05387555f37cf48581d20e38c967cb819e6ef851d6e682acbf12fb00cbe0a",
+            "ticks": 85,
+            "framesSha256": "07d01ae583a0aa2e7ac83be363be2e8e7fcdaa8b102193fa657c14a804f6414d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "overlap",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "41a05387555f37cf48581d20e38c967cb819e6ef851d6e682acbf12fb00cbe0a",
+            "ticks": 85,
+            "framesSha256": "07d01ae583a0aa2e7ac83be363be2e8e7fcdaa8b102193fa657c14a804f6414d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0], [1]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "2fb8c132508d6d01d7175b29cc34bf34fb063e3d6946d6836708d5315a62e24b",
+            "ticks": 85,
+            "framesSha256": "8953ae9d1ef20c1412cad3f36e0d06b7cda67c859903ac73307b5c21b44f768a",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 42, 0],
+                        [80, 44, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 15,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 0]
+                    ],
+                    "moving": [[0]],
+                    "ground": [[1]]
+                },
+                {
+                    "tick": 16,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 72, 0],
+                        [80, 72, 0]
+                    ],
+                    "moving": [],
+                    "ground": [[0, 1]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "overlap",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                },
+                {
+                    "x": 80,
+                    "y": 42,
+                    "kind": 6,
+                    "quantity": 1
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a004ddb93cdb8c7a1e8affac1c7156f3541397233144878a08106efd752f0cbf",
+            "ticks": 85,
+            "framesSha256": "204ea7ca86a249b197e26613b557bfebe9bad56463a526afff93940e93e7aef7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [
+                        [80, 40, 0],
+                        [80, 42, 0]
+                    ],
+                    "moving": [[0], [1]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "unsupported",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a9f742226450be864a61a2e858a8af9dc9c0eedc569cdd611efb8836e9778399",
+            "ticks": 85,
+            "framesSha256": "6f8acc348c9647ca50996430a18c56b243b28548999e3478dfb2ef21d1303b19",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 17,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 72, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "unsupported",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "a004ddb93cdb8c7a1e8affac1c7156f3541397233144878a08106efd752f0cbf",
+            "ticks": 85,
+            "framesSha256": "7f6256e050ff846a5bb00376516e4018fdb75dac1c5dae7f2f48a3a804b206e4",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [[0]],
+                    "ground": []
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "reserved",
+            "gravity": false,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": false,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        },
+        {
+            "terrain": "steel",
+            "mode": "reserved",
+            "gravity": true,
+            "paused": true,
+            "rectangles": [[0, 80, 160, 80, 6291456]],
+            "tools": [
+                {
+                    "x": 80,
+                    "y": 40,
+                    "kind": 3,
+                    "quantity": 8
+                }
+            ],
+            "effects": [],
+            "terrainSha256": "6b17e526b366107d5b5d9d9aea9ff4cbb2f3e1f7f200fa4b00e2b6a20757a73f",
+            "ticks": 85,
+            "framesSha256": "9a0d31381d8b35bee4c524796265aa55d0a926a4f5cda1678a69bf916da820a5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                },
+                {
+                    "tick": 84,
+                    "items": [[80, 40, 0]],
+                    "moving": [],
+                    "ground": [[0]]
+                }
+            ]
+        }
+    ]
+}

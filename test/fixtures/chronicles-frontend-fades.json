@@ -1,0 +1,197 @@
+{
+    "source": "Unchanged overlay 2:21b2/2221 and helpers, all original FPAL.DAT palettes. Every DAC upload captured. These routines are CPU-bound, without a retrace delay; browser presentation cadence is separate.",
+    "cases": [
+        {
+            "palette": 0,
+            "direction": "in",
+            "frames": 33,
+            "digest": "84313b402c9e498298225ee4c034dd44b2bd4e01fb27bc56c81fe27be3063a7a"
+        },
+        {
+            "palette": 0,
+            "direction": "out",
+            "frames": 64,
+            "digest": "05868837c5cd09c2402646312eb776878c0785ed4a0401d1282cee58aa4112e9"
+        },
+        {
+            "palette": 1,
+            "direction": "in",
+            "frames": 33,
+            "digest": "fd834c9c1ca4689b1beb9e834ce5584b9efec21df6e70480b5097a847a5b9ad0"
+        },
+        {
+            "palette": 1,
+            "direction": "out",
+            "frames": 64,
+            "digest": "86698c31b5b64866ecdbbb7007885d4554dddfddda7974725dc86cea3dc735dd"
+        },
+        {
+            "palette": 2,
+            "direction": "in",
+            "frames": 33,
+            "digest": "d8e5d0639782a9e428b9f9474afd640411ecf220901beb0b80e46eb956794fb0"
+        },
+        {
+            "palette": 2,
+            "direction": "out",
+            "frames": 64,
+            "digest": "5d2eab374b05a7e31dd1dd106ff38aa2ecce77ae70b2af1114d1c77e7d42872f"
+        },
+        {
+            "palette": 3,
+            "direction": "in",
+            "frames": 33,
+            "digest": "fd9af08801503fbe50b823a24181a042ef059a4ad5929078e8b925a3182017d1"
+        },
+        {
+            "palette": 3,
+            "direction": "out",
+            "frames": 64,
+            "digest": "07a0093714123e59e21135822a4c9002808d388648fdddaa95fde68d0215a9d0"
+        },
+        {
+            "palette": 4,
+            "direction": "in",
+            "frames": 33,
+            "digest": "fd834c9c1ca4689b1beb9e834ce5584b9efec21df6e70480b5097a847a5b9ad0"
+        },
+        {
+            "palette": 4,
+            "direction": "out",
+            "frames": 64,
+            "digest": "86698c31b5b64866ecdbbb7007885d4554dddfddda7974725dc86cea3dc735dd"
+        },
+        {
+            "palette": 5,
+            "direction": "in",
+            "frames": 32,
+            "digest": "ea4f0fed908b6d65135fce47f3018af439af9cc8ae6bab6d7b8e79b241c183bd"
+        },
+        {
+            "palette": 5,
+            "direction": "out",
+            "frames": 62,
+            "digest": "2dafff38bc242042c166e69cb74ddf6af8633071e542f5be24d719073c699b36"
+        },
+        {
+            "palette": 6,
+            "direction": "in",
+            "frames": 33,
+            "digest": "a81c9e6d64e9982c4bd56261704be96943c1b47f263ed37e9647d4d5c9149e20"
+        },
+        {
+            "palette": 6,
+            "direction": "out",
+            "frames": 64,
+            "digest": "2ea231e84a794b8f3173d425f0f522883e7e31aa974667cc7778541d7b510bec"
+        },
+        {
+            "palette": 7,
+            "direction": "in",
+            "frames": 33,
+            "digest": "97c1efc0e6f92ad030beca801ad7b0021f9c683c80f852f1a2fbfe14abe5d28b"
+        },
+        {
+            "palette": 7,
+            "direction": "out",
+            "frames": 64,
+            "digest": "e08092814412c91c930d94dfdfb70af7d4102d34597777de0b1dc9b0541f160b"
+        },
+        {
+            "palette": 8,
+            "direction": "in",
+            "frames": 33,
+            "digest": "7c2b1fb55f5d0af7228de1d6c60ecf5c4f92183d0a3af257216bc04aaf17912c"
+        },
+        {
+            "palette": 8,
+            "direction": "out",
+            "frames": 64,
+            "digest": "95fe3b6938cb9a3888f5e0a7a3b00715c9602d53cd871bf86e5f9558d68c38d9"
+        },
+        {
+            "palette": 9,
+            "direction": "in",
+            "frames": 33,
+            "digest": "c01752b31e908a72598c5d55c341cdc09b5cc485b429f765baf26512b5920303"
+        },
+        {
+            "palette": 9,
+            "direction": "out",
+            "frames": 64,
+            "digest": "87cb21907bb54608ec3c988ca16c4863311318b4aa220b26e6ade1645d5d2a78"
+        },
+        {
+            "palette": 10,
+            "direction": "in",
+            "frames": 33,
+            "digest": "299839bf4eb4f837cc8206184babf2a6d7a47e7898b59b14f62d56db273c88ea"
+        },
+        {
+            "palette": 10,
+            "direction": "out",
+            "frames": 64,
+            "digest": "fdb12d5068aa09732fd2f25947ce9b2b2f6eb9c07f7ec173365a083bbcd1163c"
+        },
+        {
+            "palette": 11,
+            "direction": "in",
+            "frames": 33,
+            "digest": "b9747590880a93184dc8ebe4959950d9d5566c05395e46fabd592afc20219e0d"
+        },
+        {
+            "palette": 11,
+            "direction": "out",
+            "frames": 64,
+            "digest": "20941986a9bf1c9676854b4058180ae3f4185f95418ce07e1fd8a8331aaff392"
+        },
+        {
+            "palette": 12,
+            "direction": "in",
+            "frames": 33,
+            "digest": "12806f1def7004c632c52ce06e15a6109ff169b837ae898a532136e88da70c59"
+        },
+        {
+            "palette": 12,
+            "direction": "out",
+            "frames": 64,
+            "digest": "b08ac888ceabdfe777812051948db3bfa4e0494b3a21ffd455d402c6d39cb9fa"
+        },
+        {
+            "palette": 13,
+            "direction": "in",
+            "frames": 33,
+            "digest": "8c9e0f0706ea5184a73255ba503ca8ebaaa6a004b49d02dcc806ee4046d3a2a6"
+        },
+        {
+            "palette": 13,
+            "direction": "out",
+            "frames": 64,
+            "digest": "f39b0a87eb8811e9e82bbc93fc18c572432b90dd9772561a3147f2b106b24611"
+        },
+        {
+            "palette": 14,
+            "direction": "in",
+            "frames": 33,
+            "digest": "8c9e0f0706ea5184a73255ba503ca8ebaaa6a004b49d02dcc806ee4046d3a2a6"
+        },
+        {
+            "palette": 14,
+            "direction": "out",
+            "frames": 64,
+            "digest": "f39b0a87eb8811e9e82bbc93fc18c572432b90dd9772561a3147f2b106b24611"
+        },
+        {
+            "palette": 15,
+            "direction": "in",
+            "frames": 33,
+            "digest": "8c9e0f0706ea5184a73255ba503ca8ebaaa6a004b49d02dcc806ee4046d3a2a6"
+        },
+        {
+            "palette": 15,
+            "direction": "out",
+            "frames": 64,
+            "digest": "f39b0a87eb8811e9e82bbc93fc18c572432b90dd9772561a3147f2b106b24611"
+        }
+    ]
+}

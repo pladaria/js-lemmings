@@ -8,6 +8,7 @@ export class LemmingsApp {
         canvas,
         {
             launcher,
+            loading,
             controls,
             effect = null,
             games = GAMES,
@@ -26,6 +27,7 @@ export class LemmingsApp {
             throw new RangeError("Audio volumes must be between 0 and 1");
         this.canvas = canvas;
         this.launcherRoot = launcher;
+        this.loading = loading;
         this.controls = controls;
         this.effect = effect;
         this.games = games;
@@ -38,26 +40,24 @@ export class LemmingsApp {
         this.onReturn = () => this.exitToLauncher();
     }
     async start(initialGame = null) {
-        this.launcher = new GameSelector(
-            this.launcherRoot,
-            this.games,
-            (id) => (this.navigation ? this.navigation.open(id) : this.launch(id)),
-            this.navigation ? (id) => this.navigation.url(id) : null,
-        );
         this.returnButton = this.controls.querySelector("[name=gameSelection]");
         this.returnButton.addEventListener("click", this.onReturn);
         this.navigation?.start((id) => (id ? this.launch(id) : this.returnToLauncher()));
-        this.returnToLauncher();
-        if (initialGame) await this.launch(initialGame);
+        if (initialGame && this.games.some((game) => game.id === initialGame && game.supported))
+            await this.launch(initialGame);
+        else this.returnToLauncher();
     }
     async launch(id) {
         if (this.disposed) return false;
         const entry = this.games.find((game) => game.id === id);
         if (!entry?.supported) return false;
-        this.returnToLauncher();
+        this.stopGame();
         const ticket = this.loadId;
         this.selectedId = id;
-        this.launcher.setBusy(true);
+        this.launcher?.hide();
+        this.loading.textContent = `Loading ${entry.title}…`;
+        this.loading.hidden = false;
+        this.launcherRoot.ownerDocument.title = `${entry.title} — JS Lemmings`;
         this.returnButton.hidden = false;
         try {
             const [definition, Engine] = await Promise.all([
@@ -81,10 +81,9 @@ export class LemmingsApp {
             this.currentGame = game;
             await game.start();
             if (ticket !== this.loadId) return false;
-            this.launcher.hide();
+            this.loading.hidden = true;
             this.canvas.hidden = false;
             this.canvas.setAttribute("aria-label", entry.title);
-            this.launcherRoot.ownerDocument.title = `${entry.title} — JS Lemmings`;
             this.effect?.setSuspended(false);
             this.display?.resize();
             this.canvas.focus();
@@ -94,7 +93,7 @@ export class LemmingsApp {
             return false;
         }
     }
-    returnToLauncher() {
+    stopGame() {
         this.loadId++;
         this.currentGame?.destroy();
         this.currentGame = null;
@@ -102,8 +101,18 @@ export class LemmingsApp {
         this.canvas.style.cursor = "default";
         this.effect?.setSuspended(true);
         this.display?.setOpen(false);
-        if (this.returnButton) this.returnButton.hidden = true;
-        this.launcher?.show(this.selectedId);
+    }
+    returnToLauncher() {
+        this.stopGame();
+        this.loading.hidden = true;
+        this.returnButton.hidden = true;
+        this.launcher ??= new GameSelector(
+            this.launcherRoot,
+            this.games,
+            (id) => (this.navigation ? this.navigation.open(id) : this.launch(id)),
+            this.navigation ? (id) => this.navigation.url(id) : null,
+        );
+        this.launcher.show(this.selectedId);
         this.launcherRoot.ownerDocument.title = "JS Lemmings";
     }
     exitToLauncher() {
@@ -123,6 +132,7 @@ export class LemmingsApp {
     destroy() {
         if (this.disposed) return;
         this.disposed = true;
+        this.loading.hidden = true;
         this.loadId++;
         this.currentGame?.destroy();
         this.currentGame = null;

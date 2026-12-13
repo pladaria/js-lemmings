@@ -1,0 +1,977 @@
+{
+    "reference": "Unmodified original FLI wait routine 3f60:0f8c, with actual keyboard helpers 0503/052b. Host boundaries supply keyboard state, mouse-press count and clock. Any key or mouse press interrupts, even before the deadline. The key is consumed before checking the mouse; no-input waiting compares timestamps unsigned.",
+    "cases": [
+        {
+            "key": 0,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": false,
+            "consumed": 0,
+            "checks": ["key", "mouse", "clock", "key", "mouse", "clock"]
+        },
+        {
+            "key": 0,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": false,
+            "consumed": 0,
+            "checks": ["key", "mouse", "clock"]
+        },
+        {
+            "key": 0,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": false,
+            "consumed": 0,
+            "checks": ["key", "mouse", "clock"]
+        },
+        {
+            "key": 0,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": false,
+            "consumed": 0,
+            "checks": ["key", "mouse", "clock", "key", "mouse", "clock"]
+        },
+        {
+            "key": 0,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": false,
+            "consumed": 0,
+            "checks": ["key", "mouse", "clock"]
+        },
+        {
+            "key": 0,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": false,
+            "consumed": 0,
+            "checks": ["key", "mouse", "clock"]
+        },
+        {
+            "key": 0,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": false,
+            "consumed": 0,
+            "checks": ["key", "mouse", "clock", "key", "mouse", "clock"]
+        },
+        {
+            "key": 0,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": false,
+            "consumed": 0,
+            "checks": ["key", "mouse", "clock"]
+        },
+        {
+            "key": 0,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": false,
+            "consumed": 0,
+            "checks": ["key", "mouse", "clock"]
+        },
+        {
+            "key": 0,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 0,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 0,
+            "checks": ["key", "mouse"]
+        },
+        {
+            "key": 27,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 27,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 65,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 0,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 0,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 0,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 1,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 1,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 1,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 0,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 1,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 2,
+            "deadline": 1,
+            "now": 2,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65535,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65536,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 2,
+            "deadline": 65536,
+            "now": 65537,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483647,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483648,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        },
+        {
+            "key": 15104,
+            "mouse": 2,
+            "deadline": 2147483648,
+            "now": 2147483649,
+            "interrupted": true,
+            "consumed": 1,
+            "checks": ["key", "consume-key"]
+        }
+    ]
+}

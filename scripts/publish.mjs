@@ -4,11 +4,13 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import ghpages from "gh-pages";
+import { compressChroniclesMovies } from "./compress-chronicles-movies.mjs";
 import { writeGamePages } from "./game-pages.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
 export async function prepareSite(directory) {
+    await compressChroniclesMovies();
     const files = [
         "index.html",
         "index.mjs",
@@ -20,7 +22,14 @@ export async function prepareSite(directory) {
         "doc",
     ];
     await Promise.all(
-        files.map((file) => cp(join(root, file), join(directory, file), { recursive: true })),
+        files.map((file) =>
+            cp(join(root, file), join(directory, file), {
+                recursive: true,
+                filter: (path) =>
+                    !path.startsWith(join(root, "assets/the-lemmings-chronicles/movie/")) ||
+                    !path.endsWith(".fli"),
+            }),
+        ),
     );
     await writeGamePages(directory);
 }

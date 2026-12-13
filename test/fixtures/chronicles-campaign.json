@@ -1,0 +1,131 @@
+{
+    "reference": "Original resident 0000:f0fe reset and overlay 1, 2f92:ade8 result update, including original survivor counter 0000:86c1. No instructions are replaced. Cases use the ordinary campaign save path.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "465e495018926c4ced7d46d7ffbf860ba15691c3f9a161aeebb651c93211712f",
+    "initial": [
+        20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0
+    ],
+    "ids": [1, 2, 29, 30, 101, 102, 129, 130, 201, 202, 229, 230],
+    "previous": [0, 1, 20, 50, 100],
+    "rescues": [0, 1, 20, 50, 250, 255],
+    "unreleasedCounts": [0, 1, 10],
+    "count": 1080,
+    "resultSha256": "9db162457fb12f84702fc4021e7616a5230691afc301fb363206fe6f38adef3e",
+    "examples": [
+        {
+            "id": 1,
+            "previous": 50,
+            "saved": 0,
+            "unreleased": 0,
+            "result": 50
+        },
+        {
+            "id": 1,
+            "previous": 50,
+            "saved": 0,
+            "unreleased": 10,
+            "result": 50
+        },
+        {
+            "id": 1,
+            "previous": 50,
+            "saved": 20,
+            "unreleased": 0,
+            "result": 50
+        },
+        {
+            "id": 1,
+            "previous": 50,
+            "saved": 20,
+            "unreleased": 10,
+            "result": 50
+        },
+        {
+            "id": 30,
+            "previous": 50,
+            "saved": 0,
+            "unreleased": 0,
+            "result": 50
+        },
+        {
+            "id": 30,
+            "previous": 50,
+            "saved": 0,
+            "unreleased": 10,
+            "result": 50
+        },
+        {
+            "id": 30,
+            "previous": 50,
+            "saved": 20,
+            "unreleased": 0,
+            "result": 20
+        },
+        {
+            "id": 30,
+            "previous": 50,
+            "saved": 20,
+            "unreleased": 10,
+            "result": 30
+        },
+        {
+            "id": 130,
+            "previous": 50,
+            "saved": 0,
+            "unreleased": 0,
+            "result": 50
+        },
+        {
+            "id": 130,
+            "previous": 50,
+            "saved": 0,
+            "unreleased": 10,
+            "result": 50
+        },
+        {
+            "id": 130,
+            "previous": 50,
+            "saved": 20,
+            "unreleased": 0,
+            "result": 20
+        },
+        {
+            "id": 130,
+            "previous": 50,
+            "saved": 20,
+            "unreleased": 10,
+            "result": 30
+        },
+        {
+            "id": 230,
+            "previous": 50,
+            "saved": 0,
+            "unreleased": 0,
+            "result": 50
+        },
+        {
+            "id": 230,
+            "previous": 50,
+            "saved": 0,
+            "unreleased": 10,
+            "result": 50
+        },
+        {
+            "id": 230,
+            "previous": 50,
+            "saved": 20,
+            "unreleased": 0,
+            "result": 20
+        },
+        {
+            "id": 230,
+            "previous": 50,
+            "saved": 20,
+            "unreleased": 10,
+            "result": 30
+        }
+    ]
+}

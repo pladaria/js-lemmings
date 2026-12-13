@@ -1,0 +1,221 @@
+{
+    "reference": "Unmodified overlay 1:4ac4 on title, exit departure and VGA/SVGA map screens. Graphics allocation and drawing are observed at their boundaries; both original video pages select the same CURS image. Coordinates are bottom anchored.",
+    "cases": [
+        { "mode": 1, "exiting": false, "x": 0, "y": 0, "draws": [["curs", 0, 0, 16, 16, 16]] },
+        { "mode": 1, "exiting": false, "x": 0, "y": 0, "draws": [["curs", 0, 0, 16, 16, 16]] },
+        { "mode": 1, "exiting": false, "x": 0, "y": 100, "draws": [["curs", 0, 0, 116, 16, 16]] },
+        { "mode": 1, "exiting": false, "x": 0, "y": 100, "draws": [["curs", 0, 0, 116, 16, 16]] },
+        { "mode": 1, "exiting": false, "x": 0, "y": 239, "draws": [["curs", 0, 0, 255, 16, 16]] },
+        { "mode": 1, "exiting": false, "x": 0, "y": 239, "draws": [["curs", 0, 0, 255, 16, 16]] },
+        { "mode": 1, "exiting": false, "x": 100, "y": 0, "draws": [["curs", 0, 100, 16, 16, 16]] },
+        { "mode": 1, "exiting": false, "x": 100, "y": 0, "draws": [["curs", 0, 100, 16, 16, 16]] },
+        {
+            "mode": 1,
+            "exiting": false,
+            "x": 100,
+            "y": 100,
+            "draws": [["curs", 0, 100, 116, 16, 16]]
+        },
+        {
+            "mode": 1,
+            "exiting": false,
+            "x": 100,
+            "y": 100,
+            "draws": [["curs", 0, 100, 116, 16, 16]]
+        },
+        {
+            "mode": 1,
+            "exiting": false,
+            "x": 100,
+            "y": 239,
+            "draws": [["curs", 0, 100, 255, 16, 16]]
+        },
+        {
+            "mode": 1,
+            "exiting": false,
+            "x": 100,
+            "y": 239,
+            "draws": [["curs", 0, 100, 255, 16, 16]]
+        },
+        { "mode": 1, "exiting": false, "x": 319, "y": 0, "draws": [["curs", 0, 319, 16, 16, 16]] },
+        { "mode": 1, "exiting": false, "x": 319, "y": 0, "draws": [["curs", 0, 319, 16, 16, 16]] },
+        {
+            "mode": 1,
+            "exiting": false,
+            "x": 319,
+            "y": 100,
+            "draws": [["curs", 0, 319, 116, 16, 16]]
+        },
+        {
+            "mode": 1,
+            "exiting": false,
+            "x": 319,
+            "y": 100,
+            "draws": [["curs", 0, 319, 116, 16, 16]]
+        },
+        {
+            "mode": 1,
+            "exiting": false,
+            "x": 319,
+            "y": 239,
+            "draws": [["curs", 0, 319, 255, 16, 16]]
+        },
+        {
+            "mode": 1,
+            "exiting": false,
+            "x": 319,
+            "y": 239,
+            "draws": [["curs", 0, 319, 255, 16, 16]]
+        },
+        { "mode": 1, "exiting": true, "x": 0, "y": 0, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 0, "y": 0, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 0, "y": 100, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 0, "y": 100, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 0, "y": 239, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 0, "y": 239, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 100, "y": 0, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 100, "y": 0, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 100, "y": 100, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 100, "y": 100, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 100, "y": 239, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 100, "y": 239, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 319, "y": 0, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 319, "y": 0, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 319, "y": 100, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 319, "y": 100, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 319, "y": 239, "draws": [] },
+        { "mode": 1, "exiting": true, "x": 319, "y": 239, "draws": [] },
+        { "mode": 2, "exiting": false, "x": 0, "y": 0, "draws": [["curs", 0, 0, 16, 16, 16]] },
+        { "mode": 2, "exiting": false, "x": 0, "y": 0, "draws": [["curs", 0, 0, 16, 16, 16]] },
+        { "mode": 2, "exiting": false, "x": 0, "y": 100, "draws": [["curs", 0, 0, 116, 16, 16]] },
+        { "mode": 2, "exiting": false, "x": 0, "y": 100, "draws": [["curs", 0, 0, 116, 16, 16]] },
+        { "mode": 2, "exiting": false, "x": 0, "y": 239, "draws": [["curs", 0, 0, 255, 16, 16]] },
+        { "mode": 2, "exiting": false, "x": 0, "y": 239, "draws": [["curs", 0, 0, 255, 16, 16]] },
+        { "mode": 2, "exiting": false, "x": 100, "y": 0, "draws": [["curs", 0, 100, 16, 16, 16]] },
+        { "mode": 2, "exiting": false, "x": 100, "y": 0, "draws": [["curs", 0, 100, 16, 16, 16]] },
+        {
+            "mode": 2,
+            "exiting": false,
+            "x": 100,
+            "y": 100,
+            "draws": [["curs", 0, 100, 116, 16, 16]]
+        },
+        {
+            "mode": 2,
+            "exiting": false,
+            "x": 100,
+            "y": 100,
+            "draws": [["curs", 0, 100, 116, 16, 16]]
+        },
+        {
+            "mode": 2,
+            "exiting": false,
+            "x": 100,
+            "y": 239,
+            "draws": [["curs", 0, 100, 255, 16, 16]]
+        },
+        {
+            "mode": 2,
+            "exiting": false,
+            "x": 100,
+            "y": 239,
+            "draws": [["curs", 0, 100, 255, 16, 16]]
+        },
+        { "mode": 2, "exiting": false, "x": 319, "y": 0, "draws": [["curs", 0, 319, 16, 16, 16]] },
+        { "mode": 2, "exiting": false, "x": 319, "y": 0, "draws": [["curs", 0, 319, 16, 16, 16]] },
+        {
+            "mode": 2,
+            "exiting": false,
+            "x": 319,
+            "y": 100,
+            "draws": [["curs", 0, 319, 116, 16, 16]]
+        },
+        {
+            "mode": 2,
+            "exiting": false,
+            "x": 319,
+            "y": 100,
+            "draws": [["curs", 0, 319, 116, 16, 16]]
+        },
+        {
+            "mode": 2,
+            "exiting": false,
+            "x": 319,
+            "y": 239,
+            "draws": [["curs", 0, 319, 255, 16, 16]]
+        },
+        {
+            "mode": 2,
+            "exiting": false,
+            "x": 319,
+            "y": 239,
+            "draws": [["curs", 0, 319, 255, 16, 16]]
+        },
+        { "mode": 4, "exiting": false, "x": 0, "y": 0, "draws": [["curs", 1, 0, 32, 32, 32]] },
+        { "mode": 4, "exiting": false, "x": 0, "y": 0, "draws": [["curs", 1, 0, 32, 32, 32]] },
+        { "mode": 4, "exiting": false, "x": 0, "y": 100, "draws": [["curs", 1, 0, 132, 32, 32]] },
+        { "mode": 4, "exiting": false, "x": 0, "y": 100, "draws": [["curs", 1, 0, 132, 32, 32]] },
+        { "mode": 4, "exiting": false, "x": 0, "y": 239, "draws": [["curs", 1, 0, 271, 32, 32]] },
+        { "mode": 4, "exiting": false, "x": 0, "y": 239, "draws": [["curs", 1, 0, 271, 32, 32]] },
+        { "mode": 4, "exiting": false, "x": 100, "y": 0, "draws": [["curs", 1, 100, 32, 32, 32]] },
+        { "mode": 4, "exiting": false, "x": 100, "y": 0, "draws": [["curs", 1, 100, 32, 32, 32]] },
+        {
+            "mode": 4,
+            "exiting": false,
+            "x": 100,
+            "y": 100,
+            "draws": [["curs", 1, 100, 132, 32, 32]]
+        },
+        {
+            "mode": 4,
+            "exiting": false,
+            "x": 100,
+            "y": 100,
+            "draws": [["curs", 1, 100, 132, 32, 32]]
+        },
+        {
+            "mode": 4,
+            "exiting": false,
+            "x": 100,
+            "y": 239,
+            "draws": [["curs", 1, 100, 271, 32, 32]]
+        },
+        {
+            "mode": 4,
+            "exiting": false,
+            "x": 100,
+            "y": 239,
+            "draws": [["curs", 1, 100, 271, 32, 32]]
+        },
+        { "mode": 4, "exiting": false, "x": 319, "y": 0, "draws": [["curs", 1, 319, 32, 32, 32]] },
+        { "mode": 4, "exiting": false, "x": 319, "y": 0, "draws": [["curs", 1, 319, 32, 32, 32]] },
+        {
+            "mode": 4,
+            "exiting": false,
+            "x": 319,
+            "y": 100,
+            "draws": [["curs", 1, 319, 132, 32, 32]]
+        },
+        {
+            "mode": 4,
+            "exiting": false,
+            "x": 319,
+            "y": 100,
+            "draws": [["curs", 1, 319, 132, 32, 32]]
+        },
+        {
+            "mode": 4,
+            "exiting": false,
+            "x": 319,
+            "y": 239,
+            "draws": [["curs", 1, 319, 271, 32, 32]]
+        },
+        {
+            "mode": 4,
+            "exiting": false,
+            "x": 319,
+            "y": 239,
+            "draws": [["curs", 1, 319, 271, 32, 32]]
+        }
+    ]
+}

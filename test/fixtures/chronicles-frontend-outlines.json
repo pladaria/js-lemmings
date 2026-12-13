@@ -1,0 +1,757 @@
+{
+    "reference": "Unmodified overlay 1:91f5 and 9899, original FRONT DAT lists and loader counts (byte length / 4). Pixel capture/output are observed. A fresh outline pass is requested on each alternating page. Title colors are FF for tribe figures and E8 for other controls; island maps toggle 3D/31. The second half of each DAT is unused padding.",
+    "cases": [
+        {
+            "screen": "title",
+            "action": "classic",
+            "source": "classic",
+            "frames": [
+                {
+                    "color": 255,
+                    "count": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "color": 255,
+                    "count": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "color": 255,
+                    "count": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "color": 255,
+                    "count": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "color": 255,
+                    "count": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "color": 255,
+                    "count": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "color": 255,
+                    "count": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "color": 255,
+                    "count": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                }
+            ]
+        },
+        {
+            "screen": "title",
+            "action": "shadow",
+            "source": "shadow",
+            "frames": [
+                {
+                    "color": 255,
+                    "count": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "color": 255,
+                    "count": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "color": 255,
+                    "count": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "color": 255,
+                    "count": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "color": 255,
+                    "count": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "color": 255,
+                    "count": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "color": 255,
+                    "count": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "color": 255,
+                    "count": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                }
+            ]
+        },
+        {
+            "screen": "title",
+            "action": "egyptian",
+            "source": "egypt",
+            "frames": [
+                {
+                    "color": 255,
+                    "count": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "color": 255,
+                    "count": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "color": 255,
+                    "count": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "color": 255,
+                    "count": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "color": 255,
+                    "count": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "color": 255,
+                    "count": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "color": 255,
+                    "count": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "color": 255,
+                    "count": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                }
+            ]
+        },
+        {
+            "screen": "title",
+            "action": "options",
+            "source": "bongo",
+            "frames": [
+                {
+                    "color": 232,
+                    "count": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "color": 232,
+                    "count": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "color": 232,
+                    "count": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "color": 232,
+                    "count": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "color": 232,
+                    "count": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "color": 232,
+                    "count": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "color": 232,
+                    "count": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "color": 232,
+                    "count": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                }
+            ]
+        },
+        {
+            "screen": "title",
+            "action": "map",
+            "source": "door",
+            "frames": [
+                {
+                    "color": 232,
+                    "count": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "color": 232,
+                    "count": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "color": 232,
+                    "count": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "color": 232,
+                    "count": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "color": 232,
+                    "count": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "color": 232,
+                    "count": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "color": 232,
+                    "count": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "color": 232,
+                    "count": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                }
+            ]
+        },
+        {
+            "screen": "title",
+            "action": "exit",
+            "source": "exit",
+            "frames": [
+                {
+                    "color": 232,
+                    "count": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "color": 232,
+                    "count": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "color": 232,
+                    "count": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "color": 232,
+                    "count": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "color": 232,
+                    "count": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "color": 232,
+                    "count": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "color": 232,
+                    "count": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "color": 232,
+                    "count": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                }
+            ]
+        },
+        {
+            "screen": "title",
+            "action": "slots",
+            "source": "paper",
+            "frames": [
+                {
+                    "color": 232,
+                    "count": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "color": 232,
+                    "count": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "color": 232,
+                    "count": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "color": 232,
+                    "count": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "color": 232,
+                    "count": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "color": 232,
+                    "count": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "color": 232,
+                    "count": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "color": 232,
+                    "count": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                }
+            ]
+        },
+        {
+            "screen": "title",
+            "action": "tutorial",
+            "source": "idol",
+            "frames": [
+                {
+                    "color": 232,
+                    "count": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "color": 232,
+                    "count": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "color": 232,
+                    "count": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "color": 232,
+                    "count": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "color": 232,
+                    "count": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "color": 232,
+                    "count": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "color": 232,
+                    "count": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "color": 232,
+                    "count": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                }
+            ]
+        },
+        {
+            "screen": "map",
+            "action": "title",
+            "source": "map4",
+            "frames": [
+                {
+                    "color": 61,
+                    "count": 96,
+                    "digest": "0baf006ce5e096b12d90d8c3db17c3b43e1e95e0b6efe0b91e4b1a9f26704a3f"
+                },
+                {
+                    "color": 49,
+                    "count": 96,
+                    "digest": "222a4db398b216f136110efebad348d8f896831b3f5ea501236f742bb34955f5"
+                },
+                {
+                    "color": 61,
+                    "count": 96,
+                    "digest": "0baf006ce5e096b12d90d8c3db17c3b43e1e95e0b6efe0b91e4b1a9f26704a3f"
+                },
+                {
+                    "color": 49,
+                    "count": 96,
+                    "digest": "222a4db398b216f136110efebad348d8f896831b3f5ea501236f742bb34955f5"
+                },
+                {
+                    "color": 61,
+                    "count": 96,
+                    "digest": "0baf006ce5e096b12d90d8c3db17c3b43e1e95e0b6efe0b91e4b1a9f26704a3f"
+                },
+                {
+                    "color": 49,
+                    "count": 96,
+                    "digest": "222a4db398b216f136110efebad348d8f896831b3f5ea501236f742bb34955f5"
+                },
+                {
+                    "color": 61,
+                    "count": 96,
+                    "digest": "0baf006ce5e096b12d90d8c3db17c3b43e1e95e0b6efe0b91e4b1a9f26704a3f"
+                },
+                {
+                    "color": 49,
+                    "count": 96,
+                    "digest": "222a4db398b216f136110efebad348d8f896831b3f5ea501236f742bb34955f5"
+                }
+            ]
+        },
+        {
+            "screen": "map",
+            "action": "egyptian",
+            "source": "map1",
+            "frames": [
+                {
+                    "color": 61,
+                    "count": 166,
+                    "digest": "9d246ff82ae4470f16b450a7bfcf19c7b816e012016c598658436c88e796deea"
+                },
+                {
+                    "color": 49,
+                    "count": 166,
+                    "digest": "fb7c48dcda477f50891ee30d52dbff02862d3dcf7bf86be73bd9bc1d453056ca"
+                },
+                {
+                    "color": 61,
+                    "count": 166,
+                    "digest": "9d246ff82ae4470f16b450a7bfcf19c7b816e012016c598658436c88e796deea"
+                },
+                {
+                    "color": 49,
+                    "count": 166,
+                    "digest": "fb7c48dcda477f50891ee30d52dbff02862d3dcf7bf86be73bd9bc1d453056ca"
+                },
+                {
+                    "color": 61,
+                    "count": 166,
+                    "digest": "9d246ff82ae4470f16b450a7bfcf19c7b816e012016c598658436c88e796deea"
+                },
+                {
+                    "color": 49,
+                    "count": 166,
+                    "digest": "fb7c48dcda477f50891ee30d52dbff02862d3dcf7bf86be73bd9bc1d453056ca"
+                },
+                {
+                    "color": 61,
+                    "count": 166,
+                    "digest": "9d246ff82ae4470f16b450a7bfcf19c7b816e012016c598658436c88e796deea"
+                },
+                {
+                    "color": 49,
+                    "count": 166,
+                    "digest": "fb7c48dcda477f50891ee30d52dbff02862d3dcf7bf86be73bd9bc1d453056ca"
+                }
+            ]
+        },
+        {
+            "screen": "map",
+            "action": "shadow",
+            "source": "map2",
+            "frames": [
+                {
+                    "color": 61,
+                    "count": 271,
+                    "digest": "8fc67b5f5197594070c7a0bcc31ece2e19facd4a6739e70376db3dd0124cf4c6"
+                },
+                {
+                    "color": 49,
+                    "count": 271,
+                    "digest": "2432a7beed630cb369f2ab013b5b2fc4d47e6cae589d0513df664ad90139df70"
+                },
+                {
+                    "color": 61,
+                    "count": 271,
+                    "digest": "8fc67b5f5197594070c7a0bcc31ece2e19facd4a6739e70376db3dd0124cf4c6"
+                },
+                {
+                    "color": 49,
+                    "count": 271,
+                    "digest": "2432a7beed630cb369f2ab013b5b2fc4d47e6cae589d0513df664ad90139df70"
+                },
+                {
+                    "color": 61,
+                    "count": 271,
+                    "digest": "8fc67b5f5197594070c7a0bcc31ece2e19facd4a6739e70376db3dd0124cf4c6"
+                },
+                {
+                    "color": 49,
+                    "count": 271,
+                    "digest": "2432a7beed630cb369f2ab013b5b2fc4d47e6cae589d0513df664ad90139df70"
+                },
+                {
+                    "color": 61,
+                    "count": 271,
+                    "digest": "8fc67b5f5197594070c7a0bcc31ece2e19facd4a6739e70376db3dd0124cf4c6"
+                },
+                {
+                    "color": 49,
+                    "count": 271,
+                    "digest": "2432a7beed630cb369f2ab013b5b2fc4d47e6cae589d0513df664ad90139df70"
+                }
+            ]
+        },
+        {
+            "screen": "map",
+            "action": "classic",
+            "source": "map3",
+            "frames": [
+                {
+                    "color": 61,
+                    "count": 333,
+                    "digest": "bd2f3bea682c664cb1ffef0d5feeefd0847e682625f850145230e63ba4a33357"
+                },
+                {
+                    "color": 49,
+                    "count": 333,
+                    "digest": "cdb686df4c5edd554aabda89f084b7ba2919c8777325dcb8a953fe5bcd859a0c"
+                },
+                {
+                    "color": 61,
+                    "count": 333,
+                    "digest": "bd2f3bea682c664cb1ffef0d5feeefd0847e682625f850145230e63ba4a33357"
+                },
+                {
+                    "color": 49,
+                    "count": 333,
+                    "digest": "cdb686df4c5edd554aabda89f084b7ba2919c8777325dcb8a953fe5bcd859a0c"
+                },
+                {
+                    "color": 61,
+                    "count": 333,
+                    "digest": "bd2f3bea682c664cb1ffef0d5feeefd0847e682625f850145230e63ba4a33357"
+                },
+                {
+                    "color": 49,
+                    "count": 333,
+                    "digest": "cdb686df4c5edd554aabda89f084b7ba2919c8777325dcb8a953fe5bcd859a0c"
+                },
+                {
+                    "color": 61,
+                    "count": 333,
+                    "digest": "bd2f3bea682c664cb1ffef0d5feeefd0847e682625f850145230e63ba4a33357"
+                },
+                {
+                    "color": 49,
+                    "count": 333,
+                    "digest": "cdb686df4c5edd554aabda89f084b7ba2919c8777325dcb8a953fe5bcd859a0c"
+                }
+            ]
+        },
+        {
+            "screen": "smap",
+            "action": "title",
+            "source": "ark",
+            "frames": [
+                {
+                    "color": 61,
+                    "count": 257,
+                    "digest": "536d1aa57c5d75a0ec32d29a279810f313ddb0dc5f2e5f114ff370fd4b351b63"
+                },
+                {
+                    "color": 49,
+                    "count": 257,
+                    "digest": "d4586066e9eff5d42101fcc8ed00672e057e32f13d3f84aa5a5e3cc3cc0c6532"
+                },
+                {
+                    "color": 61,
+                    "count": 257,
+                    "digest": "536d1aa57c5d75a0ec32d29a279810f313ddb0dc5f2e5f114ff370fd4b351b63"
+                },
+                {
+                    "color": 49,
+                    "count": 257,
+                    "digest": "d4586066e9eff5d42101fcc8ed00672e057e32f13d3f84aa5a5e3cc3cc0c6532"
+                },
+                {
+                    "color": 61,
+                    "count": 257,
+                    "digest": "536d1aa57c5d75a0ec32d29a279810f313ddb0dc5f2e5f114ff370fd4b351b63"
+                },
+                {
+                    "color": 49,
+                    "count": 257,
+                    "digest": "d4586066e9eff5d42101fcc8ed00672e057e32f13d3f84aa5a5e3cc3cc0c6532"
+                },
+                {
+                    "color": 61,
+                    "count": 257,
+                    "digest": "536d1aa57c5d75a0ec32d29a279810f313ddb0dc5f2e5f114ff370fd4b351b63"
+                },
+                {
+                    "color": 49,
+                    "count": 257,
+                    "digest": "d4586066e9eff5d42101fcc8ed00672e057e32f13d3f84aa5a5e3cc3cc0c6532"
+                }
+            ]
+        },
+        {
+            "screen": "smap",
+            "action": "egyptian",
+            "source": "one",
+            "frames": [
+                {
+                    "color": 61,
+                    "count": 491,
+                    "digest": "006968e660da9cf38294863aa04f0112c7bbcbcad24620fe90cfb1e94d5e332f"
+                },
+                {
+                    "color": 49,
+                    "count": 491,
+                    "digest": "8f9c535c704924c08502ff5c8522c8ee8c210361bc89a72b0fe2718338131337"
+                },
+                {
+                    "color": 61,
+                    "count": 491,
+                    "digest": "006968e660da9cf38294863aa04f0112c7bbcbcad24620fe90cfb1e94d5e332f"
+                },
+                {
+                    "color": 49,
+                    "count": 491,
+                    "digest": "8f9c535c704924c08502ff5c8522c8ee8c210361bc89a72b0fe2718338131337"
+                },
+                {
+                    "color": 61,
+                    "count": 491,
+                    "digest": "006968e660da9cf38294863aa04f0112c7bbcbcad24620fe90cfb1e94d5e332f"
+                },
+                {
+                    "color": 49,
+                    "count": 491,
+                    "digest": "8f9c535c704924c08502ff5c8522c8ee8c210361bc89a72b0fe2718338131337"
+                },
+                {
+                    "color": 61,
+                    "count": 491,
+                    "digest": "006968e660da9cf38294863aa04f0112c7bbcbcad24620fe90cfb1e94d5e332f"
+                },
+                {
+                    "color": 49,
+                    "count": 491,
+                    "digest": "8f9c535c704924c08502ff5c8522c8ee8c210361bc89a72b0fe2718338131337"
+                }
+            ]
+        },
+        {
+            "screen": "smap",
+            "action": "shadow",
+            "source": "two",
+            "frames": [
+                {
+                    "color": 61,
+                    "count": 498,
+                    "digest": "65cd094c1034f75d2f71ce6676e6e7ddad64ccfda8296a0f0e0a8750641b7166"
+                },
+                {
+                    "color": 49,
+                    "count": 498,
+                    "digest": "01219f45a20c5950d2e4c03e9f444eb1d513b65014906745cb5d7160a254ec64"
+                },
+                {
+                    "color": 61,
+                    "count": 498,
+                    "digest": "65cd094c1034f75d2f71ce6676e6e7ddad64ccfda8296a0f0e0a8750641b7166"
+                },
+                {
+                    "color": 49,
+                    "count": 498,
+                    "digest": "01219f45a20c5950d2e4c03e9f444eb1d513b65014906745cb5d7160a254ec64"
+                },
+                {
+                    "color": 61,
+                    "count": 498,
+                    "digest": "65cd094c1034f75d2f71ce6676e6e7ddad64ccfda8296a0f0e0a8750641b7166"
+                },
+                {
+                    "color": 49,
+                    "count": 498,
+                    "digest": "01219f45a20c5950d2e4c03e9f444eb1d513b65014906745cb5d7160a254ec64"
+                },
+                {
+                    "color": 61,
+                    "count": 498,
+                    "digest": "65cd094c1034f75d2f71ce6676e6e7ddad64ccfda8296a0f0e0a8750641b7166"
+                },
+                {
+                    "color": 49,
+                    "count": 498,
+                    "digest": "01219f45a20c5950d2e4c03e9f444eb1d513b65014906745cb5d7160a254ec64"
+                }
+            ]
+        },
+        {
+            "screen": "smap",
+            "action": "classic",
+            "source": "three",
+            "frames": [
+                {
+                    "color": 61,
+                    "count": 447,
+                    "digest": "67f62778026c7c6425478cbf0f18e2c79f3f2be4413ae55c10a1ab9ed4b6aafd"
+                },
+                {
+                    "color": 49,
+                    "count": 447,
+                    "digest": "2f93a1a90bcddce65220d4be9c2bbf01f886f121369657aeaa54e59b07d65239"
+                },
+                {
+                    "color": 61,
+                    "count": 447,
+                    "digest": "67f62778026c7c6425478cbf0f18e2c79f3f2be4413ae55c10a1ab9ed4b6aafd"
+                },
+                {
+                    "color": 49,
+                    "count": 447,
+                    "digest": "2f93a1a90bcddce65220d4be9c2bbf01f886f121369657aeaa54e59b07d65239"
+                },
+                {
+                    "color": 61,
+                    "count": 447,
+                    "digest": "67f62778026c7c6425478cbf0f18e2c79f3f2be4413ae55c10a1ab9ed4b6aafd"
+                },
+                {
+                    "color": 49,
+                    "count": 447,
+                    "digest": "2f93a1a90bcddce65220d4be9c2bbf01f886f121369657aeaa54e59b07d65239"
+                },
+                {
+                    "color": 61,
+                    "count": 447,
+                    "digest": "67f62778026c7c6425478cbf0f18e2c79f3f2be4413ae55c10a1ab9ed4b6aafd"
+                },
+                {
+                    "color": 49,
+                    "count": 447,
+                    "digest": "2f93a1a90bcddce65220d4be9c2bbf01f886f121369657aeaa54e59b07d65239"
+                }
+            ]
+        }
+    ]
+}

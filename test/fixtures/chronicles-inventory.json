@@ -1,0 +1,22 @@
+{
+    "reference": "Original resident 0000:f8dc and 0000:f45f. No instructions are replaced.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "kinds": [
+        [1, 6, 9],
+        [9, 6, 1],
+        [6, 6, 6]
+    ],
+    "reserved": [0, 1, 2, 3, 7],
+    "held": [0, 1, 6, 9],
+    "excluded": [-1, 0, 1],
+    "reserve": [false, true],
+    "coordinates": [
+        [80, 58],
+        [87, 59],
+        [88, 58],
+        [80, 56],
+        [160, 58]
+    ],
+    "count": 1800,
+    "resultSha256": "fd0a775a0116b451de3517127d772c46f0125cfb2b96826f573d5e9d76bb7dc3"
+}

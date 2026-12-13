@@ -1,0 +1,9 @@
+{
+    "reference": "Original overlay 2, 2f92:d5d7, including unchanged support probes. No instructions are replaced. Fixtures use permanent solid terrain and do not trigger temporary-terrain contact updates.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "50e42c82ee34516fb01bb1fc0ca3115726f44f1bc840bbc1d00a300f38c9a2dc",
+    "floors": [null, 60, 62, 64, 66, 68, 70, 72],
+    "poses": [20, 21, 22],
+    "count": 12288,
+    "resultSha256": "a90dff8de7889698ed6f4d3a5203312a2dc086d3b86ff32b6d9efd1d41e3d86d"
+}

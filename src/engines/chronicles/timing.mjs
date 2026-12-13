@@ -1,0 +1,8 @@
+// Original library mode 20 retains BIOS 13h timing. Mode 22 programs CRTC total 525 lines.
+const VGA_DOT_CLOCK = 25_175_000;
+const VGA_CLOCKS_PER_LINE = 800;
+export const CHRONICLES_GAME_RETRACE_HZ = VGA_DOT_CLOCK / (VGA_CLOCKS_PER_LINE * 449);
+export const CHRONICLES_MENU_RETRACE_HZ = VGA_DOT_CLOCK / (VGA_CLOCKS_PER_LINE * 525);
+export const CHRONICLES_BIOS_HZ = 1_193_182 / 65536;
+export const CHRONICLES_NORMAL_RETRACES = 3;
+export const CHRONICLES_FAST_RETRACES = 1;

@@ -6,7 +6,6 @@ export class GameSelector {
         this.root = root;
         this.buttons = new Map();
         this.listeners = [];
-        this.busy = false;
         this.storage = storage;
         const document = root.ownerDocument;
         const heading = document.createElement("h1");
@@ -45,8 +44,7 @@ export class GameSelector {
             }
             button.append(status);
             const select = (event) => {
-                if (this.busy) event.preventDefault();
-                else if (!link) onSelect(game.id);
+                if (!link) onSelect(game.id);
                 else if (
                     !event.ctrlKey &&
                     !event.metaKey &&
@@ -87,16 +85,9 @@ export class GameSelector {
             progressBar.setAttribute("aria-valuetext", `${completed} of ${total} levels completed`);
         }
     }
-    setBusy(busy) {
-        this.busy = busy;
-        this.root.setAttribute("aria-busy", String(busy));
-        for (const { button, supported } of this.buttons.values())
-            button.disabled = busy || !supported;
-    }
     show(selectedId) {
         this.refreshProgress();
         this.root.hidden = false;
-        this.setBusy(false);
         const selected = this.buttons.get(selectedId);
         const entry = selected?.supported
             ? selected

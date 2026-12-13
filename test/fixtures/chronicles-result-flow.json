@@ -1,0 +1,4459 @@
+{
+    "reference": "Unchanged overlay 1:0ee5, 0dcd, 08da, 095a, 0c77 and 0d22. Only hardware, resource I/O, audio/video dispatch and survivor accounting are stubbed. Original result/completion text and tribe-completion flags execute. Campaign data is observed before the next frontend applies the latest result.",
+    "cases": [
+        {
+            "levelId": 1,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 1,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 30,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 104],
+                ["movie", "movie\\c-lev15.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 101,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 130,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 106],
+                ["movie", "movie\\sha-walk.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 201,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 13], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 0,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 0,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 0,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 9],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 0,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "fail.pcx"],
+                ["music", 109],
+                ["wait", 108]
+            ],
+            "palettes": [["in", 14], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 1,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 1,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 1,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 1,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 49,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 49,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 49,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 49,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 50,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 50,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 50,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 50,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 51,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 51,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 51,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 51,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 255,
+            "others": [0, 0],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 255,
+            "others": [49, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 255,
+            "others": [50, 49],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": false,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 9],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        },
+        {
+            "levelId": 230,
+            "saved": 255,
+            "others": [50, 50],
+            "cdMusic": true,
+            "events": [
+                ["picture", "success.pcx"],
+                ["music", 109],
+                ["wait", 108],
+                ["picture", "end1.pcx"],
+                ["input"],
+                ["music", 107],
+                ["movie", "movie\\e-lev10.fli"],
+                ["music", 103],
+                ["movie", "movie\\the-end.fli"]
+            ],
+            "palettes": [["in", 13], ["out"], ["in", 15], ["out"]]
+        }
+    ],
+    "eligibility": [
+        {
+            "levelId": 1,
+            "reason": 0,
+            "nuked": false,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 0,
+            "nuked": false,
+            "attract": false,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 0,
+            "nuked": false,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 0,
+            "nuked": false,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 0,
+            "nuked": true,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 0,
+            "nuked": true,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 1,
+            "reason": 0,
+            "nuked": true,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 0,
+            "nuked": true,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 1,
+            "nuked": false,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 1,
+            "nuked": false,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 1,
+            "reason": 1,
+            "nuked": false,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 1,
+            "nuked": false,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 1,
+            "nuked": true,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 1,
+            "nuked": true,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 1,
+            "reason": 1,
+            "nuked": true,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 1,
+            "nuked": true,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 2,
+            "nuked": false,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 2,
+            "nuked": false,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 1,
+            "reason": 2,
+            "nuked": false,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 2,
+            "nuked": false,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 2,
+            "nuked": true,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 2,
+            "nuked": true,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 1,
+            "reason": 2,
+            "nuked": true,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 1,
+            "reason": 2,
+            "nuked": true,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 0,
+            "nuked": false,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 0,
+            "nuked": false,
+            "attract": false,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 0,
+            "nuked": false,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 0,
+            "nuked": false,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 0,
+            "nuked": true,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 0,
+            "nuked": true,
+            "attract": false,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 0,
+            "nuked": true,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 0,
+            "nuked": true,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 1,
+            "nuked": false,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 1,
+            "nuked": false,
+            "attract": false,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 1,
+            "nuked": false,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 1,
+            "nuked": false,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 1,
+            "nuked": true,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 1,
+            "nuked": true,
+            "attract": false,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 1,
+            "nuked": true,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 1,
+            "nuked": true,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 2,
+            "nuked": false,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 2,
+            "nuked": false,
+            "attract": false,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 2,
+            "nuked": false,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 2,
+            "nuked": false,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 2,
+            "nuked": true,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 2,
+            "nuked": true,
+            "attract": false,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 2,
+            "nuked": true,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 990,
+            "reason": 2,
+            "nuked": true,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 0,
+            "nuked": false,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 0,
+            "nuked": false,
+            "attract": false,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 0,
+            "nuked": false,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 0,
+            "nuked": false,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 0,
+            "nuked": true,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 0,
+            "nuked": true,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 2001,
+            "reason": 0,
+            "nuked": true,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 0,
+            "nuked": true,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 1,
+            "nuked": false,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 1,
+            "nuked": false,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 2001,
+            "reason": 1,
+            "nuked": false,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 1,
+            "nuked": false,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 1,
+            "nuked": true,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 1,
+            "nuked": true,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 2001,
+            "reason": 1,
+            "nuked": true,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 1,
+            "nuked": true,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 2,
+            "nuked": false,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 2,
+            "nuked": false,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 2001,
+            "reason": 2,
+            "nuked": false,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 2,
+            "nuked": false,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 2,
+            "nuked": true,
+            "attract": false,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 2,
+            "nuked": true,
+            "attract": false,
+            "enabled": true,
+            "shown": true
+        },
+        {
+            "levelId": 2001,
+            "reason": 2,
+            "nuked": true,
+            "attract": true,
+            "enabled": false,
+            "shown": false
+        },
+        {
+            "levelId": 2001,
+            "reason": 2,
+            "nuked": true,
+            "attract": true,
+            "enabled": true,
+            "shown": false
+        }
+    ]
+}

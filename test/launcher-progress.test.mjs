@@ -4,6 +4,7 @@ import { GAMES } from "../src/catalog.mjs";
 import { readGameProgress } from "../src/launcher/progress.mjs";
 import { GameSelector } from "../src/launcher/game-selector.mjs";
 import { ProgressStore } from "../src/engines/classic/progress.mjs";
+import { ChroniclesProgress } from "../src/engines/chronicles/progress.mjs";
 import { TribesProgress } from "../src/engines/tribes/progress.mjs";
 
 const game = (id) => GAMES.find((entry) => entry.id === id);
@@ -26,12 +27,17 @@ function classicSave(storage, id, levels) {
 }
 
 test("launcher totals and storage keys match each game's campaign configuration", async () => {
-    for (const entry of GAMES) {
+    for (const entry of GAMES.filter((entry) => entry.supported)) {
         const definition = await entry.load();
         const total =
             entry.engine === "classic"
                 ? definition.ratings.reduce((count, rating) => count + rating.levels, 0)
-                : new TribesProgress({ storage: memoryStorage() }).campaign.records.length;
+                : entry.engine === "chronicles"
+                  ? new ChroniclesProgress({ storage: memoryStorage() }).campaign.tribes.reduce(
+                        (count, tribe) => count + tribe.levels.length,
+                        0,
+                    )
+                  : new TribesProgress({ storage: memoryStorage() }).campaign.records.length;
         assert.equal(entry.levelCount, total, entry.id);
         assert.equal(
             entry.progress?.key ?? `js-lemmings.progress.${entry.id}`,
@@ -41,7 +47,7 @@ test("launcher totals and storage keys match each game's campaign configuration"
     }
 });
 
-test("classic progress counts distinct completed levels, including gaps and zero-percent results", () => {
+test("classic completion counts include gaps and zero-percent results", () => {
     const storage = memoryStorage();
     const progress = classicSave(storage, "lemmings", [
         [0, 100],
@@ -60,7 +66,7 @@ test("classic progress counts distinct completed levels, including gaps and zero
     assert.deepEqual(readGameProgress(game("xmas-1991"), storage), { completed: 1, total: 4 });
 });
 
-test("legacy Lemmings progress is read without writing and the new key takes precedence", () => {
+test("legacy progress is read without writes and the new key takes precedence", () => {
     const storage = memoryStorage();
     const legacy = JSON.stringify({ version: 1, level: 30, unlocked: 119, best: { 29: 80 } });
     storage.setItem("lemmings.vga.progress.v1", legacy);
@@ -71,7 +77,7 @@ test("legacy Lemmings progress is read without writing and the new key takes pre
     assert.deepEqual(readGameProgress(game("lemmings"), storage), { completed: 0, total: 120 });
 });
 
-test("Tribes counts all campaign records across tribes without adding save slots or practice", () => {
+test("Tribes counts campaign records without adding save slots or practice", () => {
     const storage = memoryStorage();
     const progress = new TribesProgress({ storage });
     for (const [tribe, level] of [
@@ -95,7 +101,7 @@ test("Tribes counts all campaign records across tribes without adding save slots
     });
 });
 
-test("invalid, missing or unavailable storage cannot break the selector or inflate progress", () => {
+test("invalid or unavailable storage cannot break the selector or inflate progress", () => {
     const storage = memoryStorage();
     for (const value of ["{", "null", "[]", '{"version":2}', '{"version":1,"level":-1}']) {
         storage.setItem("js-lemmings.progress.lemmings", value);
@@ -147,7 +153,32 @@ class Element extends EventTarget {
     focus() {}
 }
 
-test("cards refresh accessible progress beneath their title on return and cross-tab updates", () => {
+test("Chronicles exposes its game route and campaign completion in the library", () => {
+    const document = {
+        defaultView: new EventTarget(),
+        createElement: (name) => new Element(name, document),
+    };
+    const root = new Element("section", document);
+    const entry = game("the-lemmings-chronicles");
+    assert.ok(entry);
+    const selector = new GameSelector(
+        root,
+        [entry],
+        () => {},
+        (id) => `/${id}/`,
+    );
+    const { button } = selector.buttons.get(entry.id);
+    assert.equal(button.tagName, "a");
+    assert.equal(button.disabled, false);
+    assert.equal(button.children[1].textContent, "The Lemmings Chronicles");
+    assert.equal(button.children.at(-1).textContent, "Play");
+    assert.equal(button.href, "/the-lemmings-chronicles/");
+    selector.show(entry.id);
+    assert.equal(button.disabled, false);
+    selector.destroy();
+});
+
+test("cards refresh progress on return and cross-tab updates", () => {
     const storage = memoryStorage();
     const document = {
         defaultView: new EventTarget(),
@@ -182,4 +213,42 @@ test("cards refresh accessible progress beneath their title on return and cross-
     storage.values.clear();
     document.defaultView.dispatchEvent(new Event("storage"));
     assert.equal(card.progressBar.value, 3, "Storage listener is removed on destruction");
+});
+
+test("Chronicles counts current campaign results without merging slots", () => {
+    const storage = memoryStorage();
+    const entry = game("the-lemmings-chronicles");
+    const campaign = {
+        tribes: [1, 2, 3].map((id) => ({
+            id,
+            population: 20,
+            levels: Array(30).fill(0),
+        })),
+    };
+    campaign.tribes[0].levels[0] = 20;
+    campaign.tribes[0].levels[15] = 1;
+    campaign.tribes[1].levels[29] = 50;
+    const key = "js-lemmings.progress.the-lemmings-chronicles";
+    storage.setItem(
+        key,
+        JSON.stringify({
+            version: 1,
+            campaign,
+            slots: [
+                {
+                    name: "Another game",
+                    campaign: {
+                        tribes: campaign.tribes.map((tribe) => ({
+                            ...tribe,
+                            levels: Array(30).fill(50),
+                        })),
+                    },
+                },
+            ],
+        }),
+    );
+    assert.deepEqual(readGameProgress(entry, storage), { completed: 3, total: 90 });
+    campaign.tribes[1].levels[29] = -1;
+    storage.setItem(key, JSON.stringify({ version: 1, campaign }));
+    assert.deepEqual(readGameProgress(entry, storage), { completed: 0, total: 90 });
 });

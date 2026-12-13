@@ -17,5 +17,6 @@
     "devDependencies": {
         "gh-pages": "^6.3.0",
         "prettier": "^3.10.2"
-    }
+    },
+    "packageManager": "pnpm@10.15.0+sha1.8e43a0b959a228ea479539575a66f5eafc89023a"
 }

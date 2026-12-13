@@ -1,0 +1,148 @@
+{
+    "reference": "PCX: Pillow; FLI: FFmpeg with COPY chunk lengths corrected to include their final two original bytes. Source movies remain unchanged.",
+    "pictures": {
+        "ark.pcx": {
+            "width": 320,
+            "height": 240,
+            "pixels": "2c436a332038fd592a77dc2fb6455a5f89be506350901e006adb5c0d88ae8c0a",
+            "palette": "474bedc63ab4b0d16558e0f3e45c6b5c98da04ac63bd6a2e24c77d814522736b"
+        },
+        "dma.pcx": {
+            "width": 320,
+            "height": 240,
+            "pixels": "d6f117b696f6c30e2696d64115e81ffe034f1fabe75eb491c1b8d17c7e447862",
+            "palette": "b34e95a801e430f3ad2d94741c5a86dfecf02df5295d7f5757b86c5e050bb06c"
+        },
+        "end1.pcx": {
+            "width": 320,
+            "height": 256,
+            "pixels": "0176a16e30d9b6401cd081e88bb0e0650c60abfa8c9982c26a2e4bc0b95cd4f7",
+            "palette": "fa0533f959eacdeb921c2ce00c00ee9b6e3db57cb8d247dd6005af4ad9c73f4b"
+        },
+        "fail.pcx": {
+            "width": 320,
+            "height": 200,
+            "pixels": "93a5cdf0fceacfb75a2b9a8fb40c3bf19e3af144fca78fbc98e8c23d1ea59fb3",
+            "palette": "fa0533f959eacdeb921c2ce00c00ee9b6e3db57cb8d247dd6005af4ad9c73f4b"
+        },
+        "inbetwee.pcx": {
+            "width": 320,
+            "height": 240,
+            "pixels": "cede11eda9871ca571e713d21f5f9835262a92d4c623d6855b27afa86c750fb8",
+            "palette": "934e4090a2318e0cba51d71bfc13c3ad3dbf4411515af0b80005fbda9c391fe8"
+        },
+        "logo.pcx": {
+            "width": 320,
+            "height": 240,
+            "pixels": "524759bc2de12e31c23bfedaa72df15b78134001021abdec28263caa69a523b9",
+            "palette": "b0ca83940b37d16fa2bcb6cf7e1b7077aa4cfd2f921a00d8162e2bbc068d3744"
+        },
+        "map.pcx": {
+            "width": 320,
+            "height": 240,
+            "pixels": "db6b8bb5dc8afd3147a54ebcbc65db2e9c01e1e537b971b7bb72baa37c95eef8",
+            "palette": "c97d10a3586e2fa0fbffc7ee2e8afdbf18da758a0657716699e55bb4bf17072d"
+        },
+        "progc.pcx": {
+            "width": 320,
+            "height": 240,
+            "pixels": "d8ac3d6695885c2941a68afec18dccb46cf2caa4fcd9b0a09685a5b3737a79ab",
+            "palette": "64aa8e6a3d02a10eb72c5951287744c389df180f2ef227f7e8276c9316b5b805"
+        },
+        "proge.pcx": {
+            "width": 320,
+            "height": 240,
+            "pixels": "bbdcab8630580b1a730fb7586bf000cc26d36aee59fefb463652cb6b2ae1fd0c",
+            "palette": "f92dc8d99bdf6d38d77c9cb2fa524afc4c9e69f1d25802c62d1232ee122bdfb8"
+        },
+        "progs.pcx": {
+            "width": 320,
+            "height": 240,
+            "pixels": "420f16694b0c9813921d41c883eb060b213cebd5979e9772e9b43846ecbcebf5",
+            "palette": "a446be46b368faada2ec9686dcb3427df929e00fcc43029ce7ad37bc2c21fea4"
+        },
+        "psy.pcx": {
+            "width": 320,
+            "height": 240,
+            "pixels": "6f54e883ed44954ebb8c4e78973ef8eac67e565db2c7c13e2dcb47802a53dd85",
+            "palette": "480316266cd465c7a3da3bc1c92df07f4cb511254228078465f2aeb3c937f442"
+        },
+        "sdma.pcx": {
+            "width": 640,
+            "height": 480,
+            "pixels": "53f32da98b670af93a358f66602d70fc60b44b09d9990ca042922367b4f9dc33",
+            "palette": "b34e95a801e430f3ad2d94741c5a86dfecf02df5295d7f5757b86c5e050bb06c"
+        },
+        "slogo.pcx": {
+            "width": 640,
+            "height": 480,
+            "pixels": "2af918f61fdf4e820043d65121886fc53325b5d9eaa9639e2c8d78611c019b9f",
+            "palette": "07d5dca5e1c405ae980a4f96dd8a92aa0b33d8441723a968a8e653da7be461fe"
+        },
+        "smap.pcx": {
+            "width": 640,
+            "height": 480,
+            "pixels": "85c2166b69db7c196bbbc300c2bcb23c270de7cc347539f15993085f1a3ee4f2",
+            "palette": "7508ba9df8204fb852f07f0b58599096b1a9568922a5472cdba8665ee8c2e5c8"
+        },
+        "spsy.pcx": {
+            "width": 640,
+            "height": 480,
+            "pixels": "07e047d7da2d3eca1074695e724b9f5fab4ee6745a2de42edb61f2cf52ab58bd",
+            "palette": "0a0e502ac0786a42734c6650f0b43031d1a346535ec1c74caee616f6ef152379"
+        },
+        "success.pcx": {
+            "width": 320,
+            "height": 200,
+            "pixels": "5ce60c40e8630e6a9a91ec92dfb7fa2b54cf907378427017bd82b0a2019b948a",
+            "palette": "fa0533f959eacdeb921c2ce00c00ee9b6e3db57cb8d247dd6005af4ad9c73f4b"
+        }
+    },
+    "movies": {
+        "c-lev15.fli": {
+            "frames": 121,
+            "copyLengthCorrections": 0,
+            "pixels": {
+                "0": "d54289fbd7986f7d368fdea80fcb96c27cde491b0655d4e9390a6630d0272669",
+                "60": "4fdc112049939aa39e0fa266e3bbb139ad8a13455dca4de92bf79b254c061367",
+                "120": "a8a00efa1db38341adbd8db27ec1efc2a3f78d1f8f8fc9ac96f697466c1ad6cf"
+            }
+        },
+        "e-lev10.fli": {
+            "frames": 121,
+            "copyLengthCorrections": 78,
+            "pixels": {
+                "0": "45eafebe7207909f3ae1819cd8830ed18d301db75f064ecad9423274de2efe24",
+                "60": "8f2d7661b774e4d0d1f96ba34f4ac66c6672149ac4fcdd855f0b2d2cd0997b3f",
+                "120": "ea21bf3ad92e3ce799b66dcfcdf04d40f2d2f2cbb647d07846902d805cc0dc89"
+            }
+        },
+        "intro.fli": {
+            "frames": 1282,
+            "copyLengthCorrections": 81,
+            "pixels": {
+                "0": "c00fb93cb0c0ae542ddf40f45a78ce62ce79bfc54e264d5ab53444476df3f8d4",
+                "641": "b6b3f4b4a726e08b87ac4278d8b26da10afe25506f138a8c65955629a36315c8",
+                "1281": "3a86eeab6d4b6d5470dd13f8ec9210c2ff0ea0a6f5bbfe31ee68766b0d6d199c"
+            }
+        },
+        "sha-walk.fli": {
+            "frames": 91,
+            "copyLengthCorrections": 0,
+            "pixels": {
+                "0": "4e25ca0bc6e9c35367d694702881e08dff528f7c7564cedc00c53bc4617bd995",
+                "45": "4783aa0a7e20ec474d6469729169f2df928e31df6b6ac5ffe568f3721a925562",
+                "90": "924e27e283f6706ea18868c47289ad8799b944eea17a5b4831a4e957815acbcb"
+            }
+        },
+        "the-end.fli": {
+            "frames": 1713,
+            "copyLengthCorrections": 165,
+            "pixels": {
+                "0": "0ef44fc4ebb1c01e9e9793ed5332b7644e272d8ac1a7e2937acdf876961257a6",
+                "856": "73211bd8159af7877240c4329ddf39caad35e2345bb6ec76fc310f703f2efcb7",
+                "1712": "3353a2089cb09737f06bad019d7e003b22a28d43d7ba5dbc1062a23c7336c4e3"
+            }
+        }
+    }
+}

@@ -1,0 +1,477 @@
+{
+    "source": "Unchanged overlay 1:a910. Graphics-library and palette/wait services observed, including drawing/display pages and original logo filenames. Keyboard/BIOS waiting and pixel palette transitions verified separately.",
+    "cases": [
+        {
+            "svga": false,
+            "available": false,
+            "capable": false,
+            "interrupt": -1,
+            "intro": true,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": false,
+            "capable": false,
+            "interrupt": 0,
+            "intro": false,
+            "events": [["show", "psy.pcx", 3], ["wait", 28], ["fade-out"]]
+        },
+        {
+            "svga": false,
+            "available": false,
+            "capable": false,
+            "interrupt": 1,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": false,
+            "capable": false,
+            "interrupt": 2,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": false,
+            "capable": true,
+            "interrupt": -1,
+            "intro": true,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": false,
+            "capable": true,
+            "interrupt": 0,
+            "intro": false,
+            "events": [["show", "psy.pcx", 3], ["wait", 28], ["fade-out"]]
+        },
+        {
+            "svga": false,
+            "available": false,
+            "capable": true,
+            "interrupt": 1,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": false,
+            "capable": true,
+            "interrupt": 2,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": true,
+            "capable": false,
+            "interrupt": -1,
+            "intro": true,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": true,
+            "capable": false,
+            "interrupt": 0,
+            "intro": false,
+            "events": [["show", "psy.pcx", 3], ["wait", 28], ["fade-out"]]
+        },
+        {
+            "svga": false,
+            "available": true,
+            "capable": false,
+            "interrupt": 1,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": true,
+            "capable": false,
+            "interrupt": 2,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": true,
+            "capable": true,
+            "interrupt": -1,
+            "intro": true,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": true,
+            "capable": true,
+            "interrupt": 0,
+            "intro": false,
+            "events": [["show", "psy.pcx", 3], ["wait", 28], ["fade-out"]]
+        },
+        {
+            "svga": false,
+            "available": true,
+            "capable": true,
+            "interrupt": 1,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": false,
+            "available": true,
+            "capable": true,
+            "interrupt": 2,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": false,
+            "capable": false,
+            "interrupt": -1,
+            "intro": true,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": false,
+            "capable": false,
+            "interrupt": 0,
+            "intro": false,
+            "events": [["show", "psy.pcx", 3], ["wait", 28], ["fade-out"]]
+        },
+        {
+            "svga": true,
+            "available": false,
+            "capable": false,
+            "interrupt": 1,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": false,
+            "capable": false,
+            "interrupt": 2,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": false,
+            "capable": true,
+            "interrupt": -1,
+            "intro": true,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": false,
+            "capable": true,
+            "interrupt": 0,
+            "intro": false,
+            "events": [["show", "psy.pcx", 3], ["wait", 28], ["fade-out"]]
+        },
+        {
+            "svga": true,
+            "available": false,
+            "capable": true,
+            "interrupt": 1,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": false,
+            "capable": true,
+            "interrupt": 2,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": true,
+            "capable": false,
+            "interrupt": -1,
+            "intro": true,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": true,
+            "capable": false,
+            "interrupt": 0,
+            "intro": false,
+            "events": [["show", "psy.pcx", 3], ["wait", 28], ["fade-out"]]
+        },
+        {
+            "svga": true,
+            "available": true,
+            "capable": false,
+            "interrupt": 1,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": true,
+            "capable": false,
+            "interrupt": 2,
+            "intro": false,
+            "events": [
+                ["show", "psy.pcx", 3],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "dma.pcx", 4],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "logo.pcx", 5],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": true,
+            "capable": true,
+            "interrupt": -1,
+            "intro": true,
+            "events": [
+                ["show", "spsy.pcx", 0],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "sdma.pcx", 1],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "slogo.pcx", 2],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": true,
+            "capable": true,
+            "interrupt": 0,
+            "intro": false,
+            "events": [["show", "spsy.pcx", 0], ["wait", 28], ["fade-out"]]
+        },
+        {
+            "svga": true,
+            "available": true,
+            "capable": true,
+            "interrupt": 1,
+            "intro": false,
+            "events": [
+                ["show", "spsy.pcx", 0],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "sdma.pcx", 1],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        },
+        {
+            "svga": true,
+            "available": true,
+            "capable": true,
+            "interrupt": 2,
+            "intro": false,
+            "events": [
+                ["show", "spsy.pcx", 0],
+                ["wait", 28],
+                ["fade-out"],
+                ["show", "sdma.pcx", 1],
+                ["wait", 35],
+                ["fade-out"],
+                ["show", "slogo.pcx", 2],
+                ["wait", 35],
+                ["fade-out"]
+            ]
+        }
+    ]
+}

@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 import { serve } from "../scripts/serve.mjs";
 
-async function request(url) {
+async function request(url, headers = {}) {
     const response = new Writable({
         write(chunk, encoding, done) {
             this.body += chunk.toString();
@@ -19,12 +19,14 @@ async function request(url) {
         return this;
     };
     const finished = once(response, "finish");
-    await serve({ url }, response);
+    await serve({ url, headers }, response);
     await finished;
     return response;
 }
 test("static routing serves the complete project and refuses paths outside it", async () => {
-    assert.match((await request("/")).body, /type="module"/);
+    const root = await request("/");
+    assert.match(root.body, /type="module"/);
+    assert.match(root.body, /id="game-loading" role="status" hidden/);
     assert.match(
         (await request("/src/engines/classic/engine/session.mjs")).headers["Content-Type"],
         /javascript/,
@@ -58,6 +60,7 @@ test("each implemented game has a direct HTML entry and a canonical directory UR
         "holiday-1993",
         "holiday-1994",
         "lemmings-2",
+        "the-lemmings-chronicles",
     ]) {
         const redirect = await request(`/${id}?test=1`);
         assert.equal(redirect.status, 308);
@@ -67,8 +70,53 @@ test("each implemented game has a direct HTML entry and a canonical directory UR
             assert.equal(page.status, 200);
             assert.match(page.body, /<base href="\.\.\/"/);
             assert.ok(page.body.includes(`<body data-game="${id}">`));
+            assert.match(page.body, /id="game-selector"[^>]* hidden/);
+            assert.match(page.body, /id="game-loading" role="status">Loading .+…<\/div>/);
             assert.match(page.body, /src="index.mjs"/);
         }
     }
     assert.equal((await request("/unknown-game/")).status, 404);
+});
+
+test("the server handles Chronicles formats and encoded GUS patch names", async () => {
+    for (const resource of [
+        "levels/perm001.obs",
+        "styles/temp001.obj",
+        "styles/temp001.frl",
+        "styles/temp001.blk",
+        "graphics/tribe004.ind",
+        "graphics/tribe004.cmp",
+        "graphics/tribe004.pal",
+        "graphics/font.din",
+        "graphics/font.del",
+        "graphics/pointer.raw",
+        "front/logo.pcx",
+        "audio/gravis/tune002.hmi",
+        "audio/gravis/tune002.ini",
+        "audio/gravis/p_f%232.pat",
+    ]) {
+        const response = await request(`/assets/the-lemmings-chronicles/${resource}`);
+        assert.equal(response.status, 200, resource);
+        assert.equal(response.headers["Content-Type"], "application/octet-stream", resource);
+    }
+    const track = await request("/assets/the-lemmings-chronicles/cd-audio/track02.opus");
+    assert.equal(track.status, 200);
+    assert.equal(track.headers["Content-Type"], "audio/ogg");
+});
+
+test("local Chronicles movies support partial gzip requests", async () => {
+    const path = "/assets/the-lemmings-chronicles/movie/intro.fli.gz";
+    const part = await request(path, { range: "bytes=0-127" });
+    assert.equal(part.status, 206);
+    assert.equal(part.headers["Content-Type"], "application/gzip");
+    assert.equal(part.headers["Content-Encoding"], undefined);
+    assert.equal(part.headers["Content-Length"], 128);
+    assert.match(part.headers["Content-Range"], /^bytes 0-127\/\d+$/);
+    const size = Number(part.headers["Content-Range"].split("/")[1]);
+    const last = await request(path, { range: `bytes=${size - 1}-${size + 50}` });
+    assert.equal(last.status, 206);
+    assert.equal(last.headers["Content-Length"], 1);
+    const missing = await request(path, { range: `bytes=${size}-` });
+    assert.equal(missing.status, 416);
+    assert.equal(missing.headers["Content-Range"], `bytes */${size}`);
 });

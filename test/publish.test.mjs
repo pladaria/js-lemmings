@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { test } from "node:test";
 
+import { gunzipSync } from "node:zlib";
 import ghpages from "gh-pages";
 
 import { prepareSite, publishSite } from "../scripts/publish.mjs";
@@ -16,6 +17,14 @@ test("the published site contains game HTML entries that work under a project pr
     const directory = await mkdtemp(join(tmpdir(), "lemmings-page-entries-"));
     try {
         await prepareSite(directory);
+        for (const name of ["intro", "sha-walk", "c-lev15", "e-lev10", "the-end"]) {
+            const path = `assets/the-lemmings-chronicles/movie/${name}.fli`;
+            const original = await readFile(new URL("../" + path, import.meta.url));
+            const compressed = await readFile(join(directory, path + ".gz"));
+            assert.ok(compressed.length < original.length);
+            assert.deepEqual(gunzipSync(compressed), original);
+            await assert.rejects(readFile(join(directory, path)), { code: "ENOENT" });
+        }
         const root = await readFile(join(directory, "index.html"), "utf8");
         assert.match(root, /<base href="\.\/"/);
         assert.ok(!root.includes("data-game="));
@@ -27,6 +36,7 @@ test("the published site contains game HTML entries that work under a project pr
             "holiday-1993",
             "holiday-1994",
             "lemmings-2",
+            "the-lemmings-chronicles",
         ]) {
             const page = await readFile(join(directory, id, "index.html"), "utf8");
             assert.ok(page.includes(`<body data-game="${id}">`));
@@ -36,12 +46,20 @@ test("the published site contains game HTML entries that work under a project pr
                 assert.ok((await readFile(join(directory, name))).length > 0);
             }
         }
+        for (const name of [
+            "src/engines/chronicles/game.mjs",
+            "assets/the-lemmings-chronicles/levels/level001.dat",
+            "assets/the-lemmings-chronicles/audio/gravis/tune002.hmi",
+            "assets/the-lemmings-chronicles/audio/gravis/bd1.pat",
+            "assets/the-lemmings-chronicles/cd-audio/track02.opus",
+        ])
+            assert.ok((await readFile(join(directory, name))).length > 0);
     } finally {
         await rm(directory, { recursive: true, force: true });
     }
 });
 
-test("publishing includes assets despite inherited ignore rules, keeping main untouched", async () => {
+test("publishing includes ignored assets and leaves main untouched", async () => {
     const directory = await mkdtemp(join(tmpdir(), "lemmings-publish-test-"));
     const remote = join(directory, "remote.git");
     const source = join(directory, "source");

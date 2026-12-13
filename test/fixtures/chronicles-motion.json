@@ -1,0 +1,1080 @@
+{
+    "reference": "Original overlay 2, 2f92:7abf. Only EMS page mapping at 0000:640a is replaced; original motion bytes are mapped directly.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "50e42c82ee34516fb01bb1fc0ca3115726f44f1bc840bbc1d00a300f38c9a2dc",
+    "motionSha256": "7b7f6cd447539797bc9b40aa3e61bdcf0c1060bb39d83ab477739380ce8550cf",
+    "cases": [
+        {
+            "offset": 0,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [1, -14, 8],
+                    [0, -14, 7],
+                    [-1, -14, 6],
+                    [-2, -14, 5]
+                ]
+            }
+        },
+        {
+            "offset": 0,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [1, -14, 8],
+                    [0, -14, 7],
+                    [-1, -14, 6],
+                    [-2, -14, 5]
+                ]
+            }
+        },
+        {
+            "offset": 0,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 0,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 84,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [1, -14, 0],
+                    [0, -14, 15],
+                    [-1, -14, 14],
+                    [-2, -14, 13]
+                ]
+            }
+        },
+        {
+            "offset": 84,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [1, -14, 0],
+                    [0, -14, 15],
+                    [-1, -14, 14],
+                    [-2, -14, 13]
+                ]
+            }
+        },
+        {
+            "offset": 84,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 84,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 204,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [-9, -14, 24],
+                    [-8, -14, 23],
+                    [-7, -14, 22],
+                    [-6, -14, 21]
+                ]
+            }
+        },
+        {
+            "offset": 204,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [-9, -14, 24],
+                    [-8, -14, 23],
+                    [-7, -14, 22],
+                    [-6, -14, 21]
+                ]
+            }
+        },
+        {
+            "offset": 204,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 204,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 288,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [-9, -14, 16],
+                    [-8, -14, 31],
+                    [-7, -14, 30],
+                    [-6, -14, 29]
+                ]
+            }
+        },
+        {
+            "offset": 288,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [-9, -14, 16],
+                    [-8, -14, 31],
+                    [-7, -14, 30],
+                    [-6, -14, 29]
+                ]
+            }
+        },
+        {
+            "offset": 288,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 288,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 372,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -4,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [1, -16, 8],
+                    [0, -14, 7],
+                    [-1, -14, 6],
+                    [-2, -14, 5]
+                ]
+            }
+        },
+        {
+            "offset": 372,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -4,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [1, -16, 8],
+                    [0, -14, 7],
+                    [-1, -14, 6],
+                    [-2, -14, 5]
+                ]
+            }
+        },
+        {
+            "offset": 372,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -4,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 372,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -4,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 724,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -4,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [-9, -16, 24],
+                    [-8, -14, 23],
+                    [-7, -14, 22],
+                    [-6, -14, 21]
+                ]
+            }
+        },
+        {
+            "offset": 724,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -4,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [-9, -16, 24],
+                    [-8, -14, 23],
+                    [-7, -14, 22],
+                    [-6, -14, 21]
+                ]
+            }
+        },
+        {
+            "offset": 724,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -4,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 724,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -4,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 20981,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [1, -20, 969],
+                    [0, -20, 968],
+                    [-1, -20, 967],
+                    [-2, -20, 966]
+                ]
+            }
+        },
+        {
+            "offset": 20981,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [1, -20, 969],
+                    [0, -20, 968],
+                    [-1, -20, 967],
+                    [-2, -20, 966]
+                ]
+            }
+        },
+        {
+            "offset": 20981,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 20981,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 21065,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [1, -20, 961],
+                    [0, -20, 976],
+                    [-1, -20, 975],
+                    [-2, -20, 974]
+                ]
+            }
+        },
+        {
+            "offset": 21065,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [1, -20, 961],
+                    [0, -20, 976],
+                    [-1, -20, 975],
+                    [-2, -20, 974]
+                ]
+            }
+        },
+        {
+            "offset": 21065,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 21065,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 10,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 21149,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [-9, -20, 985],
+                    [-8, -20, 984],
+                    [-7, -20, 983],
+                    [-6, -20, 982]
+                ]
+            }
+        },
+        {
+            "offset": 21149,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [-9, -20, 985],
+                    [-8, -20, 984],
+                    [-7, -20, 983],
+                    [-6, -20, 982]
+                ]
+            }
+        },
+        {
+            "offset": 21149,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 21149,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 21233,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [-9, -20, 977],
+                    [-8, -20, 992],
+                    [-7, -20, 991],
+                    [-6, -20, 990]
+                ]
+            }
+        },
+        {
+            "offset": 21233,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [-9, -20, 977],
+                    [-8, -20, 992],
+                    [-7, -20, 991],
+                    [-6, -20, 990]
+                ]
+            }
+        },
+        {
+            "offset": 21233,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 4,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103]
+                ]
+            }
+        },
+        {
+            "offset": 21233,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": -6,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 22,
+                "category": 0,
+                "remaining": 6,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102],
+                    [3, -3, 103],
+                    [4, -4, 104],
+                    [5, -5, 105]
+                ]
+            }
+        },
+        {
+            "offset": 2356,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 2,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 5,
+                "remaining": 1,
+                "steps": [[-4, -14, 54]]
+            }
+        },
+        {
+            "offset": 2356,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 2,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 5,
+                "remaining": 3,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [-4, -14, 54]
+                ]
+            }
+        },
+        {
+            "offset": 2356,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 2,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 5,
+                "remaining": 1,
+                "steps": [[0, 0, 100]]
+            }
+        },
+        {
+            "offset": 2356,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 2,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 5,
+                "remaining": 3,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102]
+                ]
+            }
+        },
+        {
+            "offset": 2372,
+            "repeat": false,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 2,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 5,
+                "remaining": 1,
+                "steps": [[-4, -14, 59]]
+            }
+        },
+        {
+            "offset": 2372,
+            "repeat": false,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 2,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 5,
+                "remaining": 3,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [-4, -14, 59]
+                ]
+            }
+        },
+        {
+            "offset": 2372,
+            "repeat": true,
+            "remaining": 0,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 2,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 5,
+                "remaining": 1,
+                "steps": [[0, 0, 100]]
+            }
+        },
+        {
+            "offset": 2372,
+            "repeat": true,
+            "remaining": 2,
+            "expected": {
+                "x": 80,
+                "y": 100,
+                "pendingX": 2,
+                "pendingY": -2,
+                "originX": 72,
+                "originY": 96,
+                "height": 16,
+                "category": 5,
+                "remaining": 3,
+                "steps": [
+                    [0, 0, 100],
+                    [1, -1, 101],
+                    [2, -2, 102]
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,920 @@
+{
+    "reference": "Unmodified original overlay 2:1b99/0dac with resident 2a33/2a87/95e1/962c/977c and all native input handlers. Actual queue reads, record cursor rewinds and writes execute. Only EMS mapping, hardware graphics/pointer presentation and the replay-button overlay refresh are stubbed. Covers normal/attract playback, Kids/Adults, takeover, non-interrupting controls, live R, recorded terminal R and EOF.",
+    "records": [
+        [0, 20, 49152],
+        [5, 118, 4266],
+        [9, 208, 8193],
+        [12, 19, 36864],
+        [100, 19, 36864]
+    ],
+    "cases": [
+        {
+            "adults": false,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": null,
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 59, 0],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 1,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [7, 59, 36864]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 60, 0],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 2,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [7, 60, 36864]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 25, 0],
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": true,
+                "fast": false,
+                "selected": 4,
+                "tick": 7,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 28, 0],
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": true,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 19, 0],
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 7,
+                "paused": false,
+                "fast": false,
+                "selected": 1,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [7, 19, 36864]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 1, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 7,
+                "paused": false,
+                "fast": false,
+                "selected": 1,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [2, 208, 1],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [7, 208, 8193]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [1, 230, 170],
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": true,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 3,
+            "tick": 12,
+            "command": null,
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 13,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [9, 208, 8193]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": false,
+            "index": 5,
+            "tick": 101,
+            "command": null,
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 102,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [9, 208, 8193],
+                    [12, 19, 36864],
+                    [100, 19, 36864]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": null,
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 59, 0],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 60, 0],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 25, 0],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 28, 0],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 19, 0],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 1, 0],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [2, 208, 1],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [1, 230, 170],
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 3,
+            "tick": 12,
+            "command": null,
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 13,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [9, 208, 8193]
+                ]
+            }
+        },
+        {
+            "adults": false,
+            "attract": true,
+            "index": 5,
+            "tick": 101,
+            "command": null,
+            "result": {
+                "playing": false,
+                "learner": true,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 102,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [9, 208, 8193],
+                    [12, 19, 36864],
+                    [100, 19, 36864]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": null,
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 59, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 1,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [7, 59, 36864]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 60, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 2,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [7, 60, 36864]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 25, 0],
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": true,
+                "fast": false,
+                "selected": 4,
+                "tick": 7,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 28, 0],
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": true,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 19, 0],
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 7,
+                "paused": false,
+                "fast": false,
+                "selected": 1,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [7, 19, 36864]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 1, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 7,
+                "paused": false,
+                "fast": false,
+                "selected": 1,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [2, 208, 1],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [7, 208, 8193]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 2,
+            "tick": 7,
+            "command": [1, 230, 170],
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": true,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 3,
+            "tick": 12,
+            "command": null,
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 13,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [9, 208, 8193]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": false,
+            "index": 5,
+            "tick": 101,
+            "command": null,
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 102,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [9, 208, 8193],
+                    [12, 19, 36864],
+                    [100, 19, 36864]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": null,
+            "result": {
+                "playing": true,
+                "learner": false,
+                "exit": 0,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 59, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 60, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 25, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 28, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 19, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [9, 1, 0],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [2, 208, 1],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 2,
+            "tick": 7,
+            "command": [1, 230, 170],
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 8,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 3,
+            "tick": 12,
+            "command": null,
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 13,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [9, 208, 8193]
+                ]
+            }
+        },
+        {
+            "adults": true,
+            "attract": true,
+            "index": 5,
+            "tick": 101,
+            "command": null,
+            "result": {
+                "playing": false,
+                "learner": false,
+                "exit": 1,
+                "paused": false,
+                "fast": false,
+                "selected": 4,
+                "tick": 102,
+                "records": [
+                    [0, 20, 49152],
+                    [5, 118, 4266],
+                    [9, 208, 8193],
+                    [12, 19, 36864],
+                    [100, 19, 36864]
+                ]
+            }
+        }
+    ],
+    "mouseSnapshot": [
+        { "pressedActor": 1, "laterActor": 2, "argument": 208, "command": 8193 },
+        { "pressedActor": 2, "laterActor": 1, "argument": 416, "command": 8193 }
+    ]
+}

@@ -1,0 +1,1771 @@
+{
+    "reference": "Original overlay 2, 2f92:8424, including unchanged contact processing and column probes. No instructions are replaced. Fixtures do not contain interactive objects.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "50e42c82ee34516fb01bb1fc0ca3115726f44f1bc840bbc1d00a300f38c9a2dc",
+    "cases": [
+        {
+            "state": 2,
+            "right": false,
+            "cell": null,
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 50, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 50, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 52, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 52, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 54, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 54, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 56, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 56, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 58, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 58, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 60, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 60, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 62, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 62, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 64, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [72, 64, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 58, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 58, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 60, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 60, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 62, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 62, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 64, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [80, 64, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": false,
+            "cell": [88, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": null,
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [72, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [80, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 50, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 50, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 52, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 52, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 54, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 54, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 56, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 56, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 58, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 58, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 60, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 60, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 62, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 62, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 64, 128],
+            "accepted": true
+        },
+        {
+            "state": 2,
+            "right": true,
+            "cell": [88, 64, 268435456],
+            "accepted": true
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": null,
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [72, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [80, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": false,
+            "cell": [88, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": null,
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [72, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [80, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 3,
+            "right": true,
+            "cell": [88, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": null,
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [72, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [80, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": false,
+            "cell": [88, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": null,
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [72, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [80, 64, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 50, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 50, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 52, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 52, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 54, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 54, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 56, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 56, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 58, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 58, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 60, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 60, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 62, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 62, 268435456],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 64, 128],
+            "accepted": false
+        },
+        {
+            "state": 10,
+            "right": true,
+            "cell": [88, 64, 268435456],
+            "accepted": false
+        }
+    ]
+}

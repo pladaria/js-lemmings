@@ -1,0 +1,568 @@
+{
+    "reference": "Original overlay 2, 2f92:d181, including its original probes, umbrella clearance scan and collision reads. No instructions are replaced.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "50e42c82ee34516fb01bb1fc0ca3115726f44f1bc840bbc1d00a300f38c9a2dc",
+    "cases": [
+        {
+            "input": {
+                "floor": 34,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 18,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 0
+            }
+        },
+        {
+            "input": {
+                "floor": 34,
+                "umbrella": true,
+                "counter": 5,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 18,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 0
+            }
+        },
+        {
+            "input": {
+                "floor": 34,
+                "umbrella": true,
+                "counter": 6,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 18,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 0
+            }
+        },
+        {
+            "input": {
+                "floor": 36,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 17,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 1
+            }
+        },
+        {
+            "input": {
+                "floor": 36,
+                "umbrella": true,
+                "counter": 5,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 17,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 1
+            }
+        },
+        {
+            "input": {
+                "floor": 36,
+                "umbrella": true,
+                "counter": 6,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 17,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 1
+            }
+        },
+        {
+            "input": {
+                "floor": 38,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 38,
+                "umbrella": true,
+                "counter": 5,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 38,
+                "umbrella": true,
+                "counter": 6,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 40,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 40,
+                "umbrella": true,
+                "counter": 5,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 40,
+                "umbrella": true,
+                "counter": 6,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 42,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 42,
+                "umbrella": true,
+                "counter": 5,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 42,
+                "umbrella": true,
+                "counter": 6,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 70,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 70,
+                "umbrella": true,
+                "counter": 5,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": 70,
+                "umbrella": true,
+                "counter": 6,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 109,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 4
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": true,
+                "counter": 5,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 15,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 2
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": true,
+                "counter": 6,
+                "category": 5,
+                "jump": false,
+                "water": 0
+            },
+            "expected": {
+                "pose": 109,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 4
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 1
+            },
+            "expected": {
+                "pose": 17,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 8,
+                "jump": false,
+                "water": 1
+            },
+            "expected": {
+                "pose": 34,
+                "state": 1,
+                "category": 8,
+                "falling": true,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 6,
+                "jump": true,
+                "water": 1
+            },
+            "expected": {
+                "pose": 143,
+                "state": 1,
+                "category": 6,
+                "falling": false,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 3
+            },
+            "expected": {
+                "pose": 17,
+                "state": 1,
+                "category": 5,
+                "falling": true,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 8,
+                "jump": false,
+                "water": 3
+            },
+            "expected": {
+                "pose": 34,
+                "state": 1,
+                "category": 8,
+                "falling": true,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 6,
+                "jump": true,
+                "water": 3
+            },
+            "expected": {
+                "pose": 143,
+                "state": 1,
+                "category": 6,
+                "falling": false,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 5
+            },
+            "expected": {
+                "pose": 143,
+                "state": 24,
+                "category": 5,
+                "falling": false,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 8,
+                "jump": false,
+                "water": 5
+            },
+            "expected": {
+                "pose": 143,
+                "state": 24,
+                "category": 8,
+                "falling": false,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 6,
+                "jump": true,
+                "water": 5
+            },
+            "expected": {
+                "pose": 143,
+                "state": 24,
+                "category": 6,
+                "falling": false,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 5,
+                "jump": false,
+                "water": 15
+            },
+            "expected": {
+                "pose": 143,
+                "state": 24,
+                "category": 5,
+                "falling": false,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 8,
+                "jump": false,
+                "water": 15
+            },
+            "expected": {
+                "pose": 143,
+                "state": 24,
+                "category": 8,
+                "falling": false,
+                "depth": 7
+            }
+        },
+        {
+            "input": {
+                "floor": null,
+                "umbrella": false,
+                "counter": 0,
+                "category": 6,
+                "jump": true,
+                "water": 15
+            },
+            "expected": {
+                "pose": 143,
+                "state": 24,
+                "category": 6,
+                "falling": false,
+                "depth": 7
+            }
+        }
+    ]
+}

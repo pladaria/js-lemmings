@@ -1,0 +1,4634 @@
+{
+    "reference": "Unchanged 3cb4 actor controller and original motion/probe routines. Actors begin in state ten with original contact IDs. Exit-door remaining loops are supplied at explicit ticks; no raster, browser input, creatures or object animation is simulated. Trace stops before freed-slot bytes; cleanup population is tested separately.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "50e42c82ee34516fb01bb1fc0ca3115726f44f1bc840bbc1d00a300f38c9a2dc",
+    "motionSha256": "7b7f6cd447539797bc9b40aa3e61bdcf0c1060bb39d83ab477739380ce8550cf",
+    "cases": [
+        {
+            "kind": 1,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 18,
+            "framesSha256": "689b91fc1e5c5f2d944f6986e710d38cb3de24fa83d3a69831c50c4ffef04b25",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 150, 5, 10, 0, 0, 4, 483, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 12, 488, 1
+                    ]
+                },
+                {
+                    "tick": 17,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 0, 500, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 23,
+            "framesSha256": "ff9559f9053e96a1938b7ce55a9df10f3c7774cf63d63485d7983766c1007c80",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 150, 5, 10, 0, 0, 4, 483, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 149, 5, 10, 0, 0, 4, 487, 1
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 12, 488, 1
+                    ]
+                },
+                {
+                    "tick": 22,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 0, 500, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 53,
+            "framesSha256": "ac28141beccf8a2737d6d7c389c9dbbb0b963a01fb9bf77c0754c17d3157f858",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 150, 5, 10, 0, 0, 4, 483, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 149, 5, 10, 0, 0, 4, 487, 1
+                    ]
+                },
+                {
+                    "tick": 40,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 12, 488, 1
+                    ]
+                },
+                {
+                    "tick": 52,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 0, 500, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 18,
+            "framesSha256": "689b91fc1e5c5f2d944f6986e710d38cb3de24fa83d3a69831c50c4ffef04b25",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 150, 5, 10, 0, 0, 4, 483, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 12, 488, 1
+                    ]
+                },
+                {
+                    "tick": 17,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 0, 500, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 23,
+            "framesSha256": "ff9559f9053e96a1938b7ce55a9df10f3c7774cf63d63485d7983766c1007c80",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 150, 5, 10, 0, 0, 4, 483, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 149, 5, 10, 0, 0, 4, 487, 1
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 12, 488, 1
+                    ]
+                },
+                {
+                    "tick": 22,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 0, 500, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 53,
+            "framesSha256": "ac28141beccf8a2737d6d7c389c9dbbb0b963a01fb9bf77c0754c17d3157f858",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 150, 5, 10, 0, 0, 4, 483, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 149, 5, 10, 0, 0, 4, 487, 1
+                    ]
+                },
+                {
+                    "tick": 40,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 12, 488, 1
+                    ]
+                },
+                {
+                    "tick": 52,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 0, 500, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 18,
+            "framesSha256": "689b91fc1e5c5f2d944f6986e710d38cb3de24fa83d3a69831c50c4ffef04b25",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 150, 5, 10, 0, 0, 4, 483, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 12, 488, 1
+                    ]
+                },
+                {
+                    "tick": 17,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 0, 500, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 23,
+            "framesSha256": "ff9559f9053e96a1938b7ce55a9df10f3c7774cf63d63485d7983766c1007c80",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 150, 5, 10, 0, 0, 4, 483, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 149, 5, 10, 0, 0, 4, 487, 1
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 12, 488, 1
+                    ]
+                },
+                {
+                    "tick": 22,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 0, 500, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 53,
+            "framesSha256": "ac28141beccf8a2737d6d7c389c9dbbb0b963a01fb9bf77c0754c17d3157f858",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 150, 5, 10, 0, 0, 4, 483, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 149, 5, 10, 0, 0, 4, 487, 1
+                    ]
+                },
+                {
+                    "tick": 40,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 12, 488, 1
+                    ]
+                },
+                {
+                    "tick": 52,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 100, 5, 4, 0, 0, 0, 500, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 18,
+            "framesSha256": "f3a8a57225e9534b7cb7c59d9155b6a668ad783f224b45b7303649ecb2678e21",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 150, 5, 10, 0, 0, 4, 465, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 12, 470, 1
+                    ]
+                },
+                {
+                    "tick": 17,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 0, 482, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 23,
+            "framesSha256": "90fe0c8c87f53edbf7f150ed7e53ff3301f55102b57ac3148688150f478c2e94",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 150, 5, 10, 0, 0, 4, 465, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 149, 5, 10, 0, 0, 4, 469, 1
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 12, 470, 1
+                    ]
+                },
+                {
+                    "tick": 22,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 0, 482, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 53,
+            "framesSha256": "a7eb25a8da00e6b81efe7f4eb83da7a9c20b5f6a779b7511e109125eb417af42",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 150, 5, 10, 0, 0, 4, 465, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 149, 5, 10, 0, 0, 4, 469, 1
+                    ]
+                },
+                {
+                    "tick": 40,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 12, 470, 1
+                    ]
+                },
+                {
+                    "tick": 52,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 0, 482, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 18,
+            "framesSha256": "f3a8a57225e9534b7cb7c59d9155b6a668ad783f224b45b7303649ecb2678e21",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 150, 5, 10, 0, 0, 4, 465, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 12, 470, 1
+                    ]
+                },
+                {
+                    "tick": 17,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 0, 482, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 23,
+            "framesSha256": "90fe0c8c87f53edbf7f150ed7e53ff3301f55102b57ac3148688150f478c2e94",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 150, 5, 10, 0, 0, 4, 465, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 149, 5, 10, 0, 0, 4, 469, 1
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 12, 470, 1
+                    ]
+                },
+                {
+                    "tick": 22,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 0, 482, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 53,
+            "framesSha256": "a7eb25a8da00e6b81efe7f4eb83da7a9c20b5f6a779b7511e109125eb417af42",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 150, 5, 10, 0, 0, 4, 465, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 149, 5, 10, 0, 0, 4, 469, 1
+                    ]
+                },
+                {
+                    "tick": 40,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 12, 470, 1
+                    ]
+                },
+                {
+                    "tick": 52,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 0, 482, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 18,
+            "framesSha256": "f3a8a57225e9534b7cb7c59d9155b6a668ad783f224b45b7303649ecb2678e21",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 150, 5, 10, 0, 0, 4, 465, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 12, 470, 1
+                    ]
+                },
+                {
+                    "tick": 17,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 0, 482, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 23,
+            "framesSha256": "90fe0c8c87f53edbf7f150ed7e53ff3301f55102b57ac3148688150f478c2e94",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 150, 5, 10, 0, 0, 4, 465, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 149, 5, 10, 0, 0, 4, 469, 1
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 12, 470, 1
+                    ]
+                },
+                {
+                    "tick": 22,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 0, 482, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 1,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 53,
+            "framesSha256": "a7eb25a8da00e6b81efe7f4eb83da7a9c20b5f6a779b7511e109125eb417af42",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 150, 5, 10, 0, 0, 4, 465, 1
+                    ]
+                },
+                {
+                    "tick": 5,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 149, 5, 10, 0, 0, 4, 469, 1
+                    ]
+                },
+                {
+                    "tick": 40,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 12, 470, 1
+                    ]
+                },
+                {
+                    "tick": 52,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 100, 5, 4, 0, 0, 0, 482, 1
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "332c7de8d3d7e8c054204c866a30090a3aca2364414831924842bdd881b81a91",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "332c7de8d3d7e8c054204c866a30090a3aca2364414831924842bdd881b81a91",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "332c7de8d3d7e8c054204c866a30090a3aca2364414831924842bdd881b81a91",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "332c7de8d3d7e8c054204c866a30090a3aca2364414831924842bdd881b81a91",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "332c7de8d3d7e8c054204c866a30090a3aca2364414831924842bdd881b81a91",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "332c7de8d3d7e8c054204c866a30090a3aca2364414831924842bdd881b81a91",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "332c7de8d3d7e8c054204c866a30090a3aca2364414831924842bdd881b81a91",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "332c7de8d3d7e8c054204c866a30090a3aca2364414831924842bdd881b81a91",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "332c7de8d3d7e8c054204c866a30090a3aca2364414831924842bdd881b81a91",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "73fc9bdd1d66f020c69dca5c46470f86a2dd56ed417fe7443c22f83134d6e12f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "73fc9bdd1d66f020c69dca5c46470f86a2dd56ed417fe7443c22f83134d6e12f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "73fc9bdd1d66f020c69dca5c46470f86a2dd56ed417fe7443c22f83134d6e12f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "73fc9bdd1d66f020c69dca5c46470f86a2dd56ed417fe7443c22f83134d6e12f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "73fc9bdd1d66f020c69dca5c46470f86a2dd56ed417fe7443c22f83134d6e12f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "73fc9bdd1d66f020c69dca5c46470f86a2dd56ed417fe7443c22f83134d6e12f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "73fc9bdd1d66f020c69dca5c46470f86a2dd56ed417fe7443c22f83134d6e12f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "73fc9bdd1d66f020c69dca5c46470f86a2dd56ed417fe7443c22f83134d6e12f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 2,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "73fc9bdd1d66f020c69dca5c46470f86a2dd56ed417fe7443c22f83134d6e12f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 2
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 2
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8f549f64c02a96485faa402b2fa357f23e404e9b0b37c8cc1bba4f230fe474ad",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1157, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1167, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8f549f64c02a96485faa402b2fa357f23e404e9b0b37c8cc1bba4f230fe474ad",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1157, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1167, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8f549f64c02a96485faa402b2fa357f23e404e9b0b37c8cc1bba4f230fe474ad",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1157, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1167, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8f549f64c02a96485faa402b2fa357f23e404e9b0b37c8cc1bba4f230fe474ad",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1157, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1167, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8f549f64c02a96485faa402b2fa357f23e404e9b0b37c8cc1bba4f230fe474ad",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1157, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1167, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8f549f64c02a96485faa402b2fa357f23e404e9b0b37c8cc1bba4f230fe474ad",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1157, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1167, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8f549f64c02a96485faa402b2fa357f23e404e9b0b37c8cc1bba4f230fe474ad",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1157, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1167, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8f549f64c02a96485faa402b2fa357f23e404e9b0b37c8cc1bba4f230fe474ad",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1157, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1167, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8f549f64c02a96485faa402b2fa357f23e404e9b0b37c8cc1bba4f230fe474ad",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1157, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1167, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "a5f412bb025a6788759599cea06002c467564272c2692c630e7bb4e653edc2b1",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1145, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1155, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "a5f412bb025a6788759599cea06002c467564272c2692c630e7bb4e653edc2b1",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1145, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1155, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "a5f412bb025a6788759599cea06002c467564272c2692c630e7bb4e653edc2b1",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1145, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1155, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "a5f412bb025a6788759599cea06002c467564272c2692c630e7bb4e653edc2b1",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1145, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1155, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "a5f412bb025a6788759599cea06002c467564272c2692c630e7bb4e653edc2b1",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1145, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1155, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "a5f412bb025a6788759599cea06002c467564272c2692c630e7bb4e653edc2b1",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1145, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1155, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "a5f412bb025a6788759599cea06002c467564272c2692c630e7bb4e653edc2b1",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1145, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1155, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "a5f412bb025a6788759599cea06002c467564272c2692c630e7bb4e653edc2b1",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1145, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1155, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 3,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "a5f412bb025a6788759599cea06002c467564272c2692c630e7bb4e653edc2b1",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 10, 1145, 3
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 104, 0, 4, 0, 0, 0, 1155, 3
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "d63a5055b7324510ab0b64ec47cb4887558ee5db35332edafeffd6a3f19688a7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "d63a5055b7324510ab0b64ec47cb4887558ee5db35332edafeffd6a3f19688a7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "d63a5055b7324510ab0b64ec47cb4887558ee5db35332edafeffd6a3f19688a7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "d63a5055b7324510ab0b64ec47cb4887558ee5db35332edafeffd6a3f19688a7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "d63a5055b7324510ab0b64ec47cb4887558ee5db35332edafeffd6a3f19688a7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "d63a5055b7324510ab0b64ec47cb4887558ee5db35332edafeffd6a3f19688a7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "d63a5055b7324510ab0b64ec47cb4887558ee5db35332edafeffd6a3f19688a7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "d63a5055b7324510ab0b64ec47cb4887558ee5db35332edafeffd6a3f19688a7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "d63a5055b7324510ab0b64ec47cb4887558ee5db35332edafeffd6a3f19688a7",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 2, 165, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 103, 0, 4, 0, 0, 0, 167, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "3fce08e27a1cd69a8861de3df8a4da389ec1800fe451412bebc44e725ea8d419",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "3fce08e27a1cd69a8861de3df8a4da389ec1800fe451412bebc44e725ea8d419",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "3fce08e27a1cd69a8861de3df8a4da389ec1800fe451412bebc44e725ea8d419",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "3fce08e27a1cd69a8861de3df8a4da389ec1800fe451412bebc44e725ea8d419",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "3fce08e27a1cd69a8861de3df8a4da389ec1800fe451412bebc44e725ea8d419",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "3fce08e27a1cd69a8861de3df8a4da389ec1800fe451412bebc44e725ea8d419",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "3fce08e27a1cd69a8861de3df8a4da389ec1800fe451412bebc44e725ea8d419",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "3fce08e27a1cd69a8861de3df8a4da389ec1800fe451412bebc44e725ea8d419",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 4,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 3,
+            "framesSha256": "3fce08e27a1cd69a8861de3df8a4da389ec1800fe451412bebc44e725ea8d419",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 2, 159, 4
+                    ]
+                },
+                {
+                    "tick": 2,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 103, 0, 4, 0, 0, 0, 161, 4
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "c1d5daf7478b0307b291877ed2eb8734efdd98a12ef96ebd29561a3eaf69203d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1198, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1213, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1224, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "c1d5daf7478b0307b291877ed2eb8734efdd98a12ef96ebd29561a3eaf69203d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1198, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1213, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1224, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "c1d5daf7478b0307b291877ed2eb8734efdd98a12ef96ebd29561a3eaf69203d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1198, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1213, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1224, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "c1d5daf7478b0307b291877ed2eb8734efdd98a12ef96ebd29561a3eaf69203d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1198, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1213, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1224, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "c1d5daf7478b0307b291877ed2eb8734efdd98a12ef96ebd29561a3eaf69203d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1198, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1213, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1224, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "c1d5daf7478b0307b291877ed2eb8734efdd98a12ef96ebd29561a3eaf69203d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1198, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1213, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1224, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "c1d5daf7478b0307b291877ed2eb8734efdd98a12ef96ebd29561a3eaf69203d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1198, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1213, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1224, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "c1d5daf7478b0307b291877ed2eb8734efdd98a12ef96ebd29561a3eaf69203d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1198, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1213, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1224, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "c1d5daf7478b0307b291877ed2eb8734efdd98a12ef96ebd29561a3eaf69203d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1198, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1213, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1224, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "7d029e09c572fe2a164edc83192e0de924fe10ff2cefc42155fafd5f73aeacf8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1170, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1185, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1196, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "7d029e09c572fe2a164edc83192e0de924fe10ff2cefc42155fafd5f73aeacf8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1170, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1185, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1196, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "7d029e09c572fe2a164edc83192e0de924fe10ff2cefc42155fafd5f73aeacf8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1170, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1185, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1196, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "7d029e09c572fe2a164edc83192e0de924fe10ff2cefc42155fafd5f73aeacf8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1170, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1185, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1196, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "7d029e09c572fe2a164edc83192e0de924fe10ff2cefc42155fafd5f73aeacf8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1170, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1185, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1196, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "7d029e09c572fe2a164edc83192e0de924fe10ff2cefc42155fafd5f73aeacf8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1170, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1185, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1196, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "7d029e09c572fe2a164edc83192e0de924fe10ff2cefc42155fafd5f73aeacf8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1170, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1185, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1196, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "7d029e09c572fe2a164edc83192e0de924fe10ff2cefc42155fafd5f73aeacf8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1170, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1185, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1196, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 5,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 27,
+            "framesSha256": "7d029e09c572fe2a164edc83192e0de924fe10ff2cefc42155fafd5f73aeacf8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 136, 0, 10, 137, 0, 14, 1170, 5
+                    ]
+                },
+                {
+                    "tick": 15,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 11, 1185, 5
+                    ]
+                },
+                {
+                    "tick": 26,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 137, 0, 4, 0, 0, 0, 1196, 5
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "dcc3d0e8c7111c4e9fe18c3c079c73f666cd5f08f6f0b4477318cf05fb563000",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1157, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1168, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "dcc3d0e8c7111c4e9fe18c3c079c73f666cd5f08f6f0b4477318cf05fb563000",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1157, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1168, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "dcc3d0e8c7111c4e9fe18c3c079c73f666cd5f08f6f0b4477318cf05fb563000",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1157, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1168, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "dcc3d0e8c7111c4e9fe18c3c079c73f666cd5f08f6f0b4477318cf05fb563000",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1157, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1168, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "dcc3d0e8c7111c4e9fe18c3c079c73f666cd5f08f6f0b4477318cf05fb563000",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1157, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1168, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "dcc3d0e8c7111c4e9fe18c3c079c73f666cd5f08f6f0b4477318cf05fb563000",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1157, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1168, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "dcc3d0e8c7111c4e9fe18c3c079c73f666cd5f08f6f0b4477318cf05fb563000",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1157, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1168, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "dcc3d0e8c7111c4e9fe18c3c079c73f666cd5f08f6f0b4477318cf05fb563000",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1157, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1168, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "dcc3d0e8c7111c4e9fe18c3c079c73f666cd5f08f6f0b4477318cf05fb563000",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1157, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        320, 48, 0, 0, 320, 64, 0, 18, 2, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1168, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8ef4b64fefce11826a544c7ecdcb74864419358561a2cf464a376563330c4fb8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1145, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1156, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8ef4b64fefce11826a544c7ecdcb74864419358561a2cf464a376563330c4fb8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1145, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1156, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8ef4b64fefce11826a544c7ecdcb74864419358561a2cf464a376563330c4fb8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1145, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1156, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8ef4b64fefce11826a544c7ecdcb74864419358561a2cf464a376563330c4fb8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1145, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1156, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8ef4b64fefce11826a544c7ecdcb74864419358561a2cf464a376563330c4fb8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1145, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1156, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8ef4b64fefce11826a544c7ecdcb74864419358561a2cf464a376563330c4fb8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1145, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1156, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8ef4b64fefce11826a544c7ecdcb74864419358561a2cf464a376563330c4fb8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1145, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1156, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8ef4b64fefce11826a544c7ecdcb74864419358561a2cf464a376563330c4fb8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1145, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1156, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 6,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 11,
+            "framesSha256": "8ef4b64fefce11826a544c7ecdcb74864419358561a2cf464a376563330c4fb8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 10, 1145, 6
+                    ]
+                },
+                {
+                    "tick": 10,
+                    "values": [
+                        312, 48, 0, 0, 320, 64, 0, 18, 3, 0, 0, 0, 135, 0, 4, 0, 0, 0, 1156, 6
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "10bbf37a57190e03eb3b424cfd164e1af5fb813fd3f939eda3d803ac6ce919da",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1121, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1137, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1144, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "10bbf37a57190e03eb3b424cfd164e1af5fb813fd3f939eda3d803ac6ce919da",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1121, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1137, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1144, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "10bbf37a57190e03eb3b424cfd164e1af5fb813fd3f939eda3d803ac6ce919da",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1121, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1137, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1144, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "10bbf37a57190e03eb3b424cfd164e1af5fb813fd3f939eda3d803ac6ce919da",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1121, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1137, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1144, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "10bbf37a57190e03eb3b424cfd164e1af5fb813fd3f939eda3d803ac6ce919da",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1121, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1137, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1144, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "10bbf37a57190e03eb3b424cfd164e1af5fb813fd3f939eda3d803ac6ce919da",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1121, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1137, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1144, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "10bbf37a57190e03eb3b424cfd164e1af5fb813fd3f939eda3d803ac6ce919da",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1121, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1137, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1144, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "10bbf37a57190e03eb3b424cfd164e1af5fb813fd3f939eda3d803ac6ce919da",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1121, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1137, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1144, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "10bbf37a57190e03eb3b424cfd164e1af5fb813fd3f939eda3d803ac6ce919da",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1121, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1137, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        320, 42, 0, 0, 320, 64, 0, 24, 2, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1144, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "a57cd1a052de6cacd7b6e202e42b708afaf774b224e8ab792759e47920a96c07",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1097, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1113, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1120, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "a57cd1a052de6cacd7b6e202e42b708afaf774b224e8ab792759e47920a96c07",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1097, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1113, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1120, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "a57cd1a052de6cacd7b6e202e42b708afaf774b224e8ab792759e47920a96c07",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1097, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1113, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1120, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "a57cd1a052de6cacd7b6e202e42b708afaf774b224e8ab792759e47920a96c07",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1097, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1113, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1120, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "a57cd1a052de6cacd7b6e202e42b708afaf774b224e8ab792759e47920a96c07",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1097, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1113, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1120, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "a57cd1a052de6cacd7b6e202e42b708afaf774b224e8ab792759e47920a96c07",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1097, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1113, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1120, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "a57cd1a052de6cacd7b6e202e42b708afaf774b224e8ab792759e47920a96c07",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1097, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1113, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1120, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "a57cd1a052de6cacd7b6e202e42b708afaf774b224e8ab792759e47920a96c07",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1097, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1113, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1120, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 7,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [[0, 29]],
+            "ticks": 24,
+            "framesSha256": "a57cd1a052de6cacd7b6e202e42b708afaf774b224e8ab792759e47920a96c07",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 133, 0, 10, 134, 0, 15, 1097, 7
+                    ]
+                },
+                {
+                    "tick": 16,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 7, 1113, 7
+                    ]
+                },
+                {
+                    "tick": 23,
+                    "values": [
+                        312, 42, 0, 0, 320, 64, 0, 24, 3, 0, 0, 0, 134, 0, 4, 0, 0, 0, 1120, 7
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 8,
+            "framesSha256": "754dbff9ca423cecb63ce85baae7cada20c186b08998ab00be86d0c2d1f8e5f2",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 7, 1157, 8
+                    ]
+                },
+                {
+                    "tick": 7,
+                    "values": [
+                        324, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1164, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 8,
+            "framesSha256": "754dbff9ca423cecb63ce85baae7cada20c186b08998ab00be86d0c2d1f8e5f2",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 7, 1157, 8
+                    ]
+                },
+                {
+                    "tick": 7,
+                    "values": [
+                        324, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1164, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 8,
+            "framesSha256": "754dbff9ca423cecb63ce85baae7cada20c186b08998ab00be86d0c2d1f8e5f2",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 7, 1157, 8
+                    ]
+                },
+                {
+                    "tick": 7,
+                    "values": [
+                        324, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1164, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 8,
+            "framesSha256": "754dbff9ca423cecb63ce85baae7cada20c186b08998ab00be86d0c2d1f8e5f2",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 7, 1157, 8
+                    ]
+                },
+                {
+                    "tick": 7,
+                    "values": [
+                        324, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1164, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 8,
+            "framesSha256": "754dbff9ca423cecb63ce85baae7cada20c186b08998ab00be86d0c2d1f8e5f2",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 7, 1157, 8
+                    ]
+                },
+                {
+                    "tick": 7,
+                    "values": [
+                        324, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1164, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 8,
+            "framesSha256": "754dbff9ca423cecb63ce85baae7cada20c186b08998ab00be86d0c2d1f8e5f2",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 7, 1157, 8
+                    ]
+                },
+                {
+                    "tick": 7,
+                    "values": [
+                        324, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1164, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 8,
+            "framesSha256": "754dbff9ca423cecb63ce85baae7cada20c186b08998ab00be86d0c2d1f8e5f2",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 7, 1157, 8
+                    ]
+                },
+                {
+                    "tick": 7,
+                    "values": [
+                        324, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1164, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 8,
+            "framesSha256": "754dbff9ca423cecb63ce85baae7cada20c186b08998ab00be86d0c2d1f8e5f2",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 7, 1157, 8
+                    ]
+                },
+                {
+                    "tick": 7,
+                    "values": [
+                        324, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1164, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 8,
+            "framesSha256": "754dbff9ca423cecb63ce85baae7cada20c186b08998ab00be86d0c2d1f8e5f2",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 7, 1157, 8
+                    ]
+                },
+                {
+                    "tick": 7,
+                    "values": [
+                        324, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1164, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 12,
+            "framesSha256": "bdf26a8bc150753d20622ae7029fee75c5ff00d65e940c022c45f455176e077c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [313, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 11, 0, 8]
+                },
+                {
+                    "tick": 11,
+                    "values": [
+                        323, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1155, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 12,
+            "framesSha256": "bdf26a8bc150753d20622ae7029fee75c5ff00d65e940c022c45f455176e077c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [313, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 11, 0, 8]
+                },
+                {
+                    "tick": 11,
+                    "values": [
+                        323, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1155, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 12,
+            "framesSha256": "bdf26a8bc150753d20622ae7029fee75c5ff00d65e940c022c45f455176e077c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [313, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 11, 0, 8]
+                },
+                {
+                    "tick": 11,
+                    "values": [
+                        323, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1155, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 12,
+            "framesSha256": "bdf26a8bc150753d20622ae7029fee75c5ff00d65e940c022c45f455176e077c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [313, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 11, 0, 8]
+                },
+                {
+                    "tick": 11,
+                    "values": [
+                        323, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1155, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 12,
+            "framesSha256": "bdf26a8bc150753d20622ae7029fee75c5ff00d65e940c022c45f455176e077c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [313, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 11, 0, 8]
+                },
+                {
+                    "tick": 11,
+                    "values": [
+                        323, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1155, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 12,
+            "framesSha256": "bdf26a8bc150753d20622ae7029fee75c5ff00d65e940c022c45f455176e077c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [313, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 11, 0, 8]
+                },
+                {
+                    "tick": 11,
+                    "values": [
+                        323, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1155, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 12,
+            "framesSha256": "bdf26a8bc150753d20622ae7029fee75c5ff00d65e940c022c45f455176e077c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [313, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 11, 0, 8]
+                },
+                {
+                    "tick": 11,
+                    "values": [
+                        323, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1155, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 12,
+            "framesSha256": "bdf26a8bc150753d20622ae7029fee75c5ff00d65e940c022c45f455176e077c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [313, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 11, 0, 8]
+                },
+                {
+                    "tick": 11,
+                    "values": [
+                        323, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1155, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 8,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 12,
+            "framesSha256": "bdf26a8bc150753d20622ae7029fee75c5ff00d65e940c022c45f455176e077c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [313, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 11, 0, 8]
+                },
+                {
+                    "tick": 11,
+                    "values": [
+                        323, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 131, 0, 4, 0, 0, 0, 1155, 8
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "34ff8ecf129bd1e5df0729efee37f81841ae05f37c8e7a3673e31f1d16402bdf",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        314, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1121, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "34ff8ecf129bd1e5df0729efee37f81841ae05f37c8e7a3673e31f1d16402bdf",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        314, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1121, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "34ff8ecf129bd1e5df0729efee37f81841ae05f37c8e7a3673e31f1d16402bdf",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        314, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1121, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "34ff8ecf129bd1e5df0729efee37f81841ae05f37c8e7a3673e31f1d16402bdf",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        314, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1121, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "34ff8ecf129bd1e5df0729efee37f81841ae05f37c8e7a3673e31f1d16402bdf",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        314, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1121, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "34ff8ecf129bd1e5df0729efee37f81841ae05f37c8e7a3673e31f1d16402bdf",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        314, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1121, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "34ff8ecf129bd1e5df0729efee37f81841ae05f37c8e7a3673e31f1d16402bdf",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        314, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1121, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "34ff8ecf129bd1e5df0729efee37f81841ae05f37c8e7a3673e31f1d16402bdf",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        314, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1121, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "34ff8ecf129bd1e5df0729efee37f81841ae05f37c8e7a3673e31f1d16402bdf",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        314, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1121, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "b8c6e20c08edaa70c0828fb8c8196235bf7b1e9ad1c36a89bceee08b5b91df6c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1097, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "b8c6e20c08edaa70c0828fb8c8196235bf7b1e9ad1c36a89bceee08b5b91df6c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1097, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "b8c6e20c08edaa70c0828fb8c8196235bf7b1e9ad1c36a89bceee08b5b91df6c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1097, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "b8c6e20c08edaa70c0828fb8c8196235bf7b1e9ad1c36a89bceee08b5b91df6c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1097, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "b8c6e20c08edaa70c0828fb8c8196235bf7b1e9ad1c36a89bceee08b5b91df6c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1097, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "b8c6e20c08edaa70c0828fb8c8196235bf7b1e9ad1c36a89bceee08b5b91df6c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1097, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "b8c6e20c08edaa70c0828fb8c8196235bf7b1e9ad1c36a89bceee08b5b91df6c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1097, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "b8c6e20c08edaa70c0828fb8c8196235bf7b1e9ad1c36a89bceee08b5b91df6c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1097, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 9,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 29,
+            "framesSha256": "b8c6e20c08edaa70c0828fb8c8196235bf7b1e9ad1c36a89bceee08b5b91df6c",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        318, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 130, 0, 10, 0, 0, 18, 1097, 9
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 9, 1140, 9
+                    ]
+                },
+                {
+                    "tick": 28,
+                    "values": [
+                        316, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 151, 0, 4, 0, 0, 0, 1144, 9
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "f9f9804ce3bd7e9c7235985b3dabaf8bce32ce33a0a082be1c76e7c6f6b81225",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1197, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1216, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "f9f9804ce3bd7e9c7235985b3dabaf8bce32ce33a0a082be1c76e7c6f6b81225",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1197, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1216, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": false,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "f9f9804ce3bd7e9c7235985b3dabaf8bce32ce33a0a082be1c76e7c6f6b81225",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1197, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1216, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "f9f9804ce3bd7e9c7235985b3dabaf8bce32ce33a0a082be1c76e7c6f6b81225",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1197, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1216, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "f9f9804ce3bd7e9c7235985b3dabaf8bce32ce33a0a082be1c76e7c6f6b81225",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1197, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1216, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": false,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "f9f9804ce3bd7e9c7235985b3dabaf8bce32ce33a0a082be1c76e7c6f6b81225",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1197, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1216, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "f9f9804ce3bd7e9c7235985b3dabaf8bce32ce33a0a082be1c76e7c6f6b81225",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1197, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1216, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "f9f9804ce3bd7e9c7235985b3dabaf8bce32ce33a0a082be1c76e7c6f6b81225",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1197, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1216, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": false,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "f9f9804ce3bd7e9c7235985b3dabaf8bce32ce33a0a082be1c76e7c6f6b81225",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1197, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        320, 50, 0, 0, 320, 64, 0, 16, 2, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1216, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "1b925bfbee3d2cae65cfa45239c90be5540786c8757dbfae123b05589cc49187",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1169, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1188, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "1b925bfbee3d2cae65cfa45239c90be5540786c8757dbfae123b05589cc49187",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1169, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1188, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": true,
+            "starting": "walking",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "1b925bfbee3d2cae65cfa45239c90be5540786c8757dbfae123b05589cc49187",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1169, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1188, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "1b925bfbee3d2cae65cfa45239c90be5540786c8757dbfae123b05589cc49187",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1169, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1188, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "1b925bfbee3d2cae65cfa45239c90be5540786c8757dbfae123b05589cc49187",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1169, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1188, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": true,
+            "starting": "resting",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "1b925bfbee3d2cae65cfa45239c90be5540786c8757dbfae123b05589cc49187",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1169, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1188, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 0,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "1b925bfbee3d2cae65cfa45239c90be5540786c8757dbfae123b05589cc49187",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1169, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1188, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 6,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "1b925bfbee3d2cae65cfa45239c90be5540786c8757dbfae123b05589cc49187",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1169, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1188, 10
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": 10,
+            "right": true,
+            "starting": "transition",
+            "readyAfter": 40,
+            "effects": [],
+            "ticks": 20,
+            "framesSha256": "1b925bfbee3d2cae65cfa45239c90be5540786c8757dbfae123b05589cc49187",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 19, 1169, 10
+                    ]
+                },
+                {
+                    "tick": 19,
+                    "values": [
+                        312, 50, 0, 0, 320, 64, 0, 16, 3, 0, 0, 0, 132, 0, 4, 0, 0, 0, 1188, 10
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -39,6 +39,8 @@ async function application(
     const document = { createElement: () => new Element(document) };
     const canvas = new Element(document);
     const launcher = new Element(document);
+    launcher.hidden = true;
+    const loading = new Element(document);
     const button = new Element(document);
     const controls = { querySelector: () => button };
     const effect = {
@@ -54,6 +56,7 @@ async function application(
     const app = new LemmingsApp(canvas, {
         ...options,
         launcher,
+        loading,
         controls,
         effect,
         games,
@@ -68,7 +71,7 @@ async function application(
         },
     };
     await app.start(initialGame);
-    return { app, canvas, launcher, button, effect };
+    return { app, canvas, launcher, loading, button, effect };
 }
 function gameEntry(id, load = async () => ({ id })) {
     return { id, title: id, year: 1991, engine: "test", supported: true, load };
@@ -96,8 +99,8 @@ function engineInstances(start = async () => {}) {
     return { Engine, instances };
 }
 
-test("the catalog registers all editions without enabling unimplemented games", () => {
-    assert.equal(new Set(GAMES.map(({ id }) => id)).size, 7);
+test("the catalog registers all eight implemented editions", () => {
+    assert.equal(new Set(GAMES.map(({ id }) => id)).size, 8);
     assert.deepEqual(
         GAMES.filter(({ supported }) => supported).map(({ id }) => id),
         [
@@ -108,10 +111,16 @@ test("the catalog registers all editions without enabling unimplemented games", 
             "holiday-1993",
             "holiday-1994",
             "lemmings-2",
+            "the-lemmings-chronicles",
         ],
     );
     assert.equal(GAMES.find(({ id }) => id === "lemmings-2").engine, "tribes");
-    for (const game of GAMES.filter(({ id }) => id !== "lemmings-2"))
+    const chronicles = GAMES.find(({ id }) => id === "the-lemmings-chronicles");
+    assert.equal(chronicles.engine, "chronicles");
+    assert.equal(chronicles.supported, true);
+    for (const game of GAMES.filter(
+        ({ supported, id }) => supported && !["lemmings-2", "the-lemmings-chronicles"].includes(id),
+    ))
         assert.equal(game.engine, "classic");
 });
 
@@ -226,15 +235,21 @@ test("cancelled and superseded edition loads cannot install a stale game", async
     const first = deferred();
     const second = deferred();
     const { Engine, instances } = engineInstances();
-    const { app } = await application(
+    const { app, launcher, loading, canvas } = await application(
         [gameEntry("first", () => first.promise), gameEntry("second", () => second.promise)],
         async () => Engine,
     );
     try {
         const oldLaunch = app.launch("first");
+        assert.equal(launcher.hidden, true);
+        assert.equal(canvas.hidden, true);
+        assert.equal(loading.hidden, false);
+        assert.equal(loading.textContent, "Loading first…");
         const newLaunch = app.launch("second");
+        assert.equal(loading.textContent, "Loading second…");
         second.resolve({ id: "second" });
         assert.equal(await newLaunch, true);
+        assert.equal(loading.hidden, true);
         first.resolve({ id: "first" });
         assert.equal(await oldLaunch, false);
         assert.equal(instances.length, 1);
@@ -268,6 +283,7 @@ test("direct pages launch immediately and selector links preserve native modifie
     );
     try {
         assert.equal(app.currentGame, instances[0]);
+        assert.equal(launcher.children.length, 0);
         assert.equal(instances[0].options.definition.id, "second");
         instances[0].options.onExit();
         assert.equal(launcher.hidden, false);
@@ -300,11 +316,18 @@ test("returning during engine startup stops it and does not refocus the hidden c
         started.resolve();
         await finish.promise;
     });
-    const { app, canvas } = await application([gameEntry("first")], async () => Engine);
+    const { app, canvas, launcher, loading } = await application(
+        [gameEntry("first")],
+        async () => Engine,
+    );
     try {
         const launch = app.launch("first");
         await started.promise;
+        assert.equal(loading.hidden, false);
+        assert.equal(launcher.hidden, true);
         app.returnToLauncher();
+        assert.equal(loading.hidden, true);
+        assert.equal(launcher.hidden, false);
         finish.resolve();
         assert.equal(await launch, false);
         assert.equal(instances[0].destroyCount, 1);
@@ -333,6 +356,7 @@ test("load errors return to the selector and are reported only in the console", 
     console.error = (...args) => errors.push(args);
     try {
         assert.equal(await app.launch("broken"), false);
+        assert.equal(app.loading.hidden, true);
         assert.equal(canvas.hidden, true);
         assert.equal(launcher.hidden, false);
         assert.equal(app.launcher.buttons.get("broken").button.disabled, false);

@@ -1,11 +1,13 @@
 import { createReadStream } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
+import { pipeline } from "node:stream/promises";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gamePages, renderGamePage } from "./game-pages.mjs";
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const types = {
+    ".gz": "application/gzip",
     ".med": "application/octet-stream",
     ".8svx": "application/octet-stream",
     ".voc": "application/octet-stream",
@@ -16,6 +18,29 @@ const types = {
     ".dat": "application/octet-stream",
     ".iff": "application/octet-stream",
     ".anm": "application/octet-stream",
+    ".opus": "audio/ogg",
+    ...Object.fromEntries(
+        [
+            ".aux",
+            ".blk",
+            ".cmp",
+            ".del",
+            ".din",
+            ".fgf",
+            ".fli",
+            ".frl",
+            ".hmi",
+            ".ind",
+            ".ini",
+            ".obj",
+            ".obs",
+            ".pal",
+            ".pat",
+            ".pcx",
+            ".raw",
+            ".sfx",
+        ].map((extension) => [extension, "application/octet-stream"]),
+    ),
 };
 export async function serve(request, response) {
     try {
@@ -41,14 +66,37 @@ export async function serve(request, response) {
         if (path === "/") path = "/index.html";
         const file = resolve(root, "." + path),
             ext = extname(file);
-        if (!file.startsWith(root + sep) || !types[ext] || !(await stat(file)).isFile()) {
+        const info = file.startsWith(root + sep) && types[ext] && (await stat(file));
+        if (!info || !info.isFile()) {
             response.writeHead(404).end("Not found");
             return;
         }
-        response.writeHead(200, { "Content-Type": types[ext], "Cache-Control": "no-cache" });
-        createReadStream(file).pipe(response);
+        const headers = {
+            "Content-Type": types[ext],
+            "Cache-Control": "no-cache",
+            "Content-Length": info.size,
+        };
+        let range;
+        if (file.endsWith(".fli.gz")) {
+            headers["Accept-Ranges"] = "bytes";
+            const match = /^bytes=(\d+)-(\d*)$/.exec(request.headers?.range);
+            if (match) {
+                const start = Number(match[1]);
+                const end = Math.min(Number(match[2] || info.size - 1), info.size - 1);
+                if (start > end) {
+                    response.writeHead(416, { "Content-Range": `bytes */${info.size}` }).end();
+                    return;
+                }
+                range = { start, end };
+                headers["Content-Range"] = `bytes ${start}-${end}/${info.size}`;
+                headers["Content-Length"] = end - start + 1;
+            }
+        }
+        response.writeHead(range ? 206 : 200, headers);
+        if (request.method === "HEAD") response.end();
+        else await pipeline(createReadStream(file, range), response);
     } catch {
-        response.writeHead(404).end("Not found");
+        if (!response.headersSent && !response.destroyed) response.writeHead(404).end("Not found");
     }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

@@ -1,0 +1,1008 @@
+{
+    "reference": "Original resident 0000:8bae, 0000:8bd9 and 0000:8b5d. Raster calls 20e0, 1214, 2144 and audio stop service aea3 return without output. INT 3f dispatches original overlay 2:1c70. Clock instructions and end-of-level eligibility execute unchanged.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "50e42c82ee34516fb01bb1fc0ca3115726f44f1bc840bbc1d00a300f38c9a2dc",
+    "snapshotFields": [
+        "elapsedSeconds",
+        "updatesRemaining",
+        "expired",
+        "stopMusic",
+        "soundIdPlusOne"
+    ],
+    "cases": [
+        {
+            "remaining": 1,
+            "learner": false,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "2f2d125c64f48d6cdf6e43bc3de0e31b184fe8a5dbcea1faf3919ff5779a5e2d",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [419, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [419, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 39,
+                    "values": [0, 20, 0, 0, 28]
+                },
+                {
+                    "tick": 239,
+                    "values": [10, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 1,
+            "learner": false,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "3d111dc5f2dae05ab01da4198731765ea502371ae610ac460a6c4fb656498292",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [419, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [419, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 39,
+                    "values": [420, 20, 1, 0, 28]
+                },
+                {
+                    "tick": 239,
+                    "values": [420, 20, 1, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 1,
+            "learner": true,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "dfdd872ca11fe7aaa7a2d62a5b39d65b561706f6aa6b497b985b7527bf29da7f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [419, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [419, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [10, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 1,
+            "learner": true,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "dfdd872ca11fe7aaa7a2d62a5b39d65b561706f6aa6b497b985b7527bf29da7f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [419, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [419, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [419, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [10, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 6,
+            "learner": false,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "82dd46f148df53dc7ba304b74dd0a91308f9b4da1777809ddb27e8969e366b9e",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [414, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [414, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 39,
+                    "values": [415, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 59,
+                    "values": [416, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 79,
+                    "values": [417, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 99,
+                    "values": [418, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 119,
+                    "values": [419, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 139,
+                    "values": [0, 20, 0, 0, 28]
+                },
+                {
+                    "tick": 239,
+                    "values": [5, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 6,
+            "learner": false,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "da365f772ba1f1e9724680def10c98796a8ba20741c13e9fad4035592475eb2f",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [414, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [414, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 39,
+                    "values": [415, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 59,
+                    "values": [416, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 79,
+                    "values": [417, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 99,
+                    "values": [418, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 119,
+                    "values": [419, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 139,
+                    "values": [420, 20, 1, 0, 28]
+                },
+                {
+                    "tick": 239,
+                    "values": [420, 20, 1, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 6,
+            "learner": true,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "d3bed929460b61e26396dbc3b89980d3bddb9e34bd435b92c72f058ffe42cee0",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [414, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [414, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [5, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 6,
+            "learner": true,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "d3bed929460b61e26396dbc3b89980d3bddb9e34bd435b92c72f058ffe42cee0",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [414, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [414, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [414, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [5, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 7,
+            "learner": false,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "f32ff90917d56c4d253a6d723b4ce7930d85f8b2e65468d3c9c8b878becdc92e",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [413, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [413, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 39,
+                    "values": [414, 20, 0, 1, 0]
+                },
+                {
+                    "tick": 59,
+                    "values": [415, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 79,
+                    "values": [416, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 99,
+                    "values": [417, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 119,
+                    "values": [418, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 139,
+                    "values": [419, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 159,
+                    "values": [0, 20, 0, 0, 28]
+                },
+                {
+                    "tick": 239,
+                    "values": [4, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 7,
+            "learner": false,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "e3d9a6cdf5a00621d2a9fa2c9269e63f9edc90c112730168828e99f6105289d8",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [413, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [413, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 39,
+                    "values": [414, 20, 0, 1, 0]
+                },
+                {
+                    "tick": 59,
+                    "values": [415, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 79,
+                    "values": [416, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 99,
+                    "values": [417, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 119,
+                    "values": [418, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 139,
+                    "values": [419, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 159,
+                    "values": [420, 20, 1, 0, 28]
+                },
+                {
+                    "tick": 239,
+                    "values": [420, 20, 1, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 7,
+            "learner": true,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "b9b3a46376d7d2dce95f2190143e2c6651ac2322bed05590b06da7a101f3e890",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [413, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [413, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [4, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 7,
+            "learner": true,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "b9b3a46376d7d2dce95f2190143e2c6651ac2322bed05590b06da7a101f3e890",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [413, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [413, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [413, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [4, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 60,
+            "learner": false,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "464846217ee75dc9ce6819bc96b7b706dda9efe9fcb43fd6af6f07e309ea7221",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [360, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [360, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [371, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 60,
+            "learner": false,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "464846217ee75dc9ce6819bc96b7b706dda9efe9fcb43fd6af6f07e309ea7221",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [360, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [360, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [371, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 60,
+            "learner": true,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "464846217ee75dc9ce6819bc96b7b706dda9efe9fcb43fd6af6f07e309ea7221",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [360, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [360, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [371, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 60,
+            "learner": true,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "464846217ee75dc9ce6819bc96b7b706dda9efe9fcb43fd6af6f07e309ea7221",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [360, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [360, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [360, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [371, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 61,
+            "learner": false,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "170a2927366ecce635e840f48163e080bd7f95d5358f6960b548bcac61055d21",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [359, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [359, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [370, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 61,
+            "learner": false,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "170a2927366ecce635e840f48163e080bd7f95d5358f6960b548bcac61055d21",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [359, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [359, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [370, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 61,
+            "learner": true,
+            "allowTimeout": false,
+            "ticks": 240,
+            "framesSha256": "170a2927366ecce635e840f48163e080bd7f95d5358f6960b548bcac61055d21",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [359, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [359, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [370, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 61,
+            "learner": true,
+            "allowTimeout": true,
+            "ticks": 240,
+            "framesSha256": "170a2927366ecce635e840f48163e080bd7f95d5358f6960b548bcac61055d21",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [359, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [359, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [359, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 239,
+                    "values": [370, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 420,
+            "learner": false,
+            "allowTimeout": false,
+            "ticks": 8500,
+            "framesSha256": "24450d6176055c9410e9463d4162f0200288d337f3cb87e5a6699afe73ef0dc5",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [0, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [0, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 8299,
+                    "values": [414, 20, 0, 1, 0]
+                },
+                {
+                    "tick": 8319,
+                    "values": [415, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8339,
+                    "values": [416, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8359,
+                    "values": [417, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8379,
+                    "values": [418, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8399,
+                    "values": [419, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8419,
+                    "values": [0, 20, 0, 0, 28]
+                },
+                {
+                    "tick": 8499,
+                    "values": [4, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 420,
+            "learner": false,
+            "allowTimeout": true,
+            "ticks": 8500,
+            "framesSha256": "102eb316ba312c50cd35b4202a4e2459ca102d9d39b5e504ae391f8efd1ca442",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [0, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [0, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 8299,
+                    "values": [414, 20, 0, 1, 0]
+                },
+                {
+                    "tick": 8319,
+                    "values": [415, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8339,
+                    "values": [416, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8359,
+                    "values": [417, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8379,
+                    "values": [418, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8399,
+                    "values": [419, 20, 0, 0, 35]
+                },
+                {
+                    "tick": 8419,
+                    "values": [420, 20, 1, 0, 28]
+                },
+                {
+                    "tick": 8499,
+                    "values": [420, 20, 1, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 420,
+            "learner": true,
+            "allowTimeout": false,
+            "ticks": 8500,
+            "framesSha256": "6494f6f67d8429da9f202b3292ad6f607b02384693dcfed85c5724a6a1371b82",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [0, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [0, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 8499,
+                    "values": [4, 20, 0, 0, 0]
+                }
+            ]
+        },
+        {
+            "remaining": 420,
+            "learner": true,
+            "allowTimeout": true,
+            "ticks": 8500,
+            "framesSha256": "6494f6f67d8429da9f202b3292ad6f607b02384693dcfed85c5724a6a1371b82",
+            "samples": [
+                {
+                    "tick": 0,
+                    "values": [0, 19, 0, 0, 0]
+                },
+                {
+                    "tick": 9,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 10,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 29,
+                    "values": [0, 10, 0, 0, 0]
+                },
+                {
+                    "tick": 30,
+                    "values": [0, 9, 0, 0, 0]
+                },
+                {
+                    "tick": 8499,
+                    "values": [4, 20, 0, 0, 0]
+                }
+            ]
+        }
+    ],
+    "rewinds": [
+        {
+            "elapsed": 0,
+            "expected": [0, 13, 0]
+        },
+        {
+            "elapsed": 1,
+            "expected": [0, 13, 0]
+        },
+        {
+            "elapsed": 59,
+            "expected": [0, 13, 0]
+        },
+        {
+            "elapsed": 60,
+            "expected": [0, 13, 0]
+        },
+        {
+            "elapsed": 61,
+            "expected": [1, 13, 0]
+        },
+        {
+            "elapsed": 119,
+            "expected": [59, 13, 0]
+        },
+        {
+            "elapsed": 120,
+            "expected": [60, 13, 0]
+        },
+        {
+            "elapsed": 419,
+            "expected": [359, 13, 0]
+        }
+    ]
+}

@@ -1,0 +1,156 @@
+{
+    "reference": "Original overlay 2, 2f92:7597, with original resident collision reads and pre-mapped rows.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "50e42c82ee34516fb01bb1fc0ca3115726f44f1bc840bbc1d00a300f38c9a2dc",
+    "flags": [2097152, 128, 8, 268435456, 537919488, 4194304, 2147483648, 1073741824, 134217728],
+    "queries": 12,
+    "patterns": 16,
+    "count": 1728,
+    "resultSha256": "44816bafbab3197ca779b7a10529fd07605d3ae7c8d49e580e4137c8fa1093df",
+    "examples": [
+        {
+            "flag": 2097152,
+            "pattern": 0,
+            "query": 0,
+            "result": 32
+        },
+        {
+            "flag": 2097152,
+            "pattern": 0,
+            "query": 1,
+            "result": 32
+        },
+        {
+            "flag": 2097152,
+            "pattern": 0,
+            "query": 7,
+            "result": 32
+        },
+        {
+            "flag": 2097152,
+            "pattern": 0,
+            "query": 10,
+            "result": 32
+        },
+        {
+            "flag": 2097152,
+            "pattern": 5,
+            "query": 0,
+            "result": 69
+        },
+        {
+            "flag": 2097152,
+            "pattern": 5,
+            "query": 1,
+            "result": 69
+        },
+        {
+            "flag": 2097152,
+            "pattern": 5,
+            "query": 7,
+            "result": 69
+        },
+        {
+            "flag": 2097152,
+            "pattern": 5,
+            "query": 10,
+            "result": 32
+        },
+        {
+            "flag": 2097152,
+            "pattern": 15,
+            "query": 0,
+            "result": 143
+        },
+        {
+            "flag": 2097152,
+            "pattern": 15,
+            "query": 1,
+            "result": 143
+        },
+        {
+            "flag": 2097152,
+            "pattern": 15,
+            "query": 7,
+            "result": 143
+        },
+        {
+            "flag": 2097152,
+            "pattern": 15,
+            "query": 10,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 0,
+            "query": 0,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 0,
+            "query": 1,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 0,
+            "query": 7,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 0,
+            "query": 10,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 5,
+            "query": 0,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 5,
+            "query": 1,
+            "result": 255
+        },
+        {
+            "flag": 268435456,
+            "pattern": 5,
+            "query": 7,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 5,
+            "query": 10,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 15,
+            "query": 0,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 15,
+            "query": 1,
+            "result": 255
+        },
+        {
+            "flag": 268435456,
+            "pattern": 15,
+            "query": 7,
+            "result": 32
+        },
+        {
+            "flag": 268435456,
+            "pattern": 15,
+            "query": 10,
+            "result": 32
+        }
+    ]
+}

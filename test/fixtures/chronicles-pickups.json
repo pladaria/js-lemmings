@@ -1,0 +1,13 @@
+{
+    "reference": "Original overlay 2, 2f92:ccd8, including original probes and resident pickup reservation. No instructions are replaced.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "overlaySha256": "50e42c82ee34516fb01bb1fc0ca3115726f44f1bc840bbc1d00a300f38c9a2dc",
+    "categories": [0, 3, 5, 8],
+    "poses": [27, 29, 33, 34],
+    "commands": [0, 28, 46, 47],
+    "tools": [0, 1, 6],
+    "placements": [1, 2, 3],
+    "reserved": [0, 1, 3],
+    "count": 3456,
+    "resultSha256": "2ad54b01404f4a3c5b24233466005cb6895f1714af70323432c4a9f20402dddb"
+}

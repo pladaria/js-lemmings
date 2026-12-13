@@ -37,7 +37,7 @@ export class CanvasDisplay {
         }
         this.button = controls.querySelector("button");
         this.panel = controls.querySelector("#display-settings");
-        for (const input of controls.querySelectorAll("input")) {
+        for (const input of controls.querySelectorAll("input[type=checkbox]")) {
             if (input.name === "fullscreen") {
                 this.fullscreenInput = input;
                 input.disabled = !document.fullscreenEnabled;
@@ -61,8 +61,40 @@ export class CanvasDisplay {
             this.resize();
         });
         this.listen(this.button, "click", () => this.setOpen(this.panel.hidden));
-        this.listen(document, "pointerdown", (event) => {
-            if (!controls.contains(event.target)) this.setOpen(false);
+        let dismissing = false;
+        this.listen(
+            document,
+            "pointerdown",
+            (event) => {
+                const outside = event.target === controls || !controls.contains(event.target);
+                dismissing = !this.panel.hidden && outside;
+                if (!dismissing) return;
+                event.preventDefault();
+                event.stopPropagation();
+                // Keep moves and release off the canvas even after the panel disappears.
+                controls.setPointerCapture(event.pointerId);
+                this.setOpen(false);
+                if (!this.canvas.hidden) this.canvas.focus();
+            },
+            true,
+        );
+        this.listen(
+            document,
+            "click",
+            (event) => {
+                // Touch can synthesize a click on the underlying link after pointer capture ends.
+                if (!dismissing || event.detail === 0) return;
+                dismissing = false;
+                event.preventDefault();
+                event.stopPropagation();
+            },
+            true,
+        );
+        this.listen(controls, "pointerup", (event) => {
+            if (event.target === controls) event.stopPropagation();
+        });
+        this.listen(controls, "contextmenu", (event) => {
+            if (event.target === controls) event.preventDefault();
         });
         this.listen(controls, "keydown", (event) => {
             // Options must not trigger gameplay shortcuts such as Space or Escape.
@@ -78,9 +110,9 @@ export class CanvasDisplay {
         this.observer.observe(canvas, { attributes: true, attributeFilter: ["width", "height"] });
         this.resize();
     }
-    listen(target, event, callback) {
-        target.addEventListener(event, callback);
-        this.listeners.push(() => target.removeEventListener(event, callback));
+    listen(target, event, callback, options) {
+        target.addEventListener(event, callback, options);
+        this.listeners.push(() => target.removeEventListener(event, callback, options));
     }
     setOpen(open) {
         this.panel.hidden = !open;

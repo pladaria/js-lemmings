@@ -10,7 +10,7 @@ import { TribesTextGraphics } from "./graphics/text.mjs";
 import { TribesGameplayGraphics } from "./graphics/gameplay.mjs";
 import { TribesPaletteFade } from "./graphics/palette.mjs";
 import { createTribesScene } from "./frontend/index.mjs";
-import { TribesMapDrag } from "./input/map-drag.mjs";
+import { MapDrag } from "../../platform/map-drag.mjs";
 import { WheelScroll } from "../../platform/wheel-scroll.mjs";
 
 // BIOS mode 13h's 25.175 MHz dot clock, 800 clocks/line and 449 lines/retrace.
@@ -64,7 +64,7 @@ export class TribesGame {
         };
         this.primaryPointer = null;
         this.fastForwardPointer = null;
-        this.mapDrag = new TribesMapDrag(canvas, {
+        this.mapDrag = new MapDrag(canvas, {
             enabled: () =>
                 !this.disposed && this.screen === "game" && !this.loading && !this.transition,
             position: (event) => this.pointerPosition(event),

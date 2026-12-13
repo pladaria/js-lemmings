@@ -102,11 +102,17 @@ test("display controls persist options, handle resizing and isolate keyboard sho
             querySelector: (selector) => (selector === "button" ? button : panel),
             querySelectorAll: () => inputs,
             contains: (target) => [controls, button, ...inputs].includes(target),
+            setPointerCapture(pointerId) {
+                this.captured = pointerId;
+            },
         });
         const viewport = { width: 1920, height: 1080 };
         const canvas = {
             width: 640,
             height: 350,
+            focus() {
+                this.focused = true;
+            },
             style: {},
             parentElement: { getBoundingClientRect: () => viewport },
         };
@@ -136,8 +142,24 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         assert.equal(panel.hidden, true);
         assert.equal(button.focused, true);
         button.dispatchEvent(new Event("click"));
-        document.dispatchEvent(new Event("pointerdown"));
+        const outside = Object.assign(new Event("pointerdown", { cancelable: true }), {
+            pointerId: 7,
+        });
+        document.dispatchEvent(outside);
         assert.equal(panel.hidden, true);
+        assert.equal(outside.defaultPrevented, true);
+        assert.equal(outside.cancelBubble, true);
+        assert.equal(controls.captured, 7);
+        assert.equal(canvas.focused, true);
+        const tap = Object.assign(new Event("click", { cancelable: true }), { detail: 1 });
+        document.dispatchEvent(tap);
+        assert.equal(tap.defaultPrevented, true);
+        assert.equal(tap.cancelBubble, true);
+        const next = new Event("pointerdown", { cancelable: true });
+        document.dispatchEvent(next);
+        assert.equal(next.defaultPrevented, false);
+        assert.equal(next.cancelBubble, false);
+        assert.equal(controls.captured, 7);
 
         viewport.width = 800;
         viewport.height = 600;

@@ -1,0 +1,1958 @@
+{
+    "reference": "Unmodified title/VGA/SVGA map input (8640/8e13/8b0d) and render (91f5/9899), ordered as in runFrontend. Both display pages retain their own pixels. Pointer positions change after 17 updates, visiting each control and empty space. Hint pictures are omitted from this outline trace.",
+    "cases": [
+        {
+            "screen": "title",
+            "frames": [
+                {
+                    "page": 1,
+                    "point": [150, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 100],
+                    "draws": 202,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [120, 45],
+                    "draws": 202,
+                    "digest": "1975db2b4c9b7c62a15c8245e6afc386aaf1f4965149a1fcc920954b1fde97bb"
+                },
+                {
+                    "page": 1,
+                    "point": [120, 45],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [120, 45],
+                    "draws": 202,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [120, 45],
+                    "draws": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "page": 0,
+                    "point": [120, 45],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [120, 45],
+                    "draws": 120,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [120, 45],
+                    "draws": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "page": 1,
+                    "point": [120, 45],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [120, 45],
+                    "draws": 120,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [120, 45],
+                    "draws": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "page": 0,
+                    "point": [120, 45],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [120, 45],
+                    "draws": 120,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [120, 45],
+                    "draws": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "page": 1,
+                    "point": [120, 45],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [120, 45],
+                    "draws": 120,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [120, 45],
+                    "draws": 120,
+                    "digest": "b95166b56f60a7a260a5b30513e48405fe4a9bc8756d70a88453ab899ad993be"
+                },
+                {
+                    "page": 0,
+                    "point": [120, 45],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [35, 100],
+                    "draws": 120,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "page": 1,
+                    "point": [35, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "page": 0,
+                    "point": [35, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "page": 1,
+                    "point": [35, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "page": 0,
+                    "point": [35, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "page": 1,
+                    "point": [35, 100],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [35, 100],
+                    "draws": 192,
+                    "digest": "4a84939cbdc2f15497e5fd1e3d9df84ae6f3a443b0d58f187b85c47dde1f53d7"
+                },
+                {
+                    "page": 0,
+                    "point": [195, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [195, 120],
+                    "draws": 192,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "page": 1,
+                    "point": [195, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "page": 0,
+                    "point": [195, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "page": 1,
+                    "point": [195, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "page": 0,
+                    "point": [195, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "page": 1,
+                    "point": [195, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [195, 120],
+                    "draws": 225,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [210, 170],
+                    "draws": 225,
+                    "digest": "7c232a92a5e59eadfe2e26593418d1930d7c21501c968982d2ac1ac9582027b6"
+                },
+                {
+                    "page": 0,
+                    "point": [210, 170],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [210, 170],
+                    "draws": 225,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [210, 170],
+                    "draws": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "page": 1,
+                    "point": [210, 170],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [210, 170],
+                    "draws": 149,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [210, 170],
+                    "draws": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "page": 0,
+                    "point": [210, 170],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [210, 170],
+                    "draws": 149,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [210, 170],
+                    "draws": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "page": 1,
+                    "point": [210, 170],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [210, 170],
+                    "draws": 149,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [210, 170],
+                    "draws": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "page": 0,
+                    "point": [210, 170],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [210, 170],
+                    "draws": 149,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [210, 170],
+                    "draws": 149,
+                    "digest": "c0ef8f6fdce2d07a11daf8dea53c6958cc65c94671b2d9de73384c7483f023f0"
+                },
+                {
+                    "page": 1,
+                    "point": [210, 170],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 190],
+                    "draws": 149,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 190],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 190],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 190],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 190],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 190],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 190],
+                    "draws": 226,
+                    "digest": "9dd36e7bffc6e9c3335c4ae12c20a4e44867680d7d81bc23371cf9a646e91818"
+                },
+                {
+                    "page": 1,
+                    "point": [280, 125],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [280, 125],
+                    "draws": 226,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "page": 0,
+                    "point": [280, 125],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "page": 1,
+                    "point": [280, 125],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "page": 0,
+                    "point": [280, 125],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "page": 1,
+                    "point": [280, 125],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "page": 0,
+                    "point": [280, 125],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [280, 125],
+                    "draws": 97,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 30],
+                    "draws": 97,
+                    "digest": "0d92b1457e656a58eaa8b287b4c6dbed3b57cb1a7d92869ad0d9366679de0d07"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 30],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 30],
+                    "draws": 97,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 30],
+                    "draws": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 30],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 30],
+                    "draws": 174,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 30],
+                    "draws": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 30],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 30],
+                    "draws": 174,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 30],
+                    "draws": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 30],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 30],
+                    "draws": 174,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 30],
+                    "draws": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 30],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 30],
+                    "draws": 174,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [150, 30],
+                    "draws": 174,
+                    "digest": "88946cc4668b3a8fa045c983281d8a014fcf51b84a10375b0e7031b3129185c6"
+                },
+                {
+                    "page": 0,
+                    "point": [150, 30],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 174,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                }
+            ]
+        },
+        {
+            "screen": "map",
+            "frames": [
+                {
+                    "page": 1,
+                    "point": [30, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [30, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "9d246ff82ae4470f16b450a7bfcf19c7b816e012016c598658436c88e796deea"
+                },
+                {
+                    "page": 0,
+                    "point": [30, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "fb7c48dcda477f50891ee30d52dbff02862d3dcf7bf86be73bd9bc1d453056ca"
+                },
+                {
+                    "page": 1,
+                    "point": [30, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "9d246ff82ae4470f16b450a7bfcf19c7b816e012016c598658436c88e796deea"
+                },
+                {
+                    "page": 0,
+                    "point": [30, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "fb7c48dcda477f50891ee30d52dbff02862d3dcf7bf86be73bd9bc1d453056ca"
+                },
+                {
+                    "page": 1,
+                    "point": [30, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "9d246ff82ae4470f16b450a7bfcf19c7b816e012016c598658436c88e796deea"
+                },
+                {
+                    "page": 0,
+                    "point": [30, 120],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [30, 120],
+                    "draws": 166,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [220, 110],
+                    "draws": 166,
+                    "digest": "fb7c48dcda477f50891ee30d52dbff02862d3dcf7bf86be73bd9bc1d453056ca"
+                },
+                {
+                    "page": 1,
+                    "point": [220, 110],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [220, 110],
+                    "draws": 166,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [220, 110],
+                    "draws": 271,
+                    "digest": "8fc67b5f5197594070c7a0bcc31ece2e19facd4a6739e70376db3dd0124cf4c6"
+                },
+                {
+                    "page": 0,
+                    "point": [220, 110],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [220, 110],
+                    "draws": 271,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [220, 110],
+                    "draws": 271,
+                    "digest": "2432a7beed630cb369f2ab013b5b2fc4d47e6cae589d0513df664ad90139df70"
+                },
+                {
+                    "page": 1,
+                    "point": [220, 110],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [220, 110],
+                    "draws": 271,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [220, 110],
+                    "draws": 271,
+                    "digest": "8fc67b5f5197594070c7a0bcc31ece2e19facd4a6739e70376db3dd0124cf4c6"
+                },
+                {
+                    "page": 0,
+                    "point": [220, 110],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [220, 110],
+                    "draws": 271,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [220, 110],
+                    "draws": 271,
+                    "digest": "2432a7beed630cb369f2ab013b5b2fc4d47e6cae589d0513df664ad90139df70"
+                },
+                {
+                    "page": 1,
+                    "point": [220, 110],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [220, 110],
+                    "draws": 271,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [220, 110],
+                    "draws": 271,
+                    "digest": "8fc67b5f5197594070c7a0bcc31ece2e19facd4a6739e70376db3dd0124cf4c6"
+                },
+                {
+                    "page": 0,
+                    "point": [220, 110],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [250, 180],
+                    "draws": 271,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "cdb686df4c5edd554aabda89f084b7ba2919c8777325dcb8a953fe5bcd859a0c"
+                },
+                {
+                    "page": 1,
+                    "point": [250, 180],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "bd2f3bea682c664cb1ffef0d5feeefd0847e682625f850145230e63ba4a33357"
+                },
+                {
+                    "page": 0,
+                    "point": [250, 180],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "cdb686df4c5edd554aabda89f084b7ba2919c8777325dcb8a953fe5bcd859a0c"
+                },
+                {
+                    "page": 1,
+                    "point": [250, 180],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "bd2f3bea682c664cb1ffef0d5feeefd0847e682625f850145230e63ba4a33357"
+                },
+                {
+                    "page": 0,
+                    "point": [250, 180],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "cdb686df4c5edd554aabda89f084b7ba2919c8777325dcb8a953fe5bcd859a0c"
+                },
+                {
+                    "page": 1,
+                    "point": [250, 180],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [250, 180],
+                    "draws": 333,
+                    "digest": "bd2f3bea682c664cb1ffef0d5feeefd0847e682625f850145230e63ba4a33357"
+                },
+                {
+                    "page": 0,
+                    "point": [85, 60],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [85, 60],
+                    "draws": 333,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "222a4db398b216f136110efebad348d8f896831b3f5ea501236f742bb34955f5"
+                },
+                {
+                    "page": 1,
+                    "point": [85, 60],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "0baf006ce5e096b12d90d8c3db17c3b43e1e95e0b6efe0b91e4b1a9f26704a3f"
+                },
+                {
+                    "page": 0,
+                    "point": [85, 60],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "222a4db398b216f136110efebad348d8f896831b3f5ea501236f742bb34955f5"
+                },
+                {
+                    "page": 1,
+                    "point": [85, 60],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "0baf006ce5e096b12d90d8c3db17c3b43e1e95e0b6efe0b91e4b1a9f26704a3f"
+                },
+                {
+                    "page": 0,
+                    "point": [85, 60],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "222a4db398b216f136110efebad348d8f896831b3f5ea501236f742bb34955f5"
+                },
+                {
+                    "page": 1,
+                    "point": [85, 60],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [85, 60],
+                    "draws": 96,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 96,
+                    "digest": "0baf006ce5e096b12d90d8c3db17c3b43e1e95e0b6efe0b91e4b1a9f26704a3f"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 96,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 0,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                },
+                {
+                    "page": 1,
+                    "point": [300, 10],
+                    "draws": 0,
+                    "digest": "17b3cc89801400b2c9a54a4439b975ab9c8e94d00920a70f75a56d5720a1a8cd"
+                }
+            ]
+        },
+        {
+            "screen": "smap",
+            "frames": [
+                {
+                    "page": 1,
+                    "point": [60, 240],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [60, 240],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "006968e660da9cf38294863aa04f0112c7bbcbcad24620fe90cfb1e94d5e332f"
+                },
+                {
+                    "page": 0,
+                    "point": [60, 240],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "8f9c535c704924c08502ff5c8522c8ee8c210361bc89a72b0fe2718338131337"
+                },
+                {
+                    "page": 1,
+                    "point": [60, 240],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "006968e660da9cf38294863aa04f0112c7bbcbcad24620fe90cfb1e94d5e332f"
+                },
+                {
+                    "page": 0,
+                    "point": [60, 240],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "8f9c535c704924c08502ff5c8522c8ee8c210361bc89a72b0fe2718338131337"
+                },
+                {
+                    "page": 1,
+                    "point": [60, 240],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "006968e660da9cf38294863aa04f0112c7bbcbcad24620fe90cfb1e94d5e332f"
+                },
+                {
+                    "page": 0,
+                    "point": [60, 240],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [60, 240],
+                    "draws": 491,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [440, 220],
+                    "draws": 491,
+                    "digest": "8f9c535c704924c08502ff5c8522c8ee8c210361bc89a72b0fe2718338131337"
+                },
+                {
+                    "page": 1,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [440, 220],
+                    "draws": 491,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [440, 220],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [500, 360],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [500, 360],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "67f62778026c7c6425478cbf0f18e2c79f3f2be4413ae55c10a1ab9ed4b6aafd"
+                },
+                {
+                    "page": 0,
+                    "point": [500, 360],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "2f93a1a90bcddce65220d4be9c2bbf01f886f121369657aeaa54e59b07d65239"
+                },
+                {
+                    "page": 1,
+                    "point": [500, 360],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "67f62778026c7c6425478cbf0f18e2c79f3f2be4413ae55c10a1ab9ed4b6aafd"
+                },
+                {
+                    "page": 0,
+                    "point": [500, 360],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "2f93a1a90bcddce65220d4be9c2bbf01f886f121369657aeaa54e59b07d65239"
+                },
+                {
+                    "page": 1,
+                    "point": [500, 360],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "67f62778026c7c6425478cbf0f18e2c79f3f2be4413ae55c10a1ab9ed4b6aafd"
+                },
+                {
+                    "page": 0,
+                    "point": [500, 360],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [500, 360],
+                    "draws": 447,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [170, 120],
+                    "draws": 447,
+                    "digest": "2f93a1a90bcddce65220d4be9c2bbf01f886f121369657aeaa54e59b07d65239"
+                },
+                {
+                    "page": 1,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [170, 120],
+                    "draws": 447,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [170, 120],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 0,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                },
+                {
+                    "page": 1,
+                    "point": [600, 20],
+                    "draws": 0,
+                    "digest": "e9789de2e4cee13343471b3a737c51586974c4834be557c4775f68e80e806e09"
+                }
+            ]
+        }
+    ]
+}

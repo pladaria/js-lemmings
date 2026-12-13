@@ -1,0 +1,154 @@
+{
+    "reference": "Original resident 0000:5edc and collision-region reader 5dbe. Collision rows are pre-mapped; no instructions are replaced.",
+    "residentSha256": "25dc8fa04493c6a64954ebfd444f37e785d3d0b92ab7625f37ab16688e60d126",
+    "cases": [
+        {
+            "fields": 0,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 1,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 2,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 4,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 8,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 16,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 32,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 64,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 128,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 256,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 512,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 1024,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 2048,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 4096,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 8192,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 16384,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 32768,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 65536,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 131072,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 262144,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 524288,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 1048576,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 2097152,
+            "layers": [1, 0, 0, 0, 0, 0]
+        },
+        {
+            "fields": 4194304,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 8388608,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 16777216,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 33554432,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 67108864,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 134217728,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 268435456,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 536870912,
+            "layers": [1, 1, 1, 1, 1, 1]
+        },
+        {
+            "fields": 1073741824,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 2147483648,
+            "layers": [1, 0, 1, 1, 1, 0]
+        },
+        {
+            "fields": 2149580800,
+            "layers": [1, 0, 0, 0, 0, 0]
+        },
+        {
+            "fields": 1208090368,
+            "layers": [1, 1, 1, 1, 1, 0]
+        },
+        {
+            "fields": 2820800256,
+            "layers": [1, 0, 0, 0, 0, 0]
+        },
+        {
+            "fields": 4294967295,
+            "layers": [1, 0, 0, 0, 0, 0]
+        }
+    ]
+}
