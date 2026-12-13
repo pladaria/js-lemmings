@@ -1,5 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { fetchChroniclesAsset } from "./chronicles-local-fetch.mjs";
+import { ChroniclesResources } from "../src/engines/chronicles/assets/resources.mjs";
+import { ChroniclesLevelSession } from "../src/engines/chronicles/level-session.mjs";
+import { ChroniclesToolStack, ToolKind } from "../src/engines/chronicles/tools.mjs";
+import { LemmingState } from "../src/engines/chronicles/lemming-states.mjs";
+import { ToolDirection } from "../src/engines/chronicles/tool-selection.mjs";
+import { ToolbarAction } from "../src/engines/chronicles/input/action-types.mjs";
+import { ReplayCommand } from "../src/engines/chronicles/replay/commands.mjs";
 import { ChroniclesBrowserInput } from "../src/engines/chronicles/input/browser.mjs";
 import { ChroniclesViewport } from "../src/engines/chronicles/graphics/viewport.mjs";
 
@@ -126,4 +134,115 @@ test("CRT pointer conversion, cursor visibility and listener cleanup stay isolat
     assert.equal(h.captures.size, 0);
     h.pointer("wheel", { deltaX: 0, deltaY: 120 });
     assert.equal(h.session.viewport.x, 100, "destroyed input cannot scroll the old level");
+});
+
+async function toolSession(t, kind, pointerType = "touch") {
+    const data = new ChroniclesResources(
+        { assetsURL: new URL("../assets/the-lemmings-chronicles/", import.meta.url) },
+        { fetch: fetchChroniclesAsset },
+    );
+    const h = setup();
+    t.after(() => {
+        h.input.destroy();
+        data.destroy();
+    });
+    // The first walker has room to build on level 1 and dig on level 2.
+    const level = await data.loadLevel(kind === ToolKind.BRICK ? 1 : 2);
+    const session = new ChroniclesLevelSession(
+        level,
+        await data.loadCommon(),
+        await data.loadSpriteBanks(level),
+    );
+    const { input, world, viewport } = session;
+    Object.assign(h.session, { input, world, viewport });
+    const advance = (count) => {
+        for (let i = 0; i < count; i++) session.step();
+    };
+    advance(60);
+    const actor = world.lemmings[0];
+    actor.carriedTool = new ChroniclesToolStack(kind);
+    input.selectAction(ToolbarAction.USE);
+    const x = actor.motion.x + 8 - viewport.x;
+    const y = actor.motion.y + 8 - viewport.y;
+    const send = (type, dx = 0, dy = 0, pointerId = 1) =>
+        h.pointer(type, {
+            pointerType,
+            pointerId,
+            button: type === "pointermove" ? -1 : 0,
+            buttons: type === "pointerup" ? 0 : 1,
+            clientX: (x + dx) * 2,
+            clientY: (y + dy) * 2,
+        });
+    const directions = () =>
+        session.replay
+            .snapshot()
+            .filter((event) => event.type === ReplayCommand.DIRECTION)
+            .map((event) => event.direction);
+    return { actor, selection: world.toolSelection, send, advance, directions };
+}
+
+test("a mouse drag builds in the release direction even between preview updates", async (t) => {
+    const h = await toolSession(t, ToolKind.BRICK, "mouse");
+    h.send("pointerdown");
+    h.send("pointermove", -30, -30);
+    h.advance(2);
+    assert.equal(h.selection.preview, ToolDirection.UP_LEFT);
+    h.send("pointerup", 30, -30);
+    h.advance(8);
+    assert.equal(h.actor.state, LemmingState.CONSTRUCTING);
+    assert.equal(h.actor.direction, 1);
+    assert.deepEqual(h.directions(), [ToolDirection.UP_RIGHT]);
+});
+
+test("a quick touch drag waits for the spade and records one confirmation", async (t) => {
+    const h = await toolSession(t, ToolKind.SPADE);
+    h.send("pointerdown");
+    h.send("pointerup", 0, 25);
+    h.advance(2);
+    assert.deepEqual(h.directions(), []);
+    h.advance(12);
+    assert.equal(h.actor.state, LemmingState.DIGGING);
+    assert.deepEqual(h.directions(), [ToolDirection.DOWN]);
+});
+
+test("releasing over the lemming leaves the direction open for a second tap", async (t) => {
+    const h = await toolSession(t, ToolKind.BRICK);
+    h.send("pointerdown");
+    h.send("pointermove", -30, -30);
+    h.send("pointerup", 6, 0);
+    h.advance(5);
+    assert.equal(h.selection.open, true);
+    assert.deepEqual(h.directions(), []);
+    h.send("pointerdown", 30, -30);
+    h.send("pointerup", 30, -30);
+    h.advance(8);
+    assert.equal(h.actor.state, LemmingState.CONSTRUCTING);
+    assert.equal(h.selection.choice, ToolDirection.UP_RIGHT);
+});
+
+test("slight movement across the edge of a lemming still counts as a tap", async (t) => {
+    const h = await toolSession(t, ToolKind.BRICK);
+    h.send("pointerdown", 7, -7);
+    h.send("pointerup", 9, -9);
+    h.advance(5);
+    assert.equal(h.selection.open, true);
+    assert.deepEqual(h.directions(), []);
+});
+
+test("interrupted or invalid drags never confirm construction", async (t) => {
+    for (const end of ["pointercancel", "lostpointercapture", "pan", "invalid"]) {
+        const h = await toolSession(t, ToolKind.BRICK);
+        h.send("pointerdown");
+        h.advance(2);
+        h.send("pointermove", 30, -30);
+        if (end === "pan") {
+            h.send("pointerdown", 50, -30, 2);
+            h.send("pointerup", 30, -30);
+            h.send("pointerup", 50, -30, 2);
+        } else if (end === "invalid") h.send("pointerup", 0, 30);
+        else h.send(end);
+        h.advance(4);
+        assert.equal(h.selection.open, true, end);
+        assert.deepEqual(h.directions(), [], end);
+    }
 });

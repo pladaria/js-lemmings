@@ -1,15 +1,20 @@
 /** Resident 2155 uses strict sixteen-pixel bounds and the actor's current sprite position. */
+export function pointerHitsActor(actor, point) {
+    return (
+        actor.motion.x > point.x - 16 &&
+        actor.motion.x < point.x &&
+        actor.motion.y > point.y - 16 &&
+        actor.motion.y < point.y
+    );
+}
+
 export function actorAtPointer(actors, point, current = null, { cycle = false } = {}) {
     // Actors are inserted oldest first; the original hover list follows them newest first.
     const ordered = actors.filter((actor) => !actor.removed).reverse();
     const index = ordered.indexOf(current);
     const start = index < 0 ? 0 : (index + Number(cycle)) % ordered.length;
     const scan = [...ordered.slice(start), ...ordered.slice(0, start)];
-    const hit = (actor) =>
-        actor.motion.x > point.x - 16 &&
-        actor.motion.x < point.x &&
-        actor.motion.y > point.y - 16 &&
-        actor.motion.y < point.y;
+    const hit = (actor) => pointerHitsActor(actor, point);
     const candidate = scan.find(hit) ?? null;
     if (cycle && !candidate)
         return scan.find((actor) => actor.carriedTool) ?? (index < 0 ? null : current);

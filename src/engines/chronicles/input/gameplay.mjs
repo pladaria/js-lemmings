@@ -2,9 +2,10 @@ import { ReplayCommand } from "../replay/commands.mjs";
 import { ChroniclesKey, chroniclesScanCode, chroniclesKeyCode } from "./keys.mjs";
 import { CollisionField } from "../collision.mjs";
 import { LemmingPose, LemmingState } from "../lemming-states.mjs";
+import { ToolKind } from "../tools.mjs";
 import { ToolbarAction } from "./action-types.mjs";
 import { queueToolbarAction } from "./actions.mjs";
-import { actorAtPointer, toolbarAtPointer } from "./hit-testing.mjs";
+import { actorAtPointer, pointerHitsActor, toolbarAtPointer } from "./hit-testing.mjs";
 import {
     directionAtPointer,
     updateDirectionPermission,
@@ -13,12 +14,15 @@ import {
 import { ChroniclesToolDisplay } from "./tool-display.mjs";
 import { ChroniclesCursorKind } from "../graphics/cursor.mjs";
 
+const TOOL_DRAG_THRESHOLD = 5; // Logical pixels on the 320x200 canvas.
+
 /** Logical input requests; browser listeners only supply pointer/button events. */
 export class ChroniclesGameplayInput {
     constructor(world, viewport, toolbar, { history = { preserveFacing: false } } = {}) {
         Object.assign(this, { world, viewport, toolbar, history });
         this.pointer = null;
         this.primaryHeld = false;
+        this.toolDrag = null;
         this.selectedActor = this.hoveredActor = null;
         this.hoveredTools = null;
         this.fastForward = false;
@@ -44,14 +48,37 @@ export class ChroniclesGameplayInput {
         if (button === 0) {
             this.updateHover();
             command = this.clickCommand();
+            const actor = this.hoveredActor;
+            const kind = actor?.carriedTool?.kind;
+            this.toolDrag =
+                command?.action === ToolbarAction.USE &&
+                (kind === ToolKind.BRICK || kind === ToolKind.SPADE)
+                    ? { actor, start: this.pointer, direction: null }
+                    : null;
         }
         this.events.push({ type: "press", button, command });
     }
 
-    release(button) {
-        if (button === 0) this.primaryHeld = false;
+    release(button, { cancelled = false } = {}) {
+        if (button === 0) {
+            this.primaryHeld = false;
+            if (this.toolDrag) {
+                const direction = cancelled ? null : this.dragDirection();
+                if (direction) this.toolDrag.direction = direction;
+                else this.toolDrag = null;
+            }
+        }
         if (button === 2) this.rightHeld = false;
         this.events.push({ type: "release", button });
+    }
+
+    dragDirection() {
+        const { actor, start } = this.toolDrag;
+        const point = this.pointer;
+        if (!point || point.y >= this.viewport.height) return null;
+        if (Math.hypot(point.x - start.x, point.y - start.y) < TOOL_DRAG_THRESHOLD) return null;
+        if (pointerHitsActor(actor, this.worldPointer)) return null;
+        return directionAtPointer(actor, point, this.viewport);
     }
 
     key(event) {
@@ -89,6 +116,7 @@ export class ChroniclesGameplayInput {
     resetHeld() {
         if (this.rightHeld) this.fastForward = false;
         this.primaryHeld = this.rightHeld = false;
+        this.toolDrag = null;
         this.events.length = 0;
     }
 
@@ -144,12 +172,11 @@ export class ChroniclesGameplayInput {
         const { pointer, world } = this;
         if (!pointer || world.finished) return null;
         if (pointer.y >= this.viewport.height) return { type: ReplayCommand.TOOLBAR, ...pointer };
-        if (world.toolSelection.open)
-            return {
-                type: ReplayCommand.DIRECTION,
-                direction: world.toolSelection.preview,
-                preserveFacing: this.directionPermitted,
-            };
+        if (world.toolSelection.open) {
+            // A second tap can land before a pointer move has updated the preview.
+            const direction = directionAtPointer(world.toolSelection.actor, pointer, this.viewport);
+            return this.directionCommand(direction);
+        }
         if (this.hoveredActor)
             return {
                 type: ReplayCommand.ACTOR_ACTION,
@@ -157,6 +184,15 @@ export class ChroniclesGameplayInput {
                 action: this.toolbar.animation.selected,
             };
         return { type: ReplayCommand.WORLD_CLICK, ...this.worldPointer };
+    }
+
+    directionCommand(direction) {
+        const { toolSelection, collisions } = this.world;
+        return {
+            type: ReplayCommand.DIRECTION,
+            direction,
+            preserveFacing: updateDirectionPermission(toolSelection.actor, collisions, direction),
+        };
     }
 
     /** The same semantic action is used by live input and recorded demonstrations. */
@@ -295,6 +331,16 @@ export class ChroniclesGameplayInput {
                 onCommand(command);
             }
         }
+        // A quick drag can finish before the lemming reaches its tool selection pose.
+        const selection = this.world.toolSelection;
+        if (!admitted && this.toolDrag?.direction && selection.open) {
+            const { actor, direction } = this.toolDrag;
+            this.toolDrag = null;
+            if (selection.actor === actor) {
+                const command = this.directionCommand(direction);
+                if (command.preserveFacing) onCommand(command);
+            }
+        }
         playback?.();
         this.updateToolDisplay();
         this.toolbar.step({
@@ -322,7 +368,9 @@ export class ChroniclesGameplayInput {
                 return;
             }
         }
-        if (this.pointer)
+        if (this.toolDrag?.actor === selection.actor && this.toolDrag.direction)
+            selection.point(this.toolDrag.direction);
+        else if (this.pointer)
             selection.point(
                 directionAtPointer(selection.actor, this.pointer, this.viewport, selection.preview),
             );

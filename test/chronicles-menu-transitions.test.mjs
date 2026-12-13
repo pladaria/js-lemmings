@@ -50,6 +50,8 @@ test("menu fades freeze figures and input; overlays retain the title palette", a
         settle();
         assert.equal(frontend.scene.animation.tick, 0);
         assert.equal(frontend.scene.animation.action, null);
+        for (let retrace = 1; retrace < 4; retrace++) frontend.step();
+        assert.equal(frontend.scene.animation.tick, 0);
         frontend.step();
         assert.equal(frontend.scene.animation.tick, 1);
         await frontend.show({ type: "options" });

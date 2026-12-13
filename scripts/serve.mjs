@@ -38,6 +38,7 @@ const types = {
             ".pat",
             ".pcx",
             ".raw",
+            ".rep",
             ".sfx",
         ].map((extension) => [extension, "application/octet-stream"]),
     ),
@@ -66,13 +67,17 @@ export async function serve(request, response) {
         if (path === "/") path = "/index.html";
         const file = resolve(root, "." + path),
             ext = extname(file);
-        const info = file.startsWith(root + sep) && types[ext] && (await stat(file));
+        const type =
+            ext === ".txt" && file.startsWith(resolve(root, "assets") + sep)
+                ? "text/plain; charset=utf-8"
+                : types[ext];
+        const info = file.startsWith(root + sep) && type && (await stat(file));
         if (!info || !info.isFile()) {
             response.writeHead(404).end("Not found");
             return;
         }
         const headers = {
-            "Content-Type": types[ext],
+            "Content-Type": type,
             "Cache-Control": "no-cache",
             "Content-Length": info.size,
         };

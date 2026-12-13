@@ -48,6 +48,11 @@ mechanics and timing.
   gameplay and menus, reproducing the
   [Paula](https://en.wikipedia.org/wiki/Amiga_Original_Chip_Set#Paula) chip's sampled stereo sound.
 
+**The Lemmings Chronicles only**
+
+- With **Use Tool** selected, drag from a lemming and release to build or dig in that direction. The
+  original two-click controls still work.
+
 ## Run locally
 
 Place the original MS-DOS data files in the matching game directory; See README.md files in each

@@ -23,10 +23,15 @@ const normalize = (draws) =>
         height,
     ]);
 
+function advanceBoatFrame(screen) {
+    for (let retrace = 1; retrace < 4; retrace++) assert.equal(screen.step(), undefined);
+    return screen.step();
+}
+
 test("title idle DEL indices and drawing order match 105 original frontend updates", () => {
-    const animation = new ChroniclesTitleAnimation(layout);
+    const screen = new ChroniclesTitleScreen(null, null, layout);
     for (const expected of reference.idle)
-        assert.deepEqual(animation.step(), { draws: expected, sounds: [] });
+        assert.deepEqual(advanceBoatFrame(screen), { draws: expected, sounds: [] });
 });
 
 test("all five title departures retain original frames, waypoints, sounds and duration", () => {
@@ -70,8 +75,9 @@ test("title figures and hints use original PCX/DEL artwork", async () => {
         for (const action of ["classic", "egyptian", "shadow", "map", "exit"]) {
             const screen = new ChroniclesTitleScreen(picture, art, layout);
             screen.animation.start(action);
-            for (const _ of layout.titlePaths[action]) {
-                screen.step();
+            for (const phase of layout.titlePaths[action].keys()) {
+                advanceBoatFrame(screen);
+                assert.equal(screen.animation.phase, phase + 1);
                 const frame = screen.render();
                 assert.deepEqual([frame.width, frame.height, frame.paletteBits], [320, 240, 6]);
                 assert.deepEqual(frame.palette, picture.palette);

@@ -69,7 +69,10 @@ test("native menus connect to tribe selection and level population", async () =>
         assert.equal(frontend.state, "title");
         preferences.update({ svgaMap: true });
         frontend.key({ code: "F2" });
-        for (let frame = 0; frame < 13; frame++) await step();
+        const mapRetraces = layout.titlePaths.map.length * 4;
+        for (let retrace = 1; retrace < mapRetraces; retrace++) await step();
+        assert.equal(frontend.state, "title");
+        await step();
         assert.equal(frontend.state, "map");
         assert.deepEqual([frontend.render().width, frontend.render().height], [640, 480]);
         frontend.key({ code: "Digit2" });

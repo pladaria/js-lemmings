@@ -104,6 +104,20 @@ test("the server handles Chronicles formats and encoded GUS patch names", async 
     assert.equal(track.headers["Content-Type"], "audio/ogg");
 });
 
+test("the server serves the recording and captions for every Chronicles demo", async () => {
+    for (let id = 995; id <= 999; id++) {
+        const path = `/assets/the-lemmings-chronicles/levels/replay/level${id}`;
+        const recording = await request(`${path}.rep`);
+        const captions = await request(`${path}.txt`);
+        assert.equal(recording.status, 200);
+        assert.equal(recording.headers["Content-Type"], "application/octet-stream");
+        assert.ok(recording.headers["Content-Length"] > 0);
+        assert.equal(captions.status, 200);
+        assert.equal(captions.headers["Content-Type"], "text/plain; charset=utf-8");
+        assert.ok(captions.body.trim());
+    }
+});
+
 test("local Chronicles movies support partial gzip requests", async () => {
     const path = "/assets/the-lemmings-chronicles/movie/intro.fli.gz";
     const part = await request(path, { range: "bytes=0-127" });
