@@ -2,15 +2,23 @@ import { BinaryReader } from "./binary.mjs";
 
 const FLI_MAGIC = 0xaf11;
 const FRAME_MAGIC = 0xf1fa;
-const FRAME_HEADER_BYTES = 16;
+export const FLI_HEADER_BYTES = 128;
+export const FRAME_HEADER_BYTES = 16;
 const Chunk = Object.freeze({ PALETTE: 11, DELTA: 12, BLACK: 13, RUNS: 15, COPY: 16 });
 
-/** Incremental decoding of the original FLI movies, including their changing VGA palettes. */
-export class ChroniclesMovie {
-    constructor(input) {
-        this.reader = new BinaryReader(input, "Chronicles FLI movie");
-        const reader = this.reader;
-        reader.require(0, 128);
+export function frameLength(reader, position, index) {
+    const length = reader.u32(position);
+    // Bound allocations before reading. The largest original frame is 64,796 bytes.
+    if (length < FRAME_HEADER_BYTES || length > 65536 || reader.u16(position + 4) !== FRAME_MAGIC)
+        throw new Error(`Invalid FLI frame ${index}`);
+    return length;
+}
+
+/** Shared VGA state for local files and streamed movies. */
+export class FliDecoder {
+    readHeader(bytes) {
+        const reader = new BinaryReader(bytes, "Chronicles FLI movie");
+        reader.require(0, FLI_HEADER_BYTES);
         if (reader.u16(4) !== FLI_MAGIC || reader.u16(12) !== 8)
             throw new Error("Unsupported Chronicles movie format");
         this.width = reader.u16(8);
@@ -21,18 +29,6 @@ export class ChroniclesMovie {
         this.frameDuration = (reader.u16(16) * 1000) / 70;
         if (!this.frameCount || !this.frameDuration)
             throw new Error("Invalid Chronicles movie timing");
-        this.frames = [];
-        let position = 128;
-        for (let index = 0; index < this.frameCount; index++) {
-            const length = reader.u32(position);
-            if (length < FRAME_HEADER_BYTES || reader.u16(position + 4) !== FRAME_MAGIC)
-                throw new Error(`Invalid FLI frame ${index}`);
-            reader.require(position, length);
-            this.frames.push({ position, length });
-            position += length;
-        }
-        // The FLI header excludes the ring frame. It is not another scene in the movie.
-        this.ringFrame = reader.slice(position, reader.bytes.length - position);
         this.pixels = new Uint8Array(this.width * this.height);
         this.palette = new Uint8Array(256 * 3);
         this.reset();
@@ -45,13 +41,8 @@ export class ChroniclesMovie {
     }
 
     /** Pixel/palette buffers belong to the decoder and are reused by the next frame. */
-    next() {
-        if (this.index + 1 >= this.frameCount) return null;
-        const { position, length } = this.frames[++this.index];
-        const frame = new BinaryReader(
-            this.reader.slice(position, length),
-            `FLI frame ${this.index}`,
-        );
+    decodeFrame(bytes) {
+        const frame = new BinaryReader(bytes, `FLI frame ${++this.index}`);
         const count = frame.u16(6);
         let cursor = FRAME_HEADER_BYTES;
         for (let index = 0; index < count; index++) {
@@ -140,5 +131,28 @@ export class ChroniclesMovie {
                 x += count;
             }
         }
+    }
+}
+
+/** Seekable file reader for offline tools and frame-by-frame verification. */
+export class ChroniclesMovie extends FliDecoder {
+    constructor(input) {
+        super();
+        this.readHeader(input);
+        const reader = new BinaryReader(input, "Chronicles FLI movie");
+        this.frames = [];
+        let position = FLI_HEADER_BYTES;
+        for (let index = 0; index < this.frameCount; index++) {
+            const length = frameLength(reader, position, index);
+            this.frames.push(reader.slice(position, length));
+            position += length;
+        }
+        // The FLI header excludes the ring frame. It is not another scene in the movie.
+        this.ringFrame = reader.slice(position, reader.bytes.length - position);
+    }
+
+    next() {
+        if (this.index + 1 >= this.frameCount) return null;
+        return this.decodeFrame(this.frames[this.index + 1]);
     }
 }

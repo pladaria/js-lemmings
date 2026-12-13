@@ -48,6 +48,11 @@ mechanics and timing.
   gameplay and menus, reproducing the
   [Paula](https://en.wikipedia.org/wiki/Amiga_Original_Chip_Set#Paula) chip's sampled stereo sound.
 
+**The Lemmings Chronicles only**
+
+- With **Use Tool** selected, drag from a lemming and release to build or dig in that direction. The
+  original two-click controls still work.
+
 ## Run locally
 
 Place the original MS-DOS data files in the matching game directory; See README.md files in each
@@ -174,7 +179,7 @@ levels, music, sound effects or extracted game data, including the contents of
 `src/games/*/tables.generated.mjs`. These materials remain subject to their respective owners'
 rights; original game assets must be supplied separately.
 
-Third-party materials retain their own rights and licenses. The Google Material settings icon is
+Third-party materials retain their own rights and licenses. The Google Material icons are
 distributed under [Apache 2.0](src/ui/icons/LICENSE.txt). Tools and projects consulted as references
 are acknowledged below; their licenses are not replaced by this project's license.
 

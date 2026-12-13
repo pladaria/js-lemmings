@@ -5,6 +5,7 @@ export const StartupPhase = Object.freeze({
     FADE_IN: "fade-in",
     LOGO: "logo",
     FADE_OUT: "fade-out",
+    BUFFERING: "buffering",
     MOVIE: "movie",
     COMPLETE: "complete",
 });
@@ -21,40 +22,38 @@ export function chroniclesStartupSequence({ svgaMap = false, svgaAvailable = tru
 
 /** Startup presentation with separate BIOS waits, palette passes and original FLI timing. */
 export class ChroniclesStartup {
-    constructor(resources, { onMusic = null, onComplete = null } = {}) {
-        Object.assign(this, { resources, onMusic, onComplete });
+    constructor(resources, { onMusic = null, onComplete = null, onBuffering = null } = {}) {
+        Object.assign(this, { resources, onMusic, onComplete, onBuffering });
         this.destroyed = false;
         this.ticket = 0;
-        this.biosTime = this.elapsed = 0;
+        this.biosTime = 0;
         this.phase = this.current = this.frame = null;
         this.pending = null;
     }
 
     start(options) {
         this.scenes = chroniclesStartupSequence(options);
-        this.skipIntro = false;
+        this.movie?.cancel();
+        this.movie = this.resources.openMovie("intro", this.onBuffering);
         return this.advance();
     }
 
     advance() {
         const ticket = ++this.ticket;
         const current = this.scenes.shift() ?? null;
+        if (!current) this.phase = StartupPhase.BUFFERING;
         const pending = (async () => {
             const scene = current
                 ? await this.resources.loadPicture(current.picture)
-                : this.skipIntro
-                  ? null
-                  : await this.resources.loadMovie("intro");
+                : await this.movie?.ready;
             if (this.destroyed || ticket !== this.ticket) return;
             this.current = current;
-            this.elapsed = 0;
             if (current) {
                 this.frame = pictureFrame(scene);
                 this.fade = new ChroniclesFrontendFade(this.frame.palette, Fade.IN);
                 this.phase = StartupPhase.FADE_IN;
             } else if (scene) {
-                this.movie = scene;
-                this.frame = scene.next();
+                this.frame = scene.advance();
                 this.phase = StartupPhase.MOVIE;
                 this.onMusic?.(110);
             } else await this.complete();
@@ -66,6 +65,8 @@ export class ChroniclesStartup {
     }
 
     complete() {
+        this.ticket++;
+        this.movie?.cancel();
         this.phase = StartupPhase.COMPLETE;
         return this.onComplete?.();
     }
@@ -77,10 +78,13 @@ export class ChroniclesStartup {
 
     /** Fades are blocking in DOS; fresh input is admitted only by the wait or FLI player. */
     skip() {
-        if (this.pending || this.destroyed) return;
+        if (this.destroyed) return;
+        if (this.phase === StartupPhase.BUFFERING) return this.complete();
+        if (this.pending) return;
         if (this.phase === StartupPhase.LOGO) {
             this.scenes.length = 0;
-            this.skipIntro = true;
+            this.movie.cancel();
+            this.movie = null;
             this.fadeOut();
         } else if (this.phase === StartupPhase.MOVIE) return this.complete();
     }
@@ -97,16 +101,9 @@ export class ChroniclesStartup {
             this.fadeOut();
         else if (this.phase === StartupPhase.FADE_OUT && this.fade.step()) this.advance();
         else if (this.phase === StartupPhase.MOVIE) {
-            this.elapsed += milliseconds;
-            while (this.elapsed >= this.movie.frameDuration) {
-                this.elapsed -= this.movie.frameDuration;
-                const next = this.movie.next();
-                if (!next) {
-                    this.complete();
-                    break;
-                }
-                this.frame = next;
-            }
+            const next = this.movie.advance(milliseconds);
+            if (next) this.frame = next;
+            else this.complete();
         }
     }
 
@@ -120,6 +117,7 @@ export class ChroniclesStartup {
     destroy() {
         this.destroyed = true;
         this.ticket++;
+        this.movie?.cancel();
         this.frame = this.movie = null;
     }
 }

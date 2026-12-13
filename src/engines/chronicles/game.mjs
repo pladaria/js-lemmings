@@ -112,6 +112,7 @@ export class ChroniclesGame {
         );
         this.results = new ChroniclesResultFlow(this.resources, this.common, {
             onMusic: (id) => this.audio?.music(id),
+            onBuffering: (waiting) => this.audio?.setBuffering?.(waiting),
             onComplete: (result) => this.finishResult(result),
         });
         await this.frontend.start();
@@ -126,6 +127,7 @@ export class ChroniclesGame {
         if (this.startupEnabled) {
             this.startup = new ChroniclesStartup(this.resources, {
                 onMusic: (id) => this.audio?.music(id),
+                onBuffering: (waiting) => this.audio?.setBuffering?.(waiting),
                 onComplete: () => this.completeStartup(),
             });
             await this.startup.start({ svgaMap: this.preferences.value.svgaMap });
@@ -134,8 +136,8 @@ export class ChroniclesGame {
         } else this.audio?.music(9);
         this.loading = false;
         this.updateBrowserCursor();
-        // Selecting an edition already supplies browser activation on supported browsers.
-        if (globalThis.navigator?.userActivation?.hasBeenActive) this.audio?.unlock();
+        // Direct links can have autoplay permission without a prior gesture on this page.
+        this.audio?.unlock();
         this.render();
         this.frameId = this.requestFrame?.(this.frame);
     }
@@ -181,6 +183,17 @@ export class ChroniclesGame {
         return point;
     }
 
+    unlockPresentationAudio(event) {
+        const enableSound =
+            this.screen === ChroniclesScreen.STARTUP &&
+            this.preferences.value.music &&
+            this.audio?.needsGesture &&
+            event.code !== "Escape";
+        this.audio?.unlock();
+        // A gesture that starts the soundtrack must not also dismiss the intro.
+        return enableSound;
+    }
+
     installInput() {
         const move = (event) => {
             this.pointerClient = event ? { clientX: event.clientX, clientY: event.clientY } : null;
@@ -194,7 +207,7 @@ export class ChroniclesGame {
             if (this.activeSession || this.loading) return;
             event.preventDefault();
             this.canvas.focus();
-            this.audio?.unlock();
+            if (this.unlockPresentationAudio(event)) return;
             move(event);
             if (this.screen === ChroniclesScreen.STARTUP) this.observe(this.startup.skip());
             else if (this.screen === ChroniclesScreen.RESULTS)
@@ -210,6 +223,8 @@ export class ChroniclesGame {
             }
         });
         const release = (event) => {
+            // Touch can grant user activation on release instead of pointerdown.
+            if (event.type === "pointerup" && this.audio?.needsGesture) this.audio.unlock();
             if (event.pointerId !== this.menuPointer) return;
             this.releaseMenuPointer();
         };
@@ -218,7 +233,8 @@ export class ChroniclesGame {
         this.listen(this.canvas, "keydown", (event) => {
             if (this.activeSession || this.loading) return;
             event.preventDefault();
-            this.audio?.unlock();
+            if (this.screen === ChroniclesScreen.STARTUP && event.repeat) return;
+            if (this.unlockPresentationAudio(event)) return;
             if (this.screen === ChroniclesScreen.STARTUP) this.observe(this.startup.skip());
             else if (this.screen === ChroniclesScreen.RESULTS)
                 this.observe(this.results.continue());

@@ -12,6 +12,9 @@ export class ChroniclesAudioPlayer {
 
     command(message) {
         switch (message.type) {
+            case "buffering":
+                this.buffering = message.waiting;
+                break;
             case "music":
                 this.bank = message.bank;
                 this.startMusic();
@@ -59,6 +62,8 @@ export class ChroniclesAudioPlayer {
     render(left, right) {
         left.fill(0);
         right.fill(0);
+        // Keep the sequencer and every sample cursor at the stalled movie frame.
+        if (this.buffering) return;
         for (let index = 0; index < left.length; index++, this.frame++) {
             while (this.sequencer?.playing && this.frame >= this.nextTick) {
                 this.sequencer.tick();

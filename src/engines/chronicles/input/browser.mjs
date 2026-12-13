@@ -89,10 +89,10 @@ export class ChroniclesBrowserInput {
         this.canvas.setPointerCapture(event.pointerId);
     }
 
-    endPrimary(event) {
+    endPrimary(event, { cancelled = false } = {}) {
         if (this.primaryPointer === null || this.primaryPointer !== event.pointerId) return;
         this.primaryPointer = null;
-        this.getSession()?.input.release(0);
+        this.getSession()?.input.release(0, { cancelled: cancelled || this.drag.panning });
         this.releaseCapture(event.pointerId);
     }
 
@@ -133,7 +133,7 @@ export class ChroniclesBrowserInput {
                 this.fastPointer = null;
                 this.getSession()?.input.release(2);
             }
-            this.endPrimary(event);
+            this.endPrimary(event, { cancelled: true });
             this.drag.end(event);
             if (event.pointerType === "touch") this.move(null);
         };

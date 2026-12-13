@@ -1,20 +1,47 @@
 import { JsonStore } from "../platform/storage.mjs";
 
+export function progressKey(game) {
+    return game.progress?.key ?? `js-lemmings.progress.${game.id}`;
+}
+
 /** Read existing saves without loading game code/assets or migrating/writing browser storage. */
 export function readGameProgress(game, storage) {
     const total = game.levelCount;
     if (!game.supported || !Number.isInteger(total) || total <= 0) return null;
-    const saved = new JsonStore(game.progress?.key ?? `js-lemmings.progress.${game.id}`, {
+    const saved = new JsonStore(progressKey(game), {
         storage,
         legacyKey: game.progress?.legacyKey,
     }).read();
-    let completed = 0;
-    if (saved?.version === 1) {
-        if (game.engine === "classic") completed = countClassic(saved, total);
-        else if (game.engine === "tribes") completed = countTribes(saved, total);
-        else if (game.engine === "chronicles") completed = countChronicles(saved);
-    }
-    return { completed, total };
+    return { completed: countCompleted(game, saved) ?? 0, total };
+}
+
+// Keep invalid data distinct from a valid campaign with no completed levels.
+function countCompleted(game, saved) {
+    if (saved?.version !== 1) return null;
+    if (game.engine === "classic") return countClassic(saved, game.levelCount);
+    if (game.engine === "tribes") return countTribes(saved.campaign, game.levelCount);
+    if (game.engine === "chronicles") return countChronicles(saved.campaign);
+    return null;
+}
+
+/** Import checks every snapshot, even though the selector only counts the current campaign. */
+export function validGameSave(game, saved) {
+    const completed = countCompleted(game, saved);
+    if (completed === null) return false;
+    if (game.engine === "classic") return completed === Object.keys(saved.best).length;
+    const { slots, activeSlot } = saved;
+    if (!Array.isArray(slots) || slots.length !== 8) return false;
+    if (activeSlot != null && (!Number.isInteger(activeSlot) || !slots[activeSlot])) return false;
+    return slots.every((slot) => {
+        if (slot === null) return true;
+        if (typeof slot?.name !== "string") return false;
+        if (game.engine === "tribes")
+            return (
+                /^[ -z]{0,20}$/.test(slot.name) &&
+                countTribes(slot.campaign, game.levelCount) !== null
+            );
+        return /^[ -~]{0,17}$/.test(slot.name) && countChronicles(slot.campaign) !== null;
+    });
 }
 
 function countClassic(saved, total) {
@@ -26,7 +53,7 @@ function countClassic(saved, total) {
         typeof saved.best !== "object" ||
         Array.isArray(saved.best)
     )
-        return 0;
+        return null;
     // Only successful results enter best. Access codes and level selection do not complete levels.
     const levels = new Set();
     for (const [level, percent] of Object.entries(saved.best))
@@ -41,8 +68,7 @@ function countClassic(saved, total) {
     return levels.size;
 }
 
-function countTribes(saved, total) {
-    const campaign = saved.campaign;
+function countTribes(campaign, total) {
     if (
         !campaign ||
         !Number.isInteger(campaign.tribe) ||
@@ -64,13 +90,13 @@ function countTribes(saved, total) {
                 record.medal <= 3,
         )
     )
-        return 0;
+        return null;
     // Match TribesProgress.completion: any recorded survivors or medal completes that level.
     return campaign.records.filter((record) => record.saved !== 0 || record.medal !== 0).length;
 }
 
-function countChronicles(saved) {
-    const tribes = saved.campaign?.tribes;
+function countChronicles(campaign) {
+    const tribes = campaign?.tribes;
     const validCount = (value) => Number.isInteger(value) && value >= 0 && value <= 255;
     if (
         !Array.isArray(tribes) ||
@@ -84,7 +110,7 @@ function countChronicles(saved) {
                 Array.from(tribe.levels).every(validCount),
         )
     )
-        return 0;
+        return null;
     // Named slots are snapshots. The library displays the currently loaded campaign only.
     return tribes.reduce(
         (total, tribe) => total + tribe.levels.filter((count) => count > 0).length,

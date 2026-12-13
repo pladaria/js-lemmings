@@ -54,6 +54,10 @@ export class ChroniclesAudio {
         this.player?.command(message);
     }
 
+    get needsGesture() {
+        return !this.hidden && this.context?.state === "suspended";
+    }
+
     unlock() {
         if (this.disposed) return;
         this.unlocked = true;
@@ -95,6 +99,7 @@ export class ChroniclesAudio {
         }
         this.send({ type: "settings", ...this.settings });
         this.startGus();
+        if (this.buffering) this.setBuffering(true);
         if (this.lastEffect) this.send({ type: "effect", sample: this.lastEffect });
         this.lastEffect = null;
         this.node.connect(this.context.destination);
@@ -187,6 +192,11 @@ export class ChroniclesAudio {
         this.stopped = true;
         this.media?.pause();
         this.send({ type: "stop-music" });
+    }
+
+    setBuffering(waiting) {
+        this.buffering = waiting;
+        this.send({ type: "buffering", waiting });
     }
 
     visibility(hidden) {

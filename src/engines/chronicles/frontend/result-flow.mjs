@@ -47,8 +47,8 @@ export function chroniclesResultSequence(
 
 /** Native presentation state; the host supplies BIOS ticks and elapsed movie time separately. */
 export class ChroniclesResultFlow {
-    constructor(resources, common, { onMusic = null, onComplete = null } = {}) {
-        Object.assign(this, { resources, common, onMusic, onComplete });
+    constructor(resources, common, { onMusic = null, onComplete = null, onBuffering = null } = {}) {
+        Object.assign(this, { resources, common, onMusic, onComplete, onBuffering });
         this.destroyed = false;
         this.ticket = 0;
         this.pending = null;
@@ -59,7 +59,6 @@ export class ChroniclesResultFlow {
 
     start(result, campaign, options) {
         if (this.destroyed) return Promise.resolve();
-        this.ticket++;
         this.result = { ...result };
         this.scenes = chroniclesResultSequence(result, campaign, options);
         this.finished = false;
@@ -68,13 +67,17 @@ export class ChroniclesResultFlow {
     }
 
     advance() {
-        const ticket = this.ticket;
+        const ticket = ++this.ticket;
+        if (this.current?.type === ResultScene.MOVIE) this.holdFrame = this.frame;
+        this.movie?.cancel();
+        this.movie = null;
         const current = this.scenes.shift() ?? null;
         // Clear input eligibility immediately: a second click cannot skip the following screen.
         this.current = null;
         const pending = this.load(current)
             .then(async ({ scene = null, frame = null } = {}) => {
                 if (this.destroyed || ticket !== this.ticket) return;
+                if (current?.type === ResultScene.MOVIE && !scene) return this.advance();
                 this.current = current;
                 this.scene = scene;
                 this.frame = frame;
@@ -119,8 +122,9 @@ export class ChroniclesResultFlow {
             );
             return { scene: screen };
         }
-        const movie = await this.resources.loadMovie(current.name);
-        return { scene: movie, frame: movie.next() };
+        this.movie = this.resources.openMovie(current.name, this.onBuffering);
+        const movie = await this.movie.ready;
+        return movie ? { scene: movie, frame: movie.advance() } : {};
     }
 
     /** Result waiting uses 108 BIOS ticks; movies use their own FLI frame duration. */
@@ -150,21 +154,16 @@ export class ChroniclesResultFlow {
             this.elapsed += biosTicks;
             if (this.elapsed >= this.current.ticks) this.leave();
         } else if (this.current.type === ResultScene.MOVIE) {
-            this.elapsed += milliseconds;
-            while (this.elapsed >= this.scene.frameDuration) {
-                this.elapsed -= this.scene.frameDuration;
-                const next = this.scene.next();
-                if (!next) {
-                    this.advance();
-                    break;
-                }
-                this.frame = next;
-            }
+            const next = this.scene.advance(milliseconds);
+            if (next) this.frame = next;
+            else this.advance();
         }
     }
 
     continue() {
-        if (this.destroyed || this.pending || this.fade || !this.current) return;
+        if (this.destroyed || this.fade) return;
+        if (this.movie && this.pending) return this.advance();
+        if (this.pending || !this.current) return;
         // Original 1507/14b3 and the FLI player all accept fresh keyboard or mouse input.
         return this.leave();
     }
@@ -180,6 +179,8 @@ export class ChroniclesResultFlow {
 
     destroy() {
         this.destroyed = true;
+        this.movie?.cancel();
+        this.movie = null;
         this.ticket++;
         this.current = this.scene = this.frame = this.fade = this.holdFrame = null;
         this.scenes = [];

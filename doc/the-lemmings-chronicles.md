@@ -42,6 +42,13 @@ overlay 1, `4f60:0bbb`, copies the complete image from the enclosing frame regar
 reader does the same; it does not omit those frames or pad their pixels. Ring frames are excluded
 from the movie's logical frame count, as in the FLI header.
 
+Extraction and publication generate a gzip copy of each movie. The published site includes only the
+compressed versions. The player requests 512 KiB ranges and feeds them into one
+`DecompressionStream` per movie. Servers that return the full file also work. The decoder queues
+three seconds of FLI frames and applies each frame's palette changes at playback time. The intro
+starts buffering during the logos. Skipping a movie cancels its request. If the buffer runs dry,
+both playback and the GUS sequencer pause until the buffer fills or the last frames arrive.
+
 ## Simulation work
 
 Lemming motion uses semantic clip origins, pending displacement and queued relative sprite frames.

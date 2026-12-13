@@ -10,6 +10,8 @@ const figures = {
     exit: ["wave", 0, 98, 197, 45, 45],
 };
 const bongoFrames = [0, 0, 1, 1, 2, 2, 3, 4, 4, 5];
+// Advance the whole boat animation at 15 fps, keeping the original sprite holds.
+const animationRetraces = 4;
 const transitionSounds = {
     classic: [[2, 5]],
     egyptian: [[4, 39]],
@@ -95,6 +97,7 @@ export class ChroniclesTitleScreen {
     constructor(picture, art, layout) {
         Object.assign(this, { picture, art, layout });
         this.animation = new ChroniclesTitleAnimation(layout);
+        this.retracesLeft = animationRetraces;
         this.outline = new ChroniclesHoverOutline();
         this.pointer = null;
         this.hover = null;
@@ -117,11 +120,12 @@ export class ChroniclesTitleScreen {
     }
 
     step() {
-        const events = this.animation.step();
         this.outline.step(this.hover?.action, {
             suppressed: Boolean(this.animation.action),
         });
-        return events;
+        if (--this.retracesLeft > 0) return;
+        this.retracesLeft = animationRetraces;
+        return this.animation.step();
     }
 
     get request() {

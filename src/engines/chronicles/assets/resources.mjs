@@ -7,7 +7,7 @@ import { ChroniclesRepository } from "./repository.mjs";
 import { readCmpBank, readDelBank, readPcx, readPlanarBitmap } from "./graphics.mjs";
 import { readLevelHeader, readObjectPlacements } from "./levels.mjs";
 import { readStyleObjects } from "./styles.mjs";
-import { ChroniclesMovie } from "./movie.mjs";
+import { ChroniclesMovieStream } from "./movie-stream.mjs";
 import { ChroniclesCreatureMotions } from "./creature-motions.mjs";
 import { ChroniclesMotions } from "./motions.mjs";
 import { FIRST_DEMONSTRATION_LEVEL, LAST_DEMONSTRATION_LEVEL } from "../replay/constants.mjs";
@@ -100,9 +100,9 @@ export class ChroniclesResources {
         });
     }
 
-    async loadMovie(name) {
-        // Decoder position and palette are mutable, even when the source bytes are cached.
-        return new ChroniclesMovie(await this.repository.read(`movie/${name}.fli`));
+    openMovie(name, onBuffering) {
+        if (this.repository.destroyed) throw cancelled();
+        return new ChroniclesMovieStream(this.repository, name, onBuffering);
     }
 
     loadTextFont() {
