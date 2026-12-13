@@ -14,6 +14,7 @@ import { FIRST_DEMONSTRATION_LEVEL, LAST_DEMONSTRATION_LEVEL } from "../replay/c
 import { readChroniclesReplay } from "../replay/recording.mjs";
 import { readChroniclesTutorial } from "../replay/tutorial.mjs";
 
+const LEVEL_BACKGROUND_COLOR = 96;
 const number = (id) => String(id).padStart(3, "0");
 const cancelled = () => new DOMException("Engine destroyed", "AbortError");
 
@@ -304,6 +305,9 @@ export class ChroniclesResources {
         palette.set(tribe.colors);
         palette.set(style.colors, 32 * 3);
         palette.set(style.interfaceColors, 240 * 3);
+        // Resident c88c calls ba6f to give empty terrain the style's background color.
+        const background = LEVEL_BACKGROUND_COLOR * 3;
+        palette.copyWithin(0, background, background + 3);
         return { id, ...header, destructible, permanent, style, tribe, palette };
     }
 

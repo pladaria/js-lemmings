@@ -96,7 +96,13 @@ test("all 97 levels assemble original objects, frames, palettes and initial scen
             const level = await resources.loadLevel(id);
             if (campaign.has(id)) count++;
             assert.equal(level.palette.length, 768);
-            assert.deepEqual(level.palette.subarray(0, 96), level.tribe.colors);
+            const background = (96 - 32) * 3;
+            assert.deepEqual(
+                level.palette.subarray(0, 3),
+                level.style.colors.subarray(background, background + 3),
+                `${name}: empty terrain uses palette entry 96`,
+            );
+            assert.deepEqual(level.palette.subarray(3, 96), level.tribe.colors.subarray(3));
             assert.deepEqual(level.palette.subarray(96, 720), level.style.colors);
             assert.deepEqual(level.palette.subarray(720), level.style.interfaceColors);
             const scene = new ChroniclesScene(level);
