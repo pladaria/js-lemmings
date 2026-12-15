@@ -1,7 +1,7 @@
 import { Simulation } from "./simulation.mjs";
 import { actorFiles, readActors, readImpact, readSceneryAssets } from "./resources/sprites.mjs";
 import { recordRescue } from "./progress.mjs";
-import { readLevel, readLevelMap, COLUMNS, ROWS } from "./resources/level.mjs";
+import { readLevel, readLevelMap, COLUMNS } from "./resources/level.mjs";
 import {
     RevolutionRenderer,
     renderSize,
@@ -15,6 +15,12 @@ async function fetchResource(url, signal) {
     return response;
 }
 
+// The Windows camera uses a 640 x 480 reference viewport (0045c67c).
+const VIEWPORT_HEIGHT = 480;
+const ZOOM_MARGIN_Y = 130;
+const ZOOM_RANGE_X = 320 - 230;
+const MIN_HEIGHT = -10.5;
+const MAX_HEIGHT = 47.5;
 const clamp = (x, low, high) => Math.max(low, Math.min(x, high));
 
 async function loadBundle(url, signal) {
@@ -93,8 +99,8 @@ export class RevolutionGame {
         });
         bar.append(select);
         button("Next level", "›", () => this.changeLevel(this.index + 1));
-        button("Zoom out", "−", () => this.move(0, 0, 10));
-        button("Zoom in", "+", () => this.move(0, 0, -10));
+        button("Zoom out", "−", () => this.setZoom(false));
+        button("Zoom in", "+", () => this.setZoom(true));
         button("Reset view", "↺", () => this.resetView());
         this.status = document.createElement("span");
         this.status.setAttribute("role", "status");
@@ -246,12 +252,39 @@ export class RevolutionGame {
         };
         this.invalidate();
     }
-    move(dx, dy, zoom = 0) {
+    // 00452eb7 frames the cursor once on entry. Express both axes in original
+    // pixels so widescreen adds space at the sides without stretching the view.
+    setZoom(zoomed, pointer) {
+        if (!this.camera) return;
+        const distance = zoomed ? VIEW_DISTANCE / 2 : VIEW_DISTANCE;
+        if (this.camera.distance === distance) return;
+        this.camera.distance = distance;
+        this.camera.height = 0;
+        if (!zoomed) {
+            this.invalidate();
+            return;
+        }
+        let x = 0,
+            y = VIEWPORT_HEIGHT / 2;
+        if (pointer) {
+            const rect = this.canvas.getBoundingClientRect();
+            const scale = VIEWPORT_HEIGHT / rect.height;
+            x = (pointer.x - rect.left - rect.width / 2) * scale;
+            y = (pointer.y - rect.top) * scale;
+        }
+        const horizontal = clamp(x / ZOOM_RANGE_X, -1, 1);
+        const vertical = (y - ZOOM_MARGIN_Y) / (VIEWPORT_HEIGHT - 2 * ZOOM_MARGIN_Y);
+        this.move(
+            Math.abs(horizontal) < 0.1 ? 0 : horizontal * 30,
+            MAX_HEIGHT - (MAX_HEIGHT - MIN_HEIGHT) * vertical,
+        );
+    }
+    move(dx, dy) {
         if (!this.camera) return;
         const c = this.camera;
         c.column = (((c.column + dx) % COLUMNS) + COLUMNS) % COLUMNS;
-        c.height = clamp(c.height + dy, -ROWS / 2, ROWS / 2);
-        c.distance = clamp(c.distance + zoom, VIEW_DISTANCE / 3, VIEW_DISTANCE);
+        // 0045caa3 applies the bounded vertical offset only in the close-up view.
+        if (c.distance < VIEW_DISTANCE) c.height = clamp(c.height + dy, MIN_HEIGHT, MAX_HEIGHT);
         this.invalidate();
     }
     installInput() {
@@ -275,8 +308,13 @@ export class RevolutionGame {
                 this.onError(error);
             }
         });
+        this.listen(canvas, "contextmenu", (event) => event.preventDefault());
+        this.listen(canvas, "pointerleave", () => {
+            this.pointer = null;
+        });
         this.listen(canvas, "pointerdown", (event) => {
-            if (!event.isPrimary || event.button > 1) return;
+            if (!event.isPrimary || event.button > 2) return;
+            this.pointer = { x: event.clientX, y: event.clientY };
             canvas.focus();
             if (
                 event.button === 0 &&
@@ -294,6 +332,8 @@ export class RevolutionGame {
             this.drag = null;
         });
         this.listen(canvas, "pointermove", (event) => {
+            if (!event.isPrimary) return;
+            this.pointer = { x: event.clientX, y: event.clientY };
             if (this.drag?.id !== event.pointerId || !this.camera) {
                 canvas.style.cursor =
                     this.simulation &&
@@ -314,12 +354,18 @@ export class RevolutionGame {
         this.listen(canvas, "wheel", (event) => {
             event.preventDefault();
             const unit = event.deltaMode === 0 ? 0.08 : 3;
-            this.move(event.deltaX * unit, 0, event.deltaY * unit);
+            if (event.deltaX) this.move(event.deltaX * unit, 0);
+            if (event.deltaY)
+                this.setZoom(event.deltaY < 0, { x: event.clientX, y: event.clientY });
         });
         this.listen(canvas, "keydown", (event) => {
             if (event.key === "Escape") this.onExit();
-            else if (event.code === "Space" && !event.repeat) this.togglePause();
-            else if (event.key === "Home") this.resetView();
+            else if (event.code === "Space") {
+                if (!event.repeat)
+                    this.setZoom(this.camera?.distance === VIEW_DISTANCE, this.pointer);
+            } else if (event.code === "KeyP") {
+                if (!event.repeat) this.togglePause();
+            } else if (event.key === "Home") this.resetView();
             else if (event.key === "PageDown") this.changeLevel(this.index + 1);
             else if (event.key === "PageUp") this.changeLevel(this.index - 1);
             else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {

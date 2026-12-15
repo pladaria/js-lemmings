@@ -1,3 +1,5 @@
+import { RevolutionGame } from "../src/engines/revolution/game.mjs";
+import { Blend, MODEL_VERTEX_SIZE } from "../src/engines/revolution/resources/model.mjs";
 import { checkSwitches, checkTraps } from "../src/engines/revolution/triggers.mjs";
 import {
     ACID_LEMMING,
@@ -26,6 +28,7 @@ import {
 } from "../src/engines/revolution/rendering/water.mjs";
 import {
     partTransform,
+    sortOverlay,
     materialOffset,
     effectFrame,
 } from "../src/engines/revolution/rendering/models.mjs";
@@ -44,8 +47,21 @@ import {
     fishPlacement,
     cylinderPoint,
 } from "../src/engines/revolution/rendering/actors.mjs";
-import { gridPoint } from "../src/engines/revolution/rendering/cylinder.mjs";
-import { readLevel, readLevelMap } from "../src/engines/revolution/resources/level.mjs";
+import {
+    gridPoint,
+    cylinderMesh,
+    cylinderWalls,
+    moveGateVertices,
+    visibleTerrain,
+} from "../src/engines/revolution/rendering/cylinder.mjs";
+import {
+    ATLAS_WIDTH,
+    ATLAS_HEIGHT,
+    COLUMNS,
+    ROWS,
+    readLevel,
+    readLevelMap,
+} from "../src/engines/revolution/resources/level.mjs";
 import {
     actorFiles,
     readActors,
@@ -67,6 +83,109 @@ test("Revolution widescreen preserves vertical projection and pixel scale", () =
         assert.ok(Math.abs(width * x - 1440 * y) < 1e-8);
     }
     assert.throws(() => renderSize({ resolution: 0, aspectRatio: "4:3" }), RangeError);
+});
+
+test("Revolution limits vertical movement to the original 2x view", () => {
+    for (const [width, height] of [
+        [640, 480],
+        [1920, 1440],
+        [2560, 1440],
+    ]) {
+        const rect = { left: 20, top: 50, width, height };
+        const canvas = { getBoundingClientRect: () => rect };
+        const game = new RevolutionGame(canvas, {});
+        game.resetView();
+        game.move(3, 10);
+        assert.deepEqual(game.camera, { column: 83, height: 0, distance: 377.516 });
+        game.setZoom(true);
+        assert.deepEqual(game.camera, { column: 83, height: 18.5, distance: 188.758 });
+        game.move(0, 100);
+        assert.equal(game.camera.height, 47.5);
+        game.setZoom(true);
+        assert.equal(game.camera.height, 47.5);
+        game.move(0, -100);
+        assert.equal(game.camera.height, -10.5);
+        game.setZoom(false);
+        assert.deepEqual(game.camera, { column: 83, height: 0, distance: 377.516 });
+
+        // Zoom focus is relative to the canvas, including any surrounding bars.
+        const x = rect.left + width / 2;
+        game.setZoom(true, { x: x + (height * 45) / 480, y: rect.top + (height * 130) / 480 });
+        assert.deepEqual(game.camera, { column: 98, height: 47.5, distance: 188.758 });
+        game.setZoom(false);
+        game.setZoom(true, { x: x + 1, y: rect.top + height });
+        assert.deepEqual(game.camera, { column: 98, height: -10.5, distance: 188.758 });
+        game.resetView();
+        assert.deepEqual(game.camera, { column: 80, height: 0, distance: 377.516 });
+    }
+});
+
+test("Revolution wall UVs sample the exposed edge of the solid span", () => {
+    const cells = new Uint32Array(COLUMNS * ROWS);
+    for (let y = 32; y < 48; y++) cells.fill(SOLID, y * COLUMNS + 64, y * COLUMNS + 68);
+    const vertices = new Float64Array(7 * 32 * 6);
+    const { positions } = cylinderMesh({ vertices, cells });
+    const { data, batches } = cylinderWalls(cells, positions);
+    assert.deepEqual(batches, [
+        { count: 6, brightness: 0.85 },
+        { count: 6, brightness: 0.65 },
+        { count: 12, brightness: 1 },
+    ]);
+    const texel = (i) => [
+        Math.round(data[i * 5 + 3] * ATLAS_WIDTH * 4) / 4,
+        Math.round(data[i * 5 + 4] * ATLAS_HEIGHT * 4) / 4,
+    ];
+    assert.deepEqual(texel(0), [256.25, 128.25]);
+    assert.deepEqual(texel(1), [256.25, 191.75]);
+    assert.deepEqual(texel(2), texel(1));
+    assert.deepEqual(texel(6), [271.75, 128.25]);
+    assert.deepEqual(texel(18), [256.25, 189.25]);
+    assert.deepEqual(texel(19), [271.75, 189.25]);
+    assert.deepEqual(texel(20), texel(19));
+});
+
+test("Revolution moving walls keep their texture at the cylinder seam", () => {
+    const cells = new Uint32Array(COLUMNS * ROWS);
+    cells[COLUMNS - 1] = SOLID | GATE;
+    const vertices = new Float64Array(7 * 32 * 6);
+    for (let i = 5; i < vertices.length; i += 6) vertices[i] = 10;
+    const { positions } = cylinderMesh({ vertices, cells });
+    const moving = positions.slice();
+    moveGateVertices(moving, positions, {
+        left: COLUMNS - 1,
+        right: COLUMNS,
+        bottom: 0,
+        top: 1,
+        position: 0.5,
+        target: 1,
+    });
+    const { data } = cylinderWalls(cells, moving);
+    const outer = 8 * 5;
+    assert.equal(data[outer + 2], 7.5);
+    assert.equal(data[outer + 3] * ATLAS_WIDTH, ATLAS_WIDTH - 0.25);
+    cells[0] = SOLID;
+    assert.equal(cylinderWalls(cells, positions).batches[1].count, 6);
+});
+
+test("Revolution gates retract independently of neighboring platform corners", () => {
+    const cells = new Uint32Array(COLUMNS * ROWS);
+    const y = ROWS - 2;
+    cells[y * COLUMNS] = SOLID;
+    const gate = { left: 1, right: 2, bottom: y, top: y + 1, open: true, position: 0.5, target: 1 };
+    const visible = visibleTerrain({ cells, gates: [gate] });
+    assert.equal(cells[y * COLUMNS + 1], 0);
+    assert.equal(visible[y * COLUMNS + 1], SOLID | GATE);
+    const vertices = new Float64Array(7 * 32 * 6);
+    for (let i = 5; i < vertices.length; i += 6) vertices[i] = 10;
+    const { positions, indices } = cylinderMesh({ vertices, cells: visible });
+    const moving = positions.slice();
+    moveGateVertices(moving, positions, gate);
+    // The right corner of the platform and left corner of the gate share a grid point.
+    assert.equal(moving[indices[1] * 5 + 2], 10);
+    assert.equal(moving[indices[6] * 5 + 2], 7.5);
+    const { data, batches } = cylinderWalls(visible, moving);
+    assert.equal(batches[1].count, 12);
+    assert.equal(data[(batches[0].count + 2) * 5 + 2], 10);
 });
 
 test("Revolution stores best rescues and validates imported results", () => {
@@ -469,6 +588,46 @@ test(
     },
 );
 
+test("Revolution sorts transparent objects as the camera turns, keeping children together", () => {
+    const near = { index: 0, origin: [0, 0, 10], sortBias: 0 };
+    const far = { index: 1, origin: [0, 0, -10], sortBias: 0 };
+    const child = { index: 2, parent: far };
+    const biased = { index: 3, origin: [0, 0, 5], sortBias: 16 };
+    const parts = [near, far, child, biased];
+    sortOverlay(parts, 0, 0);
+    assert.deepEqual(parts, [biased, far, child, near]);
+    sortOverlay(parts, Math.PI, 0);
+    assert.deepEqual(parts, [biased, near, far, child]);
+    sortOverlay(parts, 0, 0);
+    assert.deepEqual(parts, [biased, far, child, near]);
+});
+
+test("Revolution scenery separates opaque props from water and fire", { skip }, async () => {
+    const [, sand] = await loadStage(1);
+    const [, mine] = await loadStage(11);
+    const batches = (layer, name) =>
+        layer.parts
+            .flatMap(({ mesh }) => mesh.batches)
+            .filter(({ texture }) => texture.split("/").at(-1) === name);
+    const hose = batches(sand.scenery[0], "hose");
+    assert.ok(hose.length && hose.every((b) => b.blend === Blend.OPAQUE));
+    const moat = batches(sand.scenery[1], "~water1");
+    assert.equal(moat.length, 4);
+    for (const { blend, data } of moat) {
+        assert.equal(blend, Blend.ALPHA);
+        for (let i = MODEL_VERTEX_SIZE - 1; i < data.length; i += MODEL_VERTEX_SIZE)
+            assert.ok(Math.abs(data[i] - 0.3) < 1e-6);
+    }
+    const braziers = batches(mine.scenery[0], "_firebraize01");
+    assert.equal(braziers.length, 19);
+    assert.ok(braziers.every((b) => b.blend === Blend.OPAQUE));
+    const shaft = mine.scenery[1].parts.find((part) => part.label === "transLightShaft_01_");
+    assert.ok(Math.abs(shaft.sortBias - 64.513944) < 1e-6);
+    const flames = batches(mine.scenery[1], "fire");
+    assert.equal(flames.length, braziers.length);
+    assert.ok(flames.every((b) => b.blend === Blend.ADDITIVE));
+});
+
 test("Revolution campaign resources resolve for all 102 levels", { skip }, async () => {
     const levels = readLevelMap(await load("levelmap.dat"));
     const banks = new Map([
@@ -487,6 +646,20 @@ test("Revolution campaign resources resolve for all 102 levels", { skip }, async
         const world = readLevel(gunzipSync(await load(id + ".gz")), id);
         const { gameplay, cells } = world;
         assert.equal(world.scenery.length, 2);
+        const [solid, overlay] = world.scenery;
+        assert.ok(
+            solid.parts.some((part) => /^top/i.test(part.label)),
+            id,
+        );
+        assert.ok(
+            solid.parts.some((part) => /^base/i.test(part.label)),
+            id,
+        );
+        assert.ok(overlay.parts.length > 0, id);
+        for (const part of overlay.parts) {
+            assert.ok(Number.isFinite(part.sortBias), id);
+            if (part.parent === -1) assert.ok(!part.tracks, id);
+        }
         schools += gameplay.schools.length;
         const swimmers = gameplay.schools.flatMap((s) => s.models);
         fish += swimmers.length;
@@ -502,6 +675,12 @@ test("Revolution campaign resources resolve for all 102 levels", { skip }, async
             }
         }
         for (const m of [...world.scenery, ...gameplay.models]) {
+            for (const { mesh } of m.parts) {
+                for (const { blend, data } of mesh.batches) {
+                    assert.ok(Object.values(Blend).includes(blend), id);
+                    assert.equal(data.length % (3 * MODEL_VERTEX_SIZE), 0);
+                }
+            }
             for (const clip of m.clips) {
                 for (const track of clip.materials) {
                     assert.ok(track.keys.length > 0);

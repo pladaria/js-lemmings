@@ -1,3 +1,4 @@
+import { Blend, MODEL_VERTEX_SIZE } from "../resources/model.mjs";
 import { Action, WEASEL, WATER_LEMMING, ACID_LEMMING } from "../actions.mjs";
 import { appendDebris, impactPosition, particleHeight } from "./debris.mjs";
 import { stepMesh } from "./builder.mjs";
@@ -10,12 +11,20 @@ import {
 } from "./actors.mjs";
 import { waterAt, surfaceY } from "../water.mjs";
 import { waterMesh, waterOpacity, waterGlows, reflections } from "./water.mjs";
-import { compose, matrix, partTransform, materialOffset, effectFrame } from "./models.mjs";
+import {
+    compose,
+    matrix,
+    partTransform,
+    materialOffset,
+    effectFrame,
+    sortOverlay,
+} from "./models.mjs";
 import { ATLAS_WIDTH, ATLAS_HEIGHT, COLUMNS } from "../resources/level.mjs";
 import { DIGIT_HEIGHT, DIGIT_WIDTH, SHEET_COLUMNS, SHEET_SIZE } from "../resources/sprites.mjs";
 import {
     cylinderIndices,
     cylinderMesh,
+    cylinderWalls,
     gridPoint,
     gateCounter,
     moveGateVertices,
@@ -40,7 +49,7 @@ export function renderSize({ resolution, aspectRatio }) {
 const VERTEX = `#version 300 es
 in vec3 position;
 in vec2 uv;
-in vec3 tint;
+in vec4 tint;
 uniform bool model;
 uniform vec4 textureRect;
 uniform bool scenery;
@@ -49,7 +58,7 @@ uniform bool glow;
 uniform bool water;
 uniform mat4 placement;
 uniform mat4 localTransform;
-out vec3 vertexColor;
+out vec4 vertexColor;
 uniform vec2 rotation;
 uniform vec2 projection;
 uniform vec2 camera;
@@ -72,15 +81,13 @@ void main() {
 
     // Keep a single clip position write. An early return for pre-projected sprites
     // breaks perspective interpolation on NVIDIA through ANGLE's OpenGL backend.
-    vec4 projected = vec4(vec2(horizontal, vertical) * projection,
-                          1.004 * distanceToEye - 2.004, distanceToEye);
-    if (scenery) {
-        float nearPlane = max(1.0, camera.y - 72.0);
-        projected.z = ((2000.0 + nearPlane) * distanceToEye - 4000.0 * nearPlane) / (2000.0 - nearPlane);
-    }
-    gl_Position = sprite ? vec4(position, 1.0) : projected;
+    // Sprites supply screen coordinates and eye depth. Use the same infinite
+    // far plane for every pass, including the distant scenery.
+    float depth = sprite ? position.z : distanceToEye;
+    vec2 xy = sprite ? position.xy * depth : vec2(horizontal, vertical) * projection;
+    gl_Position = vec4(xy, depth - 2.0, depth);
     texCoord = textureRect.xy + uv * textureRect.zw;
-    vertexColor = (model || water || sprite || glow) ? tint : vec3(1.0);
+    vertexColor = (model || water || sprite || glow) ? tint : vec4(1.0);
     facing = (sprite || scenery) ? 1.0 : forward / max(length(point.xz), 1.0);
 }`;
 
@@ -93,15 +100,16 @@ uniform bool glow;
 uniform bool scenery;
 uniform bool water;
 in vec2 texCoord;
-in vec3 vertexColor;
+in vec4 vertexColor;
 in float facing;
 out vec4 color;
 
 void main() {
     vec4 texel = water ? vec4(1.0) : texture(atlas, texCoord);
     if (texel.a < ((scenery || glow) ? 0.001 : 0.5)) discard;
-    vec3 surface = texel.rgb*vertexColor;
-    color = vec4(surface * brightness * (0.72+0.28*max(facing,0.0)), (water || glow) ? opacity*texel.a : texel.a);
+    vec3 surface = texel.rgb * vertexColor.rgb;
+    float alpha = texel.a * vertexColor.a * ((water || glow) ? opacity : 1.0);
+    color = vec4(surface * brightness * (0.72 + 0.28 * max(facing, 0.0)), alpha);
 }`;
 
 export function perspective(width, height) {
@@ -167,6 +175,7 @@ export class RevolutionRenderer {
         );
         const mesh = cylinderMesh(world);
         this.counts = mesh.counts;
+        this.originalPositions = mesh.positions;
         this.terrainRevision = 0;
         this.vao = gl.createVertexArray();
         gl.bindVertexArray(this.vao);
@@ -178,7 +187,6 @@ export class RevolutionRenderer {
             if (target === gl.ELEMENT_ARRAY_BUFFER) this.indexBuffer = buffer;
             else if (world.gameplay?.gates.length) {
                 this.terrainBuffer = buffer;
-                this.originalPositions = mesh.positions;
                 this.animatedPositions = mesh.positions.slice();
                 this.gatePositions = [];
             }
@@ -187,13 +195,19 @@ export class RevolutionRenderer {
             gl.bufferData(target, bytes, gl.STATIC_DRAW);
         }
         this.bindLayout();
+        this.wallVao = gl.createVertexArray();
+        gl.bindVertexArray(this.wallVao);
+        this.wallBuffer = gl.createBuffer();
+        this.buffers.push(this.wallBuffer);
+        this.updateWalls(world.cells, mesh.positions);
+        this.bindLayout();
         if (world.gameplay) {
             this.spriteVao = gl.createVertexArray();
             gl.bindVertexArray(this.spriteVao);
             this.spriteBuffer = gl.createBuffer();
             this.buffers.push(this.spriteBuffer);
             gl.bindBuffer(gl.ARRAY_BUFFER, this.spriteBuffer);
-            this.bindLayout(true);
+            this.bindLayout(3);
             this.sheets = new Map();
             this.impact = impact;
             const banks = new Map(this.actors);
@@ -259,6 +273,7 @@ export class RevolutionRenderer {
         const gl = this.gl;
         const materials = new Map();
         this.background = [];
+        this.overlay = [];
         const groups = scenery
             ? [...layers, ...models, ...schools.flatMap((s) => s.models)]
             : models;
@@ -307,40 +322,35 @@ export class RevolutionRenderer {
         this.counters = [];
         for (const [index, gate] of gates.entries()) {
             if (!gate.mode) continue;
-            this.counters.push({ index, first: data.length / 8 });
+            this.counters.push({ index, first: data.length / MODEL_VERTEX_SIZE });
             data.push(...gateCounter(this.vertices, gate));
         }
         this.counterPanel = materials.get("^limit_panel");
         this.counterDigits = Array.from({ length: 10 }, (_, i) => materials.get("_limit" + i));
         for (const model of groups) {
-            const background = layers?.includes(model);
+            let group = this.models;
+            if (model === layers?.[0]) group = this.background;
+            if (model === layers?.[1]) group = this.overlay;
             const placement = matrix(model.transform);
             const parts = [];
-            for (const { mesh, tracks, parent, label } of model.parts) {
+            for (const { mesh, tracks, parent, sortBias } of model.parts) {
                 const batches = [];
                 for (const batch of mesh.batches) {
                     const texture = materials.get(batch.texture);
                     if (!texture) throw new Error("Missing texture " + batch.texture);
-                    const additive =
-                        (background &&
-                            (label.includes("additive") || batch.texture.includes("/~"))) ||
-                        batch.texture.startsWith("models/pressure_pad/laser") ||
-                        batch.texture.endsWith("/teleport_swirl_3") ||
-                        batch.texture.includes("/~shaft") ||
-                        batch.texture.endsWith("/~speedup");
+                    const { blend } = batch;
                     const previous = batches.at(-1);
-                    if (previous?.texture === texture) {
-                        previous.count += batch.data.length / 8;
+                    if (previous?.texture === texture && previous.blend === blend) {
+                        previous.count += batch.data.length / MODEL_VERTEX_SIZE;
                         data.push(...batch.data);
                         continue;
                     }
                     batches.push({
                         texture,
                         effect: scenery?.effects.get(batch.texture),
-                        alpha: background && batch.texture.includes("^"),
-                        additive,
-                        first: data.length / 8,
-                        count: batch.data.length / 8,
+                        blend,
+                        first: data.length / MODEL_VERTEX_SIZE,
+                        count: batch.data.length / MODEL_VERTEX_SIZE,
                     });
                     data.push(...batch.data);
                 }
@@ -361,8 +371,13 @@ export class RevolutionRenderer {
                     lever: model.lever,
                     parent: parts[parent],
                 };
+                if (group === this.overlay && !part.parent) {
+                    // Scenery rotates about fixed origins in the level.
+                    part.origin = compose(placement, part.rest).slice(12, 15);
+                    part.sortBias = sortBias;
+                }
                 parts.push(part);
-                (background ? this.background : this.models).push(part);
+                group.push(part);
             }
         }
         this.modelVao = gl.createVertexArray();
@@ -371,18 +386,21 @@ export class RevolutionRenderer {
         this.buffers.push(buffer);
         gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
-        this.bindLayout(true);
+        this.bindLayout(4);
     }
-    drawModels(simulation, background = false) {
+    drawModels(simulation, parts = this.models) {
+        const scenery = parts !== this.models;
         const gl = this.gl;
         gl.bindVertexArray(this.modelVao);
+        gl.uniform1i(this.uniforms.scenery, scenery);
+        gl.uniform1i(this.uniforms.sprite, 0);
         gl.uniform1i(this.uniforms.model, 1);
         gl.uniform1f(this.uniforms.brightness, 1);
-        for (const part of background ? this.background : this.models) {
+        for (const part of parts) {
             let time = simulation.elapsed;
             let clipIndex = 0;
             const model = part.model;
-            if ((model.loop || background) && model.duration) time %= model.duration;
+            if ((model.loop || scenery) && model.duration) time %= model.duration;
             const gravityPad = simulation.gravityPads[model.gravityPad];
             if (gravityPad) time = gravityPad.startedAt === null ? 0 : time - gravityPad.startedAt;
             if (model.portal !== undefined) {
@@ -451,29 +469,34 @@ export class RevolutionRenderer {
                         pad || gravityPad ? simulation.elapsed % model.duration : time,
                     )
                   : [0, 0];
-            for (const { texture, first, count, additive, alpha, effect } of part.batches) {
+            for (const { texture, first, count, blend, effect } of part.batches) {
                 if (effect)
                     gl.uniform4fv(
                         this.uniforms.textureRect,
                         effectFrame(effect, simulation.elapsed),
                     );
                 else gl.uniform4f(this.uniforms.textureRect, uv[0], uv[1], 1, 1);
-                if (additive || alpha) {
+                if (blend !== Blend.OPAQUE) {
                     if (
-                        pad?.pressed ||
-                        gravityPad?.enabled === false ||
-                        simulation.speedGates[model.speedGate]?.enabled === false
+                        (blend === Blend.ADDITIVE || blend === Blend.ALPHA_ADDITIVE) &&
+                        (pad?.pressed ||
+                            gravityPad?.enabled === false ||
+                            simulation.speedGates[model.speedGate]?.enabled === false)
                     )
                         continue;
                     gl.enable(gl.BLEND);
-                    if (additive) gl.blendFunc(gl.ONE, gl.ONE);
-                    else gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-                    gl.depthMask(false);
+                    // Test against opaque geometry, but never let a translucent
+                    // surface block another effect in the same scenery pass.
+                    if (parts === this.overlay) gl.depthMask(false);
+                    gl.blendFunc(
+                        blend === Blend.ADDITIVE ? gl.ONE : gl.SRC_ALPHA,
+                        blend === Blend.ALPHA ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE,
+                    );
                 }
                 gl.bindTexture(gl.TEXTURE_2D, texture);
                 gl.drawArrays(gl.TRIANGLES, first, count);
-                if (additive || alpha) {
-                    gl.depthMask(true);
+                if (blend !== Blend.OPAQUE) {
+                    if (parts === this.overlay) gl.depthMask(true);
                     gl.disable(gl.BLEND);
                 }
             }
@@ -484,7 +507,10 @@ export class RevolutionRenderer {
         gl.uniform1i(this.uniforms.billboard, 0);
         gl.uniform4f(this.uniforms.textureRect, 0, 0, 1, 1);
         gl.uniform1i(this.uniforms.model, 0);
-        if (background) return;
+        if (scenery) {
+            gl.uniform1i(this.uniforms.scenery, 0);
+            return;
+        }
         for (const { index, first } of this.counters) {
             const gate = simulation.gates[index];
             const left = Math.max(0, gate.limit - gate.passed);
@@ -499,17 +525,61 @@ export class RevolutionRenderer {
             }
         }
     }
-    bindLayout(tinted = false) {
+    bindLayout(tintChannels = 0) {
         const gl = this.gl;
         for (const [name, size, offset] of [
             ["position", 3, 0],
             ["uv", 2, 12],
-            ...(tinted ? [["tint", 3, 20]] : []),
+            ...(tintChannels ? [["tint", tintChannels, 20]] : []),
         ]) {
             const index = gl.getAttribLocation(this.program, name);
             gl.enableVertexAttribArray(index);
-            gl.vertexAttribPointer(index, size, gl.FLOAT, false, tinted ? 32 : 20, offset);
+            gl.vertexAttribPointer(
+                index,
+                size,
+                gl.FLOAT,
+                false,
+                (5 + tintChannels) * Float32Array.BYTES_PER_ELEMENT,
+                offset,
+            );
         }
+    }
+    updateWalls(cells, positions) {
+        const gl = this.gl;
+        const { data, batches } = cylinderWalls(cells, positions);
+        this.wallBatches = batches;
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.wallBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+    }
+    updateTerrain(simulation) {
+        const gl = this.gl;
+        const terrainChanged =
+            simulation.terrainRevision !== this.terrainRevision ||
+            (this.terrainRevision && this.terrain !== simulation.cells);
+        const gatesMoved =
+            this.terrainBuffer &&
+            simulation.gates.some((gate, index) => gate.position !== this.gatePositions[index]);
+        if (!terrainChanged && !gatesMoved) return;
+        const cells = visibleTerrain(simulation);
+        if (terrainChanged) {
+            const { indices, counts } = cylinderIndices(cells);
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.indexBuffer);
+            gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.DYNAMIC_DRAW);
+            this.counts = counts;
+            this.terrain = simulation.cells;
+            this.terrainRevision = simulation.terrainRevision;
+        }
+        if (gatesMoved) {
+            this.animatedPositions.set(this.originalPositions);
+            for (const [index, gate] of simulation.gates.entries()) {
+                this.gatePositions[index] = gate.position;
+                if (gate.position < 1 && (!gate.open || gate.target === 1))
+                    moveGateVertices(this.animatedPositions, this.originalPositions, gate);
+            }
+            gl.bindBuffer(gl.ARRAY_BUFFER, this.terrainBuffer);
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.animatedPositions);
+        }
+        this.updateWalls(cells, this.animatedPositions ?? this.originalPositions);
     }
     draw({ column, height, distance }, simulation) {
         const gl = this.gl;
@@ -520,33 +590,7 @@ export class RevolutionRenderer {
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.useProgram(this.program);
         gl.bindVertexArray(this.vao);
-        // The vertices stay fixed. Only the faces bordering solid cells change.
-        if (
-            simulation &&
-            (simulation.terrainRevision !== this.terrainRevision ||
-                (this.terrainRevision && this.terrain !== simulation.cells))
-        ) {
-            const { indices, counts } = cylinderIndices(visibleTerrain(simulation));
-            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.indexBuffer);
-            gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.DYNAMIC_DRAW);
-            this.counts = counts;
-            this.terrain = simulation.cells;
-            this.terrainRevision = simulation.terrainRevision;
-        }
-        if (
-            simulation &&
-            this.terrainBuffer &&
-            simulation.gates.some((gate, index) => gate.position !== this.gatePositions[index])
-        ) {
-            this.animatedPositions.set(this.originalPositions);
-            for (const [index, gate] of simulation.gates.entries()) {
-                this.gatePositions[index] = gate.position;
-                if (gate.position > 0 && gate.position < 1)
-                    moveGateVertices(this.animatedPositions, this.originalPositions, gate);
-            }
-            gl.bindBuffer(gl.ARRAY_BUFFER, this.terrainBuffer);
-            gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.animatedPositions);
-        }
+        if (simulation) this.updateTerrain(simulation);
         gl.uniform1i(this.uniforms.sprite, 0);
         const angle = (column * Math.PI * 2) / COLUMNS;
         gl.uniform2f(this.uniforms.rotation, Math.cos(angle), Math.sin(angle));
@@ -558,19 +602,30 @@ export class RevolutionRenderer {
         gl.uniform2f(this.uniforms.tilt, Math.cos(PITCH), Math.sin(PITCH));
         gl.uniform2f(this.uniforms.projection, ...perspective(width, pixels));
         gl.uniform4f(this.uniforms.textureRect, 0, 0, 1, 1);
+        // renderGameFrame (00441825) shares depth across both scenery groups and
+        // the cylinder. Only the second group is composited after the actors and water.
         if (simulation && this.background.length) {
-            gl.uniform1i(this.uniforms.scenery, 1);
-            this.drawModels(simulation, true);
-            gl.uniform1i(this.uniforms.scenery, 0);
-            gl.clear(gl.DEPTH_BUFFER_BIT);
+            this.drawModels(simulation, this.background);
             gl.bindVertexArray(this.vao);
         }
+        gl.uniform1f(this.uniforms.brightness, 1);
+        // Only the outward faces of the two concentric terrain skins are visible.
+        // Leave the connecting walls double-sided, including retracting gates.
+        gl.enable(gl.CULL_FACE);
         let offset = 0;
         for (const [layer, count] of this.counts.entries()) {
-            gl.bindTexture(gl.TEXTURE_2D, this.textures[layer === 1 ? 1 : 0]);
-            gl.uniform1f(this.uniforms.brightness, [1, 1, 0.72][layer]);
-            gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, offset);
-            offset += count * 2;
+            gl.bindTexture(gl.TEXTURE_2D, this.textures[layer]);
+            gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, offset);
+            offset += count * Uint32Array.BYTES_PER_ELEMENT;
+        }
+        gl.disable(gl.CULL_FACE);
+        gl.bindVertexArray(this.wallVao);
+        gl.bindTexture(gl.TEXTURE_2D, this.textures[0]);
+        let first = 0;
+        for (const { count, brightness } of this.wallBatches) {
+            gl.uniform1f(this.uniforms.brightness, brightness);
+            gl.drawArrays(gl.TRIANGLES, first, count);
+            first += count;
         }
         this.targets.length = 0;
         if (simulation) {
@@ -585,6 +640,10 @@ export class RevolutionRenderer {
             if (this.effects && simulation.spray.length)
                 this.drawSpray(simulation, angle, eye, distance);
             if (this.waterVao) this.drawWater(simulation, angle, eye, distance);
+            if (this.overlay.length) {
+                sortOverlay(this.overlay, angle, PITCH);
+                this.drawModels(simulation, this.overlay);
+            }
         }
     }
     drawTerrainEffects(simulation) {
@@ -722,11 +781,10 @@ export class RevolutionRenderer {
                 y1 = y0 + h * actor.gravity;
             const a = actor.direction > 0 ? u1 : u,
                 b = actor.direction > 0 ? u : u1;
-            const clipZ = 1.004 - 2.004 / depth;
             const light = actor.pool
                 ? Math.min(1, (actor.y - actor.pool.bottom) / actor.pool.maxDepth)
                 : 1;
-            quad(x0, y0, x1, y1, clipZ, a, v1, b, v, light);
+            quad(x0, y0, x1, y1, depth, a, v1, b, v, light);
             if (actor.countdown > 0) {
                 const digit = Math.ceil(actor.countdown);
                 const left = digit * DIGIT_WIDTH;
@@ -738,7 +796,7 @@ export class RevolutionRenderer {
                     bottom,
                     sx + halfWidth,
                     bottom + 2 * fy * scale * DIGIT_HEIGHT,
-                    clipZ,
+                    depth,
                     left / width,
                     (digitRow + DIGIT_HEIGHT) / height,
                     (left + DIGIT_WIDTH) / width,
@@ -790,7 +848,7 @@ export class RevolutionRenderer {
                     data.push(
                         ((side + (a - 0.5) * w * effect.width * scale) * fx) / depth,
                         ((vertical + b * h * effect.height * scale) * fy) / depth,
-                        1.004 - 2.004 / depth,
+                        depth,
                         u + a * w,
                         v + b * h,
                         fade,
@@ -818,7 +876,6 @@ export class RevolutionRenderer {
             const depth = (distance - forward) * Math.cos(PITCH) - (y - eye) * Math.sin(PITCH);
             if (depth <= 1) continue;
             const vertical = (y - eye) * Math.cos(PITCH) + (distance - forward) * Math.sin(PITCH);
-            const clipZ = 1.004 - 2.004 / depth;
             const clip = animations[p.clip];
             const frame =
                 clip?.frames[
@@ -840,7 +897,7 @@ export class RevolutionRenderer {
                 quads.push(
                     ((side + dx / 8) * fx) / depth,
                     ((vertical + dy / 8) * fy) / depth,
-                    clipZ,
+                    depth,
                     frame ? (frame.left + u * w) / width : 0.5,
                     frame ? (frame.top + v * h) / height : 1 - 0.5 / height,
                     ...color,
@@ -888,6 +945,7 @@ export class RevolutionRenderer {
         if (this.spriteVao) gl.deleteVertexArray(this.spriteVao);
         if (this.sheets) for (const sheet of this.sheets.values()) gl.deleteTexture(sheet);
         if (this.vao) gl.deleteVertexArray(this.vao);
+        if (this.wallVao) gl.deleteVertexArray(this.wallVao);
         for (const texture of this.textures) gl.deleteTexture(texture);
         for (const buffer of this.buffers) gl.deleteBuffer(buffer);
         if (this.program) gl.deleteProgram(this.program);

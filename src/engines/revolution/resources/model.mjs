@@ -1,5 +1,9 @@
 import { Reader } from "./reader.mjs";
 
+// Material records (0046b325) select the Direct3D blend state in 00414d60.
+export const Blend = Object.freeze({ OPAQUE: 0, ALPHA: 1, ADDITIVE: 2, ALPHA_ADDITIVE: 3 });
+export const MODEL_VERTEX_SIZE = 9; // XYZ, UV, RGBA
+
 const decoder = new TextDecoder();
 const name = (reader) => decoder.decode(reader.block());
 const values = (reader, count) => Array.from({ length: count }, () => reader.double());
@@ -12,8 +16,7 @@ function readMesh(reader) {
     reader.position += normals * 24;
     const materials = Array.from({ length: reader.word() }, () => {
         const path = name(reader).replaceAll("\\", "/").toLowerCase();
-        reader.word();
-        return path;
+        return { texture: path, blend: reader.word() };
     });
     const batches = [];
     const count = reader.word();
@@ -22,8 +25,8 @@ function readMesh(reader) {
         if (name(reader) !== "PolyList 09") throw new Error("Unsupported Revolution polygon list");
         const format = reader.word(),
             faces = reader.word(),
-            texture = materials[reader.word()];
-        if (texture === undefined || ![4, 5, 6, 7].includes(format))
+            material = materials[reader.word()];
+        if (!material || ![4, 5, 6, 7].includes(format))
             throw new Error("Unsupported Revolution material");
         const data = [];
         const corners = format & 2 ? 4 : 3;
@@ -36,12 +39,12 @@ function readMesh(reader) {
                 const u = reader.double(),
                     v = reader.double();
                 if (format & 1) color = values(reader, 4);
-                vertices.push([...point, u, 1 - v, color[0] / 255, color[1] / 255, color[2] / 255]);
+                vertices.push([...point, u, 1 - v, ...color.map((channel) => channel / 255)]);
             }
             data.push(...vertices[0], ...vertices[1], ...vertices[2]);
             if (corners === 4) data.push(...vertices[0], ...vertices[2], ...vertices[3]);
         }
-        batches.push({ texture, data: new Float32Array(data) });
+        batches.push({ ...material, data: new Float32Array(data) });
     }
     const transform = values(reader, 12);
     return { transform, batches };
@@ -56,13 +59,13 @@ function readNode(reader, nodes, parent = -1) {
         const [width, height] = values(reader, 3);
         reader.position += 2;
         let texture = name(reader).replaceAll("\\", "/").toLowerCase();
-        if (texture) reader.position += 36;
+        if (texture) reader.position += 32;
         else {
             // Animated billboards refer to a sprite clip instead of a static bitmap.
             reader.position += 12;
             texture = name(reader).toLowerCase();
-            reader.word();
         }
+        const blend = reader.word();
         const transform = values(reader, 12);
         const data = [];
         for (const [x, y] of [
@@ -73,14 +76,19 @@ function readNode(reader, nodes, parent = -1) {
             [1, 1],
             [-1, 1],
         ]) {
-            data.push(x * width, y * height, 0, (x + 1) / 2, (y + 1) / 2, 1, 1, 1);
+            data.push(x * width, y * height, 0, (x + 1) / 2, (y + 1) / 2, 1, 1, 1, 1);
         }
-        mesh = { transform, billboard: true, batches: [{ texture, data: new Float32Array(data) }] };
+        mesh = {
+            transform,
+            billboard: true,
+            batches: [{ texture, blend, data: new Float32Array(data) }],
+        };
     } else throw new Error("Unsupported Revolution model node");
     const index = nodes.length;
     const label = name(reader);
-    reader.position += 16;
-    nodes.push({ label, mesh, parent });
+    reader.double(); // Bounding radius for near-plane clipping.
+    const sortBias = reader.double();
+    nodes.push({ label, mesh, parent, sortBias });
     const children = reader.word();
     for (let i = 0; i < children; i++) readNode(reader, nodes, index);
 }

@@ -58,6 +58,24 @@ export function compose(parent, child) {
     return result;
 }
 
+// 0046b57f sorts the transparent group's children by camera-space Z plus
+// the offset stored in Object 09. The camera translation is common to all keys.
+export function sortOverlay(parts, angle, pitch) {
+    const dx = Math.sin(angle) * Math.cos(pitch);
+    const dy = -Math.sin(pitch);
+    const dz = -Math.cos(angle) * Math.cos(pitch);
+    for (const part of parts) {
+        if (part.parent) {
+            // A child (e.g. the windmill blades) draws with its parent.
+            part.sortDepth = part.parent.sortDepth;
+            continue;
+        }
+        const [x, y, z] = part.origin;
+        part.sortDepth = x * dx + y * dy + z * dz + part.sortBias;
+    }
+    parts.sort((a, b) => b.sortDepth - a.sortDepth || a.index - b.index);
+}
+
 // Each material key stores UV at the start of the interval and a signed
 // delta through it. Interpolating endpoints would run backwards at a seam.
 export function materialOffset(keys, time) {
