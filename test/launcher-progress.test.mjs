@@ -30,14 +30,16 @@ test("launcher totals and storage keys match each game's campaign configuration"
     for (const entry of GAMES.filter((entry) => entry.supported)) {
         const definition = await entry.load();
         const total =
-            entry.engine === "classic"
-                ? definition.ratings.reduce((count, rating) => count + rating.levels, 0)
-                : entry.engine === "chronicles"
-                  ? new ChroniclesProgress({ storage: memoryStorage() }).campaign.tribes.reduce(
-                        (count, tribe) => count + tribe.levels.length,
-                        0,
-                    )
-                  : new TribesProgress({ storage: memoryStorage() }).campaign.records.length;
+            entry.engine === "revolution"
+                ? 102
+                : entry.engine === "classic"
+                  ? definition.ratings.reduce((count, rating) => count + rating.levels, 0)
+                  : entry.engine === "chronicles"
+                    ? new ChroniclesProgress({ storage: memoryStorage() }).campaign.tribes.reduce(
+                          (count, tribe) => count + tribe.levels.length,
+                          0,
+                      )
+                    : new TribesProgress({ storage: memoryStorage() }).campaign.records.length;
         assert.equal(entry.levelCount, total, entry.id);
         assert.equal(
             entry.progress?.key ?? `js-lemmings.progress.${entry.id}`,

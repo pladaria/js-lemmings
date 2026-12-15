@@ -107,6 +107,16 @@ export class CanvasDisplay {
         });
         this.listen(window, "resize", () => this.resize());
         this.observer = new MutationObserver(() => this.resize());
+        this.setCanvas(canvas, false);
+    }
+    setCanvas(canvas, webgl) {
+        this.canvas = canvas;
+        this.webgl = webgl;
+        for (const input of this.controls.querySelectorAll("input[type=checkbox]")) {
+            if (input.name !== "fullscreen" && input.parentElement)
+                input.parentElement.hidden = webgl;
+        }
+        this.observer.disconnect();
         this.observer.observe(canvas, { attributes: true, attributeFilter: ["width", "height"] });
         this.resize();
     }
@@ -141,12 +151,14 @@ export class CanvasDisplay {
             this.canvas.height,
             available.width,
             available.height,
-            this.settings,
+            this.webgl ? {} : this.settings,
         );
         this.canvas.style.width = `${size.width}px`;
         this.canvas.style.height = `${size.height}px`;
-        this.effect?.setEnabled(this.settings.crtEffect);
-        this.effect?.resize();
+        if (!this.webgl) {
+            this.effect?.setEnabled(this.settings.crtEffect);
+            this.effect?.resize();
+        }
         this.onResize();
     }
     destroy() {

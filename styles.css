@@ -268,3 +268,73 @@ canvas {
         min-height: 120px;
     }
 }
+.webgl-output {
+    image-rendering: auto;
+    cursor: grab;
+}
+.webgl-output:active {
+    cursor: grabbing;
+}
+.level-viewer {
+    position: absolute;
+    inset: auto auto max(12px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    gap: 6px;
+    max-width: calc(100% - 20px);
+    border: 1px solid #ffffff30;
+    background: #101010ee;
+    border-radius: 10px;
+    font:
+        14px system-ui,
+        sans-serif;
+    color: #eee;
+}
+.level-viewer select {
+    min-width: 0;
+}
+.level-viewer button {
+    min-width: 34px;
+}
+.level-viewer button:hover {
+    background: #444;
+}
+.revolution-hud {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    max-width: calc(100% - 76px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #101010ee;
+    color: #eee;
+    font:
+        14px system-ui,
+        sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+.revolution-hud button {
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #292929;
+    font: inherit;
+    cursor: pointer;
+    padding: 5px 8px;
+}
+.revolution-skills:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.revolution-skills:empty {
+    display: none;
+}
+.revolution-skills button[aria-pressed="true"] {
+    background: #355624;
+    border-color: #9dde74;
+}

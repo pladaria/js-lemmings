@@ -18,6 +18,21 @@ export function readGameProgress(game, storage) {
 // Keep invalid data distinct from a valid campaign with no completed levels.
 function countCompleted(game, saved) {
     if (saved?.version !== 1) return null;
+    if (game.engine === "revolution") {
+        if (!saved.best || typeof saved.best !== "object" || Array.isArray(saved.best)) return null;
+        const entries = Object.entries(saved.best);
+        if (
+            !entries.every(
+                ([index, rescued]) =>
+                    /^(0|[1-9]\d*)$/.test(index) &&
+                    Number(index) < game.levelCount &&
+                    Number.isInteger(rescued) &&
+                    rescued > 0,
+            )
+        )
+            return null;
+        return entries.length;
+    }
     if (game.engine === "classic") return countClassic(saved, game.levelCount);
     if (game.engine === "tribes") return countTribes(saved.campaign, game.levelCount);
     if (game.engine === "chronicles") return countChronicles(saved.campaign);
@@ -28,6 +43,7 @@ function countCompleted(game, saved) {
 export function validGameSave(game, saved) {
     const completed = countCompleted(game, saved);
     if (completed === null) return false;
+    if (game.engine === "revolution") return true;
     if (game.engine === "classic") return completed === Object.keys(saved.best).length;
     const { slots, activeSlot } = saved;
     if (!Array.isArray(slots) || slots.length !== 8) return false;

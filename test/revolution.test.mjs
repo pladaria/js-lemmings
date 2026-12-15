@@ -1,0 +1,1178 @@
+import { checkSwitches, checkTraps } from "../src/engines/revolution/triggers.mjs";
+import {
+    ACID_LEMMING,
+    WEASEL,
+    HAZARD,
+    PUNCHES,
+    ACID,
+    LAVA,
+    GRAVITY_PAD,
+    CRUMBLING,
+    Action,
+    change,
+    bodyRow,
+    GATE,
+    STEEL,
+    SOLID,
+    WATER,
+    WATER_LEMMING,
+} from "../src/engines/revolution/actions.mjs";
+import { advanceWater } from "../src/engines/revolution/water.mjs";
+import {
+    waterMesh,
+    waterGlows,
+    reflections,
+    waterOpacity,
+} from "../src/engines/revolution/rendering/water.mjs";
+import {
+    partTransform,
+    materialOffset,
+    effectFrame,
+} from "../src/engines/revolution/rendering/models.mjs";
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import config from "../src/games/revolution-2000/configuration.mjs";
+import { renderSize, perspective } from "../src/engines/revolution/rendering/renderer.mjs";
+import { impactPosition, particleHeight } from "../src/engines/revolution/rendering/debris.mjs";
+import { stepMesh, stepPose } from "../src/engines/revolution/rendering/builder.mjs";
+import {
+    spriteColumn,
+    spriteOrigin,
+    fishPlacement,
+    cylinderPoint,
+} from "../src/engines/revolution/rendering/actors.mjs";
+import { gridPoint } from "../src/engines/revolution/rendering/cylinder.mjs";
+import { readLevel, readLevelMap } from "../src/engines/revolution/resources/level.mjs";
+import {
+    actorFiles,
+    readActors,
+    readImpact,
+    readSceneryAssets,
+} from "../src/engines/revolution/resources/sprites.mjs";
+import { Simulation } from "../src/engines/revolution/simulation.mjs";
+import { recordRescue } from "../src/engines/revolution/progress.mjs";
+import { exportSaves, importSaves } from "../src/launcher/save-files.mjs";
+
+test("Revolution widescreen preserves vertical projection and pixel scale", () => {
+    for (const [aspectRatio, width] of [
+        ["4:3", 1920],
+        ["16:9", 2560],
+    ]) {
+        assert.deepEqual(renderSize({ resolution: 1440, aspectRatio }), { width, height: 1440 });
+        const [x, y] = perspective(width, 1440);
+        assert.equal(y, perspective(640, 480)[1]);
+        assert.ok(Math.abs(width * x - 1440 * y) < 1e-8);
+    }
+    assert.throws(() => renderSize({ resolution: 0, aspectRatio: "4:3" }), RangeError);
+});
+
+test("Revolution stores best rescues and validates imported results", () => {
+    const values = new Map();
+    const storage = { getItem: (k) => values.get(k), setItem: (k, v) => values.set(k, v) };
+    recordRescue(config.id, 1, 4, storage);
+    recordRescue(config.id, 1, 2, storage);
+    const file = exportSaves(storage);
+    values.clear();
+    importSaves(file, storage);
+    assert.deepEqual(JSON.parse(values.get("js-lemmings.progress.revolution-2000")), {
+        version: 1,
+        best: { 1: 4 },
+    });
+    assert.throws(() => importSaves(file.replace('"1":4', '"102":4'), storage));
+});
+
+const load = async (path) => readFile(new URL(path, config.assetsURL));
+const skip = !existsSync(new URL("levelmap.dat", config.assetsURL));
+test("Revolution tutorial skills affect the outcome on original level data", { skip }, async () => {
+    const levels = readLevelMap(await load("levelmap.dat"));
+    const actors = readActors(gunzipSync(await load("lemmings.gz")));
+    assert.equal(levels.length, 102);
+    assert.equal(actors.animations.walk.frames.length, 12);
+    for (const level of levels.slice(0, 2)) {
+        const world = readLevel(gunzipSync(await load(level.id + ".gz")), level.id);
+        for (const y of [0, 32, 55, 96])
+            assert.deepEqual(
+                gridPoint(world.vertices, 0, y, 1),
+                gridPoint(world.vertices, 256, y, 1),
+            );
+        const withoutSkill = new Simulation(level, world, new Map([[0, actors]]));
+        withoutSkill.advance(level.seconds + 10);
+        assert.equal(withoutSkill.saved, 0);
+        assert.equal(withoutSkill.finished, true);
+        for (const dt of [0.25, 1 / 60]) {
+            const sim = new Simulation(level, world, new Map([[0, actors]]));
+            sim.advance(1.31);
+            const first = sim.lemmings[0];
+            assert.ok(sim.assign(first));
+            assert.equal(sim.assign(first), false);
+            assert.equal(sim.stock, 9);
+            for (let i = 0; i < 100 / dt; i++) sim.advance(dt);
+            assert.equal(sim.released, 10);
+            assert.equal(sim.saved, 1);
+            assert.ok(!sim.lemmings.includes(first));
+        }
+    }
+});
+
+function bombOnSeam() {
+    const cells = new Uint32Array(256 * 96);
+    cells.fill(1, 0, 11 * 256);
+    cells[10 * 256 + 1] = 3;
+    const gameplay = {
+        hatches: [{ species: 0, x: 231, y: 12, direction: 1, count: 1, rate: 1 }],
+        exits: [{ x: 11, y: 12, depth: 1.5, left: 10, right: 12, bottom: 3, top: 6, species: 0 }],
+        inventory: [0, 0, 1, 0, 0, 0, 0, 0],
+    };
+    return new Simulation(
+        { seconds: 30 },
+        { cells, gameplay },
+        new Map([
+            [
+                0,
+                {
+                    intervals: new DataView(new ArrayBuffer(8)),
+                    animations: { explode: { duration: 1 } },
+                },
+            ],
+        ]),
+    );
+}
+
+test("Revolution bomb countdown, animation and wrapped blast are independent of frame rate", () => {
+    let expected;
+    for (const dt of [0.25, 1 / 60, 1 / 144, 6]) {
+        const sim = bombOnSeam();
+        sim.advance(1.35);
+        const actor = sim.lemmings[0];
+        assert.ok(sim.assign(actor));
+        const advance = (time) => {
+            while (time > 1e-8) {
+                sim.advance(Math.min(dt, time));
+                time -= dt;
+            }
+        };
+        advance(5);
+        assert.equal(actor.action, "explode");
+        assert.equal(sim.terrainRevision, 0);
+        advance(0.99);
+        assert.equal(sim.cell(255, 10), 1);
+        advance(0.01);
+        assert.equal(sim.terrainRevision, 1);
+        assert.equal(sim.particles.filter((p) => p.clip === null).length, 100);
+        assert.equal(sim.particles.filter((p) => p.clip !== null).length, 6);
+        assert.equal(sim.cell(255, 10), 0);
+        assert.equal(sim.cell(0, 10), 0);
+        assert.equal(sim.cell(1, 10), 3);
+        assert.equal(sim.cell(3, 10), 1);
+        assert.equal(sim.cell(255, 6), 1);
+        assert.ok(sim.finished);
+        if (expected) assert.deepEqual(sim.cells, expected);
+        expected = sim.cells;
+    }
+});
+
+test(
+    "Revolution entrance doors animate independently in the original A3D model",
+    { skip },
+    async () => {
+        const world = readLevel(gunzipSync(await load("mm_bomb.gz")), "mm_bomb");
+        const [entrance, exit] = world.gameplay.models;
+        const doors = entrance.parts.filter((part) => part.tracks?.[0]);
+        assert.deepEqual(
+            doors.map((part) => part.tracks[0].length),
+            [70, 70],
+        );
+        const [left, right] = doors.map((part) => partTransform(part, 3));
+        assert.ok(left[1] < -0.99 && right[1] > 0.99);
+        assert.equal(exit.parts[0].mesh.batches.length, 21);
+        assert.equal(exit.transform[10], 16);
+    },
+);
+
+test("Revolution terrain tutorials can be solved at different render rates", { skip }, async () => {
+    const levels = readLevelMap(await load("levelmap.dat"));
+    const actors = readActors(gunzipSync(await load("lemmings.gz")));
+    // Click the first unassigned walker at each elapsed time, in seconds.
+    for (const [index, skill, times, saved] of [
+        [2, "Bomb", [2.08, 11.2, 18.55], 17],
+        [4, "Build", [17, 45.3], 20],
+    ]) {
+        const level = levels[index];
+        const world = readLevel(gunzipSync(await load(level.id + ".gz")), level.id);
+        const initial = world.cells.slice();
+        for (const model of world.gameplay.models)
+            for (const { mesh } of model.parts)
+                for (const { texture } of mesh.batches) assert.ok(actors.textures.has(texture));
+        let expected;
+        for (const dt of [1 / 60, 0.25, level.seconds]) {
+            const sim = new Simulation(level, world, new Map([[0, actors]]));
+            assert.equal(sim.skill, skill);
+            const advanceTo = (time) => {
+                while (!sim.finished && time - sim.elapsed > 1e-8)
+                    sim.advance(Math.min(dt, time - sim.elapsed));
+            };
+            for (const time of times) {
+                advanceTo(time);
+                const actor = sim.lemmings.find(
+                    (actor) => actor.action === "walk" && !actor.countdown,
+                );
+                assert.ok(sim.assign(actor), level.title);
+                assert.equal(sim.assign(actor), false);
+            }
+            advanceTo(level.seconds);
+            assert.ok(sim.finished);
+            assert.equal(sim.saved, saved, level.title);
+            assert.ok(sim.saved >= level.required);
+            assert.deepEqual(world.cells, initial);
+            if (expected) assert.deepEqual(sim.cells, expected, level.title);
+            expected = sim.cells;
+        }
+    }
+});
+
+async function loadStage(number) {
+    const level = readLevelMap(await load("levelmap.dat"))[number - 1];
+    const world = readLevel(gunzipSync(await load(level.id + ".gz")), level.id);
+    const actors = new Map();
+    for (const { species } of [...world.gameplay.hatches, ...world.gameplay.enemies]) {
+        if (actors.has(species)) continue;
+        actors.set(species, readActors(gunzipSync(await load(actorFiles[species])), species));
+    }
+    return [level, world, actors];
+}
+
+test("Revolution water surfaces and collisions follow the linked levers", { skip }, async () => {
+    const [level, world, actors] = await loadStage(9);
+    const sim = new Simulation(level, world, actors);
+    const wet = () => sim.water.filter((section) => sim.cell(section.left, section.bottom) & WATER);
+    assert.equal(sim.water.length, 19);
+    assert.equal(wet().length, 3);
+    const mesh = waterMesh(sim.water, 0);
+    assert.equal(mesh.length, 3 * 12 * 6);
+    assert.ok(mesh.every(Number.isFinite));
+    assert.notDeepEqual(waterMesh(sim.water, 0.5), mesh);
+    const pull = (index) => {
+        const { left, bottom, direction } = sim.levers[index];
+        checkSwitches(sim, { x: left, y: bottom, direction: -direction });
+    };
+    pull(3);
+    sim.advance(0.75);
+    assert.equal(wet().length, 9);
+    const filling = wet().filter((section) => section.depth < section.target);
+    assert.equal(filling.length, 6);
+    const depth = filling[0].depth;
+    sim.advance(1);
+    assert.ok(Math.abs(filling[0].depth - depth - 2) < 1e-8);
+    pull(2);
+    sim.hatches = [];
+    sim.advance(80);
+    assert.equal(wet().length, 11);
+    assert.ok(wet().every((section) => section.depth === section.maxDepth));
+    assert.deepEqual(
+        sim.levers.map((l) => l.direction),
+        [-1, 1, -1, 1],
+    );
+    const reset = new Simulation(level, world, actors);
+    assert.deepEqual(waterMesh(reset.water, 0), mesh);
+    assert.deepEqual(
+        reset.levers.map((l) => l.direction),
+        [-1, 1, 1, -1],
+    );
+});
+
+test(
+    "Revolution releases from both hatches and retains both permanent skills",
+    { skip },
+    async () => {
+        const sim = new Simulation(...(await loadStage(13)));
+        const [a, b] = sim.hatches;
+        assert.notEqual(a.interval, b.interval);
+        sim.advance(1.31);
+        assert.equal(sim.released, 2);
+        assert.equal(sim.selectSkill("Dig"), false);
+        while (!sim.finished) {
+            for (const actor of sim.lemmings) {
+                if (actor.climber) continue;
+                for (const skill of ["Climb", "Float"]) {
+                    assert.ok(sim.selectSkill(skill));
+                    assert.ok(sim.assign(actor));
+                    assert.equal(sim.assign(actor), false);
+                }
+                assert.ok(actor.climber && actor.floater);
+            }
+            sim.advance(0.25);
+        }
+        assert.equal(sim.saved, 10);
+        assert.deepEqual([...sim.skills.values()], [0, 0]);
+    },
+);
+
+test("Revolution normal lemmings sink to the bottom of the pool", { skip }, async () => {
+    const sim = new Simulation(...(await loadStage(4)));
+    sim.advance(13.45);
+    const first = sim.lemmings[0];
+    // Start just above the water. A long drop triggers Impact26 before drowning.
+    first.y = 26;
+    first.fallen = 0;
+    sim.advance(0.6);
+    assert.equal(first.action, "drown");
+    assert.equal(sim.assign(first), false);
+    const height = first.y;
+    sim.advance(0.5);
+    assert.ok(Math.abs(first.y - height + 5) < 1e-8);
+    sim.advance(1);
+    assert.ok(!sim.lemmings.includes(first));
+});
+
+test(
+    "Revolution pressure pads drain only their linked sections and reset on restart",
+    { skip },
+    async () => {
+        const stage = await loadStage(15);
+        const sim = new Simulation(...stage);
+        const pad = sim.pads[0];
+        assert.equal(pad.links.length, 5);
+        assert.ok(sim.water.every((s) => sim.cell(s.left, s.bottom) & WATER));
+        checkSwitches(sim, { x: pad.left, y: pad.bottom });
+        assert.ok(pad.pressed);
+        assert.ok(sim.water.every((s) => s.target === 0));
+        sim.advance(1);
+        assert.equal(sim.water[0].depth, 8.5);
+        sim.advance(5);
+        assert.ok(sim.water.every((s) => !(sim.cell(s.left, s.bottom) & WATER)));
+        const restart = new Simulation(...stage);
+        assert.equal(restart.pads[0].pressed, false);
+        assert.ok(restart.water.every((s) => s.depth === s.maxDepth));
+    },
+);
+
+test(
+    "Revolution traps use their local hit boxes and original attack duration",
+    { skip },
+    async () => {
+        const [level, world, actors] = await loadStage(15);
+        const sim = new Simulation(level, world, actors);
+        const trap = sim.traps[0];
+        const model = world.gameplay.models.find((m) => m.trap === 0);
+        assert.equal(model.clips[trap.attackClip].name, "attack");
+        assert.ok(Math.abs(trap.duration - 35 / 30) < 1e-6);
+        const walker = (x, y) => ({ x, y, depth: 0.5, species: 0, gravity: 1 });
+        const a = walker(109, 9),
+            b = walker(110, 9),
+            c = walker(124, 16);
+        sim.lemmings = [a, b, c];
+        checkTraps(sim);
+        assert.ok(!a.removed && b.removed && c.removed);
+        assert.equal(sim.particles.length, 32);
+        assert.equal(sim.particles.filter((p) => p.clip !== null).length, 12);
+        for (const particle of sim.particles) {
+            const { x, y, depth } = particle;
+            assert.equal(y, x === b.x ? b.y : c.y);
+            const launch = { ...particle, vx: 0, vy: 0, vz: 0, age: 1 };
+            const expected = cylinderPoint(world.vertices, x, y + 4, depth + 1);
+            expected[1] += particleHeight(launch);
+            const actual = impactPosition(world.vertices, launch);
+            assert.ok(actual.every((v, i) => Math.abs(v - expected[i]) < 1e-8));
+        }
+        a.x = 111;
+        checkTraps(sim);
+        assert.ok(!a.removed);
+        sim.elapsed = trap.readyAt;
+        checkTraps(sim);
+        assert.ok(a.removed);
+        const roller = new Simulation(...(await loadStage(20)));
+        assert.equal(roller.traps[0].duration, 0);
+        assert.deepEqual(roller.traps[0].boxes, [{ left: 153, bottom: 49, right: 159, top: 57 }]);
+    },
+);
+
+test(
+    "Revolution mixed hatches use separate sprites and species-specific balloons",
+    { skip },
+    async () => {
+        const sim = new Simulation(...(await loadStage(19)));
+        sim.advance(1.31);
+        assert.equal(sim.actors.size, 2);
+        assert.deepEqual(
+            sim.lemmings.map((a) => a.species),
+            [1, 0],
+        );
+        const [water, normal] = sim.lemmings;
+        const exit = sim.exits[0];
+        for (const actor of [normal, water]) {
+            actor.x = exit.left;
+            actor.y = exit.bottom;
+            sim.onBoundary(actor);
+        }
+        assert.ok(!normal.boarding && water.boarding);
+        assert.equal(sim.assign(water), false);
+        sim.advance(0.5);
+        assert.ok(water.y > exit.bottom && water.depth > 0.5);
+        assert.equal(sim.saved, 0);
+        sim.advance(0.5);
+        assert.ok(water.removed);
+        assert.equal(sim.saved, 1);
+        const shared = new Simulation(...(await loadStage(30)));
+        shared.advance(1.31);
+        for (const actor of shared.lemmings) {
+            actor.x = shared.exits[0].left;
+            actor.y = shared.exits[0].bottom;
+            shared.onBoundary(actor);
+        }
+        assert.equal(shared.saved, 0);
+        shared.advance(1);
+        assert.equal(shared.saved, 2);
+    },
+);
+
+test("Revolution acid drains more slowly and cannot support water lemmings", { skip }, async () => {
+    const sim = new Simulation(...(await loadStage(22)));
+    const pool = sim.water[0],
+        lever = sim.levers[0];
+    assert.ok(sim.cell(pool.left, pool.bottom) & ACID);
+    checkSwitches(sim, { x: lever.left, y: lever.bottom, direction: 1 });
+    sim.advance(1);
+    assert.equal(pool.depth, pool.maxDepth - 1);
+    sim.advance(25);
+    assert.equal(sim.cell(pool.left, pool.bottom) & ACID, 0);
+    const mixed = new Simulation(...(await loadStage(23)));
+    const acid = mixed.water.find((s) => s.acid);
+    const actor = { species: WATER_LEMMING, y: acid.bottom + 2 };
+    mixed.enterWater(actor, acid.left);
+    assert.equal(actor.action, "drown");
+});
+
+test(
+    "Revolution gates change collision at the end of their travel in either direction",
+    { skip },
+    async () => {
+        const sim = new Simulation(...(await loadStage(25)));
+        const gate = sim.gates[0],
+            lever = sim.levers[0];
+        const flags = () => sim.cell(gate.left, gate.bottom) & (SOLID | GATE | STEEL);
+        assert.equal(flags(), SOLID | GATE | STEEL);
+        checkSwitches(sim, { x: lever.left, y: lever.bottom, direction: 1 });
+        sim.advance(1 / 6);
+        assert.equal(gate.position, 0.5);
+        assert.ok(flags());
+        sim.advance(1 / 6);
+        assert.equal(flags(), 0);
+        sim.advance(1);
+        checkSwitches(sim, { x: lever.left, y: lever.bottom, direction: -1 });
+        sim.advance(1 / 6);
+        assert.equal(flags(), 0);
+        sim.advance(1 / 6);
+        assert.equal(flags(), SOLID | GATE | STEEL);
+    },
+);
+
+test("Revolution campaign resources resolve for all 102 levels", { skip }, async () => {
+    const levels = readLevelMap(await load("levelmap.dat"));
+    const banks = new Map([
+        [0, readActors(gunzipSync(await load("lemmings.gz")))],
+        [WATER_LEMMING, readActors(gunzipSync(await load("lemmings-water.gz")), WATER_LEMMING)],
+        [ACID_LEMMING, readActors(gunzipSync(await load("lemmings-acid.gz")), ACID_LEMMING)],
+        [WEASEL, readActors(gunzipSync(await load("rats.gz")), WEASEL)],
+    ]);
+    const scenery = readSceneryAssets(gunzipSync(await load("scenery.gz")));
+    const themes = new Set();
+    let schools = 0,
+        fish = 0;
+    assert.equal(levels.length, 102);
+    for (const level of levels) {
+        const { id } = level;
+        const world = readLevel(gunzipSync(await load(id + ".gz")), id);
+        const { gameplay, cells } = world;
+        assert.equal(world.scenery.length, 2);
+        schools += gameplay.schools.length;
+        const swimmers = gameplay.schools.flatMap((s) => s.models);
+        fish += swimmers.length;
+        for (const m of [...world.scenery, ...swimmers]) {
+            for (const { mesh } of m.parts) {
+                for (const { texture } of mesh.batches) {
+                    assert.ok(
+                        scenery.textures.has(texture) || scenery.effects.has(texture),
+                        id + " " + texture,
+                    );
+                    if (texture.startsWith("models/bg_")) themes.add(texture.split("/")[1]);
+                }
+            }
+        }
+        for (const m of [...world.scenery, ...gameplay.models]) {
+            for (const clip of m.clips) {
+                for (const track of clip.materials) {
+                    assert.ok(track.keys.length > 0);
+                    assert.ok(
+                        track.references.every((ref) => ref >= 0 && ref <= m.parts.length),
+                        id + " " + m.path,
+                    );
+                    assert.ok(materialOffset(track.keys, clip.duration / 2).every(Number.isFinite));
+                }
+                for (const rotation of clip.rotations)
+                    assert.ok(m.parts[rotation.node], id + " " + m.path);
+            }
+        }
+        for (const section of gameplay.water)
+            assert.ok(scenery.textures.has(section.glow), id + " " + section.glow);
+        const { models, hatches, levers, pads, water, gates } = gameplay;
+        const species = new Set([...hatches, ...gameplay.enemies].map((h) => h.species));
+        const actors = new Map([...species].map((kind) => [kind, banks.get(kind)]));
+        for (const bank of actors.values()) assert.ok(bank, id);
+        for (const model of models) {
+            for (const { mesh } of model.parts) {
+                for (const { texture } of mesh.batches)
+                    assert.ok(
+                        [...actors.values()].some((bank) => bank.textures.has(texture)),
+                        id + " " + texture,
+                    );
+            }
+        }
+        const targets = new Set(
+            [
+                ...water,
+                ...gates,
+                ...gameplay.gravityPads,
+                ...gameplay.speedGates,
+                ...gameplay.traps,
+                ...gameplay.lights,
+                ...levers,
+                ...pads,
+            ].map((object) => object.id),
+        );
+        const links = [
+            ...levers.flatMap((lever) => [...lever.leftLinks, ...lever.rightLinks]),
+            ...pads.flatMap((pad) => [...pad.links, ...(pad.releaseLinks ?? [])]),
+        ];
+        for (const link of links) assert.ok(targets.has(link.id), id + " object " + link.id);
+        const sim = new Simulation(level, { gameplay, cells }, actors);
+        assert.equal(sim.total, level.total, id);
+        for (const portal of gameplay.portals) {
+            assert.ok(sim.portals.has(portal.destination), id);
+            for (const { animations } of actors.values()) {
+                assert.ok(animations[portal.entry] && animations[portal.exit], id);
+            }
+        }
+        sim.advance(1.31);
+        assert.equal(sim.released, hatches.length, id);
+        for (const school of sim.schools)
+            for (const member of school.fish)
+                assert.ok(fishPlacement(world.vertices, member).every(Number.isFinite), id);
+        const sheen = reflections(sim.water, sim.elapsed, [0, 100, 377], world.lighting);
+        assert.ok(sheen.every(Number.isFinite), id);
+    }
+    assert.deepEqual([...themes].sort(), ["bg_mine01", "bg_mine02", "bg_sand_medium", "bg_tree04"]);
+    assert.equal(schools, 55);
+    assert.equal(fish, 451);
+});
+
+test(
+    "Revolution sprite timing uses 60 ms per frame divided by the recorded rate",
+    { skip },
+    async () => {
+        const { animations } = readActors(gunzipSync(await load("lemmings.gz")));
+        assert.equal(animations.cartwheel.duration, 0.48);
+        assert.equal(animations.mine.duration, 1.5);
+        assert.equal(animations.shrug.duration, 0.96);
+    },
+);
+
+test("Revolution hatches alternate direction only when flagged", { skip }, async () => {
+    const sim = new Simulation(...(await loadStage(33)));
+    const [a, b] = sim.hatches;
+    const directions = [a.direction, b.direction];
+    assert.ok(a.alternate && !b.alternate);
+    sim.advance(1.31);
+    assert.deepEqual(
+        sim.lemmings.map((l) => l.direction),
+        directions,
+    );
+    assert.deepEqual([a.direction, b.direction], [-directions[0], directions[1]]);
+});
+
+// Isolate one actor on a flat strip, keeping the original clips and device records.
+function singleWalker(stage, x, y, gravity = 1) {
+    const sim = new Simulation(...stage);
+    sim.advance(1.3);
+    const actor = sim.lemmings[0];
+    sim.hatches = [];
+    sim.lemmings = [actor];
+    sim.cells.fill(0);
+    sim.exits = [];
+    sim.traps = [];
+    sim.water = [];
+    Object.assign(actor, { x, y, gravity, direction: 1 });
+    change(actor, Action.WALK);
+    const row = bodyRow(actor, -1);
+    sim.cells.fill(SOLID, row * 256, (row + 1) * 256);
+    return [sim, actor];
+}
+
+test(
+    "Revolution gravity pads reverse the feet and fall toward the opposite surface",
+    { skip },
+    async () => {
+        const data = await loadStage(29);
+        for (const pad of data[1].gameplay.gravityPads) {
+            const y = pad.gravity === 1 ? pad.top : pad.top - 1;
+            const [sim, actor] = singleWalker(data, pad.left - 1, y, pad.gravity);
+            sim.cells[bodyRow(actor, -1) * 256 + pad.left] |= GRAVITY_PAD;
+            sim.advance(0.2);
+            assert.equal(actor.gravity, -pad.gravity);
+            assert.equal(actor.action, Action.FALL);
+            assert.equal(actor.y, y + 3 * pad.gravity);
+            assert.equal(actor.spinDuration, 0.72);
+            const row = bodyRow(actor, -5);
+            sim.cells.fill(SOLID, row * 256, (row + 1) * 256);
+            sim.advance(0.2);
+            assert.equal(actor.action, Action.WALK);
+            assert.equal(actor.spinDuration, 0);
+            assert.ok(sim.supported(actor));
+        }
+    },
+);
+
+test(
+    "Revolution terrain skills mirror their strokes and support checks on the ceiling",
+    { skip },
+    async () => {
+        const data = await loadStage(47);
+        for (const [skill, time] of [
+            ["Build", 0.9],
+            ["Dig", 0.4],
+            ["Mine", 1.1],
+            ["Bash", 0.95],
+            ["Block", 0.1],
+        ]) {
+            let first;
+            for (const gravity of [1, -1])
+                for (const dt of [0.01, time]) {
+                    const [sim, actor] = singleWalker(data, 40, 48, gravity);
+                    if (skill === "Bash" || skill === "Mine")
+                        for (let row = 0; row < 4; row++) {
+                            const start = bodyRow(actor, row) * 256 + 41;
+                            sim.cells.fill(SOLID, start, start + 6);
+                        }
+                    assert.ok(sim.selectSkill(skill) && sim.assign(actor));
+                    for (let t = 0; t < time - 1e-8; t += dt) sim.advance(Math.min(dt, time - t));
+                    const rows = Array.from({ length: 10 }, (_, i) => {
+                        const y = gravity === 1 ? 43 + i : 52 - i;
+                        return sim.cells.slice(y * 256 + 37, y * 256 + 49);
+                    });
+                    const result = [
+                        rows,
+                        actor.action,
+                        Math.round(48 + (actor.y - 48) * gravity),
+                        Math.round(actor.x),
+                    ];
+                    if (first) assert.deepEqual(result, first, skill);
+                    else first = result;
+                    if (skill === "Block") {
+                        assert.ok(sim.selectSkill("Bomb") && sim.assign(actor));
+                        sim.advance(5);
+                        assert.equal(actor.action, Action.EXPLODE);
+                    } else assert.ok(sim.terrainRevision > 0, skill);
+                }
+        }
+    },
+);
+
+test(
+    "Revolution portals use both animation phases, the authored delay and exit guard",
+    { skip },
+    async () => {
+        for (const number of [37, 42]) {
+            const data = await loadStage(number);
+            const source = data[1].gameplay.portals[0];
+            const [sim, actor] = singleWalker(data, source.left - 1, source.y);
+            sim.advance(0.2);
+            assert.equal(actor.action, Action.CARTWHEEL);
+            assert.equal(sim.canAssign(actor), false);
+            const target = sim.portals.get(source.destination);
+            assert.equal(target.destination, source.id);
+            assert.equal(source.delay, number === 37 ? 0.5 : 3);
+            sim.advance(1.44);
+            assert.ok(Math.abs(actor.transfer.scale - 0.5) < 1e-8);
+            sim.advance(0.49);
+            assert.equal(actor.transfer.scale, 0);
+            sim.advance(source.delay + 0.95);
+            assert.equal(actor.transfer.beam, target.id);
+            assert.ok(Math.abs(actor.x - target.x - 3) < 1e-8);
+            sim.advance(0.96);
+            assert.equal(actor.action, Action.WALK);
+            assert.equal(actor.x, target.x + 6);
+            sim.onBoundary(actor);
+            assert.equal(actor.transfer, null);
+        }
+    },
+);
+
+test("Revolution speed gates double movement for five seconds", { skip }, async () => {
+    const data = await loadStage(47);
+    const gate = data[1].gameplay.speedGates[0];
+    const [sim, actor] = singleWalker(data, gate.left - 1, gate.bottom);
+    sim.advance(0.2);
+    assert.equal(actor.boost, 5);
+    sim.advance(5);
+    assert.equal(actor.x, (gate.left + 50) % 256);
+    assert.equal(actor.boost, 0);
+    sim.advance(1);
+    assert.equal(actor.x, (gate.left + 55) % 256);
+});
+
+test("Revolution acid lemmings walk on acid and sink in lava", { skip }, async () => {
+    const sim = new Simulation(...(await loadStage(48)));
+    const actor = { species: ACID_LEMMING, gravity: 1 };
+    for (const section of [sim.water.find((s) => s.acid), sim.water.find((s) => s.lava)]) {
+        actor.x = section.left;
+        actor.y = section.bottom + 1;
+        change(actor, Action.WALK);
+        assert.ok(sim.cell(actor.x, actor.y - 1) & (section.acid ? ACID : LAVA));
+        sim.enterWater(actor, actor.x);
+        assert.equal(actor.action, section.acid ? Action.WALK : Action.DROWN);
+        if (section.acid) assert.ok(sim.supported(actor));
+    }
+});
+
+test("Revolution limit gates wait for the final crossing before closing", { skip }, async () => {
+    for (const number of [42, 44]) {
+        const sim = new Simulation(...(await loadStage(number)));
+        const gate = sim.gates.find((gate) => gate.mode);
+        const horizontal = gate.mode === 2;
+        assert.equal(horizontal, number === 42);
+        assert.equal(gate.limit, horizontal ? 10 : 5);
+        for (let i = 1; i <= gate.limit; i++) {
+            sim.onBoundary({
+                x: gate.left,
+                y: gate.top - 1,
+                gravity: 1,
+                direction: 1,
+                action: horizontal ? Action.WALK : Action.FALL,
+                fallen: 0,
+            });
+            assert.equal(gate.passed, i);
+            if (i < gate.limit) assert.equal(gate.closeAt, Infinity);
+        }
+        assert.ok(Number.isFinite(gate.closeAt));
+        sim.advance(gate.closeAt);
+        assert.equal(gate.target, 1);
+        assert.equal(gate.position, 0);
+        sim.advance(1 / 3);
+        assert.ok(sim.cell(gate.left, gate.bottom) & GATE);
+    }
+});
+
+test(
+    "Revolution lever commands change the speed gate only in the current run",
+    { skip },
+    async () => {
+        const stage = await loadStage(64);
+        const sim = new Simulation(...stage);
+        const gate = sim.speedGates[0];
+        const lever = sim.levers.find((l) => l.rightLinks.some((link) => link.id === gate.id));
+        assert.equal(gate.enabled, false);
+        checkSwitches(sim, { x: lever.left, y: lever.bottom, direction: 1 });
+        assert.equal(gate.enabled, true);
+        assert.equal(new Simulation(...stage).speedGates[0].enabled, false);
+    },
+);
+
+test(
+    "Revolution crumbling cells disappear 400 ms after contact, even with repeated steps",
+    { skip },
+    async () => {
+        const stage = await loadStage(71);
+        const index = stage[1].cells.findIndex((flags) => flags & CRUMBLING);
+        assert.ok(index >= 0);
+        const [sim, actor] = singleWalker(stage, index % 256, Math.floor(index / 256) + 1);
+        sim.cells[index] = stage[1].cells[index];
+        sim.onBoundary(actor);
+        sim.advance(0.1);
+        sim.onBoundary(actor);
+        sim.advance(0.299);
+        assert.ok(sim.cells[index] & CRUMBLING);
+        sim.advance(0.001);
+        assert.equal(sim.cells[index], 0);
+        assert.equal(sim.terrainRevision, 1);
+    },
+);
+
+test("Revolution levers can disable another lever", { skip }, async () => {
+    const sim = new Simulation(...(await loadStage(91)));
+    const controller = sim.levers.find((l) => l.id === 6);
+    const target = sim.levers.find((l) => l.id === 2);
+    function pull(lever) {
+        checkSwitches(sim, { x: lever.left, y: lever.bottom, direction: -lever.direction });
+    }
+    pull(controller);
+    assert.equal(target.enabled, true);
+    sim.advance(controller.duration);
+    pull(controller);
+    assert.equal(target.enabled, false);
+    const direction = target.direction;
+    pull(target);
+    assert.equal(target.direction, direction);
+    sim.advance(controller.duration);
+    pull(controller);
+    assert.equal(target.enabled, true);
+});
+
+test(
+    "Revolution original work clips cut the first row at the scheduled stroke",
+    { skip },
+    async () => {
+        const stage = await loadStage(47);
+        for (const [skill, deadline, x, y] of [
+            ["Mine", 1.5 * 0.2, 41, 47],
+            ["Bash", 1.44 * 0.12, 41, 48],
+            ["Dig", 1.2 * 0.25, 40, 47],
+        ]) {
+            const [sim, actor] = singleWalker(stage, 40, 48);
+            if (skill !== "Dig") {
+                for (let row = 48; row <= 51; row++) sim.cells[row * 256 + x] = SOLID;
+            }
+            assert.ok(sim.selectSkill(skill) && sim.assign(actor));
+            sim.advance(deadline - 0.001);
+            assert.equal(sim.cell(x, y), SOLID, skill);
+            sim.advance(0.001);
+            assert.equal(sim.cell(x, y), 0, skill);
+            const chips = sim.debris.filter((chip) => chip.x === x && chip.y === y);
+            assert.equal(chips.length, 12);
+            assert.equal(chips.filter((chip) => chip.flat).length, 4);
+            if (skill === "Bash") sim.advance(1.44 * (0.64 - 0.12));
+            const rows = new Set(sim.debris.map((chip) => chip.y));
+            const expected = { Dig: [47], Mine: [49, 47], Bash: [48, 51] };
+            assert.deepEqual([...rows], expected[skill]);
+            if (skill === "Dig") assert.equal(sim.debris.length, 12);
+        }
+    },
+);
+
+test(
+    "Revolution weasels patrol before release and pause for the punch clip",
+    { skip },
+    async () => {
+        const stage = await loadStage(28);
+        const sim = new Simulation(...stage);
+        const [enemy] = sim.lemmings;
+        assert.equal(enemy.species, WEASEL);
+        assert.equal(sim.assign(enemy), false);
+        assert.equal(enemy.floater, true);
+        sim.advance(0.2);
+        assert.equal(sim.released, 0);
+        assert.equal(enemy.x, 156);
+        sim.advance(1.1);
+        const victim = sim.lemmings.find((actor) => actor.species !== WEASEL);
+        Object.assign(victim, { x: enemy.x, y: enemy.y, direction: enemy.direction });
+        change(victim, Action.WALK);
+        sim.advance(0.01);
+        assert.ok(victim.removed);
+        assert.equal(sim.airborne.length, 1);
+        assert.equal(sim.airborne[0].species, victim.species);
+        assert.ok([Action.FALL, Action.CARTWHEEL].includes(sim.airborne[0].action));
+        assert.ok(PUNCHES.includes(enemy.action));
+        const { x } = enemy;
+        sim.advance(0.479);
+        assert.equal(enemy.x, x);
+        sim.advance(0.001);
+        assert.equal(enemy.action, Action.WALK);
+        assert.equal(sim.saved, 0);
+        sim.hatches = [];
+        sim.released = sim.total;
+        sim.advance(0.1);
+        assert.equal(sim.finished, true);
+        assert.equal(new Simulation(...stage).lemmings[0].x, 155);
+    },
+);
+
+test("Revolution hazardous ground holds the drowning pose for two seconds", { skip }, async () => {
+    const stage = await loadStage(50);
+    const index = stage[1].cells.findIndex((flags) => flags & HAZARD);
+    assert.ok(index >= 0);
+    const [sim, actor] = singleWalker(stage, index % 256, Math.floor(index / 256) + 1);
+    sim.cells[index] = stage[1].cells[index];
+    const { y } = actor;
+    sim.onBoundary(actor);
+    assert.equal(actor.action, Action.DROWN);
+    sim.advance(1.99);
+    assert.equal(actor.y, y);
+    assert.equal(actor.removed, false);
+    sim.advance(0.01);
+    assert.ok(actor.removed);
+});
+
+test(
+    "Revolution moving rollers clear the leading edge and reverse at steel",
+    { skip },
+    async () => {
+        const stage = await loadStage(20);
+        const sim = new Simulation(...stage);
+        const [trap] = sim.traps;
+        const { motion } = trap;
+        sim.cells.fill(0);
+        const index = 47 * 256 + 156;
+        sim.cells[index] = SOLID;
+        sim.cells[index + 256] = SOLID | STEEL;
+        sim.advance(0.05);
+        assert.equal(sim.cells[index], 0);
+        assert.equal(sim.cells[index + 256], SOLID | STEEL);
+        assert.equal(motion.reverse, true);
+        assert.equal(motion.x, 157.5);
+        assert.equal(trap.boxes[0].left, 154.5);
+        assert.equal(trap.boxes[0].bottom, 43);
+        trap.enabled = false;
+        sim.advance(0.3);
+        assert.equal(motion.x, 157.5);
+        const fresh = new Simulation(...stage);
+        assert.equal(fresh.traps[0].motion.x, 157);
+        assert.equal(fresh.traps[0].boxes[0].left, 153);
+        const stationary = new Simulation(...(await loadStage(24)));
+        assert.equal(stationary.traps[0].motion, null);
+    },
+);
+
+test("Revolution route commands wait for the next shared vertex", { skip }, async () => {
+    const sim = new Simulation(...(await loadStage(80)));
+    const [lever] = sim.levers;
+    const { motion } = sim.devices.get(3);
+    checkSwitches(sim, { x: lever.left, y: lever.bottom, direction: 1 });
+    assert.equal(motion.requested, 1);
+    sim.advance(1.89);
+    assert.equal(motion.route, 0);
+    sim.advance(0.02);
+    assert.equal(motion.route, 1);
+    assert.equal(motion.x, 20);
+    assert.ok(Math.abs(motion.y - 32.9) < 1e-8);
+});
+
+test("Revolution sensors and indicator lights respond to their own links", { skip }, async () => {
+    const sim = new Simulation(...(await loadStage(53)));
+    const pad = sim.pads.find((p) => p.id === 4);
+    const gate = sim.gates.find((g) => g.id === 8);
+    const [enemy] = sim.lemmings;
+    Object.assign(enemy, { x: pad.left + 1, y: pad.bottom + 1 });
+    assert.equal(gate.target, 1);
+    sim.advance(0.01);
+    assert.equal(pad.pressed, true);
+    assert.equal(gate.target, 0);
+    enemy.x = pad.right + 2;
+    sim.advance(0.01);
+    assert.equal(pad.pressed, false);
+    const stage = await loadStage(87);
+    const lights = new Simulation(...stage);
+    const lever = lights.devices.get(23);
+    checkSwitches(lights, { x: lever.left, y: lever.bottom, direction: 1 });
+    assert.deepEqual(
+        lights.lights.map((l) => l.enabled),
+        [false, false, true, true, true],
+    );
+    assert.equal(new Simulation(...stage).devices.get(3).enabled, false);
+});
+
+test(
+    "Revolution boarding reaches the basket before the last balloon takes off",
+    { skip },
+    async () => {
+        const sim = new Simulation(...(await loadStage(1)));
+        sim.advance(1.3);
+        const [actor] = sim.lemmings;
+        const [exit] = sim.exits;
+        sim.hatches = [];
+        sim.total = 1;
+        Object.assign(actor, { x: exit.right, y: exit.top });
+        sim.onBoundary(actor);
+        sim.advance(0.999);
+        assert.ok(actor.boarding);
+        assert.equal(sim.finished, false);
+        assert.equal(sim.saved, 0);
+        sim.advance(0.001);
+        assert.equal(sim.finished, true);
+        assert.equal(sim.saved, 1);
+        assert.ok(exit.departing);
+        const { x, y, depth } = exit;
+        sim.advance(1);
+        assert.equal(exit.x, x + 0.5);
+        assert.equal(exit.y, y + 5);
+        assert.equal(exit.depth, depth + 0.5);
+        assert.equal(sim.saved, 1);
+    },
+);
+
+test("Revolution impact uses BITS.SPR only beyond the safe fall distance", { skip }, async () => {
+    const stage = await loadStage(4);
+    const bits = readImpact(gunzipSync(await load("impact.gz")));
+    assert.equal(Object.keys(bits.animations).length, 8);
+    assert.equal(bits.animations[0].frames.length, 16);
+    assert.equal(bits.animations[4].frames.length, 8);
+    for (const drop of [30, 31]) {
+        const [sim, actor] = singleWalker(stage, 60, 30);
+        actor.y += drop;
+        change(actor, Action.FALL);
+        sim.advance(drop / 20);
+        assert.equal(actor.y, 30);
+        if (drop === 30) {
+            assert.equal(actor.action, Action.WALK);
+            assert.equal(sim.particles.length, 0);
+            continue;
+        }
+        assert.ok(actor.removed);
+        assert.equal(sim.particles.length, 16);
+        assert.deepEqual(
+            sim.particles.slice(0, 6).map((p) => p.clip),
+            [0, 1, 2, 2, 3, 3],
+        );
+        assert.ok(sim.particles.slice(6).every((p) => p.clip === null));
+        sim.advance(6);
+        assert.equal(sim.particles.length, 0);
+    }
+});
+
+test(
+    "Revolution builder carries the textured mesh until the placement stroke",
+    { skip },
+    async () => {
+        const stage = await loadStage(5);
+        for (const direction of [1, -1]) {
+            const [sim, actor] = singleWalker(stage, 40, 48);
+            actor.direction = direction;
+            assert.ok(sim.assign(actor));
+            assert.equal(stepPose(actor), null);
+            sim.advance(0.3);
+            const start = stepPose(actor);
+            assert.equal(start.swing, 0);
+            const mesh = stepMesh(stage[1].vertices, actor);
+            assert.equal(mesh.length, 10 * 6 * 8);
+            assert.ok(mesh.every(Number.isFinite));
+            sim.advance(0.3);
+            const end = stepPose(actor);
+            assert.ok(end.swing > 0 && end.growth > start.growth);
+            assert.ok((end.x - start.x) * direction > 0);
+            assert.equal(sim.terrainRevision, 0);
+            sim.advance(0.12);
+            assert.equal(sim.terrainRevision, 1);
+            sim.advance(0.01);
+            assert.equal(stepPose(actor), null);
+        }
+    },
+);
+
+test("Revolution wall turns and falls keep the sprite on the open side", { skip }, async () => {
+    const stage = await loadStage(5);
+    const [sim, actor] = singleWalker(stage, 40, 48);
+    const view = stage[2].get(0).animations.walk.frames[0][2];
+    assert.equal(spriteOrigin(view, true), view.width - view.origin);
+    for (let i = 0; i < 4; i++) sim.cells[256 * (48 + i) + 41] = SOLID;
+    sim.advance(0.2);
+    assert.equal(actor.direction, -1);
+    assert.equal(actor.x, 41);
+    assert.ok(spriteColumn(sim, actor, view) < 41);
+    change(actor, Action.FALL);
+    sim.cells.fill(0, 256 * 47, 256 * 48);
+    sim.advance(0.05);
+    assert.equal(actor.y, 47);
+    assert.ok(spriteColumn(sim, actor, view) < 41);
+    assert.equal(actor.x, 41);
+});
+
+test(
+    "Revolution tests a fall at the starting boundary before entering solid ground",
+    { skip },
+    async () => {
+        const stage = await loadStage(5);
+        for (const gravity of [1, -1]) {
+            const [sim, actor] = singleWalker(stage, 40, 48, gravity);
+            change(actor, Action.FALL);
+            sim.advance(0.01);
+            assert.equal(actor.action, Action.WALK);
+            assert.equal(actor.y, 48);
+        }
+    },
+);
+
+test("Revolution material keys wrap in their signed direction", () => {
+    const keys = [
+        { time: 0.5, channels: [0, 0, -0.2, 0.2] },
+        { time: 1, channels: [0.8, 0.2, -0.2, 0.4] },
+    ];
+    assert.deepEqual(materialOffset(keys, 0.25), [-0.1, -0.1]);
+    assert.deepEqual(materialOffset(keys, 0.5), [0.8, -0.2]);
+});
+
+test("Revolution scenery clips use their own trimmed rectangles and loop", { skip }, async () => {
+    const { effects } = readSceneryAssets(gunzipSync(await load("scenery.gz")));
+    for (const [name, count] of [
+        ["fire", 16],
+        ["smoke", 13],
+        ["bubbles", 8],
+    ]) {
+        const effect = effects.get(name);
+        assert.equal(effect.clip.frames.length, count);
+        const first = effectFrame(effect, 0);
+        assert.notDeepEqual(effectFrame(effect, effect.clip.duration / 2), first);
+        assert.deepEqual(effectFrame(effect, effect.clip.duration), first);
+    }
+});
+
+test(
+    "Revolution fish use a fixed simulation step and fresh state on restart",
+    { skip },
+    async () => {
+        const stage = await loadStage(2);
+        const a = new Simulation(...stage),
+            b = new Simulation(...stage);
+        assert.equal(a.schools[0].fish.length, 8);
+        b.schools = structuredClone(a.schools);
+        const start = structuredClone(a.schools);
+        a.advance(0.5);
+        for (let i = 0; i < 60; i++) b.advance(1 / 120);
+        assert.deepEqual(a.schools, b.schools);
+        assert.notDeepEqual(a.schools, start);
+        assert.notEqual(new Simulation(...stage).schools[0].fish, a.schools[0].fish);
+    },
+);
+
+test("Revolution fluids have distinct alpha, motion and contact effects", { skip }, async () => {
+    const stage = await loadStage(48);
+    const sim = new Simulation(...stage);
+    const acid = sim.water.find((s) => s.acid),
+        lava = sim.water.find((s) => s.lava);
+    assert.equal(waterOpacity(acid, 1), 1);
+    assert.equal(waterOpacity(acid, 3), 127 / 255);
+    assert.equal(waterOpacity(lava, 0), 1);
+    lava.target = 0;
+    const initial = lava.depth;
+    advanceWater(sim.cells, [lava], 1);
+    assert.equal(lava.depth, initial - 0.5);
+    for (const section of [lava, acid]) {
+        const actor = {
+            species: 0,
+            x: section.left,
+            y: Math.floor(section.bottom + section.depth),
+            depth: 0.5,
+            gravity: 1,
+        };
+        sim.enterWater(actor, actor.x);
+        assert.equal(actor.action, Action.DROWN);
+    }
+    assert.equal(sim.spray.length, 3);
+    assert.ok(sim.spray.every((p) => p.name === "smoke"));
+    assert.equal(new Simulation(...stage).spray.length, 0);
+    sim.advance(1);
+    assert.equal(sim.spray.length, 0);
+    const waterStage = await loadStage(2);
+    const lake = new Simulation(...waterStage);
+    const pool = lake.water[0];
+    assert.equal(waterOpacity(pool, 0), 128 / 255);
+    lake.enterWater(
+        { species: 0, x: pool.left, y: Math.floor(pool.top), depth: 0.5, gravity: 1 },
+        pool.left,
+    );
+    assert.equal(lake.spray.length, 10);
+    assert.ok(lake.spray.every((p) => p.name === "bubbles"));
+    assert.equal(
+        waterGlows(waterStage[1].vertices, lake.water, 0).get(pool.glow).length,
+        4 * 6 * 8,
+    );
+});

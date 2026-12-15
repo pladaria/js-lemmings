@@ -26,6 +26,7 @@ export class LemmingsApp {
         )
             throw new RangeError("Audio volumes must be between 0 and 1");
         this.canvas = canvas;
+        this.softwareCanvas = canvas;
         this.launcherRoot = launcher;
         this.loading = loading;
         this.controls = controls;
@@ -65,12 +66,19 @@ export class LemmingsApp {
                 this.engineLoader(entry.engine),
             ]);
             if (ticket !== this.loadId) return false;
+            // Canvas context types are permanent. Keep the 2D context for the DOS engines.
+            const webgl = entry.graphics === "webgl2";
+            if (webgl) {
+                this.webglCanvas ??= this.createWebGLCanvas();
+                this.canvas = this.webglCanvas;
+                this.display?.setCanvas(this.canvas, true);
+            }
             const game = new Engine(this.canvas, {
                 ...this.gameOptions,
                 musicVolume: definition.audio?.musicVolume ?? this.gameOptions.musicVolume,
                 effectsVolume: definition.audio?.effectsVolume ?? this.gameOptions.effectsVolume,
                 definition,
-                effect: this.effect,
+                effect: webgl ? null : this.effect,
                 onExit: () => {
                     if (ticket === this.loadId) this.exitToLauncher();
                 },
@@ -84,7 +92,7 @@ export class LemmingsApp {
             this.loading.hidden = true;
             this.canvas.hidden = false;
             this.canvas.setAttribute("aria-label", entry.title);
-            this.effect?.setSuspended(false);
+            this.effect?.setSuspended(webgl);
             this.display?.resize();
             this.canvas.focus();
             return true;
@@ -93,12 +101,24 @@ export class LemmingsApp {
             return false;
         }
     }
+    createWebGLCanvas() {
+        const canvas = this.canvas.ownerDocument.createElement("canvas");
+        canvas.tabIndex = 0;
+        canvas.className = "webgl-output";
+        canvas.hidden = true;
+        this.canvas.parentElement.append(canvas);
+        return canvas;
+    }
     stopGame() {
         this.loadId++;
         this.currentGame?.destroy();
         this.currentGame = null;
         this.canvas.hidden = true;
         this.canvas.style.cursor = "default";
+        if (this.canvas !== this.softwareCanvas) {
+            this.canvas = this.softwareCanvas;
+            this.display?.setCanvas(this.canvas, false);
+        }
         this.effect?.setSuspended(true);
         this.display?.setOpen(false);
     }
@@ -122,7 +142,7 @@ export class LemmingsApp {
     refreshPointer() {
         const game = this.currentGame;
         if (!game) return;
-        const position = game.updateBrowserCursor();
+        const position = game.updateBrowserCursor?.();
         if (position) Object.assign(game.pointer, position);
     }
     fail(error) {
@@ -140,6 +160,7 @@ export class LemmingsApp {
         this.returnButton?.removeEventListener("click", this.onReturn);
         this.launcher?.destroy();
         this.display?.destroy();
+        this.webglCanvas?.remove();
         this.effect?.destroy();
     }
 }

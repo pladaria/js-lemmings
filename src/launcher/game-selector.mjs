@@ -29,7 +29,7 @@ export class GameSelector {
             title.textContent = game.title;
             const status = document.createElement("span");
             status.className = "game-status";
-            status.textContent = game.supported ? "Play" : "Coming soon";
+            status.textContent = game.supported ? (game.status ?? "Play") : "Coming soon";
             button.append(year, title);
             let progressLabel, progressBar;
             if (readGameProgress(game, this.storage)) {

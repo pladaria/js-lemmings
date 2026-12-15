@@ -99,8 +99,8 @@ function engineInstances(start = async () => {}) {
     return { Engine, instances };
 }
 
-test("the catalog registers all eight implemented editions", () => {
-    assert.equal(new Set(GAMES.map(({ id }) => id)).size, 8);
+test("the catalog registers all nine editions", () => {
+    assert.equal(new Set(GAMES.map(({ id }) => id)).size, 9);
     assert.deepEqual(
         GAMES.filter(({ supported }) => supported).map(({ id }) => id),
         [
@@ -112,6 +112,7 @@ test("the catalog registers all eight implemented editions", () => {
             "holiday-1994",
             "lemmings-2",
             "the-lemmings-chronicles",
+            "revolution-2000",
         ],
     );
     assert.equal(GAMES.find(({ id }) => id === "lemmings-2").engine, "tribes");
@@ -119,7 +120,8 @@ test("the catalog registers all eight implemented editions", () => {
     assert.equal(chronicles.engine, "chronicles");
     assert.equal(chronicles.supported, true);
     for (const game of GAMES.filter(
-        ({ supported, id }) => supported && !["lemmings-2", "the-lemmings-chronicles"].includes(id),
+        ({ supported, id }) =>
+            supported && !["lemmings-2", "the-lemmings-chronicles", "revolution-2000"].includes(id),
     ))
         assert.equal(game.engine, "classic");
 });
