@@ -1,5 +1,6 @@
 import { Blend, MODEL_VERTEX_SIZE } from "../resources/model.mjs";
-import { Action, WEASEL, WATER_LEMMING, ACID_LEMMING } from "../actions.mjs";
+import { lightAt, modelLight, appendBatch } from "./lighting.mjs";
+import { Action, baseY, WEASEL, WATER_LEMMING, ACID_LEMMING } from "../actions.mjs";
 import { appendDebris, impactPosition, particleHeight } from "./debris.mjs";
 import { stepMesh } from "./builder.mjs";
 import {
@@ -20,7 +21,13 @@ import {
     sortOverlay,
 } from "./models.mjs";
 import { ATLAS_WIDTH, ATLAS_HEIGHT, COLUMNS } from "../resources/level.mjs";
-import { DIGIT_HEIGHT, DIGIT_WIDTH, SHEET_COLUMNS, SHEET_SIZE } from "../resources/sprites.mjs";
+import {
+    DIGIT_HEIGHT,
+    DIGIT_WIDTH,
+    SHEET_COLUMNS,
+    SHEET_SIZE,
+    usesBlackKey,
+} from "../resources/sprites.mjs";
 import {
     cylinderIndices,
     cylinderMesh,
@@ -46,14 +53,17 @@ export function renderSize({ resolution, aspectRatio }) {
     };
 }
 
+// WebGL depth allocation for the scenery between the camera and the cylinder.
+const FOREGROUND_DEPTH_SHARE = 0.25;
+
 const VERTEX = `#version 300 es
 in vec3 position;
 in vec2 uv;
 in vec4 tint;
 uniform bool model;
 uniform vec4 textureRect;
-uniform bool scenery;
 uniform bool billboard;
+uniform bool foreground;
 uniform bool glow;
 uniform bool water;
 uniform mat4 placement;
@@ -65,13 +75,12 @@ uniform vec2 camera;
 uniform vec2 tilt;
 uniform bool sprite;
 out vec2 texCoord;
-out float facing;
 
 void main() {
-    vec3 point = model ? (placement * localTransform * vec4(position, 1.0)).xyz : position;
-    if (billboard) {
-        vec3 center = (placement * localTransform)[3].xyz;
-        point = center + vec3(-position.x * rotation.x, position.y, -position.x * rotation.y);
+    vec3 point = position;
+    if (model) {
+        mat4 transform = placement * localTransform;
+        point = billboard ? transform[3].xyz : (transform * vec4(position, 1.0)).xyz;
     }
     float horizontal = -dot(point.xz, rotation);
     float forward = dot(point.xz, vec2(-rotation.y, rotation.x));
@@ -79,16 +88,26 @@ void main() {
     float vertical = dot(delta, tilt);
     float distanceToEye = dot(delta, vec2(-tilt.y, tilt.x));
 
+    if (billboard) {
+        horizontal += position.x;
+        vertical += position.y;
+        distanceToEye += position.z;
+    }
+
     // Keep a single clip position write. An early return for pre-projected sprites
     // breaks perspective interpolation on NVIDIA through ANGLE's OpenGL backend.
-    // Sprites supply screen coordinates and eye depth. Use the same infinite
-    // far plane for every pass, including the distant scenery.
+    // Sprites supply screen coordinates and eye depth.
     float depth = sprite ? position.z : distanceToEye;
     vec2 xy = sprite ? position.xy * depth : vec2(horizontal, vertical) * projection;
-    gl_Position = vec4(xy, depth - 2.0, depth);
+
+    // Split the frustum without changing the field of view. The distant pass
+    // has an infinite far plane. The foreground covers eye depths 1..split.
+    const float split = 64.0;
+    float z = foreground ? depth + 2.0 * (depth - split) / (split - 1.0)
+                         : depth - 2.0 * split;
+    gl_Position = vec4(xy, z, depth);
     texCoord = textureRect.xy + uv * textureRect.zw;
     vertexColor = (model || water || sprite || glow) ? tint : vec4(1.0);
-    facing = (sprite || scenery) ? 1.0 : forward / max(length(point.xz), 1.0);
 }`;
 
 const FRAGMENT = `#version 300 es
@@ -98,23 +117,34 @@ uniform float brightness;
 uniform float opacity;
 uniform bool glow;
 uniform bool scenery;
+uniform bool blackKey;
+uniform bool portalDisc;
 uniform bool water;
 in vec2 texCoord;
 in vec4 vertexColor;
-in float facing;
 out vec4 color;
 
 void main() {
     vec4 texel = water ? vec4(1.0) : texture(atlas, texCoord);
-    if (texel.a < ((scenery || glow) ? 0.001 : 0.5)) discard;
+    // 0047243f uses GREATER. 00470d6d selects 160 for linear filtering.
+    float cutoff = (scenery || glow) ? 0.001 : 0.5;
+    if (blackKey ? texel.a <= 160.0 / 255.0 : texel.a < cutoff) discard;
+    // The spiral rotates inside a fixed ring. Only the disc should occlude scenery.
+    if (portalDisc && distance(texCoord, vec2(0.5)) > 0.5) discard;
     vec3 surface = texel.rgb * vertexColor.rgb;
     float alpha = texel.a * vertexColor.a * ((water || glow) ? opacity : 1.0);
-    color = vec4(surface * brightness * (0.72 + 0.28 * max(facing, 0.0)), alpha);
+    color = vec4(surface * brightness, alpha);
 }`;
 
 export function perspective(width, height) {
     const focalLength = 1 / Math.tan((VERTICAL_FOV * Math.PI) / 360);
     return [(focalLength * height) / width, focalLength];
+}
+
+// 00414d60 changes blending without disabling depth writes. The spiral
+// is a surface in the portal, unlike the beams projected by devices.
+function isBeamBatch({ blend, portalDisc }) {
+    return !portalDisc && (blend === Blend.ADDITIVE || blend === Blend.ALPHA_ADDITIVE);
 }
 
 export class RevolutionRenderer {
@@ -169,7 +199,10 @@ export class RevolutionRenderer {
                 "placement",
                 "textureRect",
                 "billboard",
+                "foreground",
                 "scenery",
+                "blackKey",
+                "portalDisc",
                 "localTransform",
             ].map((name) => [name, gl.getUniformLocation(program, name)]),
         );
@@ -251,6 +284,7 @@ export class RevolutionRenderer {
             gl.generateMipmap(gl.TEXTURE_2D);
         }
         this.models = [];
+        this.beams = [];
         if (world.gameplay) this.loadModels(world.gameplay, world.scenery, scenery);
         if (world.gameplay?.water.length) {
             this.waterVao = gl.createVertexArray();
@@ -332,6 +366,7 @@ export class RevolutionRenderer {
             if (model === layers?.[0]) group = this.background;
             if (model === layers?.[1]) group = this.overlay;
             const placement = matrix(model.transform);
+            const light = modelLight(this.lighting, model);
             const parts = [];
             for (const { mesh, tracks, parent, sortBias } of model.parts) {
                 const batches = [];
@@ -342,17 +377,17 @@ export class RevolutionRenderer {
                     const previous = batches.at(-1);
                     if (previous?.texture === texture && previous.blend === blend) {
                         previous.count += batch.data.length / MODEL_VERTEX_SIZE;
-                        data.push(...batch.data);
-                        continue;
-                    }
-                    batches.push({
-                        texture,
-                        effect: scenery?.effects.get(batch.texture),
-                        blend,
-                        first: data.length / MODEL_VERTEX_SIZE,
-                        count: batch.data.length / MODEL_VERTEX_SIZE,
-                    });
-                    data.push(...batch.data);
+                    } else
+                        batches.push({
+                            texture,
+                            effect: scenery?.effects.get(batch.texture),
+                            blackKey: usesBlackKey(batch.texture),
+                            portalDisc: model.path === "teleport.a3d" && blend === Blend.ADDITIVE,
+                            blend,
+                            first: data.length / MODEL_VERTEX_SIZE,
+                            count: batch.data.length / MODEL_VERTEX_SIZE,
+                        });
+                    appendBatch(data, batch, light);
                 }
                 const part = {
                     placement,
@@ -361,6 +396,7 @@ export class RevolutionRenderer {
                     model,
                     index: parts.length,
                     billboard: mesh.billboard,
+                    singleFace: mesh.singleFace,
                     materials: model.clips.map(
                         (clip) =>
                             clip.materials.find((track) =>
@@ -377,7 +413,11 @@ export class RevolutionRenderer {
                     part.sortBias = sortBias;
                 }
                 parts.push(part);
-                group.push(part);
+                // A3D can interleave the two sides of a beam with its solid frame.
+                // Keep the original part indices for animation and material tracks.
+                if (group === this.models && batches.length && batches.every(isBeamBatch))
+                    this.beams.push(part);
+                else group.push(part);
             }
         }
         this.modelVao = gl.createVertexArray();
@@ -389,7 +429,8 @@ export class RevolutionRenderer {
         this.bindLayout(4);
     }
     drawModels(simulation, parts = this.models) {
-        const scenery = parts !== this.models;
+        const scenery = parts === this.background || parts === this.overlay;
+        const readOnlyDepth = parts === this.overlay || parts === this.beams;
         const gl = this.gl;
         gl.bindVertexArray(this.modelVao);
         gl.uniform1i(this.uniforms.scenery, scenery);
@@ -469,34 +510,42 @@ export class RevolutionRenderer {
                         pad || gravityPad ? simulation.elapsed % model.duration : time,
                     )
                   : [0, 0];
-            for (const { texture, first, count, blend, effect } of part.batches) {
+            for (const batch of part.batches) {
+                const { texture, first, count, blend, effect, blackKey, portalDisc } = batch;
                 if (effect)
                     gl.uniform4fv(
                         this.uniforms.textureRect,
                         effectFrame(effect, simulation.elapsed),
                     );
                 else gl.uniform4f(this.uniforms.textureRect, uv[0], uv[1], 1, 1);
+                const additive = blend === Blend.ADDITIVE || blend === Blend.ALPHA_ADDITIVE;
+                const cullBackFaces = scenery ? part.singleFace : additive;
                 if (blend !== Blend.OPAQUE) {
                     if (
-                        (blend === Blend.ADDITIVE || blend === Blend.ALPHA_ADDITIVE) &&
+                        additive &&
                         (pad?.pressed ||
                             gravityPad?.enabled === false ||
                             simulation.speedGates[model.speedGate]?.enabled === false)
                     )
                         continue;
                     gl.enable(gl.BLEND);
-                    // Test against opaque geometry, but never let a translucent
-                    // surface block another effect in the same scenery pass.
-                    if (parts === this.overlay) gl.depthMask(false);
+                    // 0046ade0 and 0046b0e0 reject back faces. Light shafts and
+                    // waterfalls are single polygons, unlike camera-facing sprites.
+                    if (cullBackFaces) gl.enable(gl.CULL_FACE);
+                    if (portalDisc) gl.uniform1i(this.uniforms.portalDisc, 1);
+                    if (readOnlyDepth) gl.depthMask(false);
                     gl.blendFunc(
                         blend === Blend.ADDITIVE ? gl.ONE : gl.SRC_ALPHA,
                         blend === Blend.ALPHA ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE,
                     );
                 }
+                gl.uniform1i(this.uniforms.blackKey, blackKey);
                 gl.bindTexture(gl.TEXTURE_2D, texture);
                 gl.drawArrays(gl.TRIANGLES, first, count);
                 if (blend !== Blend.OPAQUE) {
-                    if (parts === this.overlay) gl.depthMask(true);
+                    if (cullBackFaces) gl.disable(gl.CULL_FACE);
+                    if (portalDisc) gl.uniform1i(this.uniforms.portalDisc, 0);
+                    if (readOnlyDepth) gl.depthMask(true);
                     gl.disable(gl.BLEND);
                 }
             }
@@ -504,13 +553,12 @@ export class RevolutionRenderer {
                 gl.disable(gl.POLYGON_OFFSET_FILL);
             }
         }
+        gl.uniform1i(this.uniforms.blackKey, 0);
         gl.uniform1i(this.uniforms.billboard, 0);
         gl.uniform4f(this.uniforms.textureRect, 0, 0, 1, 1);
         gl.uniform1i(this.uniforms.model, 0);
-        if (scenery) {
-            gl.uniform1i(this.uniforms.scenery, 0);
-            return;
-        }
+        if (scenery) gl.uniform1i(this.uniforms.scenery, 0);
+        if (parts !== this.models) return;
         for (const { index, first } of this.counters) {
             const gate = simulation.gates[index];
             const left = Math.max(0, gate.limit - gate.passed);
@@ -520,9 +568,11 @@ export class RevolutionRenderer {
                 this.counterDigits[left % 10],
             ];
             for (const [i, texture] of textures.entries()) {
+                gl.uniform1i(this.uniforms.blackKey, texture !== this.counterPanel);
                 gl.bindTexture(gl.TEXTURE_2D, texture);
                 gl.drawArrays(gl.TRIANGLES, first + i * 6, 6);
             }
+            gl.uniform1i(this.uniforms.blackKey, 0);
         }
     }
     bindLayout(tintChannels = 0) {
@@ -602,6 +652,9 @@ export class RevolutionRenderer {
         gl.uniform2f(this.uniforms.tilt, Math.cos(PITCH), Math.sin(PITCH));
         gl.uniform2f(this.uniforms.projection, ...perspective(width, pixels));
         gl.uniform4f(this.uniforms.textureRect, 0, 0, 1, 1);
+        // The lever plates and pipe shadows are only ~0.001 units above their
+        // surfaces. Keep most of the depth buffer for the cylinder at both zooms.
+        gl.depthRange(FOREGROUND_DEPTH_SHARE, 1);
         // renderGameFrame (00441825) shares depth across both scenery groups and
         // the cylinder. Only the second group is composited after the actors and water.
         if (simulation && this.background.length) {
@@ -637,6 +690,8 @@ export class RevolutionRenderer {
                 this.drawLemmings(simulation, angle, eye, distance, species);
             if (this.impact && simulation.particles.length)
                 this.drawImpact(simulation, angle, eye, distance);
+            // Test the waves against the completed depth of both arches and actors.
+            if (this.beams.length) this.drawModels(simulation, this.beams);
             if (this.effects && simulation.spray.length)
                 this.drawSpray(simulation, angle, eye, distance);
             if (this.waterVao) this.drawWater(simulation, angle, eye, distance);
@@ -644,7 +699,17 @@ export class RevolutionRenderer {
                 sortOverlay(this.overlay, angle, PITCH);
                 this.drawModels(simulation, this.overlay);
             }
+            // Only scenery can enter the near interval. Preserve its opaque and
+            // translucent draw order and the depth already written by the far pass.
+            if (this.background.length || this.overlay.length) {
+                gl.depthRange(0, FOREGROUND_DEPTH_SHARE);
+                gl.uniform1i(this.uniforms.foreground, 1);
+                this.drawModels(simulation, this.background);
+                this.drawModels(simulation, this.overlay);
+                gl.uniform1i(this.uniforms.foreground, 0);
+            }
         }
+        gl.depthRange(0, 1);
     }
     drawTerrainEffects(simulation) {
         const data = [];
@@ -717,8 +782,8 @@ export class RevolutionRenderer {
         const { width, height, animations, digitRow } = this.actors.get(species);
         const [fx, fy] = perspective(gl.drawingBufferWidth, gl.drawingBufferHeight);
         const quads = [];
-        function quad(x0, y0, x1, y1, z, u0, v0, u1, v1, light = 1) {
-            const vertex = (x, y, u, v) => quads.push(x, y, z, u, v, light, light, light);
+        function quad(x0, y0, x1, y1, z, u0, v0, u1, v1, light = [1, 1, 1]) {
+            const vertex = (x, y, u, v) => quads.push(x, y, z, u, v, ...light);
             vertex(x0, y0, u0, v0);
             vertex(x1, y0, u1, v0);
             vertex(x1, y1, u1, v1);
@@ -781,9 +846,16 @@ export class RevolutionRenderer {
                 y1 = y0 + h * actor.gravity;
             const a = actor.direction > 0 ? u1 : u,
                 b = actor.direction > 0 ? u : u1;
-            const light = actor.pool
-                ? Math.min(1, (actor.y - actor.pool.bottom) / actor.pool.maxDepth)
-                : 1;
+            // 0042e60f samples the body origin before sprite alignment.
+            // Drowning replaces the level tint with a depth-dependent grey.
+            let light = lightAt(this.lighting, actor.x, baseY(actor));
+            if (actor.pool) {
+                const shade = Math.min(
+                    1,
+                    Math.max(0, (actor.y - actor.pool.bottom) / actor.pool.maxDepth),
+                );
+                light = [shade, shade, shade];
+            }
             quad(x0, y0, x1, y1, depth, a, v1, b, v, light);
             if (actor.countdown > 0) {
                 const digit = Math.ceil(actor.countdown);
@@ -881,7 +953,7 @@ export class RevolutionRenderer {
                 clip?.frames[
                     Math.floor((t / clip.duration) * clip.frames.length) % clip.frames.length
                 ][0];
-            const color = p.color ?? [1, 1, 1];
+            const color = p.color ?? lightAt(this.lighting, p.x, p.y);
             const w = frame?.width ?? 2,
                 h = frame?.height ?? 2;
             for (const [u, v] of [

@@ -1,5 +1,7 @@
 import { cylinderPoint } from "./actors.mjs";
-import { ROWS, COLUMNS } from "../resources/level.mjs";
+import { RING_HEIGHT } from "./cylinder.mjs";
+import { lightAt } from "./lighting.mjs";
+import { ROWS } from "../resources/level.mjs";
 import { waveEdge } from "../water.mjs";
 
 // Fluid sections share their edge phases. Only the surface and the outer wall are visible.
@@ -51,23 +53,31 @@ export function waterOpacity(section, elapsed) {
 export function waterGlows(vertices, sections, elapsed) {
     const groups = new Map();
     for (const s of sections) {
-        if (!s.depth) continue;
+        const top = Math.min(ROWS - 0.1, s.top + 8);
+        if (!s.depth || top <= s.top) continue;
         const fade = Math.min(1, Math.max(0, ((8 - s.maxDepth + s.depth) * 32 - 1) / 255));
         if (!fade) continue;
         if (!groups.has(s.glow)) groups.set(s.glow, []);
         const data = groups.get(s.glow);
-        const ends = [0, 1].map((edge) => s.bottom + waveEdge(s, edge, elapsed).height - 0.2);
-        for (const [u, v] of [
-            [0, 0],
-            [1, 0],
-            [1, 1],
-            [0, 0],
-            [1, 1],
-            [0, 1],
-        ]) {
-            const y = Math.min(ROWS - 0.1, ends[u] + v * 8);
-            const point = cylinderPoint(vertices, s.left + u * 8, Math.max(0, y), 0.01);
-            data.push(...point, u, 1 - v, fade, fade, fade);
+        // 00441e06 splits the strip at cylinder rings. Only its lower edge
+        // follows the waves (0042b22d). The top stays at the original height.
+        const ring = (Math.floor(s.top / RING_HEIGHT) + 1) * RING_HEIGHT;
+        const row = (y) => {
+            // 0043faf4 assigns V=1 at the waterline in Direct3D. Our BMP rows
+            // are bottom-up, so the strongest part of the mask is at V=0.
+            const v = (y - s.top) / (top - s.top);
+            return [0, 1].map((edge) => {
+                const height = y === s.top ? s.bottom + waveEdge(s, edge, elapsed).height - 0.2 : y;
+                const point = cylinderPoint(vertices, s.left + edge * 8, Math.max(0, height), 0.01);
+                return [...point, edge, v, fade, fade, fade];
+            });
+        };
+        let [left, right] = row(s.top);
+        for (const y of ring < top ? [ring, top] : [top]) {
+            const [upperLeft, upperRight] = row(y);
+            data.push(...left, ...upperLeft, ...upperRight, ...left, ...upperRight, ...right);
+            left = upperLeft;
+            right = upperRight;
         }
     }
     return groups;
@@ -85,13 +95,14 @@ export function reflections(sections, elapsed, camera, lighting) {
             const { height } = waveEdge(s, edge, elapsed);
             points[6 + edge] = base.map((v, i) => v + height * axis[i]);
         }
-        const view = camera.map((v, i) => v - s.corners[0].base[i]);
+        // 0042b22d uses the right outer vertex for the view vector and
+        // samples the light halfway up the current volume, even while draining.
+        const view = camera.map((v, i) => v - s.corners[1].base[i]);
         const length = Math.hypot(...view);
         const [front, back] = s.normals.map(
             (n) => 0.75 * (n.reduce((sum, v, i) => sum + v * view[i], 0) / length) ** 4,
         );
-        const index = (Math.floor(s.bottom) * COLUMNS) / 2 + Math.floor(s.left / 2);
-        const light = lighting.colors[lighting.lightIndices[index]];
+        const light = lightAt(lighting, (s.left + s.right) / 2, s.bottom + s.depth / 2);
         for (const [amount, triangles] of [
             [front + 1 / 16, [0, 1, 2, 0, 2, 3]],
             [front + 1 / 4, [0, 4, 1, 0, 5, 4]],

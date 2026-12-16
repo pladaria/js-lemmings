@@ -20,6 +20,7 @@ function readMesh(reader) {
     });
     const batches = [];
     const count = reader.word();
+    let faceCount = 0;
     for (let i = 0; i < count; i++) {
         reader.word();
         if (name(reader) !== "PolyList 09") throw new Error("Unsupported Revolution polygon list");
@@ -28,6 +29,7 @@ function readMesh(reader) {
             material = materials[reader.word()];
         if (!material || ![4, 5, 6, 7].includes(format))
             throw new Error("Unsupported Revolution material");
+        faceCount += faces;
         const data = [];
         const corners = format & 2 ? 4 : 3;
         for (let face = 0; face < faces; face++) {
@@ -44,10 +46,10 @@ function readMesh(reader) {
             data.push(...vertices[0], ...vertices[1], ...vertices[2]);
             if (corners === 4) data.push(...vertices[0], ...vertices[2], ...vertices[3]);
         }
-        batches.push({ ...material, data: new Float32Array(data) });
+        batches.push({ ...material, flat: !(format & 1), data: new Float32Array(data) });
     }
     const transform = values(reader, 12);
-    return { transform, batches };
+    return { transform, batches, singleFace: faceCount === 1 };
 }
 
 function readNode(reader, nodes, parent = -1) {
@@ -55,18 +57,26 @@ function readNode(reader, nodes, parent = -1) {
     let mesh;
     if (type === 1) mesh = readMesh(reader);
     else if (type === 2) {
-        // A sprite child has a size and material instead of a polygon list.
-        const [width, height] = values(reader, 3);
-        reader.position += 2;
-        let texture = name(reader).replaceAll("\\", "/").toLowerCase();
-        if (texture) reader.position += 32;
-        else {
-            // Animated billboards refer to a sprite clip instead of a static bitmap.
-            reader.position += 12;
+        // 0047b26c stores the full bottom width, top width and height.
+        const [bottomWidth, topWidth, height] = values(reader, 3);
+        reader.position++; // Visibility flag.
+        const animated = reader.bytes[reader.position++];
+        let left = 0,
+            right = 1,
+            bottom = 1,
+            top = 0;
+        let texture;
+        if (animated) {
+            reader.position += 16; // Sprite playback state, followed by the clip name.
             texture = name(reader).toLowerCase();
+        } else {
+            texture = name(reader).replaceAll("\\", "/").toLowerCase();
+            [left, right, bottom, top] = values(reader, 4);
         }
         const blend = reader.word();
         const transform = values(reader, 12);
+        // 0047cee0 offsets each edge toward the camera by half its width.
+        // Store these offsets in view space, independent of the parent's scale.
         const data = [];
         for (const [x, y] of [
             [-1, -1],
@@ -76,7 +86,10 @@ function readNode(reader, nodes, parent = -1) {
             [1, 1],
             [-1, 1],
         ]) {
-            data.push(x * width, y * height, 0, (x + 1) / 2, (y + 1) / 2, 1, 1, 1, 1);
+            const halfWidth = (y < 0 ? bottomWidth : topWidth) / 2;
+            const u = x < 0 ? left : right;
+            const v = 1 - (y < 0 ? bottom : top);
+            data.push(x * halfWidth, (y * height) / 2, -halfWidth, u, v, 1, 1, 1, 1);
         }
         mesh = {
             transform,

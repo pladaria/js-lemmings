@@ -1,3 +1,4 @@
+import { lightAt, appendBatch, modelLight } from "../src/engines/revolution/rendering/lighting.mjs";
 import { RevolutionGame } from "../src/engines/revolution/game.mjs";
 import { Blend, MODEL_VERTEX_SIZE } from "../src/engines/revolution/resources/model.mjs";
 import { checkSwitches, checkTraps } from "../src/engines/revolution/triggers.mjs";
@@ -5,6 +6,9 @@ import {
     ACID_LEMMING,
     WEASEL,
     HAZARD,
+    BLOCKED,
+    PASS_THROUGH,
+    TRAMPOLINE,
     PUNCHES,
     ACID,
     LAVA,
@@ -120,6 +124,24 @@ test("Revolution limits vertical movement to the original 2x view", () => {
     }
 });
 
+test("Revolution shifts only the inner cylinder texture down by four texels", () => {
+    const cells = new Uint32Array(COLUMNS * ROWS);
+    cells[0] = SOLID | GATE;
+    const vertices = new Float64Array(7 * 32 * 6);
+    const { positions } = cylinderMesh({ vertices, cells });
+    const layerSize = (COLUMNS + 1) * (ROWS + 1);
+    for (let y = 0; y <= ROWS; y++) {
+        const row = (y * ATLAS_HEIGHT) / ROWS;
+        const textureRow = (layer) => {
+            const index = layer * layerSize + y * (COLUMNS + 1);
+            return Math.round(positions[index * 5 + 4] * ATLAS_HEIGHT);
+        };
+        assert.equal(textureRow(0), row + 4);
+        assert.equal(textureRow(1), row);
+        assert.equal(textureRow(2), row);
+    }
+});
+
 test("Revolution wall UVs sample the exposed edge of the solid span", () => {
     const cells = new Uint32Array(COLUMNS * ROWS);
     for (let y = 32; y < 48; y++) cells.fill(SOLID, y * COLUMNS + 64, y * COLUMNS + 68);
@@ -223,7 +245,7 @@ test("Revolution tutorial skills affect the outcome on original level data", { s
         assert.equal(withoutSkill.finished, true);
         for (const dt of [0.25, 1 / 60]) {
             const sim = new Simulation(level, world, new Map([[0, actors]]));
-            sim.advance(1.31);
+            sim.advance(sim.hatches[0].firstRelease + 0.01);
             const first = sim.lemmings[0];
             assert.ok(sim.assign(first));
             assert.equal(sim.assign(first), false);
@@ -314,7 +336,7 @@ test(
 test("Revolution terrain tutorials can be solved at different render rates", { skip }, async () => {
     const levels = readLevelMap(await load("levelmap.dat"));
     const actors = readActors(gunzipSync(await load("lemmings.gz")));
-    // Click the first unassigned walker at each elapsed time, in seconds.
+    // Click the first unassigned walker at each time after the entrance animation.
     for (const [index, skill, times, saved] of [
         [2, "Bomb", [2.08, 11.2, 18.55], 17],
         [4, "Build", [17, 45.3], 20],
@@ -334,7 +356,7 @@ test("Revolution terrain tutorials can be solved at different render rates", { s
                     sim.advance(Math.min(dt, time - sim.elapsed));
             };
             for (const time of times) {
-                advanceTo(time);
+                advanceTo(sim.hatches[0].openingDuration + time);
                 const actor = sim.lemmings.find(
                     (actor) => actor.action === "walk" && !actor.countdown,
                 );
@@ -409,7 +431,7 @@ test(
         const sim = new Simulation(...(await loadStage(13)));
         const [a, b] = sim.hatches;
         assert.notEqual(a.interval, b.interval);
-        sim.advance(1.31);
+        sim.advance(sim.hatches[0].firstRelease + 0.01);
         assert.equal(sim.released, 2);
         assert.equal(sim.selectSkill("Dig"), false);
         while (!sim.finished) {
@@ -431,7 +453,7 @@ test(
 
 test("Revolution normal lemmings sink to the bottom of the pool", { skip }, async () => {
     const sim = new Simulation(...(await loadStage(4)));
-    sim.advance(13.45);
+    sim.advance(sim.hatches[0].firstRelease + 12.15);
     const first = sim.lemmings[0];
     // Start just above the water. A long drop triggers Impact26 before drowning.
     first.y = 26;
@@ -482,9 +504,12 @@ test(
         const a = walker(109, 9),
             b = walker(110, 9),
             c = walker(124, 16);
-        sim.lemmings = [a, b, c];
+        const outside = { ...b, depth: 1.01 };
+        b.depth = 0;
+        c.depth = 1;
+        sim.lemmings = [a, b, c, outside];
         checkTraps(sim);
-        assert.ok(!a.removed && b.removed && c.removed);
+        assert.ok(!a.removed && b.removed && c.removed && !outside.removed);
         assert.equal(sim.particles.length, 32);
         assert.equal(sim.particles.filter((p) => p.clip !== null).length, 12);
         for (const particle of sim.particles) {
@@ -504,7 +529,9 @@ test(
         assert.ok(a.removed);
         const roller = new Simulation(...(await loadStage(20)));
         assert.equal(roller.traps[0].duration, 0);
-        assert.deepEqual(roller.traps[0].boxes, [{ left: 153, bottom: 49, right: 159, top: 57 }]);
+        assert.deepEqual(roller.traps[0].boxes, [
+            { left: 153, bottom: 49, right: 159, top: 57, inner: 0, outer: 1 },
+        ]);
     },
 );
 
@@ -513,7 +540,7 @@ test(
     { skip },
     async () => {
         const sim = new Simulation(...(await loadStage(19)));
-        sim.advance(1.31);
+        sim.advance(sim.hatches[0].firstRelease + 0.01);
         assert.equal(sim.actors.size, 2);
         assert.deepEqual(
             sim.lemmings.map((a) => a.species),
@@ -535,7 +562,7 @@ test(
         assert.ok(water.removed);
         assert.equal(sim.saved, 1);
         const shared = new Simulation(...(await loadStage(30)));
-        shared.advance(1.31);
+        shared.advance(shared.hatches[0].firstRelease + 0.01);
         for (const actor of shared.lemmings) {
             actor.x = shared.exits[0].left;
             actor.y = shared.exits[0].bottom;
@@ -602,6 +629,89 @@ test("Revolution sorts transparent objects as the camera turns, keeping children
     assert.deepEqual(parts, [biased, far, child, near]);
 });
 
+test(
+    "Revolution cuts out the crab eye corners without removing the dark pupil",
+    { skip },
+    async () => {
+        const [, world, actors] = await loadStage(15);
+        const crab = world.gameplay.models.find((model) => model.path === "Crab.a3d");
+        const eyes = crab.parts.filter((p) => p.label.endsWith("eye"));
+        assert.equal(eyes.length, 2);
+        for (const eye of eyes) {
+            const [batch] = eye.mesh.batches;
+            assert.equal(batch.blend, Blend.OPAQUE);
+            const { width, height, pixels } = actors.get(0).textures.get(batch.texture);
+            assert.deepEqual([width, height], [16, 16]);
+            const alpha = pixels.filter((_, index) => index % 4 === 3);
+            assert.equal(alpha.filter((value) => value === 0).length, 84);
+            assert.equal(alpha[0], 0);
+            assert.equal(alpha[7 * width + 10], 255);
+        }
+    },
+);
+
+test("Revolution aligns the bridge fence alpha mask with the iron bars", { skip }, async () => {
+    const { textures } = readSceneryAssets(gunzipSync(await load("scenery.gz")));
+    const { width, pixels } = textures.get("models/bg_tree04/^bridge_fence");
+    const pixel = (x, y) => {
+        const offset = (y * width + x) * 4;
+        return [...pixels.subarray(offset, offset + 4)];
+    };
+    // Two adjacent features in the lower half of the atlas used by level 27.
+    assert.deepEqual(pixel(20, 48), [8, 9, 10, 255]);
+    assert.deepEqual(pixel(28, 48), [93, 107, 114, 0]);
+    assert.equal(pixel(8, 83)[3], 37);
+});
+
+test("Revolution mine waterfalls and light shafts face the cylinder", { skip }, async () => {
+    const [, world] = await loadStage(64);
+    const overlay = world.scenery[1];
+    for (const [prefix, vertices] of [
+        ["transWaterFall_", 6],
+        ["transLightShaft_", 3],
+    ]) {
+        const planes = overlay.parts.filter(({ label }) => label.startsWith(prefix));
+        assert.equal(planes.length, 3);
+        for (const { mesh } of planes) {
+            assert.ok(mesh.singleFace);
+            const [{ data }] = mesh.batches;
+            assert.equal(data.length, vertices * MODEL_VERTEX_SIZE);
+            // The camera projection flips X, so the triangle winding points outwards.
+            const point = (index) => {
+                const [x, y, z] = data.subarray(index * MODEL_VERTEX_SIZE);
+                const m = mesh.transform;
+                return [0, 1, 2].map((i) => m[i] * x + m[i + 3] * y + m[i + 6] * z + m[i + 9]);
+            };
+            const a = point(0);
+            const [bx, by, bz] = point(1).map((v, i) => v - a[i]);
+            const [cx, cy, cz] = point(2).map((v, i) => v - a[i]);
+            assert.ok((by * cz - bz * cy) * a[0] + (bx * cy - by * cx) * a[2] > 0);
+        }
+    }
+});
+
+test("Revolution places level 90 lamp halos in front of the lanterns", { skip }, async () => {
+    const [, world] = await loadStage(90);
+    const halos = world.scenery[1].parts.filter(({ label }) =>
+        label.startsWith("sprite_Light02_additive"),
+    );
+    assert.equal(halos.length, 12);
+    // The full sprite width is stored in the level, before the texture name.
+    const halfWidth = Math.fround(19.805973768234253 / 2);
+    for (const { mesh } of halos) {
+        const [batch] = mesh.batches;
+        assert.ok(mesh.billboard);
+        assert.equal(batch.blend, Blend.ADDITIVE);
+        assert.equal(batch.texture, "models/bg_tree04/light02");
+        for (let i = 0; i < batch.data.length; i += MODEL_VERTEX_SIZE) {
+            const [x, y, z, u, v] = batch.data.subarray(i, i + 5);
+            assert.equal(x, (2 * u - 1) * halfWidth);
+            assert.equal(y, (2 * v - 1) * halfWidth);
+            assert.equal(z, -halfWidth);
+        }
+    }
+});
+
 test("Revolution scenery separates opaque props from water and fire", { skip }, async () => {
     const [, sand] = await loadStage(1);
     const [, mine] = await loadStage(11);
@@ -626,6 +736,11 @@ test("Revolution scenery separates opaque props from water and fire", { skip }, 
     const flames = batches(mine.scenery[1], "fire");
     assert.equal(flames.length, braziers.length);
     assert.ok(flames.every((b) => b.blend === Blend.ADDITIVE));
+    // Animated flames have a separate height, unlike the square lamp halos.
+    const [x, y, z] = flames[0].data;
+    assert.ok(Math.abs(2 * x + 8.463) < 0.001);
+    assert.ok(Math.abs(2 * y + 15.763) < 0.001);
+    assert.equal(z, x);
 });
 
 test("Revolution campaign resources resolve for all 102 levels", { skip }, async () => {
@@ -734,7 +849,9 @@ test("Revolution campaign resources resolve for all 102 levels", { skip }, async
                 assert.ok(animations[portal.entry] && animations[portal.exit], id);
             }
         }
-        sim.advance(1.31);
+        sim.advance(4.099);
+        assert.equal(sim.released, 0, id);
+        sim.advance(0.002);
         assert.equal(sim.released, hatches.length, id);
         for (const school of sim.schools)
             for (const member of school.fish)
@@ -763,7 +880,7 @@ test("Revolution hatches alternate direction only when flagged", { skip }, async
     const [a, b] = sim.hatches;
     const directions = [a.direction, b.direction];
     assert.ok(a.alternate && !b.alternate);
-    sim.advance(1.31);
+    sim.advance(sim.hatches[0].firstRelease + 0.01);
     assert.deepEqual(
         sim.lemmings.map((l) => l.direction),
         directions,
@@ -774,8 +891,8 @@ test("Revolution hatches alternate direction only when flagged", { skip }, async
 // Isolate one actor on a flat strip, keeping the original clips and device records.
 function singleWalker(stage, x, y, gravity = 1) {
     const sim = new Simulation(...stage);
-    sim.advance(1.3);
-    const actor = sim.lemmings[0];
+    sim.advance(sim.hatches[0].firstRelease);
+    const actor = sim.lemmings.find((a) => a.species !== WEASEL);
     sim.hatches = [];
     sim.lemmings = [actor];
     sim.cells.fill(0);
@@ -1042,7 +1159,7 @@ test(
         sim.advance(0.2);
         assert.equal(sim.released, 0);
         assert.equal(enemy.x, 156);
-        sim.advance(1.1);
+        sim.advance(sim.hatches[0].firstRelease - sim.elapsed);
         const victim = sim.lemmings.find((actor) => actor.species !== WEASEL);
         Object.assign(victim, { x: enemy.x, y: enemy.y, direction: enemy.direction });
         change(victim, Action.WALK);
@@ -1079,6 +1196,8 @@ test("Revolution hazardous ground holds the drowning pose for two seconds", { sk
     assert.equal(actor.y, y);
     assert.equal(actor.removed, false);
     sim.advance(0.01);
+    assert.equal(actor.removed, false);
+    sim.advance(0.001);
     assert.ok(actor.removed);
 });
 
@@ -1155,7 +1274,7 @@ test(
     { skip },
     async () => {
         const sim = new Simulation(...(await loadStage(1)));
-        sim.advance(1.3);
+        sim.advance(sim.hatches[0].firstRelease);
         const [actor] = sim.lemmings;
         const [exit] = sim.exits;
         sim.hatches = [];
@@ -1334,8 +1453,26 @@ test("Revolution fluids have distinct alpha, motion and contact effects", { skip
         };
         sim.enterWater(actor, actor.x);
         assert.equal(actor.action, Action.DROWN);
+        assert.equal(sim.spray.length, 0);
+        sim.advanceActor(actor, 1 / 60);
+        assert.equal(sim.spray.length, section.lava ? 3 : 0);
+        sim.advanceActor(actor, 1 / 60);
+        if (section.lava) {
+            assert.equal(sim.spray.length, 6);
+            assert.ok(sim.spray[3].y < sim.spray[0].y);
+            sim.spray.length = 0;
+        }
     }
-    assert.equal(sim.spray.length, 3);
+    const swimmer = {
+        species: 0,
+        x: lava.left,
+        y: Math.floor(lava.bottom + lava.depth),
+        depth: 0.5,
+        gravity: 1,
+    };
+    sim.enterWater(swimmer, swimmer.x);
+    sim.advanceActor(swimmer, 2 / 60);
+    assert.equal(sim.spray.length, 6);
     assert.ok(sim.spray.every((p) => p.name === "smoke"));
     assert.equal(new Simulation(...stage).spray.length, 0);
     sim.advance(1);
@@ -1355,3 +1492,237 @@ test("Revolution fluids have distinct alpha, motion and contact effects", { skip
         4 * 6 * 8,
     );
 });
+
+test("Revolution level 90 keeps the strongest glow at the moving waterline", { skip }, async () => {
+    const stage = await loadStage(90);
+    const pool = new Simulation(...stage).water[0];
+    const { textures } = readSceneryAssets(gunzipSync(await load("scenery.gz")));
+    const { width, height, pixels } = textures.get(pool.glow);
+    const alpha = (v) => pixels[4 * width * Math.round(v * (height - 1)) + 3];
+    const sample = (elapsed) => {
+        const data = waterGlows(stage[1].vertices, [pool], elapsed).get(pool.glow);
+        const edge = new Map();
+        for (let i = 0; i < data.length; i += 8) {
+            if (data[i + 3] === 0) edge.set(data[i + 1], data[i + 4]);
+        }
+        return [...edge].sort(([a], [b]) => a - b);
+    };
+    const [surface, ring, top] = sample(0);
+    assert.ok(alpha(surface[1]) > alpha(ring[1]));
+    assert.ok(alpha(ring[1]) > alpha(top[1]));
+    assert.deepEqual(ring, [16, (16 - pool.top) / 8]);
+    assert.deepEqual(top, [pool.top + 8, 1]);
+    const [wave, ...fixed] = sample(0.5);
+    assert.notEqual(wave[0], surface[0]);
+    assert.equal(wave[1], surface[1]);
+    assert.deepEqual(fixed, [ring, top]);
+});
+
+test("Revolution water uses the right vertex for reflection and the current midpoint for light", () => {
+    const lightIndices = new Uint8Array(128 * 96);
+    lightIndices[14 * 128 + 6] = 1;
+    lightIndices[12 * 128 + 6] = 2;
+    const lighting = {
+        lightIndices,
+        colors: [
+            [0, 0, 0],
+            [1, 0.5, 0],
+            [0, 0.5, 1],
+        ],
+    };
+    const pool = {
+        left: 8,
+        right: 16,
+        bottom: 10,
+        depth: 8,
+        maxDepth: 8,
+        sector: 0,
+        reflection: Array(8).fill([0, 0, 0]),
+        corners: [0, 8].map((x) => ({ base: [x, 0, 0], axis: [0, 1, 0] })),
+        normals: [
+            [0, 0, 1],
+            [1, 0, 0],
+        ],
+    };
+    const tint = () => [...reflections([pool], 0, [8, 0, 8], lighting).slice(39, 42)];
+    assert.deepEqual(tint(), [1, 0.75, 0.5]);
+    pool.depth = 4;
+    assert.deepEqual(tint(), [0.5, 0.75, 1]);
+});
+
+test("Revolution ground tasks can interrupt different supported strokes", { skip }, async () => {
+    const stage = await loadStage(47);
+    for (const skill of ["Build", "Bash", "Dig", "Mine"]) {
+        for (const next of ["Build", "Bash", "Dig", "Mine", "Block"]) {
+            const [sim, actor] = singleWalker(stage, 40, 48);
+            sim.selectSkill(skill);
+            assert.ok(sim.assign(actor));
+            sim.advance(0.01);
+            sim.selectSkill(next);
+            const stock = sim.stock;
+            assert.equal(sim.assign(actor), skill !== next);
+            assert.equal(sim.stock, stock - Number(skill !== next));
+            assert.equal(actor.action, next.toLowerCase());
+            if (next === "Block") {
+                sim.selectSkill("Build");
+                assert.equal(sim.canAssign(actor), false);
+            }
+        }
+    }
+});
+
+test(
+    "Revolution support tracks the task, direction, species and terrain flags",
+    { skip },
+    async () => {
+        const [sim, actor] = singleWalker(await loadStage(47), 0, 48);
+        actor.direction = -1;
+        const floor = 47 * 256;
+        sim.cells[floor + 255] = 0;
+        assert.ok(sim.supported(actor));
+        for (const action of [Action.BUILD, Action.BASH]) {
+            actor.action = action;
+            assert.equal(sim.supported(actor), false);
+        }
+        actor.action = Action.WALK;
+        for (const flags of [PASS_THROUGH | SOLID, TRAMPOLINE | SOLID, WATER, ACID, LAVA]) {
+            sim.cells[floor] = flags;
+            assert.equal(sim.supported(actor), false);
+        }
+        sim.cells[floor] = WATER | SOLID;
+        assert.ok(sim.supported(actor));
+        sim.cells[floor] = WATER;
+        actor.species = WATER_LEMMING;
+        assert.ok(sim.supported(actor));
+    },
+);
+
+test(
+    "Revolution blockers center themselves and release their cells when the floor crumbles",
+    { skip },
+    async () => {
+        const stage = await loadStage(47);
+        for (const gravity of [1, -1]) {
+            const [sim, actor] = singleWalker(stage, 40, 48, gravity);
+            actor.depth = 0.53;
+            sim.selectSkill("Block");
+            assert.ok(sim.assign(actor));
+            const floor = bodyRow(actor, -1) * 256 + 40;
+            sim.crumbling.set(floor, sim.elapsed + 0.4);
+            sim.advance(0.2);
+            assert.ok(Math.abs(actor.depth - 0.51) < 1e-8);
+            assert.ok(sim.cells.some((f) => f & BLOCKED));
+            sim.advance(0.2);
+            assert.equal(actor.depth, 0.5);
+            assert.equal(actor.action, Action.FALL);
+            assert.ok(!sim.cells.some((f) => f & BLOCKED));
+            sim.advance(0.1);
+            assert.equal(actor.y, 48 - 2 * gravity);
+        }
+    },
+);
+
+test("Revolution light lookup wraps columns and preserves per-vertex and additive colors", () => {
+    const lightIndices = new Uint8Array(128 * 96);
+    lightIndices[127] = 1;
+    const lighting = {
+        lightIndices,
+        colors: [
+            [1, 1, 1],
+            [0.2, 0.4, 0.6],
+        ],
+    };
+    assert.deepEqual(lightAt(lighting, -1, 0), lighting.colors[1]);
+    assert.deepEqual(lightAt(lighting, 256, 0), lighting.colors[0]);
+    const light = modelLight(lighting, { lightOrigin: { x: 254.5, y: 0.1 } });
+    const data = [0, 0, 0, 0, 0, 0.1, 0.2, 0.3, 0.4];
+    const result = [];
+    for (const [flat, blend] of [
+        [true, Blend.OPAQUE],
+        [false, Blend.OPAQUE],
+        [true, Blend.ADDITIVE],
+    ])
+        appendBatch(result, { flat, blend, data }, light);
+    assert.deepEqual(result.slice(5, 9), [0.6, 0.7, 0.8, 0.4]);
+    assert.deepEqual(result.slice(9), [...data, ...data]);
+});
+
+test(
+    "Revolution finishes a miner's cut when a new task interrupts the movement",
+    { skip },
+    async () => {
+        const stage = await loadStage(47);
+        const [sim, actor] = singleWalker(stage, 40, 48);
+        sim.cells.fill(SOLID, 46 * 256, 47 * 256);
+        sim.selectSkill("Mine");
+        assert.ok(sim.assign(actor));
+        sim.advance(0.38);
+        assert.ok(actor.work.cut && actor.y > 47 && actor.y < 48);
+        sim.selectSkill("Build");
+        assert.ok(sim.assign(actor));
+        assert.deepEqual([actor.x, actor.y], [41, 47]);
+        sim.advance(actor.work.duration);
+        assert.equal(actor.y, 48);
+    },
+);
+
+test(
+    "Revolution retains floating speed during detonation and launches sparks outwards",
+    { skip },
+    async () => {
+        const stage = await loadStage(47);
+        for (const [action, speed] of [
+            [Action.FALL, 20],
+            [Action.FLOAT, 10],
+        ]) {
+            const [sim, actor] = singleWalker(stage, 40, 70);
+            sim.cells.fill(0);
+            actor.floater = action === Action.FLOAT;
+            change(actor, action);
+            actor.countdown = 0.01;
+            sim.advance(0.01);
+            assert.equal(actor.action, Action.EXPLODE);
+            const y = actor.y;
+            sim.advance(0.1);
+            assert.ok(Math.abs(actor.y - (y - speed * 0.1)) < 1e-8);
+            sim.advance(sim.actors.get(actor.species).animations.explode.duration - 0.1);
+            const spark = sim.particles.find((p) => p.clip === null);
+            const launch = { ...spark, vx: 0, vy: 0, vz: 0, age: 1 };
+            const expected = cylinderPoint(
+                stage[1].vertices,
+                spark.x,
+                spark.y + 40,
+                spark.depth + 10,
+            );
+            expected[1] += particleHeight(launch);
+            assert.ok(
+                impactPosition(stage[1].vertices, launch).every(
+                    (v, i) => Math.abs(v - expected[i]) < 1e-8,
+                ),
+            );
+        }
+    },
+);
+
+test(
+    "Revolution rollers reverse on the same steel cells at different frame rates",
+    { skip },
+    async () => {
+        const stage = await loadStage(38);
+        const positions = (fps) => {
+            const sim = new Simulation(...stage);
+            for (let i = 0; i < 10 * fps; i++) sim.advance(1 / fps);
+            return sim.traps
+                .filter((trap) => trap.motion)
+                .map(({ motion }) => [
+                    Math.round(motion.x * 1000),
+                    Math.round(motion.y * 1000),
+                    motion.reverse,
+                ]);
+        };
+        const expected = positions(60);
+        assert.equal(expected.length, 3);
+        assert.deepEqual(positions(30), expected);
+        assert.deepEqual(positions(144), expected);
+    },
+);

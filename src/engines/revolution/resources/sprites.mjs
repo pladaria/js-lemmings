@@ -128,6 +128,11 @@ export function readActors(bytes, species = 0) {
     return { intervals, animations, width, height, pixels, textures, digitRow };
 }
 
+// 004741fd selects the transparency mode from the file name, after the path.
+export function usesBlackKey(name) {
+    return name[name.lastIndexOf("/") + 1] === "_";
+}
+
 function readTextures(reader) {
     const textures = new Map();
     while (reader.position < reader.bytes.length) {
@@ -140,16 +145,26 @@ function readTextures(reader) {
         const stride = (width * 3 + 3) & ~3;
         if (header.getUint16(28, true) !== 24 || start + stride * height > bmp.length)
             throw new RangeError("Invalid model texture " + name);
+        const blackKey = usesBlackKey(name);
         const alpha = name.includes("^") ? reader.block() : null;
         if (alpha && alpha.length !== width * height)
             throw new RangeError("Invalid model alpha map");
         const pixels = new Uint8Array(width * height * 4);
-        for (let i = 0; i < width * height; i++) {
-            const src = start + Math.floor(i / width) * stride + (i % width) * 3;
-            pixels[4 * i] = bmp[src + 2];
-            pixels[4 * i + 1] = bmp[src + 1];
-            pixels[4 * i + 2] = bmp[src];
-            pixels[4 * i + 3] = alpha?.[i] ?? 255;
+        // 00472db9 applies the top-down ALF after BitBlt has oriented the BMP.
+        // Our UVs already account for bottom-up BMP rows, so flip only the mask.
+        for (let row = 0; row < height; row++) {
+            let src = start + row * stride;
+            let dst = row * width * 4;
+            const mask = (height - 1 - row) * width;
+            for (let x = 0; x < width; x++, src += 3, dst += 4) {
+                // 00472db9 tests for black after conversion to RGB555. Keep the
+                // original eight-bit channels on the visible side of the cutout.
+                if (blackKey && (bmp[src] | bmp[src + 1] | bmp[src + 2]) < 8) continue;
+                pixels[dst] = bmp[src + 2];
+                pixels[dst + 1] = bmp[src + 1];
+                pixels[dst + 2] = bmp[src];
+                pixels[dst + 3] = alpha?.[mask + x] ?? 255;
+            }
         }
         textures.set(name, { width, height, pixels });
     }

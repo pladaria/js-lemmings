@@ -116,13 +116,17 @@ export function checkTraps(sim) {
                 actor.action === Action.EXPLODE
             )
                 continue;
+            // 00430c7c tests all three coordinates, including both endpoints.
+            const y = baseY(actor);
             if (
                 !trap.boxes.some(
-                    ({ left, right, bottom, top }) =>
+                    ({ left, right, bottom, top, inner, outer }) =>
                         actor.x >= left &&
                         actor.x <= right &&
-                        baseY(actor) >= bottom &&
-                        baseY(actor) <= top,
+                        y >= bottom &&
+                        y <= top &&
+                        actor.depth >= inner &&
+                        actor.depth <= outer,
                 )
             )
                 continue;
@@ -150,7 +154,8 @@ export function advanceGates(sim, dt) {
         const delta = GATE_SPEED * dt;
         if (distance > 0 && dt > 0) {
             for (const actor of sim.lemmings) {
-                if (actor.boarding || actor.transfer || !inside(actor, gate)) continue;
+                if (actor.removed || actor.boarding || actor.transfer || !inside(actor, gate))
+                    continue;
                 if (actor.action === Action.BLOCK) sim.markBlocker(actor, false);
                 knockAway(sim, actor);
             }

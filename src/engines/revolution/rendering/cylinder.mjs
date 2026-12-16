@@ -2,7 +2,7 @@ import { SOLID, GATE } from "../actions.mjs";
 import { ATLAS_HEIGHT, ATLAS_WIDTH, COLUMNS, ROWS, SECTORS } from "../resources/level.mjs";
 
 const SECTOR_WIDTH = COLUMNS / SECTORS;
-const RING_HEIGHT = 16;
+export const RING_HEIGHT = 16;
 const STRIDE = COLUMNS + 1;
 const LAYER_SIZE = STRIDE * (ROWS + 1);
 const INNER = 0;
@@ -18,7 +18,7 @@ function faceOffset(cell) {
 // variations in radius and height encoded in each level.
 export function gridPoint(vertices, x, y, layer) {
     const sector = Math.floor(x / SECTOR_WIDTH);
-    const ring = Math.min(Math.floor(y / RING_HEIGHT), ROWS / RING_HEIGHT - 1);
+    const ring = Math.max(0, Math.min(Math.floor(y / RING_HEIGHT), ROWS / RING_HEIGHT - 1));
     const u = x / SECTOR_WIDTH - sector,
         v = y / RING_HEIGHT - ring;
     const left = (ring * SECTORS + (sector & 31)) * 6 + layer * 3;
@@ -41,13 +41,15 @@ export function cylinderMesh({ vertices, cells, gameplay }) {
     const positions = new Float32Array(LAYER_SIZE * (hasGates ? 3 : 2) * 5);
     let cursor = 0;
     for (let layer = 0; layer <= 1; layer++) {
+        // Sample four texels higher to move the painted shadows down to the ledges.
+        const offsetV = layer === INNER ? 4 / ATLAS_HEIGHT : 0;
         for (let y = 0; y <= ROWS; y++) {
             for (let x = 0; x <= COLUMNS; x++) {
                 const point = gridPoint(vertices, x, y, layer);
                 positions.set(point, cursor);
                 cursor += 3;
                 positions[cursor++] = x / COLUMNS;
-                positions[cursor++] = y / ROWS;
+                positions[cursor++] = y / ROWS + offsetV;
             }
         }
     }

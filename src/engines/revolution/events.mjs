@@ -75,6 +75,11 @@ export function advanceBoarding(sim, actor, dt) {
 const signed = () => Math.random() * 2 - 1;
 const parts = [0, 1, 2, 2, 3, 3];
 
+// 0041697e moves the body one unit along gravity before action 00408227.
+export function blastHeight(actor) {
+    return baseY(actor) - actor.gravity + BODY_HEIGHT / 2;
+}
+
 // 0040b3ec (landing) and 00408227 (explosion) use different velocity
 // callbacks, but both use the same six animated pieces from BITS.SPR.
 export function impact(sim, actor, cause = "fall") {
@@ -82,19 +87,19 @@ export function impact(sim, actor, cause = "fall") {
     const trap = cause === "trap";
     actor.removed = true;
     const first = actor.species === WEASEL ? 4 : 0;
-    const y = baseY(actor) + (explosion ? BODY_HEIGHT / 2 : 0);
+    const y = explosion ? blastHeight(actor) : baseY(actor);
     const speed = explosion ? 50 : 20;
-    const lift = explosion ? BODY_HEIGHT / 2 : trap ? 0 : 4 * actor.gravity;
+    const lift = explosion ? BODY_HEIGHT / 2 : trap ? 4 : 4 * actor.gravity;
     const origin = { x: actor.x, y, depth: actor.depth };
-    // Action 21 applies the same cylinder-relative impulse to pieces and sparks.
-    if (trap) origin.impulse = { up: 4, outward: 1 };
+    const impulse = { up: lift, outward: Number(trap), offset: explosion ? -lift : 0 };
     for (const clip of parts) {
         sim.particles.push({
             ...origin,
+            impulse,
             clip: first + clip,
             // Trap action 21 selects velocity callback 12 (00493589).
             vx: trap ? 6 * signed() : speed * signed(),
-            vy: lift + (trap ? 15 + 5 * Math.random() : speed * signed()),
+            vy: trap ? 15 + 5 * Math.random() : speed * signed(),
             vz: trap ? 2 * Math.random() : 50 * signed(),
             age: 0,
             duration: explosion ? 4 : 4 + 2 * signed(),
@@ -103,14 +108,22 @@ export function impact(sim, actor, cause = "fall") {
     const sparks = explosion ? 100 : 10;
     const spread = explosion ? 100 : trap ? 10 : 20;
     const color = explosion ? [1, 32 / 255, 32 / 255] : [1, 127 / 255, 127 / 255];
+    // 0043f4f0 sends sparks radially away from the blast. Landing
+    // sparks start above the fragments, with the same launch vector.
+    const sparkImpulse = explosion
+        ? { up: 40, outward: 10 }
+        : trap
+          ? impulse
+          : { ...impulse, offset: -lift };
     for (let i = 0; i < sparks; i++) {
         sim.particles.push({
             ...origin,
             clip: null,
             color,
-            y: explosion ? y : y + lift,
+            y: explosion || trap ? y : y + lift,
+            impulse: sparkImpulse,
             vx: spread * signed(),
-            vy: lift + spread * signed(),
+            vy: spread * signed(),
             vz: (trap || explosion ? spread : 50) * signed(),
             age: 0,
             duration: (explosion ? 2 : 4) * (1 + 0.5 * signed()),
@@ -172,20 +185,7 @@ export function knockAway(sim, actor) {
 // emitter in 00404372 operates only five to ten units below the surface.
 export function enterPool(sim, actor) {
     const { pool, x, y, depth } = actor;
-    if (pool.lava) {
-        for (let i = 0; i < 3; i++)
-            sim.spray.push({
-                name: "smoke",
-                x,
-                y,
-                depth,
-                age: -i / 6,
-                duration: 0.5,
-                vx: 3 * signed(),
-                vy: 10 + 4 * Math.random(),
-                vz: 3 * signed(),
-            });
-    } else if (!pool.acid) {
+    if (!pool.lava && !pool.acid) {
         for (let i = 0; i < 10; i++)
             sim.spray.push({
                 name: "bubbles",
@@ -201,16 +201,35 @@ export function enterPool(sim, actor) {
     }
 }
 
-export function sinkBubbles(sim, actor, seconds, speed) {
-    if (actor.pool.lava) return;
+// 00404372 creates a new three-particle smoke emitter on each lava update.
+// Use the same fixed cadence as the submerged bubbles, independent of rendering.
+export function emitWhileSinking(sim, actor, seconds, speed) {
     const top = actor.pool.bottom + actor.pool.depth;
     const first = Math.floor(actor.age * 60 + 1e-8);
     const last = Math.floor((actor.age + seconds) * 60 + 1e-8);
     for (let i = first + 1; i <= last; i++) {
         const offset = i / 60 - actor.age;
         const y = actor.y - actor.gravity * speed * offset;
-        if (y < actor.pool.bottom + 1 || top - y <= 5 || top - y >= 10 || Math.random() < 0.3)
+        if (actor.gravity > 0 ? y < actor.pool.bottom + 1 : y > top - 1) break;
+        if (actor.pool.lava) {
+            for (let j = 0; j < 3; j++) {
+                const age = seconds - offset - j / 6;
+                if (age >= 0.5) continue;
+                sim.spray.push({
+                    name: "smoke",
+                    x: actor.x,
+                    y: y - (actor.gravity < 0 ? BODY_HEIGHT : 0),
+                    depth: actor.depth,
+                    age,
+                    duration: 0.5,
+                    vx: 3 * signed(),
+                    vy: 10 + 4 * Math.random(),
+                    vz: 3 * signed(),
+                });
+            }
             continue;
+        }
+        if (top - y <= 5 || top - y >= 10 || Math.random() < 0.3) continue;
         const count = 1 + Math.floor(Math.random() * 3);
         for (let j = 0; j < count; j++)
             sim.spray.push({

@@ -19,9 +19,10 @@ import {
     CRUMBLING,
     PASS_THROUGH,
     BLOCKED,
+    TRAMPOLINE,
     BODY_HEIGHT,
 } from "./actions.mjs";
-import { startWork, workEventTime, workEvent } from "./terrain-actions.mjs";
+import { finishMiningStroke, startWork, workEventTime, workEvent } from "./terrain-actions.mjs";
 import {
     GATE_SPEED,
     advanceGates,
@@ -37,8 +38,9 @@ import {
     boardBalloon,
     advanceBoarding,
     impact,
+    blastHeight,
     enterPool,
-    sinkBubbles,
+    emitWhileSinking,
     breakTerrain,
 } from "./events.mjs";
 import { advanceRoller } from "./rollers.mjs";
@@ -78,7 +80,8 @@ const STEP_SPEED = 5;
 const FALL_SPEED = 20;
 const LETHAL_DROP = 30;
 const OPEN_AFTER = 10;
-const FIRST_RELEASE = 1.3;
+// 00425a75 starts the countdown with the unused time from the opening clip.
+const RELEASE_DELAY = 1.3;
 function motionSpeed(action) {
     if (action === Action.WALK || action === Action.CLIMB) return STEP_SPEED;
     return action === Action.FLOAT ? FALL_SPEED / 2 : FALL_SPEED;
@@ -108,6 +111,7 @@ export class Simulation {
         this.hatches = hatches.map((hatch) => ({
             ...hatch,
             released: 0,
+            firstRelease: (hatch.openingDuration ?? 0) + RELEASE_DELAY,
             interval: actors.get(hatch.species).intervals.getFloat64((hatch.rate - 1) * 8, true),
         }));
         this.total = this.hatches.reduce((sum, hatch) => sum + hatch.count, 0);
@@ -130,7 +134,7 @@ export class Simulation {
         this.traps = traps.map((trap) => ({
             ...trap,
             readyAt: 0,
-            motion: trap.motion && { ...trap.motion, elapsed: 0 },
+            motion: trap.motion && { ...trap.motion, elapsed: 0, untilScan: 0 },
             origin: { ...trap.origin },
             boxes: trap.boxes.map((box) => ({ ...box })),
         }));
@@ -221,7 +225,7 @@ export class Simulation {
             case "Bomb":
                 return !actor.countdown;
             case "Dig":
-                if (this.cell(footX(actor), bodyRow(actor, -1)) & FLUID) return false;
+                if (this.cell(footX(actor), bodyRow(actor, -1)) & (WATER | ACID)) return false;
                 return this.canWork(actor);
             case "Mine":
             case "Bash":
@@ -233,8 +237,12 @@ export class Simulation {
         }
     }
     canWork(actor) {
+        // 00459f70 excludes the selected action itself. The other ground
+        // skills may interrupt a stroke as long as the actor is supported.
+        if (actor.action === this.skill.toLowerCase()) return false;
         return (
-            (actor.action === Action.WALK || actor.action === Action.SHRUG) && this.supported(actor)
+            (actor.action === Action.WALK || actor.action === Action.SHRUG || !!actor.work) &&
+            this.supported(actor)
         );
     }
     assign(actor) {
@@ -244,6 +252,7 @@ export class Simulation {
                 actor.countdown = BOMB_DELAY;
                 break;
             case "Block":
+                finishMiningStroke(actor);
                 change(actor, Action.BLOCK);
                 this.markBlocker(actor, true);
                 break;
@@ -251,6 +260,7 @@ export class Simulation {
             case "Mine":
             case "Dig":
             case "Bash":
+                finishMiningStroke(actor);
                 startWork(
                     actor,
                     this.skill.toLowerCase(),
@@ -268,8 +278,16 @@ export class Simulation {
         return true;
     }
     supported(actor) {
-        const flags = this.cell(footX(actor), bodyRow(actor, -1));
-        return (Boolean(flags & SOLID) && !(flags & PASS_THROUGH)) || canStandOnFluid(actor, flags);
+        // 0042e8f3 compensates for the left-facing foot except while
+        // building or bashing. Movement still uses the leading foot.
+        const leading = actor.action === Action.BUILD || actor.action === Action.BASH;
+        const x = leading ? footX(actor) : Math.floor(actor.x);
+        const flags = this.cell(x, bodyRow(actor, -1));
+        if (!flags || flags & (PASS_THROUGH | TRAMPOLINE)) return false;
+        // Only a pure fluid cell requires a matching species (0042e8a7).
+        if (flags === WATER || flags === ACID || flags === LAVA)
+            return canStandOnFluid(actor, flags);
+        return true;
     }
     markBlocker(actor, active) {
         const x = Math.floor(actor.x);
@@ -288,12 +306,13 @@ export class Simulation {
             this.advanceEffects(seconds);
             return;
         }
-        const until = Math.min(this.level.seconds, this.elapsed + seconds);
+        const end = this.elapsed + seconds;
+        const until = Math.min(this.level.seconds, end);
         while (!this.finished && until - this.elapsed > EPSILON) {
             let due = Infinity;
             for (const hatch of this.hatches) {
                 if (hatch.released < hatch.count)
-                    due = Math.min(due, FIRST_RELEASE + hatch.interval * hatch.released);
+                    due = Math.min(due, hatch.firstRelease + hatch.interval * hatch.released);
             }
             for (const deadline of this.crumbling.values()) due = Math.min(due, deadline);
             let dt = Math.min(until, due) - this.elapsed;
@@ -370,6 +389,8 @@ export class Simulation {
                         actor.countdown = 0;
                         if (actor.action === Action.BLOCK) this.markBlocker(actor, false);
                         actor.transfer = null;
+                        finishMiningStroke(actor);
+                        actor.floatingBlast = actor.action === Action.FLOAT;
                         change(actor, Action.EXPLODE);
                     }
                 }
@@ -385,13 +406,21 @@ export class Simulation {
             for (const hatch of this.hatches) {
                 if (
                     hatch.released === hatch.count ||
-                    FIRST_RELEASE + hatch.interval * hatch.released > this.elapsed + EPSILON
+                    hatch.firstRelease + hatch.interval * hatch.released > this.elapsed + EPSILON
                 )
                     continue;
                 this.lemmings.push(spawn(hatch));
                 this.released++;
                 hatch.released++;
                 if (hatch.alternate) hatch.direction *= -1;
+            }
+            // 0040e003 checks support after terrain changes, including
+            // crumbling floors, moving gates and other lemmings' strokes.
+            for (const actor of this.lemmings) {
+                if (!actor.removed && actor.action === Action.BLOCK && !this.supported(actor)) {
+                    this.markBlocker(actor, false);
+                    change(actor, Action.FALL);
+                }
             }
             this.lemmings = this.lemmings.filter((actor) => !actor.removed);
             advanceBalloons(this, 0);
@@ -401,24 +430,20 @@ export class Simulation {
                 (this.released === this.total &&
                     this.lemmings.every((actor) => actor.species === WEASEL));
         }
+        if (this.finished && end > this.elapsed) this.advanceEffects(end - this.elapsed);
     }
     // 0041697e lowers the actor one more unit at the end of the animation.
     // 00408227 then centers the mask at (x, y + half the body height).
     explode(actor) {
         // Do not let accumulated fractional motion move a half-cell tie across the seam.
         const left = Math.floor(actor.x - BLAST.length / 2 + EPSILON);
-        const bottom = Math.max(
-            0,
-            Math.floor(
-                actor.y + actor.gravity * (BODY_HEIGHT / 2 - 1) - BLAST.length / 2 + EPSILON,
-            ),
-        );
+        const bottom = Math.max(0, Math.floor(blastHeight(actor) - BLAST.length / 2 + EPSILON));
         for (const [row, radius] of BLAST.entries()) {
             const y = bottom + row;
             if (y >= ROWS) break;
             for (let x = left + 3 - radius; x <= left + 3 + radius; x++) {
                 const index = y * COLUMNS + wrap(x);
-                if (this.cells[index] & (STEEL | FLUID | BLOCKED)) continue;
+                if (this.cells[index] & (STEEL | WATER | BLOCKED)) continue;
                 if (this.cells[index] & SOLID && x % 4 === 0 && y % 4 === 0)
                     breakTerrain(this, x, y, 0, 0.01);
                 this.cells[index] = 0;
@@ -426,12 +451,6 @@ export class Simulation {
         }
         this.terrainRevision++;
         impact(this, actor, "explosion");
-        for (const other of this.lemmings) {
-            if (other.action === Action.BLOCK && !this.supported(other)) {
-                this.markBlocker(other, false);
-                change(other, Action.FALL);
-            }
-        }
     }
     cell(x, y) {
         return this.cells[Math.min(ROWS - 1, Math.max(0, y)) * COLUMNS + (x & 255)];
@@ -458,10 +477,10 @@ export class Simulation {
                 }
             }
             if (action === Action.DROWN) {
-                if (actor.pool) sinkBubbles(this, actor, seconds, FALL_SPEED / 2);
+                if (actor.pool) emitWhileSinking(this, actor, seconds, FALL_SPEED / 2);
                 actor.age += seconds;
                 if (!actor.pool) {
-                    actor.removed = actor.age + EPSILON >= HAZARD_DURATION;
+                    actor.removed = actor.age > HAZARD_DURATION + EPSILON;
                     return;
                 }
                 // 00404372 sinks at half the falling speed, until the bottom is reached.
@@ -477,7 +496,8 @@ export class Simulation {
             if (action === Action.EXPLODE) {
                 const foot = footX(actor);
                 const height = gravity > 0 ? actor.y : ROWS - actor.y;
-                const end = Math.max(0, height - seconds * FALL_SPEED);
+                const speed = actor.floatingBlast ? FALL_SPEED / 2 : FALL_SPEED;
+                const end = Math.max(0, height - seconds * speed);
                 let floor = Math.ceil(height);
                 while (floor > end && !this.cell(foot, gravity > 0 ? floor : ROWS - 1 - floor))
                     floor--;
@@ -487,6 +507,10 @@ export class Simulation {
                 return;
             }
             if (action === Action.BLOCK || actor.work) {
+                if (action === Action.BLOCK) {
+                    const offset = 0.5 - actor.depth;
+                    actor.depth += Math.sign(offset) * Math.min(Math.abs(offset), 0.1 * seconds);
+                }
                 actor.age += seconds;
                 return;
             }

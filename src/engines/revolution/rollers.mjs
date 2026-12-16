@@ -31,7 +31,7 @@ function followPath(motion, remaining) {
         const step = Math.min(remaining, available);
         motion.time += motion.reverse ? -step : step;
         remaining -= step;
-        if (remaining <= 0) break;
+        if (remaining < 1e-10) break;
 
         const vertex = motion.segment + Number(!motion.reverse);
         if (switchRoute(motion, vertex)) continue;
@@ -47,15 +47,19 @@ function followPath(motion, remaining) {
     motion.y = point.y + point.vy * motion.time;
 }
 
+// Keep exact grid crossings on the same side of the boundary after
+// summing fractional frame times.
+const edgeCell = (value) => Math.trunc(value + 1e-9);
+
 // 0042476f scans only the leading edge, stopping at the first steel cell.
 function clearEdge(sim, motion) {
     const { x, y, edge, route, segment, routes, reverse } = motion;
     const direction = routes[route].points[segment].direction ^ Number(reverse);
     const vertical = direction >= 2;
-    const left = Math.trunc(x + edge.left),
-        right = Math.trunc(x + edge.right);
-    const bottom = Math.trunc(y + edge.bottom),
-        top = Math.trunc(y + edge.top);
+    const left = edgeCell(x + edge.left),
+        right = edgeCell(x + edge.right);
+    const bottom = edgeCell(y + edge.bottom),
+        top = edgeCell(y + edge.top);
     let cleared = 0;
     const front = [left, right, bottom, top][direction];
     for (let i = vertical ? left : bottom; i <= (vertical ? right : top); i++) {
@@ -76,9 +80,20 @@ function clearEdge(sim, motion) {
 
 export function advanceRoller(sim, trap, dt) {
     const { motion, origin, boxes } = trap;
-    clearEdge(sim, motion);
-    followPath(motion, dt * motion.speed);
+    // Windows checks the edge before each update. Sample it at a fixed
+    // 60 Hz so a short display frame cannot reverse a roller prematurely.
+    // Motion and the hit box still advance at every simulation event.
     motion.elapsed += dt;
+    while (dt > 1e-10) {
+        if (motion.untilScan <= 1e-10) {
+            clearEdge(sim, motion);
+            motion.untilScan = 1 / 60;
+        }
+        const step = Math.min(motion.untilScan, dt);
+        followPath(motion, step * motion.speed);
+        motion.untilScan -= step;
+        dt -= step;
+    }
     const left = motion.x + motion.edge.left,
         bottom = motion.y + motion.edge.bottom;
     for (const box of boxes) {

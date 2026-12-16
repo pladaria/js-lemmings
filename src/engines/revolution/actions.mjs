@@ -28,6 +28,7 @@ export const PUNCHES = ["punch0", "punch1", "punch2", "punch3"];
 export const GRAVITY_PAD = 0x8000;
 export const WATER = 0x200;
 export const BLOCKED = 0x800;
+export const TRAMPOLINE = 0x1000;
 export const BODY_HEIGHT = 3;
 export const CRUMBLING = 0x100;
 export const PASS_THROUGH = 0x80;

@@ -7,8 +7,8 @@ export function particleHeight({ age, vy }) {
     return vy * age - 0.5 * (1400 / 60) * age * age;
 }
 
-// The trap launch vector is the difference of two world positions in the
-// original mesh. Its direction and length vary around tapered cylinders.
+// Launch vectors are differences of two world positions on the original
+// mesh. A particle can start at either endpoint of the impulse.
 export function impactPosition(vertices, particle) {
     const { x, y, depth, impulse, age, vx, vz } = particle;
     const origin = cylinderPoint(vertices, x, y, depth);
@@ -18,8 +18,10 @@ export function impactPosition(vertices, particle) {
         origin[2] + vz * age,
     ];
     if (impulse) {
-        const target = cylinderPoint(vertices, x, y + impulse.up, depth + impulse.outward);
-        for (let i = 0; i < 3; i++) point[i] += (target[i] - origin[i]) * age;
+        const startY = y + (impulse.offset ?? 0);
+        const start = startY === y ? origin : cylinderPoint(vertices, x, startY, depth);
+        const target = cylinderPoint(vertices, x, startY + impulse.up, depth + impulse.outward);
+        for (let i = 0; i < 3; i++) point[i] += (target[i] - start[i]) * age;
     }
     return point;
 }

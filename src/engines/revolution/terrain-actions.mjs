@@ -150,11 +150,22 @@ function moveMiner(sim, actor) {
     actor.y -= actor.gravity / 12;
 }
 
-function advanceMiner(sim, actor, work) {
+// 004188a3 completes an already cut stroke if another task takes over
+// before the scheduled grid snap. Uncut strokes leave the miner in place.
+export function finishMiningStroke(actor) {
+    if (actor.action === Action.MINE && actor.work?.cut) snapMiner(actor, actor.work);
+}
+
+function snapMiner(actor, work) {
+    work.cut = false;
     work.x = wrap(work.x + actor.direction);
     actor.x = work.x;
     work.y -= actor.gravity;
     actor.y = work.y;
+}
+
+function advanceMiner(sim, actor, work) {
+    snapMiner(actor, work);
     if (!sim.supported(actor)) change(actor, Action.FALL);
 }
 

@@ -203,12 +203,14 @@ function readRoller(reader, paths) {
 }
 
 function bounds(reader) {
-    const [left, bottom, , right, top] = Array.from({ length: 6 }, () => reader.double());
-    return { left, right, bottom, top };
+    const [left, bottom, inner, right, top, outer] = Array.from({ length: 6 }, () =>
+        reader.double(),
+    );
+    return { left, right, bottom, top, inner, outer };
 }
 
 // 00425e30 reads the species after the named trigger box.
-function readHatch(reader) {
+function readHatch(reader, model) {
     reader.position += 5;
     reader.block();
     reader.position += 56;
@@ -216,6 +218,7 @@ function readHatch(reader) {
     const { position: p, data } = reader;
     return {
         species,
+        openingDuration: data.getUint8(p + 18) ? 0 : model.duration,
         count: data.getUint16(p, true),
         x: data.getInt16(p + 2, true),
         y: data.getInt16(p + 4, true),
@@ -315,22 +318,24 @@ function readSwitch(reader, model) {
 // 00430c7c tests each pair, including both endpoints.
 function readTrap(reader, model, paths) {
     reader.position += 5;
-    const { left, bottom } = bounds(reader);
+    const { left, bottom, inner } = bounds(reader);
     const offsets = () =>
         Array.from({ length: reader.word() }, () => {
             const x = reader.double(),
                 y = reader.double();
-            reader.double();
-            return [left + x, bottom + y];
+            const depth = reader.double();
+            return [left + x, bottom + y, inner + depth];
         });
     const low = offsets(),
         high = offsets();
     if (low.length !== high.length) throw new Error("Incomplete trap bounds");
-    const boxes = low.map(([left, bottom], index) => ({
+    const boxes = low.map(([left, bottom, inner], index) => ({
         left,
         bottom,
         right: high[index][0],
         top: high[index][1],
+        inner,
+        outer: high[index][2],
     }));
     reader.position += 9;
     const effect = reader.word();
@@ -506,15 +511,22 @@ export function readGameplay(bytes, text = decoder.decode(bytes)) {
             model.speedGate = speedGates.length;
             speedGates.push(readSwitch(reader, model));
         }
-        if (model.path.startsWith("Entrance")) hatches.push(readHatch(reader));
+        // The serialized model origin can differ from the spawn point.
+        if (model.path.startsWith("Entrance") || model.path.startsWith("Exit")) {
+            model.lightOrigin = {
+                x: reader.data.getFloat64(offset - 51, true),
+                y: reader.data.getFloat64(offset - 43, true),
+            };
+        }
+        if (model.path.startsWith("Entrance")) hatches.push(readHatch(reader, model));
         if (model.path.startsWith("Exit")) {
             reader.position++;
             const exit = bounds(reader);
             reader.position += 8;
             exit.species = reader.word();
             model.balloon = exits.length;
-            exit.x = reader.data.getFloat64(offset - 51, true);
-            exit.y = reader.data.getFloat64(offset - 43, true);
+            exit.x = model.lightOrigin.x;
+            exit.y = model.lightOrigin.y;
             exit.depth = reader.data.getFloat64(offset - 35, true);
             exit.departing = Boolean(reader.word());
             exits.push(exit);
