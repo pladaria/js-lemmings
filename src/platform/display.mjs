@@ -38,6 +38,13 @@ export class CanvasDisplay {
         this.button = controls.querySelector("button");
         this.panel = controls.querySelector("#display-settings");
         for (const input of controls.querySelectorAll("input[type=checkbox]")) {
+            if (input.name === "enhancedGraphics") {
+                this.graphicsInput = input;
+                this.listen(input, "change", () =>
+                    this.graphicsGame?.setEnhancedGraphics(input.checked),
+                );
+                continue;
+            }
             if (input.name === "fullscreen") {
                 this.fullscreenInput = input;
                 input.disabled = !document.fullscreenEnabled;
@@ -109,11 +116,18 @@ export class CanvasDisplay {
         this.observer = new MutationObserver(() => this.resize());
         this.setCanvas(canvas, false);
     }
+    setGraphicsControl(game) {
+        this.graphicsGame = game;
+        if (!this.graphicsInput) return;
+        this.graphicsInput.parentElement.hidden = !game;
+        if (game) this.graphicsInput.checked = game.enhancedGraphics;
+    }
     setCanvas(canvas, webgl) {
+        this.setGraphicsControl(null);
         this.canvas = canvas;
         this.webgl = webgl;
         for (const input of this.controls.querySelectorAll("input[type=checkbox]")) {
-            if (input.name !== "fullscreen" && input.parentElement)
+            if (Object.hasOwn(this.settings, input.name) && input.parentElement)
                 input.parentElement.hidden = webgl;
         }
         this.observer.disconnect();

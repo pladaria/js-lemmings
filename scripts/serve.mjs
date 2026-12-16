@@ -80,6 +80,7 @@ export async function serve(request, response) {
             type = "application/json; charset=utf-8";
         if (ext === ".png" && (file.startsWith(fonts) || file.startsWith(images)))
             type = "image/png";
+        if (ext === ".webp" && file.startsWith(images)) type = "image/webp";
         if (ext === ".txt" && file.startsWith(resolve(root, "assets") + sep))
             type = "text/plain; charset=utf-8";
         const info = file.startsWith(root + sep) && type && (await stat(file));

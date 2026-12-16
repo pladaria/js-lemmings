@@ -10,8 +10,8 @@ export async function loadBundle(url, signal) {
     return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-async function loadPng(path, signal) {
-    const url = new URL("../assets/" + path + ".png", import.meta.url);
+async function loadImageBlob(path, signal) {
+    const url = new URL("../assets/" + path, import.meta.url);
     return (await fetchResource(url, signal)).blob();
 }
 
@@ -19,7 +19,7 @@ async function loadFont(name, signal) {
     const url = new URL("../assets/fonts/" + name + ".json", import.meta.url);
     const [metrics, png] = await Promise.all([
         fetchResource(url, signal).then((response) => response.json()),
-        loadPng("fonts/" + name, signal),
+        loadImageBlob("fonts/" + name + ".png", signal),
     ]);
     // MSDF channels encode distances and must survive the upload unchanged.
     const image = await createImageBitmap(png, { colorSpaceConversion: "none" });
@@ -30,7 +30,7 @@ async function loadFont(name, signal) {
     return { metrics, image };
 }
 
-export async function loadHobo(signal) {
+async function loadHobo(signal) {
     try {
         return await loadFont("hobo", signal);
     } catch (error) {
@@ -40,15 +40,49 @@ export async function loadHobo(signal) {
     }
 }
 
+async function loadImage(name, signal) {
+    // QuadBatch uses premultiplied alpha, including when filtering icon mipmaps.
+    return createImageBitmap(await loadImageBlob("images/" + name, signal), {
+        premultiplyAlpha: "premultiply",
+    });
+}
+
+async function loadInterfaceImage(name, signal) {
+    try {
+        return await loadImage(name, signal);
+    } catch (error) {
+        if (signal.aborted) throw error;
+        console.warn("Unable to load " + name + ", using the original artwork.", error);
+        return null;
+    }
+}
+
+export async function loadEnhancedInterface(signal) {
+    const [font, mainLogo, statusIcons] = await Promise.all([
+        loadHobo(signal),
+        loadInterfaceImage("lemmings-revolution.png", signal),
+        loadInterfaceImage("hud-icons.webp", signal),
+    ]);
+    return {
+        font,
+        mainLogo,
+        statusIcons,
+        close() {
+            font?.image.close();
+            mainLogo?.close();
+            statusIcons?.close();
+        },
+    };
+}
+
 export async function loadCredits(url, signal) {
-    const logo = async (name) => createImageBitmap(await loadPng("images/" + name, signal));
     const resources = await Promise.allSettled([
         fetchResource(url, signal).then((response) => response.json()),
         loadFont("pt-serif", signal),
         loadFont("roboto", signal),
-        logo("take-2-interactive"),
-        logo("tarantula-studios"),
-        logo("psygnosis"),
+        loadImage("take-2-interactive.png", signal),
+        loadImage("tarantula-studios.png", signal),
+        loadImage("psygnosis.png", signal),
     ]);
     const [text, serif, roboto, take2, tarantula, psygnosis] = resources.map((r) => r.value);
     const close = () => {

@@ -60,8 +60,9 @@ mechanics and timing.
 - 16:9 widescreen support alongside the original 4:3 aspect ratio.
 - Higher rendering resolutions for the 3D world and interface.
 - Revised translations for menus, tutorials and in-game messages across all five languages.
-- Menu and HUD text stays sharp at high resolutions. WebGL2 reconstructs each letter's outline from
-  a multi-channel signed distance field (MSDF), preserving the original size and spacing.
+- Enhanced graphics are on by default, with a sharper menu logo, text and HUD icons, plus opening
+  credits rendered in real time. Uncheck **Enhanced graphics** in the gear menu to use the original
+  artwork and credits video.
 
 ## Run locally
 

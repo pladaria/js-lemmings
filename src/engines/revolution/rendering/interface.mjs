@@ -20,6 +20,13 @@ export const Screen = Object.freeze({
     LOADING: "loading",
 });
 
+// The atlas uses 16 pixels per HUD pixel, with gaps for mipmap filtering.
+const statusSprites = {
+    lemming: { x: 32, y: 32, width: 416, height: 512 },
+    balloon: { x: 480, y: 32, width: 320, height: 512 },
+    stopwatch: { x: 832, y: 32, width: 416, height: 512 },
+};
+
 const skillLabels = [
     "climber",
     "floater",
@@ -105,11 +112,11 @@ export function skillAt(x, y) {
 // Draw the original 640x480 artwork in the center. Only the gameplay HUD
 // follows the edges of a wider viewport.
 export class RevolutionInterface {
-    constructor(gl, art, font) {
+    constructor(gl, art, enhancements) {
         this.gl = gl;
         this.art = art;
-        this.font = font;
-        if (font) this.letters = hoboGlyphs(font.metrics, art.glyphs);
+        this.enhancements = enhancements;
+        this.enhanced = Boolean(enhancements);
         const { canvas } = gl;
         this.width = Math.round((480 * canvas.width) / canvas.height);
         this.margin = (this.width - 640) >> 1;
@@ -124,21 +131,41 @@ export class RevolutionInterface {
     }
     restore() {
         this.batch = new QuadBatch(this.gl, this.width, 480);
-        this.images = new Map();
+        this.originalImages = new Map();
         for (const [name, image] of this.art.images) {
-            if (name === "^FONT" && this.font) {
-                const { image: atlas, metrics } = this.font;
-                this.images.set(name, this.batch.uploadBitmap(atlas, metrics.atlas.distanceRange));
-            } else {
-                this.images.set(name, this.batch.upload(image, name === "^FONT"));
-            }
+            this.originalImages.set(name, this.batch.upload(image, name === "^FONT"));
         }
+        this.images = this.originalImages;
+        if (this.enhancements) this.installEnhancements(this.enhancements);
+    }
+    installEnhancements(assets) {
+        this.enhancements = assets;
+        if (this.gl.isContextLost()) return;
+        const { font, mainLogo, statusIcons } = assets;
+        const images = new Map(this.originalImages);
+        if (mainLogo) images.set("MAIN_LOGO", this.batch.uploadBitmap(mainLogo));
+        if (font) {
+            images.set(
+                "^FONT",
+                this.batch.uploadBitmap(font.image, font.metrics.atlas.distanceRange),
+            );
+        }
+        this.enhancedImages = images;
+        this.enhancedLetters = font && hoboGlyphs(font.metrics, this.art.glyphs);
+        this.enhancedIcons = statusIcons && this.batch.uploadIconSheet(statusIcons);
+        this.setEnhanced(this.enhanced);
+    }
+    setEnhanced(enabled) {
+        this.enhanced = enabled;
+        this.images = enabled && this.enhancedImages ? this.enhancedImages : this.originalImages;
+        this.letters = enabled ? this.enhancedLetters : null;
+        this.statusIcons = enabled ? this.enhancedIcons : null;
     }
     destroy() {
         this.resize.disconnect();
         this.gl.canvas.classList.remove("revolution-tight");
         this.batch.destroy();
-        this.font?.image.close();
+        this.enhancements?.close();
     }
     glyphs(value) {
         if (this.letters) {
@@ -211,7 +238,13 @@ export class RevolutionInterface {
         return width;
     }
     background(name) {
-        this.batch.draw(this.images.get(name), this.margin, 0);
+        if (name === "SMALL_BACK" && this.enhanced && this.enhancements?.mainLogo) {
+            // SMALL_BACK places a scaled copy of MAIN_LOGO at the top center.
+            this.batch.draw(this.images.get("MAIN_LOGO"), this.margin + 98, 0, 444, 333);
+            return;
+        }
+        const { width, height } = this.art.images.get(name);
+        this.batch.draw(this.images.get(name), this.margin, 0, width, height);
     }
     drawVideo(video) {
         this.batch.drawVideo(video);
@@ -369,6 +402,19 @@ export class RevolutionInterface {
             alpha < 1,
         );
     }
+    drawStatusIcons(offset) {
+        const { batch, statusIcons } = this;
+        const x = offset + 560;
+        if (!statusIcons) {
+            batch.draw(this.images.get("^OUT"), offset + 557, 15);
+            batch.draw(this.images.get("^TIME"), offset + 579, 395);
+            batch.draw(this.images.get("^SAVED"), x, 53);
+            return;
+        }
+        batch.draw(statusIcons, offset + 557, 15, 26, 32, statusSprites.lemming);
+        batch.draw(statusIcons, offset + 579, 395, 26, 32, statusSprites.stopwatch);
+        batch.draw(statusIcons, x, 53, 20, 32, statusSprites.balloon);
+    }
     drawHud({
         simulation: sim,
         paused,
@@ -412,9 +458,7 @@ export class RevolutionInterface {
             this.text(device.hatch.rate, this.width / 2 + device.dx, device.dy - 44 * zoom);
         }
         const offset = this.width - 640;
-        batch.draw(this.images.get("^OUT"), offset + 557, 15);
-        batch.draw(this.images.get("^SAVED"), offset + 560, 53);
-        batch.draw(this.images.get("^TIME"), offset + 579, 395);
+        this.drawStatusIcons(offset);
         const out = sim.lemmings.reduce((n, a) => n + Number(a.species !== WEASEL), 0);
         this.text(out, 620 + offset, 15, WHITE, "right");
         this.text(

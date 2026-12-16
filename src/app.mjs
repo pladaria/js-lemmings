@@ -89,6 +89,7 @@ export class LemmingsApp {
             this.currentGame = game;
             await game.start();
             if (ticket !== this.loadId) return false;
+            if (game.setEnhancedGraphics) this.display?.setGraphicsControl(game);
             this.loading.hidden = true;
             this.canvas.hidden = false;
             this.canvas.setAttribute("aria-label", entry.title);

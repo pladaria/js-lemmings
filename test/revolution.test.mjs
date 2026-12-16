@@ -201,6 +201,39 @@ test("Revolution entry moves along Z and turns once without changing the player'
     assert.equal(camera.column, 210);
 });
 
+test("Revolution keeps the original balloon proportions and HUD anchors", () => {
+    const ui = Object.create(RevolutionInterface.prototype);
+    const draws = [];
+    ui.batch = { draw: (image, ...args) => draws.push([image, ...args]) };
+    ui.statusIcons = "atlas";
+    for (const offset of [0, 214]) {
+        draws.length = 0;
+        ui.drawStatusIcons(offset);
+        for (const [, , , width, height, source] of draws) {
+            assert.equal(source.y, 32);
+            assert.equal(source.width, width * 16);
+            assert.equal(source.height, height * 16);
+        }
+        assert.deepEqual(
+            draws.map(([image, x, y, w, h]) => [image, x - offset, y, w, h]),
+            [
+                ["atlas", 557, 15, 26, 32],
+                ["atlas", 579, 395, 26, 32],
+                ["atlas", 560, 53, 20, 32],
+            ],
+        );
+    }
+    ui.statusIcons = null;
+    ui.images = new Map(["^OUT", "^SAVED", "^TIME"].map((key) => [key, key]));
+    draws.length = 0;
+    ui.drawStatusIcons(0);
+    assert.deepEqual(draws, [
+        ["^OUT", 557, 15],
+        ["^TIME", 579, 395],
+        ["^SAVED", 560, 53],
+    ]);
+});
+
 test("Revolution entry text shrinks, holds, then fades at both aspect ratios", () => {
     for (const width of [640, 854]) {
         const ui = Object.create(RevolutionInterface.prototype);
@@ -1732,7 +1765,8 @@ test(
         assert.equal(sim.resultsReady, false);
         sim.advance(5);
         assert.equal(sim.resultsReady, true);
-        assert.equal(exit.y, y + 30);
+        // The ascent is integrated in two steps from a random bobbing phase.
+        assert.ok(Math.abs(exit.y - (y + 30)) < 1e-12);
     },
 );
 
@@ -2318,6 +2352,64 @@ test(
         assert.equal(alpha(9, 24), 255);
     },
 );
+
+test("Revolution reuses the enhanced menu logo at the original results size", () => {
+    const ui = Object.create(RevolutionInterface.prototype);
+    const draws = [];
+    const size = { width: 640, height: 480 };
+    ui.margin = 106;
+    ui.art = { images: new Map([["SMALL_BACK", size]]) };
+    ui.originalImages = new Map([["SMALL_BACK", "original"]]);
+    ui.batch = { draw: (...args) => draws.push(args), uploadBitmap: (image) => image };
+    ui.gl = { isContextLost: () => false };
+    ui.installEnhancements({ mainLogo: "logo" });
+    ui.setEnhanced(true);
+    ui.background("SMALL_BACK");
+    ui.setEnhanced(false);
+    ui.background("SMALL_BACK");
+    ui.installEnhancements({ mainLogo: null });
+    ui.setEnhanced(true);
+    ui.background("SMALL_BACK");
+    assert.deepEqual(draws, [
+        ["logo", 204, 0, 444, 333],
+        ["original", 106, 0, 640, 480],
+        ["original", 106, 0, 640, 480],
+    ]);
+});
+
+test("Revolution switches graphics without committing pending audio changes", () => {
+    const game = new RevolutionGame(null, { definition: config });
+    const ui = Object.create(RevolutionInterface.prototype);
+    ui.originalImages = new Map();
+    ui.enhancedImages = new Map();
+    ui.enhancedLetters = new Map();
+    ui.enhancedIcons = {};
+    ui.enhancements = {};
+    ui.drawMenu = () => {};
+    game.ui = ui;
+    game.gl = { isContextLost: () => false };
+    let saved;
+    game.preferences = {
+        save: (value) => {
+            saved = value;
+        },
+    };
+    assert.equal(game.enhancedGraphics, true);
+    game.screen = Screen.AUDIO;
+    game.originalVolumes = { ...game.volumes };
+    game.volumes.music = 0;
+    game.setEnhancedGraphics(false);
+    assert.equal(saved.enhancedGraphics, false);
+    assert.equal(saved.music, game.originalVolumes.music);
+    assert.equal(ui.images, ui.originalImages);
+    assert.equal(ui.statusIcons, null);
+    assert.equal(ui.letters, null);
+    game.setEnhancedGraphics(true);
+    assert.equal(saved.enhancedGraphics, true);
+    assert.equal(ui.images, ui.enhancedImages);
+    assert.equal(ui.statusIcons, ui.enhancedIcons);
+    assert.equal(ui.letters, ui.enhancedLetters);
+});
 
 test("Revolution respects a saved language before matching browser preferences", () => {
     const game = new RevolutionGame(null, { definition: config });

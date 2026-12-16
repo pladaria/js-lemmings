@@ -78,6 +78,13 @@ test("Revolution serves the opening logos as PNGs", async () => {
     }
 });
 
+test("Revolution serves the HUD atlas as WebP", async () => {
+    const atlas = await request("/src/engines/revolution/assets/images/hud-icons.webp");
+    assert.equal(atlas.status, 200);
+    assert.equal(atlas.headers["Content-Type"], "image/webp");
+    assert.equal(atlas.body.slice(0, 4), "RIFF");
+});
+
 test("Revolution serves generated fonts without exposing the source files", async () => {
     const dir = "/src/engines/revolution/assets/fonts/";
     for (const name of ["hobo", "pt-serif", "roboto"]) {

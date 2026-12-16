@@ -98,6 +98,13 @@ export class QuadBatch {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
         return { texture, width: image.width, height: image.height, distanceRange };
     }
+    uploadIconSheet(image) {
+        const gl = this.gl;
+        const icon = this.uploadBitmap(image);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        return { ...icon, mipmapped: true };
+    }
     upload({ width, height, pixels }, mask = false) {
         const gl = this.gl;
         const texture = this.createTexture();
@@ -126,7 +133,6 @@ export class QuadBatch {
         gl.useProgram(this.program);
         gl.bindVertexArray(this.vao);
         gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
-        gl.bindSampler(0, this.sampler);
         gl.disable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);
     }
@@ -166,6 +172,7 @@ export class QuadBatch {
         gl.blendFunc(gl.ONE, this.additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
         gl.uniform1i(this.mask, !!this.image.mask);
         gl.uniform1f(this.distanceRange, this.image.distanceRange ?? 0);
+        gl.bindSampler(0, this.image.mipmapped ? null : this.sampler);
         gl.bindTexture(gl.TEXTURE_2D, this.image.texture);
         gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.data, 0, this.used);
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.used / STRIDE);

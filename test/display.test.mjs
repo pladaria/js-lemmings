@@ -98,9 +98,13 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         const inputs = ["aspectRatio", "integerScale", "fullscreen", "crtEffect"].map((name) =>
             Object.assign(new EventTarget(), { name }),
         );
+        const graphics = Object.assign(new EventTarget(), {
+            name: "enhancedGraphics",
+            parentElement: {},
+        });
         const controls = Object.assign(new EventTarget(), {
             querySelector: (selector) => (selector === "button" ? button : panel),
-            querySelectorAll: () => inputs,
+            querySelectorAll: () => [...inputs, graphics],
             contains: (target) => [controls, button, ...inputs].includes(target),
             setPointerCapture(pointerId) {
                 this.captured = pointerId;
@@ -123,6 +127,21 @@ test("display controls persist options, handle resizing and isolate keyboard sho
             inputs.map((input) => input.checked),
             [false, false, false, true],
         );
+        assert.equal(graphics.parentElement.hidden, true);
+        let selected;
+        display.setGraphicsControl({
+            enhancedGraphics: true,
+            setEnhancedGraphics(value) {
+                selected = value;
+            },
+        });
+        assert.equal(graphics.parentElement.hidden, false);
+        assert.equal(graphics.checked, true);
+        graphics.checked = false;
+        graphics.dispatchEvent(new Event("change"));
+        assert.equal(selected, false);
+        display.setGraphicsControl(null);
+        assert.equal(graphics.parentElement.hidden, true);
         assert.equal(inputs[2].disabled, false);
         assert.equal(fullscreenRequests, 0);
         assert.deepEqual(canvas.style, { width: "1920px", height: "1050px" });

@@ -15,7 +15,12 @@ import {
     perspective,
 } from "./rendering/renderer.mjs";
 import { OpeningCredits, CREDITS_DURATION } from "./rendering/credits.mjs";
-import { fetchResource, loadBundle, loadCredits, loadHobo } from "./resources/assets.mjs";
+import {
+    fetchResource,
+    loadBundle,
+    loadCredits,
+    loadEnhancedInterface,
+} from "./resources/assets.mjs";
 
 // The Windows camera uses a 640 x 480 reference viewport (0045c67c).
 const VIEWPORT_HEIGHT = 480;
@@ -35,6 +40,7 @@ export class RevolutionGame {
         this.lifecycle = new AbortController();
         this.keys = new Set();
         this.entryTime = ENTRY_END;
+        this.enhancedGraphics = true;
         this.controls = { showNames: true, reversed: false, mode: CursorMode.FREE };
         this.volumes = { music: musicVolume, effects: effectsVolume };
     }
@@ -51,6 +57,7 @@ export class RevolutionGame {
             legacyKey: "js-lemmings.settings.revolution-2000",
         });
         const settings = this.preferences.read();
+        this.enhancedGraphics = settings?.enhancedGraphics !== false;
         if (settings?.controls) {
             const { showNames, reversed, mode } = settings.controls;
             this.controls = {
@@ -63,7 +70,7 @@ export class RevolutionGame {
         if (valid(settings?.music) && valid(settings.effects))
             this.volumes = { music: settings.music, effects: settings.effects };
         this.audio = new RevolutionAudio(assetsURL, signal, this.volumes);
-        const [map, art, languages, font, credits] = await Promise.all([
+        const [map, art, languages, enhancements, credits] = await Promise.all([
             fetchResource(new URL("levelmap.dat", assetsURL), signal).then((response) =>
                 response.arrayBuffer(),
             ),
@@ -74,11 +81,11 @@ export class RevolutionGame {
                     return response.json();
                 }),
             ),
-            this.definition.graphics.font === "hobo" ? loadHobo(signal) : null,
-            loadCredits(this.definition.creditsURL, signal),
+            this.enhancedGraphics ? loadEnhancedInterface(signal) : null,
+            this.enhancedGraphics ? loadCredits(this.definition.creditsURL, signal) : null,
         ]);
         if (signal.aborted) {
-            font?.image.close();
+            enhancements?.close();
             credits?.close();
             return;
         }
@@ -86,7 +93,7 @@ export class RevolutionGame {
         const data = readInterface(art, this.levels);
         this.gl = this.canvas.getContext("webgl2", { alpha: false, antialias: true });
         if (!this.gl) throw new Error("Lemmings Revolution requires WebGL 2");
-        this.ui = new RevolutionInterface(this.gl, data, font);
+        this.ui = new RevolutionInterface(this.gl, data, enhancements);
         // Keep the video decoder off the page. Its frames use the same canvas as the game.
         this.video = document.createElement("video");
         this.video.playsInline = true;
@@ -100,28 +107,52 @@ export class RevolutionGame {
         // WinMain plays the silent credits before FRONTEND.AVI, then opens screen 7.
         const intro = () => this.movie("frontend", () => this.show(Screen.MAIN));
         if (credits) this.playCredits(credits, intro);
-        else intro();
+        else this.movie("credits", intro);
     }
-    playCredits(assets, after) {
+    async resumeRenderedCredits() {
+        if (this.loadingCredits) return;
+        this.loadingCredits = true;
+        const { signal } = this.lifecycle;
+        try {
+            const assets = await loadCredits(this.definition.creditsURL, signal);
+            if (!assets) return;
+            if (signal.aborted || !this.enhancedGraphics || this.movieName !== "credits") {
+                assets.close();
+                return;
+            }
+            const elapsed = this.video.currentTime;
+            this.stopMovie();
+            this.playCredits(assets, this.afterMovie, elapsed);
+        } catch (error) {
+            if (!signal.aborted) this.onError(error);
+        } finally {
+            this.loadingCredits = false;
+        }
+    }
+    playCredits(assets, after, offset = 0) {
         this.show(Screen.MOVIE);
         this.afterMovie = after;
+        this.creditsElapsed = offset;
         this.credits = new OpeningCredits(this.gl, assets);
         let start;
         const drawFrame = (now) => {
             start ??= now;
-            const elapsed = (now - start) / 1000;
+            const elapsed = offset + (now - start) / 1000;
+            this.creditsElapsed = elapsed;
             if (elapsed >= CREDITS_DURATION) return this.endMovie();
             if (!this.gl.isContextLost()) this.credits.draw(elapsed);
             this.movieFrame = requestAnimationFrame(drawFrame);
         };
         this.movieFrame = requestAnimationFrame(drawFrame);
     }
-    movie(name, after) {
+    movie(name, after, offset = 0) {
+        this.movieName = name;
         this.audio.track(null);
         this.show(Screen.MOVIE);
         const video = this.video;
         this.afterMovie = after;
         video.src = new URL(name + ".mp4", this.definition.assetsURL);
+        if (offset) video.currentTime = offset;
         video.volume = this.volumes.music;
         video.muted = false;
         const drawFrame = () => {
@@ -152,6 +183,7 @@ export class RevolutionGame {
         next();
     }
     stopMovie() {
+        this.movieName = null;
         if (this.credits) {
             cancelAnimationFrame(this.movieFrame);
             this.credits.destroy();
@@ -249,9 +281,41 @@ export class RevolutionGame {
         this.originalVolumes = { ...this.volumes };
         this.show(Screen.AUDIO);
     }
-    savePreferences() {
+    setEnhancedGraphics(enabled) {
+        this.enhancedGraphics = enabled;
+        this.ui.setEnhanced(enabled);
+        this.savePreferences(this.screen === Screen.AUDIO ? this.originalVolumes : this.volumes);
+        if (this.credits && !enabled) {
+            this.stopMovie();
+            this.movie("credits", this.afterMovie, this.creditsElapsed);
+        } else if (this.movieName === "credits" && enabled) {
+            this.resumeRenderedCredits();
+        } else this.redrawGraphics();
+        if (!enabled || this.ui.enhancements || this.loadingGraphics) return;
+        // An original-mode launch skips enhanced assets until the player opts in.
+        const { signal } = this.lifecycle;
+        this.loadingGraphics = loadEnhancedInterface(signal)
+            .then((assets) => {
+                if (signal.aborted) return assets.close();
+                this.ui.installEnhancements(assets);
+                if (this.enhancedGraphics) this.redrawGraphics();
+            })
+            .catch((error) => {
+                if (!signal.aborted) this.onError(error);
+            })
+            .finally(() => {
+                this.loadingGraphics = null;
+            });
+    }
+    redrawGraphics() {
+        if (this.gl.isContextLost()) return;
+        if (this.screen === Screen.PLAY) this.invalidate();
+        else if (this.screen !== Screen.MOVIE) this.ui.drawMenu(this);
+    }
+    savePreferences(volumes = this.volumes) {
         this.preferences.save({
-            ...this.volumes,
+            ...volumes,
+            enhancedGraphics: this.enhancedGraphics,
             language: this.languageChosen ? this.language : undefined,
             controls: this.controls,
         });
@@ -709,8 +773,7 @@ export class RevolutionGame {
                 this.ui.restore();
                 this.credits?.restore();
                 if (this.world) this.createRenderer();
-                if (this.screen === Screen.PLAY) this.invalidate();
-                else if (this.screen !== Screen.MOVIE) this.ui.drawMenu(this);
+                this.redrawGraphics();
             } catch (error) {
                 this.onError(error);
             }
