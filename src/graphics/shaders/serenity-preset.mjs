@@ -11,13 +11,13 @@ void main() {
 `;
 
 export const SERENITY_SETTINGS = Object.freeze({
-    scanlineIntensity: 0.22,
-    adaptiveIntensity: 0.5,
-    brightness: 1.2,
-    contrast: 1.1,
-    saturation: 1.1,
+    scanlineIntensity: 0.2,
+    adaptiveIntensity: 0.2,
+    brightness: 1.1,
+    contrast: 1.2,
+    saturation: 1.0,
     bloomIntensity: 0.05,
-    bloomThreshold: 0.5,
+    bloomThreshold: 0.4,
     rgbShift: 0.57,
     vignetteStrength: 0.25,
     curvature: 0.085,

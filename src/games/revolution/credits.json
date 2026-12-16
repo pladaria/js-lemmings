@@ -1,0 +1,144 @@
+{
+    "legal": [
+        [
+            189,
+            "Take 2 Interactive Software and the Take 2 logo are trademarks of Take 2 Interactive Software."
+        ],
+        [213, "All other trademarks and logos are properties of their respective owners."],
+        [316, "(c) 2000 Take 2 Interactive Software."],
+        [333, "All rights reserved."]
+    ],
+    "roll": [
+        {
+            "center": 320,
+            "top": 0,
+            "lines": ["Credits"]
+        },
+        {
+            "center": 333,
+            "top": 63,
+            "lines": ["Studio Leeds Team"]
+        },
+        {
+            "center": 333,
+            "top": 123,
+            "lines": [
+                "Producer – Patrik McCormack",
+                "Lead Programmer – Chris Chown",
+                "Programmer – Dave Footitt",
+                "Programmer – Gareth Preece",
+                "Lead Artist – Richard Heasman",
+                "Artist – Kate Corbin",
+                "Artist – Josee Lupien",
+                "Artist – Nick Phillips",
+                "Artist – Ian Wood",
+                "Artist – Andy Walker",
+                "Artist – Andy Whiteley",
+                "Lead Designers–",
+                "Mark Green/Wayne Parsons",
+                "Designer – Kevin Finnigan",
+                "Designer – Jody Cobb",
+                "Designer – Mark McGinley",
+                "Designer – Mat Thomas",
+                "Musician/SFX – Gary McKill",
+                "Executive Producer",
+                "Jonathan Freedman",
+                "Product Development Manager",
+                "Claire Garvie"
+            ]
+        },
+        {
+            "center": 333,
+            "top": 813,
+            "lines": [
+                "Special Thanks to:",
+                "Emma Killilea, Ben Dixon,",
+                "Phil Quirke–Webster,",
+                "Paul Walker, Sam Brown",
+                "& Nicky Westcott"
+            ]
+        },
+        {
+            "center": 321,
+            "top": 1396,
+            "lines": [
+                "Take 2 Interactive:",
+                "Producer: Mike Wenn",
+                "Marketing Manager: Rachel England",
+                "Brand Manager: Allie West",
+                "Localisation Manager: Frazer Nash",
+                "Group Production Manager Jon Broadbridge",
+                "Manual Written By: Tim Bates",
+                "Edited By: Simon Callaghan"
+            ]
+        },
+        {
+            "center": 320,
+            "top": 1641,
+            "lines": [
+                "Martin McKenzie – Programmer",
+                "Adrian Burgess – Programmer",
+                "Russell East – Artist"
+            ]
+        },
+        {
+            "center": 319,
+            "top": 1765,
+            "lines": [
+                "Tarantula Studios (QA HQ):",
+                "Lead Tester: Tim Bates",
+                "Testers:",
+                "Lee Johnson, Kit Brown,",
+                "Mark Lloyd, Paul Byers,",
+                "Jim Thompson, Charlie Kinloch,",
+                "Julian Turner, Denby Grace,",
+                "Matt Hewitt, Rob Dunkin,",
+                "Andy Mason, Kevin Hobson,",
+                "Wil Kirton, James Cree"
+            ]
+        },
+        {
+            "center": 322,
+            "top": 2479,
+            "lines": [
+                "Producer:  Ashton Fletcher",
+                "President & Chief Creative Officer:",
+                "Jim Rose",
+                "VP of Business Development:",
+                "Jamie Leece",
+                "General Manager: Chris Mate",
+                "Executive Producer: Robb Alvey",
+                "Marketing Director: Greg Bauman",
+                "Marketing Manager: Mark Moon",
+                "Public Relations Manager: Mike Gathagan",
+                "International Product Coordinator:",
+                "Aaron Rigby",
+                "Art Director: Mike Snyder",
+                "Graphic Artist:  Pete Muench",
+                "Business Manager: Peg Zoltan",
+                "Administration: Linda Wratchford",
+                "Administrative Assistant:",
+                "Mona Wratchford",
+                "Customer Service:  Holly Clopein",
+                "Webmaster:  Robert Fletcher",
+                "Technical Support: Phil Santiago,",
+                "Lisa Nawrot, Frank Runge,",
+                "Ron Johnson, Chris Larkin,",
+                "Lisa Ondras, Pete Stewart"
+            ]
+        },
+        {
+            "center": 320,
+            "top": 3276,
+            "lines": [
+                "FMV:",
+                "Produced at: The Hive",
+                "Animation Director: Nathan Laud",
+                "Animators: Chris Lumsdale,",
+                "Stephen Evans, Nigel Broomfield",
+                "Music: Lisa Lamb",
+                "FMV SFX/Music: firQ"
+            ]
+        }
+    ]
+}

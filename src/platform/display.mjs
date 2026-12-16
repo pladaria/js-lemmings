@@ -37,7 +37,20 @@ export class CanvasDisplay {
         }
         this.button = controls.querySelector("button");
         this.panel = controls.querySelector("#display-settings");
+        this.ratioSelect = controls.querySelector("[name=gameAspectRatio]");
+        if (this.ratioSelect) {
+            this.listen(this.ratioSelect, "change", () =>
+                this.graphicsGame?.setAspectRatio(this.ratioSelect.value),
+            );
+        }
         for (const input of controls.querySelectorAll("input[type=checkbox]")) {
+            if (input.name === "enhancedGraphics") {
+                this.graphicsInput = input;
+                this.listen(input, "change", () =>
+                    this.graphicsGame?.setEnhancedGraphics(input.checked),
+                );
+                continue;
+            }
             if (input.name === "fullscreen") {
                 this.fullscreenInput = input;
                 input.disabled = !document.fullscreenEnabled;
@@ -107,6 +120,27 @@ export class CanvasDisplay {
         });
         this.listen(window, "resize", () => this.resize());
         this.observer = new MutationObserver(() => this.resize());
+        this.setCanvas(canvas, false);
+    }
+    setGraphicsControl(game) {
+        this.graphicsGame = game;
+        if (this.ratioSelect) {
+            this.ratioSelect.parentElement.hidden = !game?.setAspectRatio;
+            if (game?.setAspectRatio) this.ratioSelect.value = game.aspectRatio;
+        }
+        if (!this.graphicsInput) return;
+        this.graphicsInput.parentElement.hidden = !game;
+        if (game) this.graphicsInput.checked = game.enhancedGraphics;
+    }
+    setCanvas(canvas, webgl) {
+        this.setGraphicsControl(null);
+        this.canvas = canvas;
+        this.webgl = webgl;
+        for (const input of this.controls.querySelectorAll("input[type=checkbox]")) {
+            if (Object.hasOwn(this.settings, input.name) && input.parentElement)
+                input.parentElement.hidden = webgl;
+        }
+        this.observer.disconnect();
         this.observer.observe(canvas, { attributes: true, attributeFilter: ["width", "height"] });
         this.resize();
     }
@@ -141,12 +175,14 @@ export class CanvasDisplay {
             this.canvas.height,
             available.width,
             available.height,
-            this.settings,
+            this.webgl ? {} : this.settings,
         );
         this.canvas.style.width = `${size.width}px`;
         this.canvas.style.height = `${size.height}px`;
-        this.effect?.setEnabled(this.settings.crtEffect);
-        this.effect?.resize();
+        if (!this.webgl) {
+            this.effect?.setEnabled(this.settings.crtEffect);
+            this.effect?.resize();
+        }
         this.onResize();
     }
     destroy() {

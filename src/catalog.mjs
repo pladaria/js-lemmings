@@ -6,6 +6,7 @@ import holiday1993 from "./games/holiday-1993/definition.mjs";
 import holiday1994 from "./games/holiday-1994/definition.mjs";
 import lemmings2 from "./games/lemmings-2/definition.mjs";
 import chronicles from "./games/the-lemmings-chronicles/definition.mjs";
+import revolution from "./games/revolution/definition.mjs";
 
 export const GAMES = Object.freeze([
     lemmings,
@@ -16,4 +17,5 @@ export const GAMES = Object.freeze([
     holiday1994,
     lemmings2,
     chronicles,
+    revolution,
 ]);

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <base href="../" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+        />
+        <title>Lemmings Revolution — JS Lemmings</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body data-game="revolution">
+        <div class="display-options">
+            <button
+                id="options-toggle"
+                type="button"
+                aria-label="Options"
+                aria-expanded="false"
+                aria-controls="display-settings"
+                title="Options"
+            >
+                <img src="src/ui/icons/settings.svg" width="24" height="24" alt="" />
+            </button>
+            <div id="display-settings" role="group" aria-label="Options" hidden>
+                <label>
+                    <input type="checkbox" name="aspectRatio" />
+                    4:3 aspect ratio
+                </label>
+                <label hidden>
+                    Aspect ratio
+                    <select name="gameAspectRatio">
+                        <option value="4:3">4:3</option>
+                        <option value="16:9">16:9</option>
+                    </select>
+                </label>
+                <label>
+                    <input type="checkbox" name="integerScale" checked />
+                    Integer scale
+                </label>
+                <label>
+                    <input type="checkbox" name="fullscreen" />
+                    Full screen
+                </label>
+                <label>
+                    <input type="checkbox" name="crtEffect" checked />
+                    CRT effect
+                </label>
+                <label hidden>
+                    <input type="checkbox" name="enhancedGraphics" checked />
+                    Enhanced graphics
+                </label>
+                <button type="button" name="gameSelection" hidden>Back to game selection</button>
+                <hr />
+                <button type="button" name="exportSaves">
+                    <img src="src/ui/icons/download.svg" width="20" height="20" alt="" />
+                    Export saved games
+                </button>
+                <button type="button" name="importSaves">
+                    <img src="src/ui/icons/publish.svg" width="20" height="20" alt="" />
+                    Import saved games
+                </button>
+                <input type="file" name="saveFile" accept=".json,application/json" hidden />
+                <div id="save-message" role="alert"></div>
+            </div>
+        </div>
+        <main>
+            <section id="game-selector" aria-label="Game selection" hidden></section>
+            <div id="game-loading" role="status">Loading Lemmings Revolution…</div>
+            <canvas width="640" height="350" tabindex="0" aria-label="JS Lemmings" hidden></canvas>
+        </main>
+        <script type="module" src="index.mjs"></script>
+    </body>
+</html>
