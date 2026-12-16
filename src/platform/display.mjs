@@ -37,6 +37,12 @@ export class CanvasDisplay {
         }
         this.button = controls.querySelector("button");
         this.panel = controls.querySelector("#display-settings");
+        this.ratioSelect = controls.querySelector("[name=gameAspectRatio]");
+        if (this.ratioSelect) {
+            this.listen(this.ratioSelect, "change", () =>
+                this.graphicsGame?.setAspectRatio(this.ratioSelect.value),
+            );
+        }
         for (const input of controls.querySelectorAll("input[type=checkbox]")) {
             if (input.name === "enhancedGraphics") {
                 this.graphicsInput = input;
@@ -118,6 +124,10 @@ export class CanvasDisplay {
     }
     setGraphicsControl(game) {
         this.graphicsGame = game;
+        if (this.ratioSelect) {
+            this.ratioSelect.parentElement.hidden = !game?.setAspectRatio;
+            if (game?.setAspectRatio) this.ratioSelect.value = game.aspectRatio;
+        }
         if (!this.graphicsInput) return;
         this.graphicsInput.parentElement.hidden = !game;
         if (game) this.graphicsInput.checked = game.enhancedGraphics;

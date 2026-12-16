@@ -57,20 +57,32 @@ async function loadInterfaceImage(name, signal) {
     }
 }
 
-export async function loadEnhancedInterface(signal) {
-    const [font, mainLogo, statusIcons] = await Promise.all([
+export function loadMapBackground(signal, aspectRatio) {
+    const name = aspectRatio === "16:9" ? "level-map-16x9.webp" : "level-map-4x3.webp";
+    return loadInterfaceImage(name, signal);
+}
+
+export async function loadEnhancedInterface(signal, aspectRatio) {
+    const [font, mainLogo, statusIcons, mapBackground, mapNodes] = await Promise.all([
         loadHobo(signal),
-        loadInterfaceImage("lemmings-revolution.png", signal),
+        loadInterfaceImage("lemmings-revolution.webp", signal),
         loadInterfaceImage("hud-icons.webp", signal),
+        loadMapBackground(signal, aspectRatio),
+        loadInterfaceImage("map-nodes.webp", signal),
     ]);
     return {
         font,
         mainLogo,
         statusIcons,
+        mapBackground,
+        mapAspectRatio: aspectRatio,
+        mapNodes,
         close() {
             font?.image.close();
             mainLogo?.close();
             statusIcons?.close();
+            this.mapBackground?.close();
+            mapNodes?.close();
         },
     };
 }
@@ -80,9 +92,9 @@ export async function loadCredits(url, signal) {
         fetchResource(url, signal).then((response) => response.json()),
         loadFont("pt-serif", signal),
         loadFont("roboto", signal),
-        loadImage("take-2-interactive.png", signal),
-        loadImage("tarantula-studios.png", signal),
-        loadImage("psygnosis.png", signal),
+        loadImage("take-2-interactive.webp", signal),
+        loadImage("tarantula-studios.webp", signal),
+        loadImage("psygnosis.webp", signal),
     ]);
     const [text, serif, roboto, take2, tarantula, psygnosis] = resources.map((r) => r.value);
     const close = () => {

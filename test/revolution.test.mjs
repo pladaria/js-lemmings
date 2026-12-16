@@ -234,27 +234,191 @@ test("Revolution keeps the original balloon proportions and HUD anchors", () => 
     ]);
 });
 
-test("Revolution entry text shrinks, holds, then fades at both aspect ratios", () => {
+test("Revolution fits the enhanced paper to the viewport and centers the original map", () => {
+    const name = "LEVEL SELECT BACKGROUND";
+    const original = { width: 640, height: 480 };
+    const draws = [];
+    const ui = Object.assign(Object.create(RevolutionInterface.prototype), {
+        art: { images: new Map([[name, original]]) },
+        originalImages: new Map([[name, original]]),
+        gl: { isContextLost: () => false },
+        batch: { draw: (...args) => draws.push(args), uploadBitmap: (image) => image },
+    });
+    for (const width of [640, 853]) {
+        ui.width = width;
+        ui.margin = (width - 640) >> 1;
+        ui.installEnhancements({ mapBackground: "paper" });
+        ui.setEnhanced(true);
+        ui.background(name);
+        assert.deepEqual(draws.pop(), ["paper", 0, 0, width, 480]);
+        ui.setEnhanced(false);
+        ui.background(name);
+        assert.deepEqual(draws.pop(), [original, ui.margin, 0, 640, 480]);
+    }
+});
+
+test("Revolution moves the map return button and its hit area together", () => {
+    const ui = Object.create(RevolutionInterface.prototype);
+    ui.art = { lineHeight: 29 };
+    ui.margin = 0;
+    ui.width = 640;
+    ui.drawMap = () => {};
+    let outline = null;
+    ui.batch = {
+        begin() {},
+        end() {},
+        setTextOutline(width, color, opacity) {
+            outline = width ? { color, opacity } : null;
+        },
+    };
+    for (const [enhanced, focus] of [
+        [false, 0],
+        [true, -1],
+        [true, 0],
+    ]) {
+        ui.setEnhanced(enhanced);
+        const top = enhanced ? 430 : 440;
+        ui.text = (label, x, y) => {
+            assert.equal(y, top);
+            if (enhanced) {
+                assert.deepEqual(outline.color, [90 / 255, 49 / 255, 32 / 255, 1]);
+                assert.equal(outline.opacity, focus === 0 ? 1 : 0.75);
+            } else assert.equal(outline, null);
+            return 180;
+        };
+        ui.drawMenu({ screen: Screen.MAP, focus, strings: { mainMenu: "Main menu" } });
+        assert.equal(outline, null);
+        assert.equal(ui.buttonAt(320, top - 1), -1);
+        assert.equal(ui.buttonAt(320, top), 0);
+        assert.equal(ui.buttonAt(320, top + 29), -1);
+    }
+});
+
+test("Revolution scales the 4x map nodes as one group and shifts their center left", () => {
+    const states = ["locked", "locked", "cleared", "cleared", "available", "available"];
+    const nodes = states.map((_, i) => ({ x: 100 + i * 33, y: 150, required: i % 2 === 1 }));
+    const markers = nodes.map(({ required }) => ({
+        width: required ? 30 : 34,
+        height: 30,
+        cx: required ? 15 : 12,
+        cy: required ? 15 : 13,
+    }));
+    const draws = [];
+    const ui = Object.assign(Object.create(RevolutionInterface.prototype), {
+        margin: 106,
+        art: { nodes, markers },
+        originalImages: new Map([["LEVEL SELECT OBJECTS", "original"]]),
+        gl: { isContextLost: () => false },
+        batch: { draw: (...args) => draws.push(args), uploadIconSheet: (image) => image },
+        background() {},
+    });
+    ui.installEnhancements({ mapNodes: "atlas" });
+    ui.setEnhanced(false);
+    ui.drawMap({ states, highlight: -1 });
+    const original = draws.splice(0);
+    ui.setEnhanced(true);
+    ui.drawMap({ states, highlight: -1 });
+    assert.equal(draws.length, 6);
+    let x = 0;
+    for (const [i, draw] of draws.entries()) {
+        const [, left, top, width, height] = original[i];
+        const source = { x, y: 0, width: 4 * width, height: 4 * height };
+        const centerX = ui.margin + 392;
+        assert.equal(draw[0], "atlas");
+        const expectedX = centerX - 32 + (left - centerX) * 0.9 + (nodes[i].required ? 4 : 0);
+        assert.ok(Math.abs(draw[1] - expectedX) < 1e-9);
+        assert.ok(Math.abs(draw[2] - (238 + (top - 238) * 0.9)) < 1e-9);
+        assert.deepEqual(draw.slice(3), [width * 0.9, height * 0.9, source]);
+        x += source.width;
+    }
+    assert.equal(x, 768);
+});
+
+test("Revolution aligns the stopwatch and level details on the map", () => {
+    const clock = { width: 28, height: 31 };
+    const markers = [{ width: 34, height: 30, cx: 12, cy: 13 }];
+    markers[6] = clock;
+    const draws = [];
+    const ui = Object.assign(Object.create(RevolutionInterface.prototype), {
+        margin: 106,
+        art: { nodes: [{ x: 209, y: 205, index: 0, required: false }], markers },
+        images: new Map([["LEVEL SELECT OBJECTS", "sheet"]]),
+        batch: { draw: (...args) => draws.push(args) },
+        background() {},
+        text() {},
+        statusIcons: "atlas",
+    });
+    const map = {
+        states: ["locked"],
+        levels: [{ id: "abyss", total: 15, required: 10, seconds: 600 }],
+        strings: { levels: { abyss: "The Abyss" }, lemmings: "Lemmings", saveTarget: "Rescata a" },
+    };
+    ui.drawMap({ ...map, highlight: -1 });
+    assert.equal(draws.length, 1);
+    ui.drawMap({ ...map, highlight: 0 });
+    assert.deepEqual(draws.at(-1), [
+        "atlas",
+        107,
+        60,
+        26,
+        32,
+        { x: 832, y: 32, width: 416, height: 512 },
+    ]);
+    ui.statusIcons = null;
+    ui.drawMap({ ...map, highlight: 0 });
+    assert.deepEqual(draws.at(-1), ["sheet", 106, 60, 28, 31, clock]);
+
+    ui.enhanced = true;
+    ui.enhancements = { mapBackground: "paper" };
+    ui.margin = 0;
+    ui.letters = new Map([["–", {}]]);
+    const labels = [];
+    ui.text = (label, x, y, color) => labels.push([label, x, y, color]);
+    ui.drawMap({ ...map, highlight: 0 });
+    const ink = [90 / 255, 49 / 255, 32 / 255, 1];
+    assert.deepEqual(labels, [
+        ["15 Lemmings – Rescata a 10", 86, 28, ink],
+        ["The Abyss", 86, 58, ink],
+        ["10:00", 86, 88, ink],
+    ]);
+    assert.deepEqual(draws.at(-1), ["sheet", 52, 84, 28, 31, clock]);
+    assert.deepEqual(draws.at(-2).slice(3, 5), [34 * 0.9, 30 * 0.9]);
+});
+
+test("Revolution keeps the original entry animation and fades in unstretched enhanced text", () => {
     for (const width of [640, 854]) {
         const ui = Object.create(RevolutionInterface.prototype);
         ui.art = { lineHeight: 29 };
         ui.width = width;
+        ui.enhanced = false;
         ui.glyphs = () => [{ width: 100 }];
         const draw = (entryTime) => {
             let result;
             ui.text = (text, x, y, color, align, sx, sy, additive) => {
                 assert.deepEqual(color.slice(0, 3), [17 / 255, 1, 1]);
+                assert.equal(align, "left");
+                assert.ok(Math.abs(x + 50 * sx - width / 2) < 1e-9);
+                if (ui.enhanced) assert.equal(sx, sy);
                 assert.equal(additive, entryTime > 3.5);
-                result = [text, x, y, color[3], Math.round(100 * sx), Math.round(29 * sy)];
+                result = [text, y, color[3], Math.round(100 * sx), Math.round(29 * sy)];
             };
             ui.drawEntryMessage({ entryTime, strings: { letsGo: "¡Vamos!" } });
             return result;
         };
         assert.equal(draw(1.9), undefined);
-        assert.deepEqual(draw(2.5), ["¡Vamos!", width / 2 - 920, -10, 1, 1840, 460]);
-        assert.deepEqual(draw(3), ["¡Vamos!", width / 2 - 160, 180, 1, 320, 80]);
+        assert.deepEqual(draw(2.5), ["¡Vamos!", -10, 1, 1840, 460]);
+        assert.deepEqual(draw(3), ["¡Vamos!", 180, 1, 320, 80]);
         assert.deepEqual(draw(3.5), draw(3));
-        assert.deepEqual(draw(4), ["¡Vamos!", width / 2 - 160, 180, 0.5, 320, 80]);
+        assert.deepEqual(draw(4), ["¡Vamos!", 180, 0.5, 320, 80]);
+        assert.equal(draw(4.5), undefined);
+
+        ui.enhanced = true;
+        assert.deepEqual(draw(2), ["¡Vamos!", -580, 0, 5517, 1600]);
+        assert.deepEqual(draw(2.5), ["¡Vamos!", -10, 0.5 / 0.85, 1586, 460]);
+        assert.equal(draw(2.85)[2], 1);
+        assert.deepEqual(draw(3), ["¡Vamos!", 180, 1, 276, 80]);
+        assert.deepEqual(draw(3.5), draw(3));
+        assert.deepEqual(draw(4), ["¡Vamos!", 180, 0.5, 276, 80]);
         assert.equal(draw(4.5), undefined);
     }
 });
@@ -2377,6 +2541,44 @@ test("Revolution reuses the enhanced menu logo at the original results size", ()
     ]);
 });
 
+test("Revolution switches aspect ratios without resetting a paused level", () => {
+    const canvas = { width: 2560, height: 1440 };
+    const game = new RevolutionGame(canvas, { definition: config });
+    game.aspectRatio = "16:9";
+    game.gl = { canvas, isContextLost: () => false };
+    game.screen = Screen.PAUSE;
+    const simulation = { elapsed: 10 };
+    game.simulation = simulation;
+    let saved;
+    game.preferences = {
+        save: (settings) => {
+            saved = settings;
+        },
+    };
+    const views = [];
+    game.ui = Object.assign(Object.create(RevolutionInterface.prototype), {
+        gl: game.gl,
+        batch: { setViewport: (w, h) => views.push([w, h]) },
+        drawMenu() {
+            assert.equal(game.screen, Screen.PAUSE);
+            assert.equal(game.simulation, simulation);
+        },
+    });
+    game.setAspectRatio("4:3");
+    assert.equal(saved.aspectRatio, "4:3");
+    assert.equal(canvas.width, 1920);
+    assert.equal(game.ui.margin, 0);
+    game.setAspectRatio("16:9");
+    assert.equal(saved.aspectRatio, "16:9");
+    assert.equal(canvas.width, 2560);
+    assert.equal(canvas.height, 1440);
+    assert.equal(game.ui.margin, 106);
+    assert.deepEqual(views, [
+        [640, 480],
+        [853, 480],
+    ]);
+});
+
 test("Revolution switches graphics without committing pending audio changes", () => {
     const game = new RevolutionGame(null, { definition: config });
     const ui = Object.create(RevolutionInterface.prototype);
@@ -2554,6 +2756,25 @@ test(
         for (const [i, n] of nodes.entries()) {
             assert.equal(nodeAt(n.x, n.y), i);
             assert.ok(languages.every((l) => l.levels[levels[n.index].id]));
+        }
+        const ui = Object.assign(Object.create(RevolutionInterface.prototype), { art });
+        for (const margin of [0, 106]) {
+            ui.margin = margin;
+            const centerX = margin === 0 ? 328 : 360;
+            for (const enhanced of [false, true]) {
+                ui.setEnhanced(enhanced);
+                for (const [i, n] of nodes.entries()) {
+                    const x = enhanced ? centerX + (n.x - 392) * 0.9 + (n.required ? 4 : 0) : n.x;
+                    const y = enhanced ? 238 + (n.y - 238) * 0.9 : n.y;
+                    assert.equal(ui.mapNodeAt(margin + x, y), i);
+                    if (enhanced && n.required) {
+                        for (let dx = -17; dx <= 17; dx++) {
+                            const hit = ui.mapNodeAt(margin + x + (dx + 0.5) * 0.9, y + 0.45);
+                            assert.equal(hit, nodeAt(n.x + dx, n.y));
+                        }
+                    }
+                }
+            }
         }
         assert.equal(nodeAt(-1, 238), -1);
         assert.equal(nodeAt(0, 0), -1);

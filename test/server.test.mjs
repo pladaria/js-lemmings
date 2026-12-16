@@ -70,19 +70,22 @@ test("static routing serves the complete project and refuses paths outside it", 
     assert.equal((await request("/%2e%2e%2fdos/lemmings/vgalemmi.exe")).status, 404);
 });
 
-test("Revolution serves the opening logos as PNGs", async () => {
-    for (const name of ["take-2-interactive", "tarantula-studios", "psygnosis"]) {
-        const image = await request(`/src/engines/revolution/assets/images/${name}.png`);
+test("Revolution serves the enhanced artwork as WebP", async () => {
+    for (const name of [
+        "take-2-interactive",
+        "tarantula-studios",
+        "psygnosis",
+        "lemmings-revolution",
+        "hud-icons",
+        "map-nodes",
+        "level-map-16x9",
+        "level-map-4x3",
+    ]) {
+        const image = await request(`/src/engines/revolution/assets/images/${name}.webp`);
         assert.equal(image.status, 200);
-        assert.equal(image.headers["Content-Type"], "image/png");
+        assert.equal(image.headers["Content-Type"], "image/webp");
+        assert.equal(image.body.slice(0, 4), "RIFF");
     }
-});
-
-test("Revolution serves the HUD atlas as WebP", async () => {
-    const atlas = await request("/src/engines/revolution/assets/images/hud-icons.webp");
-    assert.equal(atlas.status, 200);
-    assert.equal(atlas.headers["Content-Type"], "image/webp");
-    assert.equal(atlas.body.slice(0, 4), "RIFF");
 });
 
 test("Revolution serves generated fonts without exposing the source files", async () => {

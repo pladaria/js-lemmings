@@ -102,8 +102,12 @@ test("display controls persist options, handle resizing and isolate keyboard sho
             name: "enhancedGraphics",
             parentElement: {},
         });
+        const ratio = Object.assign(new EventTarget(), { parentElement: {} });
         const controls = Object.assign(new EventTarget(), {
-            querySelector: (selector) => (selector === "button" ? button : panel),
+            querySelector(selector) {
+                if (selector === "[name=gameAspectRatio]") return ratio;
+                return selector === "button" ? button : panel;
+            },
             querySelectorAll: () => [...inputs, graphics],
             contains: (target) => [controls, button, ...inputs].includes(target),
             setPointerCapture(pointerId) {
@@ -128,19 +132,31 @@ test("display controls persist options, handle resizing and isolate keyboard sho
             [false, false, false, true],
         );
         assert.equal(graphics.parentElement.hidden, true);
-        let selected;
+        assert.equal(ratio.parentElement.hidden, true);
+        let selected, aspectRatio;
         display.setGraphicsControl({
             enhancedGraphics: true,
+            aspectRatio: "16:9",
+            setAspectRatio(value) {
+                aspectRatio = value;
+            },
             setEnhancedGraphics(value) {
                 selected = value;
             },
         });
         assert.equal(graphics.parentElement.hidden, false);
         assert.equal(graphics.checked, true);
+        assert.equal(ratio.parentElement.hidden, false);
+        assert.equal(ratio.value, "16:9");
+        ratio.value = "4:3";
+        ratio.dispatchEvent(new Event("change"));
+        assert.equal(aspectRatio, "4:3");
+        assert.equal(display.settings.aspectRatio, false);
         graphics.checked = false;
         graphics.dispatchEvent(new Event("change"));
         assert.equal(selected, false);
         display.setGraphicsControl(null);
+        assert.equal(ratio.parentElement.hidden, true);
         assert.equal(graphics.parentElement.hidden, true);
         assert.equal(inputs[2].disabled, false);
         assert.equal(fullscreenRequests, 0);

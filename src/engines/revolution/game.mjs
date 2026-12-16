@@ -20,6 +20,7 @@ import {
     loadBundle,
     loadCredits,
     loadEnhancedInterface,
+    loadMapBackground,
 } from "./resources/assets.mjs";
 
 // The Windows camera uses a 640 x 480 reference viewport (0045c67c).
@@ -48,15 +49,19 @@ export class RevolutionGame {
         target.addEventListener(type, callback, { signal: this.lifecycle.signal });
     }
     async start() {
-        const { width, height } = renderSize(this.definition.graphics);
-        this.canvas.width = width;
-        this.canvas.height = height;
         const { assetsURL, id } = this.definition;
         const { signal } = this.lifecycle;
         this.preferences = new JsonStore("js-lemmings.settings." + id, {
             legacyKey: "js-lemmings.settings.revolution-2000",
         });
         const settings = this.preferences.read();
+        const { graphics } = this.definition;
+        this.aspectRatio = ["4:3", "16:9"].includes(settings?.aspectRatio)
+            ? settings.aspectRatio
+            : graphics.aspectRatio;
+        const { width, height } = renderSize({ ...graphics, aspectRatio: this.aspectRatio });
+        this.canvas.width = width;
+        this.canvas.height = height;
         this.enhancedGraphics = settings?.enhancedGraphics !== false;
         if (settings?.controls) {
             const { showNames, reversed, mode } = settings.controls;
@@ -81,7 +86,7 @@ export class RevolutionGame {
                     return response.json();
                 }),
             ),
-            this.enhancedGraphics ? loadEnhancedInterface(signal) : null,
+            this.enhancedGraphics ? loadEnhancedInterface(signal, this.aspectRatio) : null,
             this.enhancedGraphics ? loadCredits(this.definition.creditsURL, signal) : null,
         ]);
         if (signal.aborted) {
@@ -281,9 +286,35 @@ export class RevolutionGame {
         this.originalVolumes = { ...this.volumes };
         this.show(Screen.AUDIO);
     }
+    setAspectRatio(aspectRatio) {
+        if (aspectRatio === this.aspectRatio) return;
+        const { width } = renderSize({ ...this.definition.graphics, aspectRatio });
+        this.aspectRatio = aspectRatio;
+        this.canvas.width = width;
+        this.ui.updateViewport();
+        this.savePreferences(this.screen === Screen.AUDIO ? this.originalVolumes : this.volumes);
+        this.syncMapBackground();
+        this.redrawGraphics();
+    }
+    async syncMapBackground() {
+        const { aspectRatio } = this;
+        const assets = this.ui.enhancements;
+        if (!this.enhancedGraphics || !assets || assets.mapAspectRatio === aspectRatio) return;
+        const { signal } = this.lifecycle;
+        try {
+            const image = await loadMapBackground(signal, aspectRatio);
+            if (!image) return;
+            if (signal.aborted || aspectRatio !== this.aspectRatio) return image.close();
+            this.ui.replaceMapBackground(image, aspectRatio);
+            if (this.screen === Screen.MAP) this.redrawGraphics();
+        } catch (error) {
+            if (!signal.aborted) this.onError(error);
+        }
+    }
     setEnhancedGraphics(enabled) {
         this.enhancedGraphics = enabled;
         this.ui.setEnhanced(enabled);
+        if (enabled) this.syncMapBackground();
         this.savePreferences(this.screen === Screen.AUDIO ? this.originalVolumes : this.volumes);
         if (this.credits && !enabled) {
             this.stopMovie();
@@ -294,10 +325,11 @@ export class RevolutionGame {
         if (!enabled || this.ui.enhancements || this.loadingGraphics) return;
         // An original-mode launch skips enhanced assets until the player opts in.
         const { signal } = this.lifecycle;
-        this.loadingGraphics = loadEnhancedInterface(signal)
+        this.loadingGraphics = loadEnhancedInterface(signal, this.aspectRatio)
             .then((assets) => {
                 if (signal.aborted) return assets.close();
                 this.ui.installEnhancements(assets);
+                this.syncMapBackground();
                 if (this.enhancedGraphics) this.redrawGraphics();
             })
             .catch((error) => {
@@ -316,6 +348,7 @@ export class RevolutionGame {
         this.preferences.save({
             ...volumes,
             enhancedGraphics: this.enhancedGraphics,
+            aspectRatio: this.aspectRatio,
             language: this.languageChosen ? this.language : undefined,
             controls: this.controls,
         });
@@ -443,7 +476,7 @@ export class RevolutionGame {
             return;
         }
         const button = this.ui.buttonAt(x, y);
-        const index = this.screen === Screen.MAP ? this.ui.art.nodeAt(x - this.ui.margin, y) : -1;
+        const index = this.screen === Screen.MAP ? this.ui.mapNodeAt(x, y) : -1;
         const node = index >= 0 && this.states[index] !== "locked" ? index : -1;
         this.canvas.style.cursor = button >= 0 || node >= 0 ? "pointer" : "default";
         if (click) {

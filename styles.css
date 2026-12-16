@@ -69,6 +69,7 @@ canvas {
     filter: invert(0.65);
 }
 #options-toggle:focus-visible,
+#display-settings select:focus-visible,
 #display-settings input:focus-visible {
     outline: 2px solid #b5caff;
     outline-offset: 3px;
@@ -89,6 +90,16 @@ canvas {
     gap: 10px;
     padding: 6px 0;
     white-space: nowrap;
+    cursor: pointer;
+}
+#display-settings select {
+    margin-left: auto;
+    padding: 4px 8px;
+    color: inherit;
+    background: #303030;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font: inherit;
     cursor: pointer;
 }
 #display-settings input {
@@ -274,16 +285,4 @@ canvas {
 }
 .webgl-output:active {
     cursor: grabbing;
-}
-body:has(.revolution-tight) .display-options {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 8px;
-    top: auto;
-    bottom: min(12px, 1.5dvh);
-}
-body:has(.revolution-tight) #options-toggle {
-    width: min(40px, 10dvh);
-    height: min(40px, 10dvh);
 }

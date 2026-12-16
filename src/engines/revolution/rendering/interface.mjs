@@ -27,6 +27,12 @@ const statusSprites = {
     stopwatch: { x: 832, y: 32, width: 416, height: 512 },
 };
 
+// Each state pairs a branching node and a terminal node at four times the original size.
+const mapSprites = [0, 256, 512].flatMap((x) => [
+    { x, y: 0, width: 136, height: 120 },
+    { x: x + 136, y: 0, width: 120, height: 120 },
+]);
+
 const skillLabels = [
     "climber",
     "floater",
@@ -92,6 +98,7 @@ const BLACK = [0, 0, 0, 1];
 const RED = [1, 0, 0, 1];
 const GREEN = [0, 1, 0, 1];
 const YELLOW = [1, 1, 0, 1];
+const MAP_INK = [90 / 255, 49 / 255, 32 / 255, 1];
 const MAP_SHADOW = [220 / 255, 50 / 255, 50 / 255, 1];
 const TARGET_MET = [1, 63 / 255, 63 / 255, 1];
 
@@ -117,17 +124,14 @@ export class RevolutionInterface {
         this.art = art;
         this.enhancements = enhancements;
         this.enhanced = Boolean(enhancements);
-        const { canvas } = gl;
+        this.updateViewport();
+        this.restore();
+    }
+    updateViewport() {
+        const { canvas } = this.gl;
         this.width = Math.round((480 * canvas.width) / canvas.height);
         this.margin = (this.width - 640) >> 1;
-        this.restore();
-        this.resize = new ResizeObserver(() => {
-            // The first skill and the level statistics occupy the upper-left corner.
-            const rect = canvas.getBoundingClientRect();
-            canvas.classList.toggle("revolution-tight", rect.left < 52 && rect.top < 52);
-        });
-        this.resize.observe(canvas);
-        this.resize.observe(canvas.parentElement);
+        if (!this.gl.isContextLost()) this.batch?.setViewport(this.width, 480);
     }
     restore() {
         this.batch = new QuadBatch(this.gl, this.width, 480);
@@ -141,9 +145,12 @@ export class RevolutionInterface {
     installEnhancements(assets) {
         this.enhancements = assets;
         if (this.gl.isContextLost()) return;
-        const { font, mainLogo, statusIcons } = assets;
+        const { font, mainLogo, statusIcons, mapBackground, mapNodes } = assets;
         const images = new Map(this.originalImages);
         if (mainLogo) images.set("MAIN_LOGO", this.batch.uploadBitmap(mainLogo));
+        if (mapBackground)
+            images.set("LEVEL SELECT BACKGROUND", this.batch.uploadBitmap(mapBackground));
+        if (mapNodes) images.set("MAP_NODES", this.batch.uploadIconSheet(mapNodes));
         if (font) {
             images.set(
                 "^FONT",
@@ -155,6 +162,17 @@ export class RevolutionInterface {
         this.enhancedIcons = statusIcons && this.batch.uploadIconSheet(statusIcons);
         this.setEnhanced(this.enhanced);
     }
+    replaceMapBackground(image, aspectRatio) {
+        const assets = this.enhancements;
+        const name = "LEVEL SELECT BACKGROUND";
+        const previous = assets.mapBackground;
+        assets.mapBackground = image;
+        assets.mapAspectRatio = aspectRatio;
+        previous?.close();
+        if (this.gl.isContextLost()) return;
+        const texture = previous ? this.enhancedImages.get(name).texture : undefined;
+        this.enhancedImages.set(name, this.batch.uploadBitmap(image, 0, texture));
+    }
     setEnhanced(enabled) {
         this.enhanced = enabled;
         this.images = enabled && this.enhancedImages ? this.enhancedImages : this.originalImages;
@@ -162,8 +180,6 @@ export class RevolutionInterface {
         this.statusIcons = enabled ? this.enhancedIcons : null;
     }
     destroy() {
-        this.resize.disconnect();
-        this.gl.canvas.classList.remove("revolution-tight");
         this.batch.destroy();
         this.enhancements?.close();
     }
@@ -243,6 +259,11 @@ export class RevolutionInterface {
             this.batch.draw(this.images.get("MAIN_LOGO"), this.margin + 98, 0, 444, 333);
             return;
         }
+        // The paper fills the viewport independently of the level markers.
+        if (name === "LEVEL SELECT BACKGROUND" && this.hasMapPaper) {
+            this.batch.draw(this.images.get(name), 0, 0, this.width, 480);
+            return;
+        }
         const { width, height } = this.art.images.get(name);
         this.batch.draw(this.images.get(name), this.margin, 0, width, height);
     }
@@ -288,7 +309,12 @@ export class RevolutionInterface {
             this.text(strings.rescued + " " + (sim.result?.saved ?? sim.saved), center, 310, RED);
         }
         const audio = screen === Screen.AUDIO;
-        const top = playing ? 100 : (starts[screen] ?? 320);
+        const mapButton = screen === Screen.MAP && this.enhanced;
+        let top = playing ? 100 : (starts[screen] ?? 320);
+        if (mapButton) {
+            top -= 10;
+            batch.setTextOutline(2.5, MAP_INK, focus === 0 ? 1 : 0.75);
+        }
         menuRows(game).forEach((label, i) => {
             const y = top + i * this.art.lineHeight * (audio ? 2 : 1);
             const color = focus === i ? YELLOW : WHITE;
@@ -306,6 +332,7 @@ export class RevolutionInterface {
             }
             this.buttons.push({ y, width: slider ? 230 : width, height: slider ? 58 : 29 });
         });
+        if (mapButton) batch.setTextOutline(0);
         batch.end();
     }
     buttonAt(x, y) {
@@ -314,36 +341,77 @@ export class RevolutionInterface {
                 Math.abs(x - this.width / 2) <= b.width / 2 + 4 && y >= b.y && y < b.y + b.height,
         );
     }
+    get hasMapPaper() {
+        return this.enhanced && Boolean(this.enhancements?.mapBackground);
+    }
+    get mapTransform() {
+        if (!this.enhanced) return { x: this.margin, y: 0, scale: 1, finalGap: 0 };
+        // Original marker bounds are (197, 9) to (587, 467). Scale around their
+        // center for 23 extra pixels on each vertical edge, then shift left.
+        const shiftLeft = this.margin === 0 ? 64 : 32;
+        const scale = 0.9;
+        return {
+            x: this.margin + 392 * (1 - scale) - shiftLeft,
+            y: 238 * (1 - scale),
+            scale,
+            finalGap: 4,
+        };
+    }
+    mapNodeAt(x, y) {
+        const { x: left, y: top, scale, finalGap } = this.mapTransform;
+        const { nodes, nodeAt } = this.art;
+        const row = (y - top) / scale;
+        const index = nodeAt((x - left) / scale, row);
+        if (!finalGap || (index >= 0 && !nodes[index].required)) return index;
+        // Only the final column uses the shifted part of the original mask.
+        const final = nodeAt((x - left - finalGap) / scale, row);
+        return nodes[final]?.required ? final : -1;
+    }
     drawMap({ states, highlight, levels, strings }) {
         this.background("LEVEL SELECT BACKGROUND");
         const sheet = this.images.get("LEVEL SELECT OBJECTS");
+        const mapNodes = this.images.get("MAP_NODES");
         const { nodes, markers } = this.art;
+        const { x, y, scale, finalGap } = this.mapTransform;
         for (const [i, n] of nodes.entries()) {
             const state = states[i];
             const offset = state === "available" ? 4 : state === "cleared" ? 2 : 0;
-            const m = markers[offset + Number(n.required)];
-            this.batch.draw(sheet, this.margin + n.x - m.cx, n.y - m.cy, m.width, m.height, m);
+            const index = offset + Number(n.required);
+            const m = markers[index];
+            this.batch.draw(
+                mapNodes ?? sheet,
+                x + (n.x - m.cx) * scale + (n.required ? finalGap : 0),
+                y + (n.y - m.cy) * scale,
+                m.width * scale,
+                m.height * scale,
+                mapNodes ? mapSprites[index] : m,
+            );
         }
         const n = nodes[highlight];
         if (!n) return;
         const level = levels[n.index];
-        const marker = markers[6];
-        this.batch.draw(sheet, this.margin, 60, marker.width, marker.height, marker);
-        const info =
-            level.total +
-            " " +
-            strings.lemmings +
-            " : " +
-            strings.saveTarget +
-            " " +
-            level.required;
+        // Keep level details inside the paper, clear of the curled top-left corner.
+        const left = this.hasMapPaper ? Math.max(this.margin, 56) : this.margin;
+        const top = this.hasMapPaper ? 28 : 0;
+        const clockX = left - (this.hasMapPaper ? 4 : 0);
+        const clockY = top + 60 - (this.hasMapPaper ? 4 : 0);
+        const clock = markers[6];
+        if (this.statusIcons) {
+            const x = clockX + (clock.width - 26) / 2;
+            this.batch.draw(this.statusIcons, x, clockY, 26, 32, statusSprites.stopwatch);
+        } else {
+            this.batch.draw(sheet, clockX, clockY, clock.width, clock.height, clock);
+        }
+        const separator = this.enhanced ? (this.letters?.has("–") ? "–" : "-") : ":";
+        const population = `${level.total} ${strings.lemmings}`;
+        const info = `${population} ${separator} ${strings.saveTarget} ${level.required}`;
         for (const [label, y] of [
             [info, 0],
-            [strings.levels[level.id], 20],
+            [strings.levels[level.id], this.hasMapPaper ? 30 : 20],
             [Math.floor(level.seconds / 60) + ":" + pad(level.seconds % 60), 60],
         ]) {
-            this.text(label, this.margin + 32, y + 2, MAP_SHADOW, "left");
-            this.text(label, this.margin + 30, y, BLACK, "left");
+            if (!this.hasMapPaper) this.text(label, left + 32, top + y + 2, MAP_SHADOW, "left");
+            this.text(label, left + 30, top + y, this.hasMapPaper ? MAP_INK : BLACK, "left");
         }
     }
     setActors(bank, texture) {
@@ -381,25 +449,30 @@ export class RevolutionInterface {
         this.drawEntryMessage(game);
         this.batch.end();
     }
-    // 0045df65 stretches the complete localized line into a 4:1 rectangle.
     drawEntryMessage({ entryTime, strings }) {
         if (entryTime < ENTRY_TURN_END - 1 || entryTime >= ENTRY_END) return;
-        const shrink = Math.max(0, ENTRY_TURN_END - entryTime) ** 2;
-        const width = 320 + 2 * Math.trunc(3040 * shrink);
-        const height = 80 + 2 * Math.trunc(760 * shrink);
-        const alpha = Math.min(1, ENTRY_END - entryTime);
+        const remaining = Math.max(0, ENTRY_TURN_END - entryTime);
+        const shrink = remaining ** 2;
+        // Reach full opacity 150 ms before the one-second zoom ends.
+        const fadeIn = this.enhanced ? Math.min(1, (1 - remaining) / 0.85) : 1;
+        const fadeOut = Math.min(1, ENTRY_END - entryTime);
+        const halfHeight = 760 * shrink;
+        const height = 80 + 2 * (this.enhanced ? halfHeight : Math.trunc(halfHeight));
+        const scaleY = height / this.art.lineHeight;
         const lineWidth = this.glyphs(strings.letsGo).reduce((w, g) => w + g.width, 0);
+        // 0045df65 stretches the complete localized line into a 4:1 rectangle.
+        const width = this.enhanced ? lineWidth * scaleY : 320 + 2 * Math.trunc(3040 * shrink);
         this.text(
             strings.letsGo,
-            this.width / 2 - width / 2,
+            (this.width - width) / 2,
             220 - height / 2,
             // Match the cyan produced when 00472db9 reads 0x0fff as RGB555.
-            [1 / 15, 1, 1, alpha],
+            [1 / 15, 1, 1, Math.min(fadeIn, fadeOut)],
             "left",
-            width / lineWidth,
-            height / this.art.lineHeight,
-            // 0045e0b8 switches to SRC_ALPHA + ONE only during the fade.
-            alpha < 1,
+            this.enhanced ? scaleY : width / lineWidth,
+            scaleY,
+            // 0045e0b8 switches to SRC_ALPHA + ONE only during the fade-out.
+            fadeOut < 1,
         );
     }
     drawStatusIcons(offset) {

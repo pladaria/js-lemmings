@@ -24,6 +24,8 @@ precision highp float;
 uniform sampler2D atlas;
 uniform bool mask;
 uniform float distanceRange;
+uniform float outlineWidth;
+uniform vec4 outlineColor;
 in vec2 pixel;
 flat in vec4 bounds;
 flat in vec4 color;
@@ -39,7 +41,13 @@ void main() {
         float distance = max(min(texel.r, texel.g), min(max(texel.r, texel.g), texel.b)) - 0.5;
         vec2 scale = 1.0 / fwidth(pixel);
         float range = max(0.5 * distanceRange * (scale.x + scale.y), 1.0);
-        texel = vec4(clamp(distance * range + 0.5, 0.0, 1.0));
+        // Only the area outside the fill takes the outline color and opacity.
+        float coverage = distance * range + 0.5;
+        float stroke = min(outlineWidth * range / distanceRange, (range - 1.0) * 0.5);
+        float fill = clamp(coverage, 0.0, 1.0);
+        float edge = (clamp(coverage + stroke, 0.0, 1.0) - fill) * outlineColor.a;
+        result = vec4(color.rgb * fill + outlineColor.rgb * edge, fill + edge) * color.a;
+        return;
     } else if (mask) texel = vec4(texel.a);
     result = texel * vec4(color.rgb * color.a, color.a);
 }`;
@@ -52,13 +60,12 @@ const STRIDE = 12;
 export class QuadBatch {
     constructor(gl, width, height) {
         this.gl = gl;
-        this.width = width;
-        this.height = height;
         this.program = createProgram(gl, VERTEX, FRAGMENT);
-        gl.useProgram(this.program);
-        gl.uniform2f(gl.getUniformLocation(this.program, "viewport"), width, height);
+        this.setViewport(width, height);
         this.mask = gl.getUniformLocation(this.program, "mask");
         this.distanceRange = gl.getUniformLocation(this.program, "distanceRange");
+        this.outlineWidth = gl.getUniformLocation(this.program, "outlineWidth");
+        this.outlineColor = gl.getUniformLocation(this.program, "outlineColor");
         this.vao = gl.createVertexArray();
         gl.bindVertexArray(this.vao);
         this.buffer = gl.createBuffer();
@@ -85,6 +92,13 @@ export class QuadBatch {
         this.video = this.createTexture();
         this.used = 0;
     }
+    setViewport(width, height) {
+        this.width = width;
+        this.height = height;
+        const gl = this.gl;
+        gl.useProgram(this.program);
+        gl.uniform2f(gl.getUniformLocation(this.program, "viewport"), width, height);
+    }
     createTexture() {
         const gl = this.gl;
         const texture = gl.createTexture();
@@ -92,9 +106,9 @@ export class QuadBatch {
         gl.bindTexture(gl.TEXTURE_2D, texture);
         return texture;
     }
-    uploadBitmap(image, distanceRange = 0) {
+    uploadBitmap(image, distanceRange = 0, texture = this.createTexture()) {
         const gl = this.gl;
-        const texture = this.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
         return { texture, width: image.width, height: image.height, distanceRange };
     }
@@ -135,6 +149,14 @@ export class QuadBatch {
         gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
         gl.disable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);
+    }
+    setTextOutline(atlasPixels, color, opacity = 1) {
+        this.flush();
+        this.gl.uniform1f(this.outlineWidth, atlasPixels);
+        if (atlasPixels) {
+            const [r, g, b, a] = color;
+            this.gl.uniform4f(this.outlineColor, r, g, b, a * opacity);
+        }
     }
     rect(x, y, width, height, color) {
         this.draw(this.white, x, y, width, height, this.white, color);
