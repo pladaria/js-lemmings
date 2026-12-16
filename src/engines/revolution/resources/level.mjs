@@ -22,7 +22,7 @@ export function readLevelMap(bytes) {
             total = reader.word();
         if (id === "blank") continue;
         if (!/^[a-z0-9_]+$/.test(id)) throw new Error("Invalid Revolution level name");
-        levels.push({ id, title, seconds, required, total });
+        levels.push({ id, title, seconds, required, total, slot: i });
     }
     return levels;
 }
@@ -181,8 +181,6 @@ function readSchool(reader, school) {
 }
 
 function readRoller(reader, paths) {
-    reader.block();
-    reader.block();
     reader.position += 2;
     const edge = {
         left: reader.double(),
@@ -223,6 +221,9 @@ function readHatch(reader, model) {
         x: data.getInt16(p + 2, true),
         y: data.getInt16(p + 4, true),
         rate: data.getUint32(p + 6, true),
+        minRate: data.getUint32(p + 10, true),
+        maxRate: data.getUint32(p + 14, true),
+        position: model.position,
         direction: data.getInt16(p + 19, true),
         alternate: Boolean(data.getUint8(p + 21)),
         gravity: data.getUint8(p + 22) ? -1 : 1,
@@ -277,16 +278,35 @@ function readPortal(reader, model, models) {
     const delay = reader.double();
     const x = reader.double(),
         y = reader.double();
-    reader.double();
+    const depth = reader.double();
     const entry = decoder.decode(reader.block());
     const exit = decoder.decode(reader.block());
-    return { ...box, id: model.id, destination, delay, x, y, entry, exit };
+    const entrySound = decoder.decode(reader.block()).toLowerCase();
+    const exitSound = decoder.decode(reader.block()).toLowerCase();
+    return {
+        ...box,
+        id: model.id,
+        destination,
+        delay,
+        x,
+        y,
+        depth,
+        entry,
+        exit,
+        entrySound,
+        exitSound,
+    };
 }
 
 function readSwitch(reader, model) {
     const sensor = model.path === "PlaceHolder.a3d";
     reader.position += sensor ? 1 : 5;
-    const trigger = { ...bounds(reader), id: model.id, enabled: model.enabled };
+    const trigger = {
+        ...bounds(reader),
+        id: model.id,
+        enabled: model.enabled,
+        position: model.position,
+    };
     reader.position += 18;
     const state = reader.word() | 0;
     if (sensor)
@@ -343,6 +363,8 @@ function readTrap(reader, model, paths) {
     reader.position++;
     const idle = decoder.decode(reader.block()),
         attack = decoder.decode(reader.block());
+    const idleSound = decoder.decode(reader.block()).toLowerCase();
+    const attackSound = decoder.decode(reader.block()).toLowerCase();
     const idleClip = model.clips.findIndex((clip) => clip.name === idle);
     const attackClip = model.clips.findIndex((clip) => clip.name === attack);
     return {
@@ -351,11 +373,14 @@ function readTrap(reader, model, paths) {
         boxes,
         motion: model.dynamic ? readRoller(reader, paths) : null,
         origin: { left, bottom },
+        position: model.position,
         group,
         // 004331b0 installs action 21 only for the listed trap types.
         shatters: [5, 6, 7, 8, 13, 14].includes(effect),
         idleClip,
         attackClip,
+        idleSound,
+        attackSound,
         duration: model.clips[attackClip]?.duration ?? 0,
     };
 }
@@ -427,7 +452,8 @@ function readGates(reader) {
     const count = reader.word();
     if (count > 256) throw new RangeError("Invalid gate count");
     return Array.from({ length: count }, () => {
-        reader.position += 42;
+        const position = { x: reader.double(), y: reader.double(), depth: reader.double() };
+        reader.position += 18;
         const id = reader.data.getUint16(reader.position, true);
         reader.position += 3;
         const left = reader.word(),
@@ -455,6 +481,7 @@ function readGates(reader) {
             right,
             bottom,
             top,
+            soundOrigin: position,
             open: state === 1,
             mode,
             limit,
@@ -486,6 +513,11 @@ export function readGameplay(bytes, text = decoder.decode(bytes)) {
         reader.position = model.end;
         // The common object header (00423271) ends with enabled, visible and ID.
         // Mobile traps wrap the same STAT record as stationary ones in a DYNA record.
+        model.position = {
+            x: reader.data.getFloat64(offset - 51, true),
+            y: reader.data.getFloat64(offset - 43, true),
+            depth: reader.data.getFloat64(offset - 35, true),
+        };
         model.dynamic = text.slice(offset - 63, offset - 59) === "DYNA";
         model.id = reader.data.getUint16(offset - 9, true);
         model.enabled = Boolean(reader.bytes[offset - 11]);
@@ -513,10 +545,7 @@ export function readGameplay(bytes, text = decoder.decode(bytes)) {
         }
         // The serialized model origin can differ from the spawn point.
         if (model.path.startsWith("Entrance") || model.path.startsWith("Exit")) {
-            model.lightOrigin = {
-                x: reader.data.getFloat64(offset - 51, true),
-                y: reader.data.getFloat64(offset - 43, true),
-            };
+            model.lightOrigin = model.position;
         }
         if (model.path.startsWith("Entrance")) hatches.push(readHatch(reader, model));
         if (model.path.startsWith("Exit")) {
@@ -527,7 +556,7 @@ export function readGameplay(bytes, text = decoder.decode(bytes)) {
             model.balloon = exits.length;
             exit.x = model.lightOrigin.x;
             exit.y = model.lightOrigin.y;
-            exit.depth = reader.data.getFloat64(offset - 35, true);
+            exit.depth = model.position.depth;
             exit.departing = Boolean(reader.word());
             exits.push(exit);
             exitEnd = reader.position;

@@ -69,6 +69,7 @@ export function advanceBoarding(sim, actor, dt) {
     if (t >= 1 - 1e-9) {
         actor.removed = true;
         sim.saved++;
+        sim.sound?.("yippee", actor);
     }
 }
 
@@ -85,6 +86,7 @@ export function blastHeight(actor) {
 export function impact(sim, actor, cause = "fall") {
     const explosion = cause === "explosion";
     const trap = cause === "trap";
+    if (explosion || !trap) sim.sound?.(explosion ? "explode" : "fallsplat", actor);
     actor.removed = true;
     const first = actor.species === WEASEL ? 4 : 0;
     const y = explosion ? blastHeight(actor) : baseY(actor);
@@ -185,6 +187,7 @@ export function knockAway(sim, actor) {
 // emitter in 00404372 operates only five to ten units below the surface.
 export function enterPool(sim, actor) {
     const { pool, x, y, depth } = actor;
+    if (pool.lava) sim.sound?.("die", actor);
     if (!pool.lava && !pool.acid) {
         for (let i = 0; i < 10; i++)
             sim.spray.push({
@@ -205,6 +208,8 @@ export function enterPool(sim, actor) {
 // Use the same fixed cadence as the submerged bubbles, independent of rendering.
 export function emitWhileSinking(sim, actor, seconds, speed) {
     const top = actor.pool.bottom + actor.pool.depth;
+    if (!actor.playedBubbles && top - actor.y > 5 && sim.sound?.("bubble", actor))
+        actor.playedBubbles = true;
     const first = Math.floor(actor.age * 60 + 1e-8);
     const last = Math.floor((actor.age + seconds) * 60 + 1e-8);
     for (let i = first + 1; i <= last; i++) {

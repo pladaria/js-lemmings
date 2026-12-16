@@ -38,11 +38,27 @@ import {
     visibleTerrain,
 } from "./cylinder.mjs";
 
-// Camera setup in 0045c67c, 0047ae81 and 0045caa3 of the patched game.
-const VERTICAL_FOV = 19.03;
-const PITCH = 0.03135770272046 * 2 * Math.PI;
-export const VIEW_DISTANCE = 377.516;
-export const VIEW_HEIGHT = 96 + 17.392;
+import { PITCH, VIEW_DISTANCE, VIEW_HEIGHT, perspective, projectPoint } from "./camera.mjs";
+export { VIEW_DISTANCE, VIEW_HEIGHT, perspective } from "./camera.mjs";
+
+// 00454b49 tests the cursor rectangle inset by four pixels on each side.
+const CURSOR_RADIUS = 32 / 2 - 4;
+// processGameplayPointer (00454bfc) compares the action priorities at
+// 004c0678 before using distance to break ties.
+const priority = {
+    [Action.WALK]: 0,
+    [Action.SHRUG]: 1,
+    [Action.FLIP]: 1,
+    [Action.CLIMB]: 2,
+    [Action.FALL]: 2,
+    [Action.FLOAT]: 2,
+    [Action.OPEN]: 2,
+    [Action.BUILD]: 2,
+    [Action.BASH]: 3,
+    [Action.DIG]: 3,
+    [Action.MINE]: 3,
+    [Action.BLOCK]: 4,
+};
 
 export function renderSize({ resolution, aspectRatio }) {
     if (!Number.isInteger(resolution) || resolution < 1 || !["4:3", "16:9"].includes(aspectRatio))
@@ -135,11 +151,6 @@ void main() {
     float alpha = texel.a * vertexColor.a * ((water || glow) ? opacity : 1.0);
     color = vec4(surface * brightness, alpha);
 }`;
-
-export function perspective(width, height) {
-    const focalLength = 1 / Math.tan((VERTICAL_FOV * Math.PI) / 360);
-    return [(focalLength * height) / width, focalLength];
-}
 
 // 00414d60 changes blending without disabling depth writes. The spiral
 // is a surface in the portal, unlike the beams projected by devices.
@@ -824,11 +835,8 @@ export class RevolutionRenderer {
                 actor.depth + (actor.outward ? actor.outward * actor.age : 0),
             );
             const y = ground + (actor.outward ? particleHeight(actor) : 0);
-            const forward = z * Math.cos(angle) - x * Math.sin(angle);
+            const { forward, side, depth, vertical } = projectPoint(x, y, z, angle, eye, distance);
             if (forward < 0 || y >= 120 || y < -8) continue;
-            const side = -x * Math.cos(angle) - z * Math.sin(angle);
-            const depth = (distance - forward) * Math.cos(PITCH) - (y - eye) * Math.sin(PITCH);
-            const vertical = (y - eye) * Math.cos(PITCH) + (distance - forward) * Math.sin(PITCH);
             const sx = (side * fx) / depth,
                 sy = (vertical * fy) / depth;
             const { left, top, sheet } = view;
@@ -988,20 +996,60 @@ export class RevolutionRenderer {
         gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.drawArrays(gl.TRIANGLES, 0, quads.length / 8);
     }
-    pick(clientX, clientY, simulation) {
+    // 00454bfc checks live entrances before balloons, in a 40 x 40 box
+    // around each projected model origin in the 640 x 480 view.
+    pickDevice(pointer, simulation, camera) {
+        const rect = this.gl.canvas.getBoundingClientRect();
+        const scale = 480 / rect.height;
+        const x = (pointer.x - rect.left - rect.width / 2) * scale;
+        const y = (pointer.y - rect.top) * scale;
+        const { column, height, distance } = camera;
+        const angle = (column * 2 * Math.PI) / COLUMNS;
+        const eye = height + (VIEW_HEIGHT * distance) / VIEW_DISTANCE;
+        const focal = perspective(1, 1)[1] * 240;
+        const hit = (position, cursor, hatch) => {
+            const point = cylinderPoint(this.vertices, position.x, position.y, position.depth);
+            const view = projectPoint(...point, angle, eye, distance);
+            if (view.forward < 0) return null;
+            const dx = (focal * view.side) / view.depth;
+            const dy = 240 - (focal * view.vertical) / view.depth;
+            if (Math.abs(x - dx) <= 20 + CURSOR_RADIUS && Math.abs(y - dy) <= 20 + CURSOR_RADIUS)
+                return { cursor, hatch, dx, dy };
+        };
+        for (const hatch of simulation.hatches) {
+            if (hatch.released >= hatch.count) continue;
+            const target = hit(hatch.position, "_CURENT", hatch);
+            if (target) return target;
+        }
+        for (const exit of simulation.exits) {
+            if (exit.gone) continue;
+            const target = hit(exit, "_CUREXIT");
+            if (target) return target;
+        }
+        return null;
+    }
+    pick(clientX, clientY, simulation, direction = 0) {
         const rect = this.gl.canvas.getBoundingClientRect();
         const x = (2 * (clientX - rect.left)) / rect.width - 1;
         const y = 1 - (2 * (clientY - rect.top)) / rect.height;
+        const radius = (2 * CURSOR_RADIUS) / 480;
+        let bestPriority = -1;
         let best = Infinity,
             selected = null;
         for (const target of this.targets) {
-            if (!simulation.canAssign(target.actor)) continue;
+            if (direction && target.actor.direction !== direction) continue;
+            const rank = priority[target.actor.action] ?? 0;
+            if (rank < bestPriority || !simulation.canAssign(target.actor)) continue;
             const dx = Math.abs(target.x - x),
                 dy = Math.abs(target.y - y);
-            if (dx > target.w / 2 + 14 / rect.width || dy > target.h / 2 + 14 / rect.height)
+            if (
+                dx > target.w / 2 + (radius * rect.height) / rect.width ||
+                dy > target.h / 2 + radius
+            )
                 continue;
             const distance = Math.hypot(dx * rect.width, dy * rect.height);
-            if (distance < best) {
+            if (rank > bestPriority || distance < best) {
+                bestPriority = rank;
                 best = distance;
                 selected = target.actor;
             }

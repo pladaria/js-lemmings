@@ -100,6 +100,7 @@ function advanceBuilder(sim, actor, work) {
         return;
     }
     actor.x = wrap(actor.x + direction);
+    if (work.steps >= 9) sim.sound?.("chink", actor);
     if (++work.steps === 12) change(actor, Action.SHRUG);
     else if (sim.cell(footX(actor) + direction, bodyRow(actor, BODY_HEIGHT))) {
         actor.direction *= -1;
@@ -113,10 +114,14 @@ function cut(sim, actor, x, row, forbidden, emitChips) {
     const index = y * COLUMNS + wrap(x);
     const flags = sim.cells[index];
     if (flags & (STEEL | forbidden | BLOCKED)) {
+        sim.sound?.(actor.action === Action.MINE ? "minemetal" : "scrape", actor);
         if (flags & BLOCKED) actor.direction *= -1;
         change(actor, Action.WALK);
     } else if (flags & SOLID) {
-        if (emitChips) breakTerrain(sim, x, y, actor.direction);
+        if (emitChips) {
+            breakTerrain(sim, x, y, actor.direction);
+            if (actor.action === Action.BASH) sim.sound?.("mine", actor);
+        }
         sim.cells[index] = 0;
         actor.work.cut = true;
         sim.terrainRevision++;
@@ -127,7 +132,10 @@ function cutFloor(sim, actor) {
     const forbidden = actor.gravity > 0 ? NO_DOWN : NO_UP;
     for (let x = actor.x - 1; actor.work && x <= actor.x + 1; x++)
         cut(sim, actor, x, -1, forbidden, false);
-    if (actor.work) breakTerrain(sim, actor.x, bodyRow(actor, -1));
+    if (actor.work) {
+        breakTerrain(sim, actor.x, bodyRow(actor, -1));
+        sim.sound?.("mine", actor);
+    }
 }
 
 function lowerDigger(sim, actor) {
@@ -141,7 +149,10 @@ function mine(sim, actor, work, row) {
     const forbidden = direction > 0 ? NO_RIGHT : NO_LEFT;
     for (let i = row === 2 ? 2 : 1; actor.work && i <= 2; i++)
         cut(sim, actor, footX(actor) + direction * i, row, forbidden, Math.abs(row) === 1);
-    if (row === -1 && !work.cut) change(actor, Action.WALK);
+    if (row === -1 && actor.work) {
+        if (work.cut) sim.sound?.("mine", actor);
+        else change(actor, Action.WALK);
+    }
 }
 
 function moveMiner(sim, actor) {

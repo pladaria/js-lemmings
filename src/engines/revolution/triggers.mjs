@@ -15,7 +15,9 @@ function activate(sim, links) {
         if (gate) {
             if (enable) gate.passed = 0;
             gate.closeAt = Infinity;
-            gate.target = enable ? 0 : 1;
+            const target = enable ? 0 : 1;
+            if (gate.target !== target) sim.sound?.("rumble", gate.soundOrigin);
+            gate.target = target;
             sim.terrainRevision++;
         }
         const device = sim.devices.get(id);
@@ -98,6 +100,7 @@ export function checkSwitches(sim, actor) {
         )
             continue;
         lever.direction = direction;
+        sim.sound?.("lever", lever.position);
         lever.readyAt = sim.elapsed + lever.duration;
         activate(sim, direction > 0 ? lever.rightLinks : lever.leftLinks);
     }
@@ -131,6 +134,7 @@ export function checkTraps(sim) {
             )
                 continue;
             if (actor.action === Action.BLOCK) sim.markBlocker(actor, false);
+            if (trap.attackSound) sim.sound?.(trap.attackSound, trap.motion ?? trap.position);
             if (trap.shatters) impact(sim, actor, "trap");
             else actor.removed = true;
             trap.readyAt = sim.elapsed + trap.duration;
@@ -145,6 +149,7 @@ export function advanceGates(sim, dt) {
     for (const gate of sim.gates) {
         if (sim.elapsed + 1e-9 >= gate.closeAt) {
             gate.closeAt = Infinity;
+            sim.sound?.("rumble", gate.soundOrigin);
             gate.target = 1;
             sim.terrainRevision++;
             continue;

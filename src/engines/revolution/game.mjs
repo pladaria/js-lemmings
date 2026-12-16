@@ -1,6 +1,11 @@
-import { Simulation } from "./simulation.mjs";
+import { JsonStore } from "../../platform/storage.mjs";
+import { readInterface, campaignStates } from "./resources/interface.mjs";
+import { RevolutionInterface, Screen, skillAt } from "./rendering/interface.mjs";
+import { RevolutionAudio, levelTrack } from "./audio.mjs";
+import { Simulation, SKILLS } from "./simulation.mjs";
 import { actorFiles, readActors, readImpact, readSceneryAssets } from "./resources/sprites.mjs";
-import { recordRescue } from "./progress.mjs";
+import { readRescues, resetRescues, recordRescue, markEndingPlayed } from "./progress.mjs";
+import { followCursor, CursorMode } from "./controls.mjs";
 import { readLevel, readLevelMap, COLUMNS } from "./resources/level.mjs";
 import {
     RevolutionRenderer,
@@ -30,13 +35,15 @@ async function loadBundle(url, signal) {
 }
 
 export class RevolutionGame {
-    constructor(canvas, { definition, onExit, onError }) {
+    constructor(canvas, { definition, onExit, onError, musicVolume = 0.5, effectsVolume = 1 }) {
         this.canvas = canvas;
         this.definition = definition;
         this.onExit = onExit;
         this.onError = onError;
         this.lifecycle = new AbortController();
         this.keys = new Set();
+        this.controls = { showNames: true, reversed: false, mode: CursorMode.FREE };
+        this.volumes = { music: musicVolume, effects: effectsVolume };
     }
     listen(target, type, callback) {
         target.addEventListener(type, callback, { signal: this.lifecycle.signal });
@@ -45,159 +52,390 @@ export class RevolutionGame {
         const { width, height } = renderSize(this.definition.graphics);
         this.canvas.width = width;
         this.canvas.height = height;
-        const { assetsURL } = this.definition;
+        const { assetsURL, id } = this.definition;
         const { signal } = this.lifecycle;
-        const [map, sheets, impact, scenery] = await Promise.all([
+        this.preferences = new JsonStore("js-lemmings.settings." + id, {
+            legacyKey: "js-lemmings.settings.revolution-2000",
+        });
+        const settings = this.preferences.read();
+        if (settings?.controls) {
+            const { showNames, reversed, mode } = settings.controls;
+            this.controls = {
+                showNames: showNames !== false,
+                reversed: reversed === true,
+                mode: Object.values(CursorMode).includes(mode) ? mode : CursorMode.FREE,
+            };
+        }
+        const valid = (v) => Number.isFinite(v) && v >= 0 && v <= 1;
+        if (valid(settings?.music) && valid(settings.effects))
+            this.volumes = { music: settings.music, effects: settings.effects };
+        this.audio = new RevolutionAudio(assetsURL, signal, this.volumes);
+        const [map, art, languages] = await Promise.all([
             fetchResource(new URL("levelmap.dat", assetsURL), signal).then((response) =>
                 response.arrayBuffer(),
             ),
-            loadBundle(new URL(actorFiles[0], assetsURL), signal),
-            loadBundle(new URL("impact.gz", assetsURL), signal),
-            loadBundle(new URL("scenery.gz", assetsURL), signal),
+            loadBundle(new URL("interface.gz", assetsURL), signal),
+            Promise.all(
+                this.definition.locales.map(async ({ url }) => {
+                    const response = await fetchResource(url, signal);
+                    return response.json();
+                }),
+            ),
         ]);
-        this.impact = readImpact(impact);
-        this.scenery = readSceneryAssets(scenery);
-        this.actorBanks = new Map([[0, readActors(sheets)]]);
+        if (signal.aborted) return;
         this.levels = readLevelMap(new Uint8Array(map));
-        if (this.lifecycle.signal.aborted) return;
+        const data = readInterface(art, this.levels);
+        this.ui = new RevolutionInterface(this.canvas, data);
+        this.languages = languages;
+        this.selectInitialLanguage(settings?.language);
+        this.actorBanks = new Map();
+        this.index = 0;
         this.installInput();
-        this.createToolbar();
-        await this.openLevel(0);
-        if (this.lifecycle.signal.aborted) return;
-        this.canvas.parentElement.append(this.hud);
-        this.canvas.parentElement.append(this.toolbar);
+        this.listen(this.ui.video, "ended", () => this.endMovie());
+        this.listen(this.ui.video, "error", () => this.endMovie());
+        // WinMain plays these two files in order, then opens screen 7.
+        this.movie("credits", () => this.movie("frontend", () => this.show(Screen.MAIN)));
     }
-    createToolbar() {
-        const document = this.canvas.ownerDocument;
-        const bar = (this.toolbar = document.createElement("div"));
-        bar.className = "level-viewer";
-        bar.setAttribute("role", "group");
-        bar.setAttribute("aria-label", "Revolution controls");
-        const button = (label, text, action) => {
-            const element = document.createElement("button");
-            element.type = "button";
-            element.title = label;
-            element.setAttribute("aria-label", label);
-            element.textContent = text;
-            this.listen(element, "click", () => {
-                action();
-                this.canvas.focus();
-            });
-            bar.append(element);
-        };
-        button("Previous level", "‹", () => this.changeLevel(this.index - 1));
-        const select = (this.select = document.createElement("select"));
-        select.setAttribute("aria-label", "Level");
-        for (const [i, { title }] of this.levels.entries()) {
-            const option = document.createElement("option");
-            option.textContent = i + 1 + " · " + title;
-            select.append(option);
-        }
-        this.listen(select, "change", () => {
-            this.changeLevel(select.selectedIndex);
-            this.canvas.focus();
+    movie(name, after) {
+        this.audio.track(null);
+        this.show(Screen.MOVIE);
+        const video = this.ui.video;
+        this.afterMovie = after;
+        video.src = new URL(name + ".mp4", this.definition.assetsURL);
+        video.volume = this.volumes.music;
+        video.muted = false;
+        video.hidden = false;
+        video.play().catch((error) => {
+            if (error.name === "AbortError" || this.afterMovie !== after) return;
+            if (error.name === "NotAllowedError") {
+                video.muted = true;
+                video.play().catch(() => {
+                    if (this.afterMovie === after) this.endMovie();
+                });
+            } else this.endMovie();
         });
-        bar.append(select);
-        button("Next level", "›", () => this.changeLevel(this.index + 1));
-        button("Zoom out", "−", () => this.setZoom(false));
-        button("Zoom in", "+", () => this.setZoom(true));
-        button("Reset view", "↺", () => this.resetView());
-        this.status = document.createElement("span");
-        this.status.setAttribute("role", "status");
-        bar.append(this.status);
-        this.hud = document.createElement("div");
-        this.hud.className = "revolution-hud";
-        this.info = document.createElement("span");
-        this.skillBar = document.createElement("div");
-        this.skillBar.className = "revolution-skills";
-        this.listen(this.skillBar, "click", (event) => {
-            if (!this.simulation?.selectSkill(event.target.value)) return;
-            this.canvas.focus();
+    }
+    endMovie() {
+        if (!this.afterMovie) return;
+        const next = this.afterMovie;
+        this.afterMovie = null;
+        const video = this.ui.video;
+        video.pause();
+        video.hidden = true;
+        video.removeAttribute("src");
+        video.load();
+        next();
+    }
+    show(screen) {
+        this.screen = screen;
+        this.keys.clear();
+        this.drag = null;
+        this.fastPointer = null;
+        this.rightPointer = null;
+        this.lastFrame = null;
+        this.highlight = -1;
+        this.hoverSlot = -1;
+        this.focus = 0;
+        this.cursorKey = null;
+        this.currentCursor = null;
+        this.device = null;
+        this.ratePointer = null;
+        this.keyFast = false;
+        this.aim = null;
+        this.canvas.style.cursor =
+            screen === Screen.PLAY ? this.ui.cursors.get("_CURNOLEM") : "default";
+        if (screen === Screen.PLAY) {
             this.invalidate();
-        });
-        this.hud.append(this.skillBar, this.info);
-        for (const [text, handler] of [
-            ["Pause", () => this.togglePause()],
-            ["Restart", () => this.restart()],
-        ]) {
-            const control = document.createElement("button");
-            control.type = "button";
-            control.textContent = text;
-            if (text === "Pause") this.pauseButton = control;
-            this.listen(control, "click", () => {
-                handler();
-                this.canvas.focus();
-            });
-            this.hud.append(control);
+            return;
         }
+        cancelAnimationFrame(this.frame);
+        this.frame = null;
+        if ([Screen.LOADING, Screen.MOVIE, Screen.MAP, Screen.MAIN].includes(screen))
+            this.audio.setStage(null, null);
+        if (screen === Screen.MAP || screen === Screen.MAIN) {
+            this.pending?.abort();
+            this.renderer?.destroy();
+            this.renderer = null;
+            this.simulation = null;
+            this.world = null;
+            this.camera = null;
+            this.states = campaignStates(this.ui.art.nodes, readRescues(this.definition.id));
+            if (screen === Screen.MAIN) this.mainMenu = this.mainMenuItems();
+            this.audio.track(1);
+        }
+        if (screen === Screen.SUCCESS || screen === Screen.FAILURE) this.audio.track(1);
+        this.ui.drawMenu(this);
+    }
+    selectInitialLanguage(saved, browser = globalThis.navigator) {
+        const { locales } = this.definition;
+        this.languageChosen = Number.isInteger(saved) && saved >= 0 && saved < locales.length;
+        if (this.languageChosen) {
+            this.language = saved;
+            return;
+        }
+        const preferred = browser?.languages?.length ? browser.languages : [browser?.language];
+        const codes = locales.map(({ code }) => code.toLowerCase());
+        for (const tag of preferred) {
+            if (!tag) continue;
+            // Try each preference from most specific to least specific before the next one.
+            const parts = tag.toLowerCase().split("-");
+            while (parts.length) {
+                const index = codes.indexOf(parts.join("-"));
+                if (index >= 0) {
+                    this.language = index;
+                    return;
+                }
+                parts.pop();
+            }
+        }
+        this.language = 0;
+    }
+    get strings() {
+        return this.languages[this.language];
+    }
+    mainMenuItems() {
+        const items = [
+            { label: this.strings.newGame, activate: () => this.show(Screen.NEW) },
+            { label: this.strings.languageSelection, activate: () => this.show(Screen.LANGUAGE) },
+            { label: this.strings.options, activate: () => this.openAudio() },
+            { label: this.strings.quit, activate: () => this.onExit() },
+        ];
+        if (this.states.includes("cleared"))
+            items.unshift({
+                label: this.strings.currentGame,
+                activate: () => this.show(Screen.MAP),
+            });
+        return items;
+    }
+    openAudio() {
+        this.audioReturn = this.screen;
+        this.originalVolumes = { ...this.volumes };
+        this.show(Screen.AUDIO);
+    }
+    savePreferences() {
+        this.preferences.save({
+            ...this.volumes,
+            language: this.languageChosen ? this.language : undefined,
+            controls: this.controls,
+        });
+    }
+    volume(index, value) {
+        const key = index === 0 ? "music" : "effects";
+        this.volumes[key] = clamp(value, 0, 1);
+        this.audio.setVolumes(this.volumes);
+        if (index === 1) this.audio.effect("changeop");
+        this.ui.drawMenu(this);
+    }
+    back() {
+        if (![Screen.PLAY, Screen.MOVIE, Screen.LOADING].includes(this.screen))
+            this.audio.effect("ting");
+        switch (this.screen) {
+            case Screen.MOVIE:
+                this.endMovie();
+                break;
+            case Screen.MAIN:
+                this.onExit();
+                break;
+            case Screen.PLAY:
+                if (this.paused) this.togglePause();
+                else this.show(Screen.PAUSE);
+                break;
+            case Screen.CONTROLS:
+                this.show(Screen.PAUSE);
+                break;
+            case Screen.PAUSE:
+                this.show(Screen.PLAY);
+                break;
+            case Screen.AUDIO:
+                this.volumes = this.originalVolumes;
+                this.audio.setVolumes(this.volumes);
+                this.show(this.audioReturn);
+                break;
+            case Screen.LOADING:
+            case Screen.FAILURE:
+                this.show(Screen.MAP);
+                break;
+            case Screen.SUCCESS:
+                this.continueCampaign();
+                break;
+            default:
+                this.show(Screen.MAIN);
+        }
+    }
+    activate(i, x) {
+        if (i < 0) return;
+        if (this.screen === Screen.AUDIO && i < 2) {
+            const center = this.ui.width / 2;
+            const volume = i ? this.volumes.effects : this.volumes.music;
+            const value =
+                x == null
+                    ? volume + 1 / 16
+                    : Math.abs(x - center) > 88
+                      ? volume + Math.sign(x - center) / 16
+                      : (x - center + 88) / 176;
+            this.volume(i, value);
+            return;
+        }
+        this.audio.effect("ting");
+        switch (this.screen) {
+            case Screen.CONTROLS: {
+                const controls = this.pendingControls;
+                if (i === 0) controls.showNames = !controls.showNames;
+                if (i === 1) controls.reversed = !controls.reversed;
+                if (i === 2) controls.mode = (controls.mode + (x === this.ui.width ? 1 : 2)) % 3;
+                if (i === 3) {
+                    this.controls = controls;
+                    this.savePreferences();
+                    this.show(Screen.PAUSE);
+                } else this.ui.drawMenu(this);
+                break;
+            }
+            case Screen.MAIN:
+                this.mainMenu[i].activate();
+                break;
+            case Screen.NEW:
+                if (i === 0) resetRescues(this.definition.id);
+                this.show(i === 0 ? Screen.MAP : Screen.MAIN);
+                break;
+            case Screen.LANGUAGE:
+                this.language = i;
+                this.languageChosen = true;
+                this.savePreferences();
+                this.show(Screen.MAIN);
+                break;
+            case Screen.AUDIO:
+                this.savePreferences();
+                this.show(this.audioReturn);
+                break;
+            case Screen.MAP:
+                this.show(Screen.MAIN);
+                break;
+            case Screen.PAUSE:
+                if (i === 0) this.show(Screen.PLAY);
+                if (i === 1) this.restart();
+                if (i === 2) this.show(Screen.MAP);
+                if (i === 3) this.openAudio();
+                if (i === 4) {
+                    this.pendingControls = { ...this.controls };
+                    this.show(Screen.CONTROLS);
+                }
+                break;
+            case Screen.FAILURE:
+                if (i === 0) this.restart();
+                else this.show(Screen.MAP);
+                break;
+            case Screen.SUCCESS:
+                this.continueCampaign();
+                break;
+        }
+    }
+    continueCampaign() {
+        const best = readRescues(this.definition.id);
+        const complete = this.ui.art.nodes.every((n) => !n.required || best[n.index]);
+        if (complete && markEndingPlayed(this.definition.id)) {
+            this.movie("congrats", () => this.show(Screen.MAP));
+        } else this.show(Screen.MAP);
+    }
+    menuPointer(x, y, click) {
+        if (this.screen === Screen.MOVIE) {
+            if (click) this.endMovie();
+            return;
+        }
+        const button = this.ui.buttonAt(x, y);
+        const index = this.screen === Screen.MAP ? this.ui.art.nodeAt(x - this.ui.margin, y) : -1;
+        const node = index >= 0 && this.states[index] !== "locked" ? index : -1;
+        this.canvas.style.cursor = button >= 0 || node >= 0 ? "pointer" : "default";
+        if (click) {
+            if (node >= 0) {
+                this.audio.effect("ting");
+                this.changeLevel(this.ui.art.nodes[node].index);
+            } else this.activate(button, x);
+        } else if (this.focus !== button || this.highlight !== node) {
+            this.focus = button;
+            this.highlight = node;
+            this.ui.drawMenu(this);
+        }
+    }
+    menuKey(key) {
+        if (this.screen === Screen.MOVIE) {
+            if (key === "Enter" || key === " ") this.endMovie();
+            return;
+        }
+        const count = this.ui.buttons.length;
+        if (!count) return;
+        if (this.screen === Screen.MAP) {
+            const open = this.states.flatMap((s, i) => (s === "locked" ? [] : [i]));
+            if (key === "Enter" && this.highlight >= 0) {
+                this.audio.effect("ting");
+                this.changeLevel(this.ui.art.nodes[this.highlight].index);
+                return;
+            }
+            if (key.startsWith("Arrow")) {
+                this.audio.effect("ting");
+                const dir = ["ArrowUp", "ArrowLeft"].includes(key) ? -1 : 1;
+                this.highlight =
+                    open[(open.indexOf(this.highlight) + dir + open.length) % open.length];
+                this.focus = -1;
+            }
+        } else if (key === "ArrowDown" || key === "ArrowUp") {
+            this.audio.effect("ting");
+            this.focus = (this.focus + (key === "ArrowDown" ? 1 : -1) + count) % count;
+        } else if (
+            this.focus >= 0 &&
+            ((this.screen === Screen.AUDIO && this.focus < 2) ||
+                (this.screen === Screen.CONTROLS && this.focus < 3)) &&
+            ["ArrowRight", "ArrowLeft"].includes(key)
+        ) {
+            this.activate(this.focus, key === "ArrowLeft" ? 0 : this.ui.width);
+        }
+        if (key === "Enter" || key === " ") this.activate(this.focus);
+        else this.ui.drawMenu(this);
     }
     togglePause() {
         if (!this.simulation || this.simulation.finished) return;
         this.paused = !this.paused;
-        this.pauseButton.textContent = this.paused ? "Resume" : "Pause";
+        this.audio.pauseMusic(this.paused);
         this.lastFrame = null;
         this.invalidate();
     }
     restart() {
         this.simulation = new Simulation(this.levels[this.index], this.world, this.actors);
-        this.hud.hidden = false;
-        this.skillBar.replaceChildren();
-        if (this.simulation?.skills.size > 1) {
-            for (const skill of this.simulation.skills.keys()) {
-                const button = this.canvas.ownerDocument.createElement("button");
-                button.type = "button";
-                button.value = skill;
-                this.skillBar.append(button);
-            }
-        }
+        this.simulation.sound = (name, emitter) => this.audio.effect(name, emitter);
         this.paused = false;
-        this.lastFrame = null;
-        this.pauseButton.textContent = "Pause";
-        this.pauseButton.disabled = false;
+        this.skillTime = 0;
+        this.skillLabelTime = -Infinity;
+        this.endDelay = 0;
+        this.nukeClick = null;
+        this.audio.track(levelTrack());
         this.resetView();
+        this.audio.setStage(this.world.vertices, this.camera);
+        this.show(Screen.PLAY);
+    }
+    get fastForward() {
+        return this.keyFast || this.fastPointer != null || this.rightPointer != null;
     }
     updateSimulation(dt) {
         const sim = this.simulation;
-        if (!sim) return;
-        if (!this.paused && (!sim.finished || sim.animating)) {
+        if (this.paused) return;
+        if (!sim.finished) {
             const saved = sim.saved;
-            sim.advance(dt);
+            // The patched game runs seven updates per frame while slot 8 is held (004b15f8).
+            const cycles = this.fastForward ? 7 : 1;
+            for (let i = 0; i < cycles && !sim.finished; i++) sim.advance(dt);
             if (sim.saved !== saved && sim.saved >= sim.level.required)
                 recordRescue(this.definition.id, this.index, sim.saved);
-            if (!sim.finished || sim.animating) this.invalidate();
+        } else {
+            sim.advanceEffects(dt);
+            this.endDelay += dt;
+            if (this.endDelay >= 1) {
+                const success = sim.saved >= sim.level.required;
+                this.movie(success ? "complete" : "failed", () =>
+                    this.show(success ? Screen.SUCCESS : Screen.FAILURE),
+                );
+                return;
+            }
         }
-        const result =
-            sim.saved >= sim.level.required
-                ? "Target reached"
-                : sim.remaining
-                  ? "Level failed"
-                  : "Time up";
-        for (const button of this.skillBar.children) {
-            const skill = button.value;
-            const label = skill + " × " + sim.skills.get(skill);
-            if (button.textContent !== label) button.textContent = label;
-            const selected = String(skill === sim.skill);
-            if (button.getAttribute("aria-pressed") !== selected)
-                button.setAttribute("aria-pressed", selected);
-            if (button.disabled !== sim.finished) button.disabled = sim.finished;
-        }
-        const status = sim.finished
-            ? result
-            : sim.skills.size === 1
-              ? sim.skill + " × " + sim.stock
-              : "";
-        const text =
-            (status ? status + "   ·   " : "") +
-            "Saved " +
-            sim.saved +
-            "/" +
-            sim.level.required +
-            "   ·   " +
-            Math.floor(sim.remaining / 60) +
-            ":" +
-            String(sim.remaining % 60).padStart(2, "0");
-        if (this.info.textContent !== text) this.info.textContent = text;
-        if (this.pauseButton.disabled !== sim.finished) this.pauseButton.disabled = sim.finished;
+        this.invalidate();
     }
     changeLevel(index) {
         this.openLevel((index + this.levels.length) % this.levels.length).catch(this.onError);
@@ -207,14 +445,38 @@ export class RevolutionGame {
         this.pending = new AbortController();
         const { signal } = this.pending;
         const { id } = this.levels[index];
-        this.index = this.select.selectedIndex = index;
-        this.status.textContent = "Loading…";
+        this.index = index;
+        this.show(Screen.LOADING);
+        this.audio.track(null);
+        for (const name of [
+            "letsgo",
+            "action",
+            "changeop",
+            "fallsplat",
+            "yippee",
+            "explode",
+            "ohno",
+            "chink",
+        ])
+            this.audio.preload(name);
         this.simulation = null;
-        this.hud.hidden = true;
+        this.world = null;
+        this.renderer?.destroy();
+        this.renderer = null;
         try {
             const url = new URL(id + ".gz", this.definition.assetsURL);
-            const bytes = await loadBundle(url, signal);
+            const [bytes, impact, scenery] = await Promise.all([
+                loadBundle(url, signal),
+                this.impact
+                    ? null
+                    : loadBundle(new URL("impact.gz", this.definition.assetsURL), signal),
+                this.scenery
+                    ? null
+                    : loadBundle(new URL("scenery.gz", this.definition.assetsURL), signal),
+            ]);
             if (signal.aborted) return;
+            if (impact) this.impact = readImpact(impact);
+            if (scenery) this.scenery = readSceneryAssets(scenery);
             const world = readLevel(bytes, id);
             const { hatches, enemies } = world.gameplay;
             const species = new Set([...hatches, ...enemies].map((actor) => actor.species));
@@ -229,8 +491,8 @@ export class RevolutionGame {
                 actors.set(kind, this.actorBanks.get(kind));
             }
             this.actors = actors;
+            this.ui.setActors(actors.get(Math.min(...species)));
             this.world = world;
-            this.renderer?.destroy();
             this.renderer = new RevolutionRenderer(
                 this.canvas,
                 this.world,
@@ -239,17 +501,19 @@ export class RevolutionGame {
                 this.scenery,
             );
             this.restart();
-            this.status.textContent = "";
         } catch (error) {
             if (!signal.aborted) throw error;
         }
     }
     resetView() {
-        this.camera = {
+        this.turn = null;
+        this.aim = null;
+        this.camera ??= {};
+        Object.assign(this.camera, {
             column: this.simulation?.hatches[0].x ?? 80,
             height: 0,
             distance: VIEW_DISTANCE,
-        };
+        });
         this.invalidate();
     }
     // 00452eb7 frames the cursor once on entry. Express both axes in original
@@ -259,6 +523,18 @@ export class RevolutionGame {
         const distance = zoomed ? VIEW_DISTANCE / 2 : VIEW_DISTANCE;
         if (this.camera.distance === distance) return;
         this.camera.distance = distance;
+        if (this.aim) {
+            this.aim = followCursor(
+                this.camera,
+                this.controls.mode,
+                this.canvas.getBoundingClientRect(),
+                this.aim,
+                0,
+                0,
+            );
+            this.invalidate();
+            return;
+        }
         this.camera.height = 0;
         if (!zoomed) {
             this.invalidate();
@@ -287,6 +563,99 @@ export class RevolutionGame {
         if (c.distance < VIEW_DISTANCE) c.height = clamp(c.height + dy, MIN_HEIGHT, MAX_HEIGHT);
         this.invalidate();
     }
+    point(event) {
+        const rect = this.canvas.getBoundingClientRect();
+        return {
+            x: ((event.clientX - rect.left) * this.ui.width) / rect.width,
+            y: ((event.clientY - rect.top) * 480) / rect.height,
+        };
+    }
+    choose(slot) {
+        const sim = this.simulation;
+        if (slot === 9) {
+            const now = performance.now();
+            if (this.nukeClick != null && now - this.nukeClick <= 500) sim.nuke();
+            this.nukeClick = now;
+        } else {
+            this.nukeClick = null;
+            if (sim.skills.get(SKILLS[slot]) && sim.selectSkill(SKILLS[slot])) {
+                this.skillTime = sim.elapsed;
+                this.skillLabelTime = sim.elapsed;
+                this.audio.effect("changeop");
+            }
+        }
+        this.invalidate();
+    }
+    cycleSkill(step) {
+        const sim = this.simulation;
+        let slot = SKILLS.indexOf(sim.skill);
+        for (let i = 0; i < SKILLS.length; i++) {
+            slot = (slot + step + SKILLS.length) % SKILLS.length;
+            if (sim.skills.get(SKILLS[slot])) return this.choose(slot);
+        }
+    }
+    // 00453149 queues an extra half turn on top of the unfinished rotation.
+    halfTurn() {
+        const { columns = 0, progress = 0, duration = 0, elapsed = 0 } = this.turn ?? {};
+        this.turn = {
+            columns: columns * (1 - progress) + COLUMNS / 2,
+            duration: Math.min(3, duration - elapsed + 0.384),
+            elapsed: 0,
+            progress: 0,
+        };
+        this.invalidate();
+    }
+    advanceTurn(dt) {
+        const turn = this.turn;
+        turn.elapsed = Math.min(turn.duration, turn.elapsed + dt);
+        const progress = 1 - (1 - turn.elapsed / turn.duration) ** 4;
+        this.move((progress - turn.progress) * turn.columns, 0);
+        turn.progress = progress;
+        if (turn.elapsed === turn.duration) this.turn = null;
+    }
+    get direction() {
+        return Number(this.keys.has("ArrowRight")) - Number(this.keys.has("ArrowLeft"));
+    }
+    pickActor() {
+        if (
+            this.device?.hatch ||
+            !this.pointer ||
+            (this.keys.has("ArrowLeft") && this.keys.has("ArrowRight"))
+        )
+            return null;
+        const { x, y } = this.aim ?? this.pointer;
+        return this.renderer?.pick(x, y, this.simulation, this.direction);
+    }
+    assign() {
+        if (!this.simulation?.assign(this.pickActor())) return false;
+        if (this.paused) this.togglePause();
+        this.invalidate();
+        return true;
+    }
+    updateCursor() {
+        this.device = null;
+        if (this.screen !== Screen.PLAY || !this.pointer) return;
+        let key;
+        if (this.drag) key = "^CURGRAB";
+        else if (this.hoverSlot >= 0) key = "_CURMSEDWN";
+        else {
+            this.device = this.renderer?.pickDevice(
+                this.aim ?? this.pointer,
+                this.simulation,
+                this.camera,
+            );
+            const base = this.pickActor() ? "_CURLEM" : "_CURNOLEM";
+            const suffix = this.direction < 0 ? "LEFT" : this.direction > 0 ? "RIGHT" : "";
+            const requested = this.device?.cursor ?? base + suffix;
+            key = this.ui.cursors.has(requested) ? requested : base;
+        }
+        this.cursorKey = key;
+        const cursor = this.aim ? "none" : this.ui.cursors.get(key);
+        if (cursor !== this.currentCursor) {
+            this.canvas.style.cursor = cursor;
+            this.currentCursor = cursor;
+        }
+    }
     installInput() {
         const canvas = this.canvas;
         this.listen(canvas, "webglcontextlost", (event) => {
@@ -311,39 +680,111 @@ export class RevolutionGame {
         this.listen(canvas, "contextmenu", (event) => event.preventDefault());
         this.listen(canvas, "pointerleave", () => {
             this.pointer = null;
+            this.aim = null;
+            this.hoverSlot = -1;
+            this.invalidate();
         });
+        const holdRight = (pointerId) => {
+            canvas.setPointerCapture(pointerId);
+            this.rightPointer = pointerId;
+            this.invalidate();
+        };
         this.listen(canvas, "pointerdown", (event) => {
             if (!event.isPrimary || event.button > 2) return;
             this.pointer = { x: event.clientX, y: event.clientY };
+            if (event.pointerType !== "mouse") this.aim = null;
             canvas.focus();
-            if (
-                event.button === 0 &&
-                this.simulation?.assign(
-                    this.renderer?.pick(event.clientX, event.clientY, this.simulation),
-                )
-            ) {
-                this.invalidate();
+            this.audio.unlock();
+            const { x, y } = this.point(event);
+            if (this.screen !== Screen.PLAY) {
+                if (event.button === 0) this.menuPointer(x, y, true);
                 return;
             }
+            if (event.button === 2) return holdRight(event.pointerId);
+            const slot = skillAt(x, y);
+            if (event.button === 0 && slot !== -1) {
+                if (slot === 8) {
+                    canvas.setPointerCapture(event.pointerId);
+                    this.fastPointer = event.pointerId;
+                }
+                this.choose(slot);
+                return;
+            }
+            if (event.button === 0) {
+                this.hoverSlot = slot;
+                this.updateCursor();
+                if (this.device?.hatch) {
+                    // Right-click is reserved for fast-forward in the web port.
+                    canvas.setPointerCapture(event.pointerId);
+                    const step = event.shiftKey ? 1 : -1;
+                    this.simulation.changeRate(this.device.hatch, step);
+                    this.ratePointer = { id: event.pointerId, step, last: performance.now() };
+                    this.invalidate();
+                    return;
+                }
+                if (this.assign()) return;
+            }
             canvas.setPointerCapture(event.pointerId);
-            this.drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+            this.aim = null;
+            this.drag = {
+                id: event.pointerId,
+                buttons: event.buttons,
+                x: event.clientX,
+                y: event.clientY,
+            };
+            this.updateCursor();
         });
-        this.listen(canvas, "lostpointercapture", () => {
-            this.drag = null;
-        });
+        const release = ({ pointerId }, held = 0) => {
+            if (this.ratePointer?.id === pointerId && !(held & 1)) this.ratePointer = null;
+            if (this.fastPointer === pointerId && !(held & 1)) this.fastPointer = null;
+            if (this.rightPointer === pointerId && !(held & 2)) this.rightPointer = null;
+            if (this.drag?.id === pointerId && !(held & this.drag.buttons)) this.drag = null;
+            this.invalidate();
+            this.updateCursor();
+        };
+        for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+            this.listen(canvas, type, release);
+        }
         this.listen(canvas, "pointermove", (event) => {
             if (!event.isPrimary) return;
             this.pointer = { x: event.clientX, y: event.clientY };
+            const { x, y } = this.point(event);
+            if (this.screen !== Screen.PLAY) {
+                this.menuPointer(x, y, false);
+                return;
+            }
+            // With another button held, a press or release arrives as pointermove.
+            if (event.button === 2 && event.buttons & 2) holdRight(event.pointerId);
+            else if (event.button >= 0) release(event, event.buttons);
+            const slot = skillAt(x, y);
+            if (slot !== this.hoverSlot) {
+                this.hoverSlot = slot;
+                this.invalidate();
+            }
             if (this.drag?.id !== event.pointerId || !this.camera) {
-                canvas.style.cursor =
-                    this.simulation &&
-                    this.renderer?.pick(event.clientX, event.clientY, this.simulation)
-                        ? "pointer"
-                        : "";
+                // In the browser the HUD and touch input always use absolute coordinates.
+                if (
+                    this.camera &&
+                    this.controls.mode !== CursorMode.FREE &&
+                    event.pointerType === "mouse" &&
+                    slot < 0
+                ) {
+                    this.aim = followCursor(
+                        this.camera,
+                        this.controls.mode,
+                        canvas.getBoundingClientRect(),
+                        this.aim,
+                        event.movementX,
+                        event.movementY,
+                    );
+                } else this.aim = null;
+                this.invalidate();
                 return;
             }
             const scale =
-                (2 * (this.camera.distance - 55)) / perspective(1, 1)[1] / canvas.clientHeight;
+                ((this.controls.reversed ? -2 : 2) * (this.camera.distance - 55)) /
+                perspective(1, 1)[1] /
+                canvas.clientHeight;
             this.move(
                 (this.drag.x - event.clientX) * scale * 0.75,
                 (event.clientY - this.drag.y) * scale,
@@ -353,54 +794,106 @@ export class RevolutionGame {
         });
         this.listen(canvas, "wheel", (event) => {
             event.preventDefault();
+            if (this.screen !== Screen.PLAY) return;
             const unit = event.deltaMode === 0 ? 0.08 : 3;
             if (event.deltaX) this.move(event.deltaX * unit, 0);
             if (event.deltaY)
                 this.setZoom(event.deltaY < 0, { x: event.clientX, y: event.clientY });
         });
         this.listen(canvas, "keydown", (event) => {
-            if (event.key === "Escape") this.onExit();
-            else if (event.code === "Space") {
+            this.audio.unlock();
+            if (event.key === "Escape") {
+                if (!event.repeat) this.back();
+            } else if (this.screen !== Screen.PLAY) {
+                if (!event.repeat || event.key.startsWith("Arrow")) this.menuKey(event.key);
+            } else if (["Space", "ControlLeft", "ControlRight"].includes(event.code)) {
                 if (!event.repeat)
                     this.setZoom(this.camera?.distance === VIEW_DISTANCE, this.pointer);
             } else if (event.code === "KeyP") {
-                if (!event.repeat) this.togglePause();
+                if (!event.repeat) {
+                    // The patched game explicitly rejects pause in LEMTRIS.
+                    if (this.simulation.level.id === "e10_kf_1") this.audio.effect("witch");
+                    else this.togglePause();
+                }
+            } else if (event.code === "KeyO" && this.paused) {
+                this.show(Screen.PAUSE);
+            } else if (event.code === "Backspace") {
+                if (!event.repeat) this.halfTurn();
+            } else if (["KeyA", "ArrowUp", "KeyZ", "ArrowDown"].includes(event.code)) {
+                if (!event.repeat)
+                    this.cycleSkill(["KeyA", "ArrowUp"].includes(event.code) ? -1 : 1);
+            } else if (event.code === "Enter") {
+                if (!event.repeat) {
+                    if (this.hoverSlot === 8) this.keyFast = true;
+                    if (this.hoverSlot >= 0) this.choose(this.hoverSlot);
+                    else this.assign();
+                }
             } else if (event.key === "Home") this.resetView();
             else if (event.key === "PageDown") this.changeLevel(this.index + 1);
             else if (event.key === "PageUp") this.changeLevel(this.index - 1);
-            else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
-                this.keys.add(event.key);
+            else if (
+                ["ArrowLeft", "ArrowRight", "Numpad4", "Numpad6", "ShiftLeft"].includes(event.code)
+            ) {
+                this.keys.add(event.code);
                 this.invalidate();
             } else return;
             event.preventDefault();
         });
-        this.listen(canvas, "keyup", (event) => this.keys.delete(event.key));
-        this.listen(canvas, "blur", () => this.keys.clear());
+        this.listen(canvas, "keyup", (event) => {
+            if (event.code === "Enter") this.keyFast = false;
+            if (this.keys.delete(event.code) || event.code === "Enter") this.invalidate();
+        });
+        this.listen(canvas, "blur", () => {
+            this.keys.clear();
+            this.aim = null;
+            this.keyFast = false;
+            this.ratePointer = null;
+            this.fastPointer = null;
+            this.rightPointer = null;
+            this.drag = null;
+            this.invalidate();
+        });
     }
     invalidate() {
-        if (this.frame || !this.renderer) return;
+        if (this.frame || !this.renderer || this.screen !== Screen.PLAY) return;
         this.frame = requestAnimationFrame((time) => {
             this.frame = null;
             const dt = Math.min(0.25, (time - (this.lastFrame ?? time)) / 1000);
             this.lastFrame = time;
             this.updateSimulation(dt);
-            if (this.keys.size) {
-                const step = dt * 50;
-                const held = (key) => Number(this.keys.has(key));
-
-                this.move(
-                    (held("ArrowRight") - held("ArrowLeft")) * step,
-                    (held("ArrowUp") - held("ArrowDown")) * step,
-                );
-            } else if (!this.frame) this.lastFrame = null;
+            if (this.screen !== Screen.PLAY) return;
+            if (this.turn) this.advanceTurn(dt);
+            const rotate = Number(this.keys.has("Numpad6")) - Number(this.keys.has("Numpad4"));
+            if (rotate) this.move(rotate * dt * 50 * (this.keys.has("ShiftLeft") ? 3 : 1), 0);
+            this.audio.updatePositions();
             this.renderer?.draw(this.camera, this.simulation);
+            this.updateCursor();
+            if (this.ratePointer && !this.device?.hatch) this.ratePointer = null;
+            if (this.ratePointer) {
+                // Keep a held adjustment independent of display refresh rate.
+                const ticks = Math.floor(((time - this.ratePointer.last) * 60) / 1000);
+                if (ticks > 0) {
+                    this.simulation.changeRate(this.device.hatch, ticks * this.ratePointer.step);
+                    this.ratePointer.last += (ticks * 1000) / 60;
+                }
+                this.invalidate();
+            }
+            if (!this.frame) this.lastFrame = null;
+            this.ui.drawHud(this);
         });
     }
     destroy() {
         this.lifecycle.abort();
         this.pending?.abort();
-        this.toolbar?.remove();
-        this.hud?.remove();
+        this.afterMovie = null;
+        if (this.ui) {
+            this.ui.video.pause();
+            this.ui.video.removeAttribute("src");
+            this.ui.video.load();
+            this.ui.destroy();
+        }
+        this.audio?.destroy();
+        this.canvas.style.cursor = "";
         cancelAnimationFrame(this.frame);
         this.renderer?.destroy();
     }

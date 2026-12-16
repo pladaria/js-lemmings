@@ -7,7 +7,7 @@ export const SHEET_COLUMNS = 6;
 
 const decoder = new TextDecoder();
 
-function readAnimations(bytes, sheetCount, pieces = false) {
+export function readAnimations(bytes, sheetCount, pieces = false) {
     const source = new Reader(bytes);
     const animations = {};
     const count = source.word();

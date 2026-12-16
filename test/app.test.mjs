@@ -112,7 +112,7 @@ test("the catalog registers all nine editions", () => {
             "holiday-1994",
             "lemmings-2",
             "the-lemmings-chronicles",
-            "revolution-2000",
+            "revolution",
         ],
     );
     assert.equal(GAMES.find(({ id }) => id === "lemmings-2").engine, "tribes");
@@ -121,7 +121,7 @@ test("the catalog registers all nine editions", () => {
     assert.equal(chronicles.supported, true);
     for (const game of GAMES.filter(
         ({ supported, id }) =>
-            supported && !["lemmings-2", "the-lemmings-chronicles", "revolution-2000"].includes(id),
+            supported && !["lemmings-2", "the-lemmings-chronicles", "revolution"].includes(id),
     ))
         assert.equal(game.engine, "classic");
 });

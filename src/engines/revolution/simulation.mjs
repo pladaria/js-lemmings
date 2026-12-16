@@ -46,10 +46,10 @@ import {
 import { advanceRoller } from "./rollers.mjs";
 import { advanceWater, createWater, waterAt } from "./water.mjs";
 
-import { checkGravity, checkDevices, advanceTransfer } from "./devices.mjs";
+import { checkGravitySounds, checkGravity, checkDevices, advanceTransfer } from "./devices.mjs";
 export { Action };
 
-const SKILLS = ["Climb", "Float", "Bomb", "Block", "Build", "Bash", "Mine", "Dig"];
+export const SKILLS = ["Climb", "Float", "Bomb", "Block", "Build", "Bash", "Mine", "Dig"];
 const BOMB_DELAY = 5;
 const HAZARD_DURATION = 2; // 00408766, unlike drowning in a liquid, holds the actor in place.
 
@@ -112,6 +112,7 @@ export class Simulation {
             ...hatch,
             released: 0,
             firstRelease: (hatch.openingDuration ?? 0) + RELEASE_DELAY,
+            nextRelease: (hatch.openingDuration ?? 0) + RELEASE_DELAY,
             interval: actors.get(hatch.species).intervals.getFloat64((hatch.rate - 1) * 8, true),
         }));
         this.total = this.hatches.reduce((sum, hatch) => sum + hatch.count, 0);
@@ -134,7 +135,12 @@ export class Simulation {
         this.traps = traps.map((trap) => ({
             ...trap,
             readyAt: 0,
-            motion: trap.motion && { ...trap.motion, elapsed: 0, untilScan: 0 },
+            motion: trap.motion && {
+                ...trap.motion,
+                depth: trap.position?.depth ?? 0.5,
+                elapsed: 0,
+                untilScan: 0,
+            },
             origin: { ...trap.origin },
             boxes: trap.boxes.map((box) => ({ ...box })),
         }));
@@ -196,10 +202,34 @@ export class Simulation {
     get stock() {
         return this.skills.get(this.skill) ?? 0;
     }
+    // 00425dc3 updates the interval. The current countdown is independent
+    // and only picks up the new interval on the next release (00425a75).
+    changeRate(hatch, step) {
+        hatch.rate = Math.max(hatch.minRate, Math.min(hatch.maxRate, hatch.rate + step));
+        const { intervals } = this.actors.get(hatch.species);
+        hatch.interval = intervals.getFloat64((hatch.rate - 1) * 8, true);
+    }
     selectSkill(skill) {
         if (this.finished || !this.skills.has(skill)) return false;
         this.skill = skill;
         return true;
+    }
+    // 00442626 closes the entrances, then starts the five-second global
+    // countdown. After that, flappers start 50 ms apart (004b15e8).
+    nuke() {
+        if (this.finished || this.nukeTime != null) return;
+        this.nukeTime = this.elapsed + BOMB_DELAY;
+        this.nextBlast = this.nukeTime;
+        for (const hatch of this.hatches) hatch.count = hatch.released;
+    }
+    beginExplosion(actor) {
+        actor.countdown = 0;
+        if (actor.action === Action.BLOCK) this.markBlocker(actor, false);
+        actor.transfer = null;
+        finishMiningStroke(actor);
+        actor.floatingBlast = actor.action === Action.FLOAT;
+        change(actor, Action.EXPLODE);
+        if (this.nukeTime == null) this.sound?.("ohno", actor);
     }
     get remaining() {
         return Math.max(0, Math.ceil(this.level.seconds - this.elapsed));
@@ -274,6 +304,7 @@ export class Simulation {
                 actor.floater = true;
                 break;
         }
+        this.sound?.("action");
         this.skills.set(this.skill, this.stock - 1);
         return true;
     }
@@ -309,10 +340,9 @@ export class Simulation {
         const end = this.elapsed + seconds;
         const until = Math.min(this.level.seconds, end);
         while (!this.finished && until - this.elapsed > EPSILON) {
-            let due = Infinity;
+            let due = this.nextBlast ?? Infinity;
             for (const hatch of this.hatches) {
-                if (hatch.released < hatch.count)
-                    due = Math.min(due, hatch.firstRelease + hatch.interval * hatch.released);
+                if (hatch.released < hatch.count) due = Math.min(due, hatch.nextRelease);
             }
             for (const deadline of this.crumbling.values()) due = Math.min(due, deadline);
             let dt = Math.min(until, due) - this.elapsed;
@@ -379,6 +409,7 @@ export class Simulation {
                 this.advanceActor(actor, dt * rate);
             }
             checkSensors(this);
+            checkGravitySounds(this);
             checkTraps(this);
             if (this.hasEnemies) checkWeasels(this);
             for (const actor of this.lemmings) {
@@ -386,12 +417,7 @@ export class Simulation {
                 if (actor.countdown) {
                     actor.countdown = Math.max(0, actor.countdown - dt);
                     if (actor.countdown < EPSILON) {
-                        actor.countdown = 0;
-                        if (actor.action === Action.BLOCK) this.markBlocker(actor, false);
-                        actor.transfer = null;
-                        finishMiningStroke(actor);
-                        actor.floatingBlast = actor.action === Action.FLOAT;
-                        change(actor, Action.EXPLODE);
+                        this.beginExplosion(actor);
                     }
                 }
                 if (
@@ -403,15 +429,25 @@ export class Simulation {
                 while (actor.work && actor.age + EPSILON >= workEventTime(actor))
                     workEvent(this, actor);
             }
+            if (this.nextBlast <= this.elapsed + EPSILON) {
+                const next = this.lemmings.find(
+                    (actor) =>
+                        !actor.removed &&
+                        !actor.boarding &&
+                        actor.species !== WEASEL &&
+                        actor.action !== Action.EXPLODE,
+                );
+                if (next) this.beginExplosion(next);
+                this.nextBlast = next ? this.nextBlast + 0.05 : Infinity;
+            }
             for (const hatch of this.hatches) {
-                if (
-                    hatch.released === hatch.count ||
-                    hatch.firstRelease + hatch.interval * hatch.released > this.elapsed + EPSILON
-                )
+                if (hatch.released === hatch.count || hatch.nextRelease > this.elapsed + EPSILON)
                     continue;
+                if (!this.released) this.sound?.("letsgo");
                 this.lemmings.push(spawn(hatch));
                 this.released++;
                 hatch.released++;
+                hatch.nextRelease += hatch.interval;
                 if (hatch.alternate) hatch.direction *= -1;
             }
             // 0040e003 checks support after terrain changes, including
@@ -427,7 +463,7 @@ export class Simulation {
             if (this.level.seconds - this.elapsed < EPSILON) this.elapsed = this.level.seconds;
             this.finished =
                 !this.remaining ||
-                (this.released === this.total &&
+                ((this.nukeTime != null || this.released === this.total) &&
                     this.lemmings.every((actor) => actor.species === WEASEL));
         }
         if (this.finished && end > this.elapsed) this.advanceEffects(end - this.elapsed);
@@ -464,7 +500,7 @@ export class Simulation {
                 return;
             }
             if (actor.transfer) {
-                seconds = advanceTransfer(actor, seconds);
+                seconds = advanceTransfer(this, actor, seconds);
                 continue;
             }
             // A fall can begin directly above a solid cell (a hatch or a
@@ -498,11 +534,12 @@ export class Simulation {
                 const height = gravity > 0 ? actor.y : ROWS - actor.y;
                 const speed = actor.floatingBlast ? FALL_SPEED / 2 : FALL_SPEED;
                 const end = Math.max(0, height - seconds * speed);
-                let floor = Math.ceil(height);
-                while (floor > end && !this.cell(foot, gravity > 0 ? floor : ROWS - 1 - floor))
+                // 0041697e tests the cell under the feet. Check each boundary crossed
+                // during the crouch so a long frame cannot skip a thin platform.
+                let floor = Math.floor(height);
+                while (floor > end && !this.cell(foot, gravity > 0 ? floor - 1 : ROWS - floor))
                     floor--;
-                const descent = Math.max(0, height - Math.max(end, floor));
-                actor.y -= gravity * descent;
+                actor.y -= gravity * (height - Math.max(end, floor));
                 actor.age += seconds;
                 return;
             }

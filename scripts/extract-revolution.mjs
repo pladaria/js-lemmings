@@ -4,7 +4,7 @@ import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const source = new URL("../win/revolution-2000/", import.meta.url);
-const assets = new URL("../assets/revolution-2000/", import.meta.url);
+const assets = new URL("../assets/revolution/", import.meta.url);
 const entries = new Map();
 
 // LEMBOX stores paths, offsets and lengths in three parallel arrays.
@@ -136,3 +136,111 @@ await writeBundle("scenery", [
     ...modelTextures(scenery, /^\^(?:WATER_GLOW|LAVA_GLOW|ACID_GLOW)$/),
 ]);
 console.log("Prepared", count, "Revolution levels.");
+
+// The patch keeps the map graph and its link to LEVELMAP.DAT in .rdata.
+// These sections have identical file offsets and RVAs in the June executable.
+const executable = execFileSync("unrar", ["p", "-inul", installer, "Lemmings Revolution.exe"], {
+    maxBuffer: 2 * 1024 * 1024,
+});
+if (
+    executable.readUInt32LE(0xb3948 + 12) !== 130 ||
+    executable.readUInt32LE(0xb2e00 + 102 * 28 + 24) !== 4
+)
+    throw new Error("Unrecognized Revolution campaign tables");
+const ui = [
+    executable.subarray(0xbf968, 0xbf968 + 4 + 224 * 3), // Glyph height and 224 (x, y, width) records.
+    executable.subarray(0xc0790, 0xc0790 + 10 * 20), // Skill icon poses and anchors.
+    executable.subarray(0xb2e00, 0xb2e00 + 102 * 28),
+    executable.subarray(0xb3948, 0xb3fa8),
+    executable.subarray(0xb3fa8, 0xb4050),
+    ...["GREYICONS", "BLACKICONS", "ADDITIVEICONS"].map((name) =>
+        resource("SPRITES/" + name + ".SPR"),
+    ),
+];
+for (const name of [
+    "MAIN_LOGO",
+    "SMALL_BACK",
+    "LEVEL SELECT BACKGROUND",
+    "LEVEL SELECT OBJECTS",
+    "LEVEL MASK",
+    "^FONT",
+    "^TIME",
+    "^OUT",
+    "^SAVED",
+    "^TAB",
+    "^TAB_SELECTED",
+    "SHEETS/$GREYSCALE0",
+    "SHEETS/_BLACKICONS0",
+    "SHEETS/_BLACKICONS1",
+    "SHEETS/~ADDITIVE0",
+    "_BTN_LEFT",
+    "_BTN_RIGHT",
+    "_CURNOLEM",
+    "_CURNOLEMLEFT",
+    "_CURNOLEMRIGHT",
+    "_CURLEMLEFT",
+    "_CURLEMRIGHT",
+    "_CURENT",
+    "_CUREXIT",
+    "_CURLEM",
+    "^CURGRAB",
+    "_CURMSEDWN",
+]) {
+    ui.push(Buffer.from(name), resource("TEXTURES/" + name + ".BMP"));
+    if (name.startsWith("^")) ui.push(resource("TEXTURES/" + name + ".ALF"));
+}
+await writeBundle("interface", ui);
+
+// Keep the Windows sample rates and channel layout as input to the Opus encoder.
+for (const directory of ["music", "sounds"]) {
+    await mkdir(new URL(directory + "/", assets), { recursive: true });
+}
+for (const [path, wav] of entries) {
+    if (!/^(MUSIC|SOUNDS)\/[^/]+\.WAV$/.test(path)) continue;
+    const output = new URL(path.slice(0, -4).toLowerCase() + ".opus", assets);
+    const stereo = wav.readUInt16LE(22) === 2;
+    execFileSync(
+        "ffmpeg",
+        [
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "wav",
+            "-i",
+            "pipe:0",
+            "-c:a",
+            "libopus",
+            "-b:a",
+            stereo ? "192k" : "96k",
+            "-vbr",
+            "on",
+            fileURLToPath(output),
+        ],
+        { input: wav },
+    );
+}
+
+// Convert the CD's Indeo 5 movies once. Keep their original frame size and rate.
+for (const name of ["credits", "frontend", "complete", "failed", "congrats"]) {
+    execFileSync("ffmpeg", [
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        fileURLToPath(new URL(name.toUpperCase() + ".AVI", source)),
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "17",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "128k",
+        "-movflags",
+        "+faststart",
+        fileURLToPath(new URL(name + ".mp4", assets)),
+    ]);
+}

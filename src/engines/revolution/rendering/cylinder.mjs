@@ -100,7 +100,9 @@ export function cylinderWalls(cells, positions) {
     }
     // A gate can move independently of the adjacent terrain. Keep its spans
     // separate, and split at the 8 by 16 boundaries of the original mesh.
-    const material = (x, y) => faceOffset(cells[y * COLUMNS + (x & 255)]);
+    // 00461429 skips the upper boundary, leaving a gap where solid terrain
+    // meets the crown. Treat the space above the last row as empty for rendering.
+    const material = (x, y) => (y === ROWS ? INNER : faceOffset(cells[y * COLUMNS + (x & 255)]));
     // During retraction the fixed wall extends past the gate (00461429).
     const exposed = (a, b) => a === OUTER || b === INNER;
     for (let x = 0; x < COLUMNS; x++) {
@@ -125,7 +127,7 @@ export function cylinderWalls(cells, positions) {
             );
         }
     }
-    for (let y = 1; y < ROWS; y++) {
+    for (let y = 1; y <= ROWS; y++) {
         for (let x = 0; x < COLUMNS;) {
             const below = material(x, y - 1),
                 above = material(x, y);

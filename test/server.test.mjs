@@ -44,6 +44,11 @@ test("static routing serves the complete project and refuses paths outside it", 
         (await request("/assets/lemmings-2/music/sblast.voc")).headers["Content-Type"],
         "application/octet-stream",
     );
+    const locale = await request("/src/games/revolution/locales/es.json");
+    assert.equal(locale.status, 200);
+    assert.match(locale.headers["Content-Type"], /application\/json/);
+    assert.equal(JSON.parse(locale.body).languageName, "Español");
+    assert.equal((await request("/package.json")).status, 404);
     const icon = await request("/src/ui/icons/settings.svg");
     assert.equal(icon.status, 200);
     assert.equal(icon.headers["Content-Type"], "image/svg+xml");
@@ -61,6 +66,7 @@ test("each implemented game has a direct HTML entry and a canonical directory UR
         "holiday-1994",
         "lemmings-2",
         "the-lemmings-chronicles",
+        "revolution",
     ]) {
         const redirect = await request(`/${id}?test=1`);
         assert.equal(redirect.status, 308);

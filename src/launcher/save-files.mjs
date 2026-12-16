@@ -24,6 +24,12 @@ export function importSaves(text, storage) {
         throw new Error("Expected a non-empty saved games file");
 
     // Validate the entire file before touching any of the current saves.
+    for (const [key, game] of gamesByKey) {
+        const legacyKey = game.progress?.legacyKey;
+        if (!legacyKey || !Object.hasOwn(saves, legacyKey)) continue;
+        if (!Object.hasOwn(saves, key)) saves[key] = saves[legacyKey];
+        delete saves[legacyKey];
+    }
     const changes = Object.entries(saves).map(([key, saved]) => {
         const game = gamesByKey.get(key);
         if (!game || !validGameSave(game, saved)) throw new Error("Invalid saved game");

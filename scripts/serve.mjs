@@ -19,6 +19,7 @@ const types = {
     ".iff": "application/octet-stream",
     ".anm": "application/octet-stream",
     ".opus": "audio/ogg",
+    ".mp4": "video/mp4",
     ...Object.fromEntries(
         [
             ".aux",
@@ -68,9 +69,11 @@ export async function serve(request, response) {
         const file = resolve(root, "." + path),
             ext = extname(file);
         const type =
-            ext === ".txt" && file.startsWith(resolve(root, "assets") + sep)
-                ? "text/plain; charset=utf-8"
-                : types[ext];
+            ext === ".json" && file.startsWith(resolve(root, "src/games") + sep)
+                ? "application/json; charset=utf-8"
+                : ext === ".txt" && file.startsWith(resolve(root, "assets") + sep)
+                  ? "text/plain; charset=utf-8"
+                  : types[ext];
         const info = file.startsWith(root + sep) && type && (await stat(file));
         if (!info || !info.isFile()) {
             response.writeHead(404).end("Not found");
@@ -82,7 +85,7 @@ export async function serve(request, response) {
             "Content-Length": info.size,
         };
         let range;
-        if (file.endsWith(".fli.gz")) {
+        if (file.endsWith(".fli.gz") || ext === ".mp4" || ext === ".opus") {
             headers["Accept-Ranges"] = "bytes";
             const match = /^bytes=(\d+)-(\d*)$/.exec(request.headers?.range);
             if (match) {

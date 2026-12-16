@@ -1,6 +1,6 @@
 Lemmings Revolution (Windows, 2000)
 
-Run npm run extract-revolution with Node.js and unrar installed. The extractor reads
+Run npm run extract-revolution with Node.js, unrar and FFmpeg (libopus, libx264 and AAC). It reads
 win/revolution-2000/LEMMINGS.BOX and the patch.box inside Lemmings Revolution Patch/lempatch.exe.
 Patched files override CD resources. The installer is never executed.
 
@@ -15,3 +15,18 @@ rats.gz contains the enemy animations and 25 indexed sprite sheets.
 impact.gz contains BITS.SPR and the original $LEMBITS0.BMP sheet for falls, traps and explosions.
 scenery.gz contains shared textures and alpha maps for the four backgrounds, fish and fluid glows,
 plus the fire, bubbles and smoke animations. Each LVL contains its scenery meshes and fish schools.
+
+interface.gz contains menu and HUD bitmaps, sprites and the original
+level selection mask. The extractor reads the campaign graph, glyph metrics, map markers and
+skill poses from the patched executable as data.
+
+Edit menus, messages and level titles in src/games/revolution/locales/<language>.json.
+These files were extracted from the original LANGUAGE/*.LTX tables. The extractor leaves your
+translations intact. Reload the page to see changes. Use \n for an explicit line break.
+To add a language, copy an existing JSON file, edit languageName and the translations, and
+append its language code to the locales list in configuration.mjs.
+
+music/ and sounds/ contain the 13 tracks and 60 effects encoded as Ogg Opus. The menu uses
+lemming01.opus. Levels loop a random track from lemming02.opus through lemming13.opus.
+The five AVI movies referenced by the patched game are converted to H.264 MP4 with AAC audio
+where present. Keep the CD movies in win/revolution-2000/ when running the extractor.

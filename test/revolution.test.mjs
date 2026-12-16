@@ -1,3 +1,4 @@
+import { setMaxListeners } from "node:events";
 import { lightAt, appendBatch, modelLight } from "../src/engines/revolution/rendering/lighting.mjs";
 import { RevolutionGame } from "../src/engines/revolution/game.mjs";
 import { Blend, MODEL_VERTEX_SIZE } from "../src/engines/revolution/resources/model.mjs";
@@ -41,8 +42,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import config from "../src/games/revolution-2000/configuration.mjs";
-import { renderSize, perspective } from "../src/engines/revolution/rendering/renderer.mjs";
+import config from "../src/games/revolution/configuration.mjs";
+import { VIEW_DISTANCE } from "../src/engines/revolution/rendering/camera.mjs";
+import { CursorMode, followCursor } from "../src/engines/revolution/controls.mjs";
+import {
+    RevolutionRenderer,
+    renderSize,
+    perspective,
+} from "../src/engines/revolution/rendering/renderer.mjs";
 import { impactPosition, particleHeight } from "../src/engines/revolution/rendering/debris.mjs";
 import { stepMesh, stepPose } from "../src/engines/revolution/rendering/builder.mjs";
 import {
@@ -73,7 +80,19 @@ import {
     readSceneryAssets,
 } from "../src/engines/revolution/resources/sprites.mjs";
 import { Simulation } from "../src/engines/revolution/simulation.mjs";
-import { recordRescue } from "../src/engines/revolution/progress.mjs";
+import { readInterface, campaignStates } from "../src/engines/revolution/resources/interface.mjs";
+import {
+    RevolutionInterface,
+    Screen,
+    skillAt,
+} from "../src/engines/revolution/rendering/interface.mjs";
+import { levelTrack, soundLevels } from "../src/engines/revolution/audio.mjs";
+import {
+    readRescues,
+    recordRescue,
+    markEndingPlayed,
+    resetRescues,
+} from "../src/engines/revolution/progress.mjs";
 import { exportSaves, importSaves } from "../src/launcher/save-files.mjs";
 
 test("Revolution widescreen preserves vertical projection and pixel scale", () => {
@@ -87,6 +106,151 @@ test("Revolution widescreen preserves vertical projection and pixel scale", () =
         assert.ok(Math.abs(width * x - 1440 * y) < 1e-8);
     }
     assert.throws(() => renderSize({ resolution: 0, aspectRatio: "4:3" }), RangeError);
+});
+
+test("Revolution attenuates and pans positional effects as the cylinder rotates", () => {
+    const camera = { column: 0, height: 0, distance: VIEW_DISTANCE };
+    assert.deepEqual(soundLevels([0, 48, 55], camera), [1, 1]);
+    const [left, right] = soundLevels([25, 48, 40], camera);
+    assert.ok(left > right && right > 0);
+    assert.deepEqual(soundLevels([-25, 48, 40], camera), [right, left]);
+    camera.column = 128;
+    const [far] = soundLevels([0, 48, 55], camera);
+    assert.ok(far < 0.2 && far > 0);
+    camera.distance /= 2;
+    assert.ok(soundLevels([0, 48, 55], camera)[0] < far);
+});
+
+test("Revolution ranks overlapping lemmings by action before distance and filters direction", () => {
+    const canvas = { getBoundingClientRect: () => ({ left: 0, top: 0, width: 640, height: 480 }) };
+    const walker = { action: Action.WALK, direction: 1 };
+    const digger = { action: Action.DIG, direction: -1 };
+    const renderer = Object.assign(Object.create(RevolutionRenderer.prototype), {
+        gl: { canvas },
+        targets: [walker, digger].map((actor, i) => ({ actor, x: i * 0.01, y: 0, w: 0.1, h: 0.1 })),
+    });
+    const sim = { canAssign: () => true };
+    assert.equal(renderer.pick(320, 240, sim), digger);
+    assert.equal(renderer.pick(320, 240, sim, 1), walker);
+    assert.equal(renderer.pick(320, 240, sim, -1), digger);
+    sim.canAssign = (actor) => actor !== digger;
+    assert.equal(renderer.pick(320, 240, sim, -1), null);
+    assert.equal(renderer.pick(320, 240, sim), walker);
+});
+
+test("Revolution dead zone follows the cursor only beyond its zoom-dependent limits", () => {
+    const camera = { column: 0, height: 0, distance: VIEW_DISTANCE };
+    const rect = { left: 0, top: 0, width: 640, height: 480 };
+    let aim = followCursor(camera, CursorMode.DEAD_ZONE, rect, null, 24, 0);
+    assert.equal(camera.column, 0);
+    aim = followCursor(camera, CursorMode.DEAD_ZONE, rect, aim, 48, 0);
+    assert.equal(camera.column, 10);
+    camera.distance /= 2;
+    aim = followCursor(camera, CursorMode.DEAD_ZONE, rect, aim, 0, 0);
+    assert.equal(camera.column, 18);
+    aim = followCursor(camera, CursorMode.FIXED, rect, aim, 0, -200);
+    assert.equal(camera.column, 30);
+    assert.equal(aim.x, 320);
+    assert.equal(camera.height, 47.5);
+});
+
+test("Revolution cycles stocked skills, queues half turns and refuses pause in LEMTRIS", () => {
+    const canvas = Object.assign(new EventTarget(), { style: {} });
+    const game = new RevolutionGame(canvas, {});
+    game.ui = { cursors: new Map() };
+    const sounds = [];
+    game.audio = {
+        unlock() {},
+        effect(name) {
+            sounds.push(name);
+        },
+        pauseMusic() {},
+    };
+    setMaxListeners(16, game.lifecycle.signal);
+    game.installInput();
+    game.show(Screen.PLAY);
+    const sim = (game.simulation = {
+        level: { id: "e10_kf_1" },
+        elapsed: 0,
+        skill: "Climb",
+        skills: new Map([
+            ["Climb", 1],
+            ["Float", 0],
+            ["Build", 2],
+        ]),
+        selectSkill: Simulation.prototype.selectSkill,
+    });
+    game.camera = { column: 32, height: 0, distance: VIEW_DISTANCE };
+    const press = (code) =>
+        canvas.dispatchEvent(Object.assign(new Event("keydown"), { code, key: code }));
+    press("KeyZ");
+    assert.equal(sim.skill, "Build");
+    press("ArrowDown");
+    assert.equal(sim.skill, "Climb");
+    press("KeyA");
+    assert.equal(sim.skill, "Build");
+    press("ArrowUp");
+    assert.equal(sim.skill, "Climb");
+    press("Backspace");
+    game.advanceTurn(0.192);
+    assert.equal(game.camera.column, 152);
+    press("Backspace");
+    game.advanceTurn(0.576);
+    assert.equal(game.camera.column, 32);
+    press("KeyP");
+    assert.equal(sounds.at(-1), "witch");
+    assert.ok(!game.paused);
+    sim.level.id = "normal";
+    press("KeyP");
+    assert.ok(game.paused);
+    game.lifecycle.abort();
+});
+
+test("Revolution holds fast-forward with the right mouse button without dragging", () => {
+    const canvas = Object.assign(new EventTarget(), {
+        focus() {},
+        style: {},
+        getBoundingClientRect: () => ({ left: 0, top: 0, width: 640, height: 480 }),
+        setPointerCapture: (id) => assert.equal(id, 1),
+    });
+    const game = new RevolutionGame(canvas, {});
+    game.ui = { width: 640, cursors: new Map() };
+    game.audio = { unlock() {} };
+    game.show(Screen.PLAY);
+    let ticks = 0;
+    game.simulation = { advance: () => ticks++, skills: new Map() };
+    setMaxListeners(16, game.lifecycle.signal);
+    game.installInput();
+    function pointer(type, button, buttons, x = 320, y = 240) {
+        canvas.dispatchEvent(
+            Object.assign(new Event(type), {
+                pointerId: 1,
+                isPrimary: true,
+                clientX: x,
+                clientY: y,
+                button,
+                buttons,
+            }),
+        );
+    }
+    pointer("pointerdown", 2, 2);
+    assert.equal(game.drag, null);
+    game.updateSimulation(0.01);
+    assert.equal(ticks, 7);
+    pointer("pointerup", 2, 0);
+    game.updateSimulation(0.01);
+    assert.equal(ticks, 8);
+
+    pointer("pointerdown", 0, 1, 38, 348);
+    pointer("pointermove", 2, 3);
+    pointer("pointermove", 0, 2);
+    assert.ok(game.fastForward);
+    pointer("pointercancel", -1, 0);
+    assert.ok(!game.fastForward);
+    pointer("pointerdown", 2, 2);
+    canvas.dispatchEvent(new Event("blur"));
+    assert.ok(!game.fastForward);
+    game.lifecycle.abort();
 });
 
 test("Revolution limits vertical movement to the original 2x view", () => {
@@ -210,6 +374,25 @@ test("Revolution gates retract independently of neighboring platform corners", (
     assert.equal(data[(batches[0].count + 2) * 5 + 2], 10);
 });
 
+test("Revolution reads previous saves and backups but writes only the current key", () => {
+    const oldKey = "js-lemmings.progress.revolution-2000";
+    const key = "js-lemmings.progress.revolution";
+    const saved = { version: 1, best: { 3: 7 }, endingPlayed: true };
+    const values = new Map([[oldKey, JSON.stringify(saved)]]);
+    const storage = { getItem: (k) => values.get(k), setItem: (k, v) => values.set(k, v) };
+    assert.deepEqual(readRescues(config.id, storage), saved.best);
+    assert.deepEqual(JSON.parse(exportSaves(storage)), { [key]: saved });
+    recordRescue(config.id, 4, 9, storage);
+    assert.deepEqual(JSON.parse(values.get(key)), { ...saved, best: { 3: 7, 4: 9 } });
+    assert.equal(values.get(oldKey), JSON.stringify(saved));
+    resetRescues(config.id, storage);
+    assert.deepEqual(readRescues(config.id, storage), {});
+    values.clear();
+    importSaves(JSON.stringify({ [oldKey]: saved }), storage);
+    assert.deepEqual(JSON.parse(values.get(key)), saved);
+    assert.ok(!values.has(oldKey));
+});
+
 test("Revolution stores best rescues and validates imported results", () => {
     const values = new Map();
     const storage = { getItem: (k) => values.get(k), setItem: (k, v) => values.set(k, v) };
@@ -218,7 +401,7 @@ test("Revolution stores best rescues and validates imported results", () => {
     const file = exportSaves(storage);
     values.clear();
     importSaves(file, storage);
-    assert.deepEqual(JSON.parse(values.get("js-lemmings.progress.revolution-2000")), {
+    assert.deepEqual(JSON.parse(values.get("js-lemmings.progress.revolution")), {
         version: 1,
         best: { 1: 4 },
     });
@@ -298,7 +481,9 @@ test("Revolution bomb countdown, animation and wrapped blast are independent of 
         advance(5);
         assert.equal(actor.action, "explode");
         assert.equal(sim.terrainRevision, 0);
+        assert.equal(actor.y, 11);
         advance(0.99);
+        assert.equal(actor.y, 11);
         assert.equal(sim.cell(255, 10), 1);
         advance(0.01);
         assert.equal(sim.terrainRevision, 1);
@@ -384,6 +569,46 @@ async function loadStage(number) {
     }
     return [level, world, actors];
 }
+
+test("Revolution closes the branch at the top of Let's Play Catch", { skip }, async () => {
+    const [, world] = await loadStage(99);
+    const { positions } = cylinderMesh(world);
+    const { data, batches } = cylinderWalls(world.cells, positions);
+    const horizontal = data.length - batches[2].count * 5;
+    const spans = [];
+    // The branch crosses the sector boundary at column 104.
+    for (let i = horizontal; i < data.length; i += 6 * 5) {
+        if (data[i + 1] !== ROWS) continue;
+        const start = Math.round(data[i + 3] * COLUMNS);
+        const end = Math.round(data[i + 8] * COLUMNS);
+        spans.push([start, end]);
+        const point = (column, layer) =>
+            new Float32Array(gridPoint(world.vertices, column, ROWS, layer));
+        assert.deepEqual(data.slice(i, i + 3), point(start, 0));
+        assert.deepEqual(data.slice(i + 10, i + 13), point(end, 1));
+    }
+    assert.deepEqual(spans, [
+        [99, 104],
+        [104, 108],
+    ]);
+});
+
+test("Revolution release rate changes keep the current countdown intact", { skip }, async () => {
+    const sim = new Simulation(...(await loadStage(1)));
+    const [hatch] = sim.hatches;
+    sim.advance(hatch.firstRelease + 0.01);
+    const next = hatch.nextRelease;
+    sim.changeRate(hatch, 100);
+    assert.equal(hatch.rate, 50);
+    assert.equal(hatch.nextRelease, next);
+    const interval = hatch.interval;
+    sim.advance(next - sim.elapsed + 0.001);
+    assert.equal(hatch.released, 2);
+    assert.equal(hatch.nextRelease, next + interval);
+    sim.changeRate(hatch, -100);
+    assert.equal(hatch.rate, 1);
+    assert.ok(hatch.interval > interval);
+});
 
 test("Revolution water surfaces and collisions follow the linked levers", { skip }, async () => {
     const [level, world, actors] = await loadStage(9);
@@ -843,6 +1068,24 @@ test("Revolution campaign resources resolve for all 102 levels", { skip }, async
         for (const link of links) assert.ok(targets.has(link.id), id + " object " + link.id);
         const sim = new Simulation(level, { gameplay, cells }, actors);
         assert.equal(sim.total, level.total, id);
+        for (const hatch of sim.hatches) {
+            assert.ok(hatch.minRate >= 1 && hatch.minRate <= hatch.rate, id);
+            assert.ok(hatch.rate <= hatch.maxRate && hatch.maxRate <= 99, id);
+        }
+        const origins = [
+            ...[
+                ...hatches,
+                ...levers,
+                ...gameplay.gravityPads,
+                ...gameplay.speedGates,
+                ...gameplay.traps,
+            ].map((device) => device.position),
+            ...gates.map((gate) => gate.soundOrigin),
+            ...gameplay.portals,
+        ];
+        for (const { x, y, depth } of origins) {
+            assert.ok(cylinderPoint(world.vertices, x, y, depth).every(Number.isFinite), id);
+        }
         for (const portal of gameplay.portals) {
             assert.ok(sim.portals.has(portal.destination), id);
             for (const { animations } of actors.values()) {
@@ -1667,6 +1910,27 @@ test(
 );
 
 test(
+    "Revolution bombers stop at the first floor or ceiling during the crouch",
+    { skip },
+    async () => {
+        const stage = await loadStage(47);
+        for (const gravity of [1, -1]) {
+            for (const distance of [0, 0.25, 3.5]) {
+                const [sim, actor] = singleWalker(stage, 40, 48, gravity);
+                actor.y += distance * gravity;
+                if (distance) change(actor, Action.FALL);
+                sim.beginExplosion(actor);
+                sim.advance(0.2);
+                assert.equal(actor.y, 48);
+                sim.advance(0.2);
+                assert.equal(actor.y, 48);
+                assert.equal(actor.action, Action.EXPLODE);
+            }
+        }
+    },
+);
+
+test(
     "Revolution retains floating speed during detonation and launches sparks outwards",
     { skip },
     async () => {
@@ -1724,5 +1988,208 @@ test(
         assert.equal(expected.length, 3);
         assert.deepEqual(positions(30), expected);
         assert.deepEqual(positions(144), expected);
+    },
+);
+
+test("Revolution maps all ten skill tabs and keeps their eight-pixel gaps", () => {
+    for (let i = 0; i < 10; i++) {
+        const y = 12 + i * 40;
+        assert.equal(skillAt(18, y), i);
+        assert.equal(skillAt(89, y + 31), i);
+        assert.equal(skillAt(39, y + 32), -1);
+        assert.equal(skillAt(90, y), -1);
+    }
+    assert.equal(skillAt(18, 412), -1);
+});
+
+test("Revolution reserves the menu track and can choose all twelve gameplay tracks", () => {
+    for (let i = 0; i < 12; i++)
+        assert.equal(
+            levelTrack(() => (i + 0.5) / 12),
+            i + 2,
+        );
+});
+
+test(
+    "Revolution loads the original cursors and keys the bomb on grey",
+    { skip: !existsSync(new URL("interface.gz", config.assetsURL)) },
+    async () => {
+        const levels = readLevelMap(await load("levelmap.dat"));
+        const { images } = readInterface(gunzipSync(await load("interface.gz")), levels);
+        for (const key of [
+            "_CURLEMLEFT",
+            "_CURLEMRIGHT",
+            "_CURNOLEMLEFT",
+            "_CURNOLEMRIGHT",
+            "_CURENT",
+            "_CUREXIT",
+        ]) {
+            assert.equal(images.get(key).width, key === "_CURENT" ? 28 : 32);
+        }
+        const { pixels, width } = images.get("SHEETS/$GREYSCALE0");
+        const alpha = (x, y) => pixels[(y * width + x) * 4 + 3];
+        assert.equal(alpha(0, 0), 0);
+        assert.equal(alpha(17, 24), 0);
+        assert.equal(alpha(9, 15), 255);
+        assert.equal(alpha(9, 24), 255);
+    },
+);
+
+test("Revolution respects a saved language before matching browser preferences", () => {
+    const game = new RevolutionGame(null, { definition: config });
+    const browser = { languages: ["pt-BR", "es-MX", "fr"], language: "pt-BR" };
+    game.selectInitialLanguage(undefined, browser);
+    assert.equal(config.locales[game.language].code, "es");
+    let settings;
+    game.preferences = {
+        save(value) {
+            settings = value;
+        },
+    };
+    game.savePreferences();
+    assert.equal(settings.language, undefined);
+    game.selectInitialLanguage(0, browser);
+    assert.equal(config.locales[game.language].code, "en");
+    game.savePreferences();
+    assert.equal(settings.language, 0);
+    game.selectInitialLanguage(99, { languages: [], language: "DE-at" });
+    assert.equal(config.locales[game.language].code, "de");
+    game.selectInitialLanguage(null, { languages: ["ja", "pt"] });
+    assert.equal(config.locales[game.language].code, "en");
+});
+
+const loadLanguages = () =>
+    Promise.all(config.locales.map(async ({ url }) => JSON.parse(await readFile(url, "utf8"))));
+
+test("Revolution translations cover the same menus and campaign", async () => {
+    const languages = await loadLanguages();
+    const [english] = languages;
+    assert.equal(Object.keys(english.levels).length, 102);
+    for (const language of languages) {
+        assert.deepEqual(Object.keys(language).sort(), Object.keys(english).sort());
+        assert.deepEqual(Object.keys(language.levels).sort(), Object.keys(english.levels).sort());
+    }
+    assert.equal(languages[4].veryHard, "Muy difícil");
+    assert.equal(languages[4].newGame, "Comenzar partida nueva");
+    assert.equal(
+        languages[4].confirmNewGame,
+        "Comenzar una nueva partida\neliminará el progreso actual. ¿Continuar?",
+    );
+});
+
+test(
+    "Revolution can display every translation with its bitmap font",
+    { skip: !existsSync(new URL("interface.gz", config.assetsURL)) },
+    async () => {
+        const levels = readLevelMap(await load("levelmap.dat"));
+        const ui = Object.create(RevolutionInterface.prototype);
+        ui.art = readInterface(gunzipSync(await load("interface.gz")), levels);
+        for (const language of await loadLanguages()) {
+            for (const [key, text] of Object.entries(language)) {
+                if (key === "levels" || key === "empty") continue;
+                const label = language.languageName + " / " + key;
+                assert.ok(text.trim(), label);
+                assert.equal(text, text.trim(), label);
+                // Unknown characters fall back to the space glyph.
+                const glyphs = ui.glyphs(text.replaceAll(/[ \n]/g, ""));
+                assert.ok(
+                    glyphs.every((g) => g.width > 0 && g !== ui.art.glyphs[0]),
+                    label,
+                );
+            }
+        }
+    },
+);
+
+test(
+    "Revolution wraps the new game warning above the choices in each language",
+    { skip: !existsSync(new URL("interface.gz", config.assetsURL)) },
+    async () => {
+        const levels = readLevelMap(await load("levelmap.dat"));
+        const art = readInterface(gunzipSync(await load("interface.gz")), levels);
+        const ui = Object.create(RevolutionInterface.prototype);
+        ui.art = art;
+        for (const { confirmNewGame } of await loadLanguages()) {
+            const lines = ui.wrapText(confirmNewGame, 600);
+            assert.equal(lines.join(" "), confirmNewGame.replaceAll("\n", " "));
+            for (const line of lines) {
+                const width = ui.glyphs(line).reduce((sum, glyph) => sum + glyph.width, 0);
+                assert.ok(width <= 600, line);
+            }
+        }
+    },
+);
+
+test(
+    "Revolution uses the original mask, links and save indices for all nodes",
+    { skip: !existsSync(new URL("interface.gz", config.assetsURL)) },
+    async () => {
+        const levels = readLevelMap(await load("levelmap.dat"));
+        const art = readInterface(gunzipSync(await load("interface.gz")), levels);
+        const { nodes, nodeAt, icons } = art;
+        const languages = await loadLanguages();
+        assert.equal(nodes.length, 102);
+        assert.equal(new Set(nodes.map((n) => n.index)).size, 102);
+        assert.equal(icons.length, 10);
+        for (const [i, n] of nodes.entries()) {
+            assert.equal(nodeAt(n.x, n.y), i);
+            assert.ok(languages.every((l) => l.levels[levels[n.index].id]));
+        }
+        assert.equal(nodeAt(-1, 238), -1);
+        assert.equal(nodeAt(0, 0), -1);
+        assert.equal(nodes[11].index, 95);
+        const start = campaignStates(nodes, {});
+        assert.deepEqual(start.slice(0, 3), ["available", "available", "available"]);
+        assert.ok(start.slice(3).every((s) => s === "locked"));
+        const next = campaignStates(nodes, { 0: 1, 95: 2 });
+        assert.deepEqual(next.slice(0, 6), [
+            "cleared",
+            "available",
+            "available",
+            "available",
+            "available",
+            "locked",
+        ]);
+        assert.equal(next[11], "cleared");
+        assert.equal(next[16], "available");
+        assert.equal(next[17], "available");
+    },
+);
+
+test("Revolution only plays the ending once per campaign", () => {
+    const values = new Map();
+    const storage = { getItem: (k) => values.get(k), setItem: (k, v) => values.set(k, v) };
+    recordRescue(config.id, 95, 3, storage);
+    assert.ok(markEndingPlayed(config.id, storage));
+    recordRescue(config.id, 95, 4, storage);
+    assert.ok(!markEndingPlayed(config.id, storage));
+    resetRescues(config.id, storage);
+    assert.deepEqual(JSON.parse(values.get("js-lemmings.progress.revolution")), {
+        version: 1,
+        best: {},
+    });
+});
+
+test(
+    "Revolution nuke stops releases and staggers explosions after five seconds",
+    { skip },
+    async () => {
+        const sim = new Simulation(...(await loadStage(1)));
+        const sounds = [];
+        sim.sound = (n) => sounds.push(n);
+        const [hatch] = sim.hatches;
+        sim.advance(hatch.firstRelease + hatch.interval + 0.01);
+        sim.nuke();
+        sim.advance(4.99);
+        assert.equal(sim.released, 2);
+        assert.ok(sim.lemmings.every((a) => a.action !== Action.EXPLODE));
+        sim.advance(0.02);
+        assert.equal(sim.lemmings[0].action, Action.EXPLODE);
+        assert.notEqual(sim.lemmings[1].action, Action.EXPLODE);
+        sim.advance(0.05);
+        assert.equal(sim.lemmings[1].action, Action.EXPLODE);
+        sim.advance(2);
+        assert.ok(sim.finished);
+        assert.deepEqual(sounds, ["letsgo", "explode", "explode"]);
     },
 );
