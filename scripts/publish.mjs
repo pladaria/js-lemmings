@@ -11,8 +11,10 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 
 const fonts = join(root, "src/engines/revolution/assets/fonts/");
 const movies = join(root, "assets/the-lemmings-chronicles/movie/");
+const oldCredits = join(root, "assets/revolution/credits.mp4");
 
 function includeInSite(path) {
+    if (path === oldCredits) return false;
     // Only the generated atlas and glyph metrics belong in the site.
     if (path.startsWith(fonts)) return path.endsWith(".png") || path.endsWith(".json");
     return !path.startsWith(movies) || !path.endsWith(".fli");

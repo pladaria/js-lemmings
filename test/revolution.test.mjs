@@ -1505,6 +1505,50 @@ test("Revolution levers can disable another lever", { skip }, async () => {
     assert.equal(target.enabled, true);
 });
 
+test("Revolution left-facing bashers open a continuous tunnel for walkers", { skip }, async () => {
+    const stage = await loadStage(47);
+    for (const gravity of [1, -1]) {
+        for (const origin of [40, 0]) {
+            const [sim, actor] = singleWalker(stage, origin + 0.5, 48, gravity);
+            actor.direction = -1;
+            const follower = { ...actor, x: origin + 2 };
+            const cell = (distance, row) =>
+                bodyRow(actor, row) * COLUMNS + ((origin - distance + COLUMNS) % COLUMNS);
+            for (let distance = 1; distance <= 6; distance++)
+                for (let row = 0; row < 4; row++) sim.cells[cell(distance, row)] = SOLID;
+            assert.ok(sim.selectSkill("Bash") && sim.assign(actor));
+            const cycle = actor.work.duration;
+            sim.advance(cycle * 0.12 - 0.001);
+            assert.equal(sim.cells[cell(1, 0)], SOLID);
+            sim.advance(0.001);
+            for (let row = 0; row < 4; row++) assert.equal(sim.cells[cell(1, row)], 0);
+            assert.equal(sim.cells[cell(2, 0)], 0);
+            assert.equal(sim.cells[cell(2, 1)], SOLID);
+            sim.advance(cycle * 2.88);
+            assert.equal(actor.action, Action.BASH);
+            sim.advanceActor(follower, 0.8);
+            assert.equal(follower.direction, -1);
+            assert.equal(follower.x, (origin - 2 + COLUMNS) % COLUMNS);
+            assert.equal(follower.y, 48);
+        }
+    }
+});
+
+test("Revolution bashers cannot skip a protected column", { skip }, async () => {
+    const stage = await loadStage(47);
+    for (const flags of [SOLID | STEEL, SOLID | 8, BLOCKED]) {
+        const [sim, actor] = singleWalker(stage, 40.5, 48);
+        actor.direction = -1;
+        sim.cells[48 * COLUMNS + 39] = flags;
+        sim.cells[48 * COLUMNS + 38] = SOLID;
+        assert.ok(sim.selectSkill("Bash") && sim.assign(actor));
+        sim.advance(actor.work.duration * 0.12);
+        assert.equal(sim.cell(39, 48), flags);
+        assert.equal(sim.cell(38, 48), SOLID);
+        assert.equal(actor.action, Action.WALK);
+    }
+});
+
 test(
     "Revolution original work clips cut the first row at the scheduled stroke",
     { skip },

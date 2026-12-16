@@ -222,7 +222,7 @@ for (const [path, wav] of entries) {
 }
 
 // Convert the CD's Indeo 5 movies once. Keep their original frame size and rate.
-for (const name of ["credits", "frontend", "complete", "failed", "congrats"]) {
+for (const name of ["frontend", "complete", "failed", "congrats"]) {
     execFileSync("ffmpeg", [
         "-loglevel",
         "error",

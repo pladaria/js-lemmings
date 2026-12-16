@@ -92,7 +92,7 @@ export class QuadBatch {
         gl.bindTexture(gl.TEXTURE_2D, texture);
         return texture;
     }
-    uploadMsdf(image, distanceRange) {
+    uploadBitmap(image, distanceRange = 0) {
         const gl = this.gl;
         const texture = this.createTexture();
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);

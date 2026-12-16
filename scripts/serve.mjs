@@ -6,7 +6,9 @@ import { extname, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gamePages, renderGamePage } from "./game-pages.mjs";
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
-const fonts = resolve(root, "src/engines/revolution/assets/fonts") + sep;
+const revolutionAssets = resolve(root, "src/engines/revolution/assets");
+const fonts = resolve(revolutionAssets, "fonts") + sep;
+const images = resolve(revolutionAssets, "images") + sep;
 const types = {
     ".gz": "application/gzip",
     ".med": "application/octet-stream",
@@ -76,7 +78,8 @@ export async function serve(request, response) {
             (file.startsWith(resolve(root, "src/games") + sep) || file.startsWith(fonts))
         )
             type = "application/json; charset=utf-8";
-        if (ext === ".png" && file.startsWith(fonts)) type = "image/png";
+        if (ext === ".png" && (file.startsWith(fonts) || file.startsWith(images)))
+            type = "image/png";
         if (ext === ".txt" && file.startsWith(resolve(root, "assets") + sep))
             type = "text/plain; charset=utf-8";
         const info = file.startsWith(root + sep) && type && (await stat(file));

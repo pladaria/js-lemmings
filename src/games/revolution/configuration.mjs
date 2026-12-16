@@ -5,6 +5,7 @@ export default {
     title: game.title,
     progress: game.progress,
     assetsURL: new URL("../../../assets/revolution/", import.meta.url),
+    creditsURL: new URL("./credits.json", import.meta.url),
     // The language preference is an index. Append new translations to keep existing saves valid.
     locales: ["en", "fr", "de", "it", "es"].map((code) => ({
         code,

@@ -65,6 +65,8 @@ export function startWork(actor, action, animations) {
         steps: 0,
         cut: false,
     };
+    // 0040bfaa keeps the original column separately from the moving grid position.
+    if (action === Action.BASH) actor.work.originX = actor.x;
     if (action === Action.BUILD) actor.age = duration / 16;
 }
 
@@ -110,14 +112,16 @@ function advanceBuilder(sim, actor, work) {
 
 function cut(sim, actor, x, row, forbidden, emitChips) {
     const y = bodyRow(actor, row);
-    if (y < 0 || y >= ROWS) return;
+    if (y < 0 || y >= ROWS) return false;
     const index = y * COLUMNS + wrap(x);
     const flags = sim.cells[index];
     if (flags & (STEEL | forbidden | BLOCKED)) {
         sim.sound?.(actor.action === Action.MINE ? "minemetal" : "scrape", actor);
+        // 0040c0af reports the obstruction after the whole column is checked.
+        if (actor.action === Action.BASH) return true;
         if (flags & BLOCKED) actor.direction *= -1;
         change(actor, Action.WALK);
-    } else if (flags & SOLID) {
+    } else if (actor.action === Action.BASH ? flags : flags & SOLID) {
         if (emitChips) {
             breakTerrain(sim, x, y, actor.direction);
             if (actor.action === Action.BASH) sim.sound?.("mine", actor);
@@ -126,6 +130,7 @@ function cut(sim, actor, x, row, forbidden, emitChips) {
         actor.work.cut = true;
         sim.terrainRevision++;
     }
+    return false;
 }
 
 function cutFloor(sim, actor) {
@@ -188,8 +193,22 @@ function bash(sim, actor, work, row) {
     const { direction } = actor;
     const x = Math.floor(actor.x) + direction;
     const forbidden = direction > 0 ? NO_RIGHT : NO_LEFT;
-    cut(sim, actor, x, row, forbidden, row === 0 || row === 3);
-    if (!work.cut && row === 0 && work.steps >= 2) change(actor, Action.WALK);
+    // 0040c357 sweeps intervening columns before the first successful cut
+    // of each cycle. Moving left by 2/13 before the first hit can skip a cell.
+    if (!work.cut) {
+        const distance = wrap((x - work.originX) * direction);
+        for (let i = 1; i < distance; i++) {
+            const column = wrap(work.originX + i * direction);
+            let blocked = false;
+            for (let offset = 0; offset < 4; offset++) {
+                if (cut(sim, actor, column, row + offset, forbidden, offset === 0 || offset === 3))
+                    blocked = true;
+            }
+            if (blocked) return change(actor, Action.WALK);
+        }
+    }
+    const blocked = cut(sim, actor, x, row, forbidden, row === 0 || row === 3);
+    if (blocked || (!work.cut && row === 0 && work.steps >= 2)) change(actor, Action.WALK);
 }
 
 function advanceBasher(sim, actor, work) {

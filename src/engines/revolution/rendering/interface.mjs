@@ -128,7 +128,7 @@ export class RevolutionInterface {
         for (const [name, image] of this.art.images) {
             if (name === "^FONT" && this.font) {
                 const { image: atlas, metrics } = this.font;
-                this.images.set(name, this.batch.uploadMsdf(atlas, metrics.atlas.distanceRange));
+                this.images.set(name, this.batch.uploadBitmap(atlas, metrics.atlas.distanceRange));
             } else {
                 this.images.set(name, this.batch.upload(image, name === "^FONT"));
             }

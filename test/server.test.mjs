@@ -70,16 +70,25 @@ test("static routing serves the complete project and refuses paths outside it", 
     assert.equal((await request("/%2e%2e%2fdos/lemmings/vgalemmi.exe")).status, 404);
 });
 
-test("Revolution serves the generated font without exposing the source files", async () => {
-    const dir = "/src/engines/revolution/assets/fonts/";
-    const atlas = await request(dir + "hobo.png");
-    assert.equal(atlas.headers["Content-Type"], "image/png");
-    const metrics = await request(dir + "hobo.json");
-    assert.match(metrics.headers["Content-Type"], /application\/json/);
-    assert.equal(JSON.parse(metrics.body).atlas.type, "msdf");
-    for (const file of ["hobo.ttf", "ffonts.net.txt"]) {
-        assert.equal((await request(dir + file)).status, 404);
+test("Revolution serves the opening logos as PNGs", async () => {
+    for (const name of ["take-2-interactive", "tarantula-studios", "psygnosis"]) {
+        const image = await request(`/src/engines/revolution/assets/images/${name}.png`);
+        assert.equal(image.status, 200);
+        assert.equal(image.headers["Content-Type"], "image/png");
     }
+});
+
+test("Revolution serves generated fonts without exposing the source files", async () => {
+    const dir = "/src/engines/revolution/assets/fonts/";
+    for (const name of ["hobo", "pt-serif", "roboto"]) {
+        const atlas = await request(dir + name + ".png");
+        assert.equal(atlas.headers["Content-Type"], "image/png");
+        const metrics = await request(dir + name + ".json");
+        assert.match(metrics.headers["Content-Type"], /application\/json/);
+        assert.equal(JSON.parse(metrics.body).atlas.type, "msdf");
+        assert.equal((await request(dir + name + ".ttf")).status, 404);
+    }
+    assert.equal((await request(dir + "ffonts.net.txt")).status, 404);
 });
 
 test("each implemented game has a direct HTML entry and a canonical directory URL", async () => {

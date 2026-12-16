@@ -17,6 +17,9 @@ test("the published site contains game HTML entries that work under a project pr
     const directory = await mkdtemp(join(tmpdir(), "lemmings-page-entries-"));
     try {
         await prepareSite(directory);
+        await assert.rejects(readFile(join(directory, "assets/revolution/credits.mp4")), {
+            code: "ENOENT",
+        });
         const fonts = "src/engines/revolution/assets/fonts";
         const source = new URL("../" + fonts + "/", import.meta.url);
         const files = await readdir(source).catch((error) => {
@@ -58,6 +61,8 @@ test("the published site contains game HTML entries that work under a project pr
         }
         for (const name of [
             "src/engines/chronicles/game.mjs",
+            "src/games/revolution/credits.json",
+            "src/engines/revolution/assets/images/psygnosis.png",
             "assets/the-lemmings-chronicles/levels/level001.dat",
             "assets/the-lemmings-chronicles/audio/gravis/tune002.hmi",
             "assets/the-lemmings-chronicles/audio/gravis/bd1.pat",

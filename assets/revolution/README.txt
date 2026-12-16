@@ -28,5 +28,6 @@ append its language code to the locales list in configuration.mjs.
 
 music/ and sounds/ contain the 13 tracks and 60 effects encoded as Ogg Opus. The menu uses
 lemming01.opus. Levels loop a random track from lemming02.opus through lemming13.opus.
-The five AVI movies referenced by the patched game are converted to H.264 MP4 with AAC audio
-where present. Keep the CD movies in win/revolution-2000/ when running the extractor.
+WebGL2 draws the opening logos and credits from src/engines/revolution/assets/ and
+src/games/revolution/credits.json. The extractor converts FRONTEND.AVI, COMPLETE.AVI,
+FAILED.AVI and CONGRATS.AVI to H.264 MP4 with AAC audio where present.

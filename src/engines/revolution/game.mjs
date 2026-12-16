@@ -14,12 +14,8 @@ import {
     VIEW_DISTANCE,
     perspective,
 } from "./rendering/renderer.mjs";
-
-async function fetchResource(url, signal) {
-    const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error("Cannot load " + url + " (" + response.status + ")");
-    return response;
-}
+import { OpeningCredits, CREDITS_DURATION } from "./rendering/credits.mjs";
+import { fetchResource, loadBundle, loadCredits, loadHobo } from "./resources/assets.mjs";
 
 // The Windows camera uses a 640 x 480 reference viewport (0045c67c).
 const VIEWPORT_HEIGHT = 480;
@@ -29,33 +25,6 @@ const MAX_FRAME_SECONDS = 0.1; // 0045d7c7, before fast-forward repeats the simu
 const MIN_HEIGHT = -10.5;
 const MAX_HEIGHT = 47.5;
 const clamp = (x, low, high) => Math.max(low, Math.min(x, high));
-
-async function loadBundle(url, signal) {
-    const response = await fetchResource(url, signal);
-    const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
-    return new Uint8Array(await new Response(stream).arrayBuffer());
-}
-
-async function loadHobo(signal) {
-    const directory = new URL("./assets/fonts/", import.meta.url);
-    try {
-        const [metrics, png] = await Promise.all([
-            fetchResource(new URL("hobo.json", directory), signal).then((r) => r.json()),
-            fetchResource(new URL("hobo.png", directory), signal).then((r) => r.blob()),
-        ]);
-        // The three channels represent distances, so preserve the encoded values.
-        const image = await createImageBitmap(png, { colorSpaceConversion: "none" });
-        if (image.width !== metrics.atlas.width || image.height !== metrics.atlas.height) {
-            image.close();
-            throw new Error("Hobo atlas dimensions do not match its metrics");
-        }
-        return { metrics, image };
-    } catch (error) {
-        if (signal.aborted) throw error;
-        console.warn("Unable to load Hobo, using the original Revolution font.", error);
-        return null;
-    }
-}
 
 export class RevolutionGame {
     constructor(canvas, { definition, onExit, onError, musicVolume = 0.5, effectsVolume = 1 }) {
@@ -94,7 +63,7 @@ export class RevolutionGame {
         if (valid(settings?.music) && valid(settings.effects))
             this.volumes = { music: settings.music, effects: settings.effects };
         this.audio = new RevolutionAudio(assetsURL, signal, this.volumes);
-        const [map, art, languages, font] = await Promise.all([
+        const [map, art, languages, font, credits] = await Promise.all([
             fetchResource(new URL("levelmap.dat", assetsURL), signal).then((response) =>
                 response.arrayBuffer(),
             ),
@@ -106,9 +75,11 @@ export class RevolutionGame {
                 }),
             ),
             this.definition.graphics.font === "hobo" ? loadHobo(signal) : null,
+            loadCredits(this.definition.creditsURL, signal),
         ]);
         if (signal.aborted) {
             font?.image.close();
+            credits?.close();
             return;
         }
         this.levels = readLevelMap(new Uint8Array(map));
@@ -126,8 +97,24 @@ export class RevolutionGame {
         this.installInput();
         this.listen(this.video, "ended", () => this.endMovie());
         this.listen(this.video, "error", () => this.endMovie());
-        // WinMain plays these two files in order, then opens screen 7.
-        this.movie("credits", () => this.movie("frontend", () => this.show(Screen.MAIN)));
+        // WinMain plays the silent credits before FRONTEND.AVI, then opens screen 7.
+        const intro = () => this.movie("frontend", () => this.show(Screen.MAIN));
+        if (credits) this.playCredits(credits, intro);
+        else intro();
+    }
+    playCredits(assets, after) {
+        this.show(Screen.MOVIE);
+        this.afterMovie = after;
+        this.credits = new OpeningCredits(this.gl, assets);
+        let start;
+        const drawFrame = (now) => {
+            start ??= now;
+            const elapsed = (now - start) / 1000;
+            if (elapsed >= CREDITS_DURATION) return this.endMovie();
+            if (!this.gl.isContextLost()) this.credits.draw(elapsed);
+            this.movieFrame = requestAnimationFrame(drawFrame);
+        };
+        this.movieFrame = requestAnimationFrame(drawFrame);
     }
     movie(name, after) {
         this.audio.track(null);
@@ -165,6 +152,12 @@ export class RevolutionGame {
         next();
     }
     stopMovie() {
+        if (this.credits) {
+            cancelAnimationFrame(this.movieFrame);
+            this.credits.destroy();
+            this.credits = null;
+            return;
+        }
         const video = this.video;
         if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(this.movieFrame);
         else cancelAnimationFrame(this.movieFrame);
@@ -714,6 +707,7 @@ export class RevolutionGame {
         this.listen(canvas, "webglcontextrestored", () => {
             try {
                 this.ui.restore();
+                this.credits?.restore();
                 if (this.world) this.createRenderer();
                 if (this.screen === Screen.PLAY) this.invalidate();
                 else if (this.screen !== Screen.MOVIE) this.ui.drawMenu(this);
@@ -938,7 +932,7 @@ export class RevolutionGame {
         this.lifecycle.abort();
         this.pending?.abort();
         this.afterMovie = null;
-        if (this.video?.hasAttribute("src")) this.stopMovie();
+        if (this.credits || this.video?.hasAttribute("src")) this.stopMovie();
         this.ui?.destroy();
         this.audio?.destroy();
         this.canvas.style.cursor = "";
