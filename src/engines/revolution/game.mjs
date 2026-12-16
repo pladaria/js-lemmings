@@ -2,6 +2,7 @@ import { JsonStore } from "../../platform/storage.mjs";
 import { readInterface, campaignStates } from "./resources/interface.mjs";
 import { RevolutionInterface, Screen, interfacePoint, skillAt } from "./rendering/interface.mjs";
 import { RevolutionAudio, levelTrack } from "./audio.mjs";
+import { entryView, ENTRY_END, ENTRY_TURN_END } from "./rendering/camera.mjs";
 import { Simulation, SKILLS } from "./simulation.mjs";
 import { actorFiles, readActors, readImpact, readSceneryAssets } from "./resources/sprites.mjs";
 import { readRescues, resetRescues, recordRescue, markEndingPlayed } from "./progress.mjs";
@@ -24,6 +25,7 @@ async function fetchResource(url, signal) {
 const VIEWPORT_HEIGHT = 480;
 const ZOOM_MARGIN_Y = 130;
 const ZOOM_RANGE_X = 320 - 230;
+const MAX_FRAME_SECONDS = 0.1; // 0045d7c7, before fast-forward repeats the simulation.
 const MIN_HEIGHT = -10.5;
 const MAX_HEIGHT = 47.5;
 const clamp = (x, low, high) => Math.max(low, Math.min(x, high));
@@ -63,6 +65,7 @@ export class RevolutionGame {
         this.onError = onError;
         this.lifecycle = new AbortController();
         this.keys = new Set();
+        this.entryTime = ENTRY_END;
         this.controls = { showNames: true, reversed: false, mode: CursorMode.FREE };
         this.volumes = { music: musicVolume, effects: effectsVolume };
     }
@@ -435,7 +438,7 @@ export class RevolutionGame {
     togglePause() {
         if (!this.simulation || this.simulation.finished) return;
         this.paused = !this.paused;
-        this.audio.pauseMusic(this.paused);
+        if (this.entryTime >= ENTRY_END) this.audio.pauseMusic(this.paused);
         this.lastFrame = null;
         this.invalidate();
     }
@@ -445,12 +448,15 @@ export class RevolutionGame {
         this.paused = false;
         this.skillTime = 0;
         this.skillLabelTime = -Infinity;
-        this.endDelay = 0;
         this.nukeClick = null;
-        this.audio.track(levelTrack());
+        this.entryTime = 0;
+        this.audio.track(levelTrack(), true);
         this.resetView();
-        this.audio.setStage(this.world.vertices, this.camera);
+        this.audio.setStage(this.world.vertices, this.view);
         this.show(Screen.PLAY);
+    }
+    get view() {
+        return entryView(this.camera, this.entryTime);
     }
     get fastForward() {
         return this.keyFast || this.fastPointer != null || this.rightPointer != null;
@@ -458,23 +464,30 @@ export class RevolutionGame {
     updateSimulation(dt) {
         const sim = this.simulation;
         if (this.paused) return;
-        if (!sim.finished) {
-            const saved = sim.saved;
-            // The patched game runs seven updates per frame while slot 8 is held (004b15f8).
-            const cycles = this.fastForward ? 7 : 1;
-            for (let i = 0; i < cycles && !sim.finished; i++) sim.advance(dt);
-            if (sim.saved !== saved && sim.saved >= sim.level.required)
-                recordRescue(this.definition.id, this.index, sim.saved);
-        } else {
-            sim.advanceEffects(dt);
-            this.endDelay += dt;
-            if (this.endDelay >= 1) {
-                const success = sim.saved >= sim.level.required;
-                this.movie(success ? "complete" : "failed", () =>
-                    this.show(success ? Screen.SUCCESS : Screen.FAILURE),
-                );
-                return;
+        // The view advances once per frame even when gameplay runs seven times.
+        if (this.entryTime < ENTRY_END) {
+            const before = this.entryTime;
+            this.entryTime += dt;
+            // Each entrance calls Letsgo when the camera finishes its turn (00425a75).
+            if (before < ENTRY_TURN_END && this.entryTime >= ENTRY_TURN_END) {
+                sim.hatches.forEach(() => this.audio.effect("letsgo"));
             }
+            if (this.entryTime >= ENTRY_END) this.audio.pauseMusic(false);
+        }
+        const saved = sim.saved;
+        // The patched game runs seven updates per frame while slot 8 is held (004b15f8).
+        const cycles = this.fastForward ? 7 : 1;
+        for (let i = 0; i < cycles && !sim.resultsReady; i++) sim.advance(dt);
+        const rescued = sim.result?.saved ?? sim.saved;
+        if (rescued > saved && rescued >= sim.level.required) {
+            recordRescue(this.definition.id, this.index, rescued);
+        }
+        if (sim.resultsReady) {
+            const { success } = sim.result;
+            this.movie(success ? "complete" : "failed", () =>
+                this.show(success ? Screen.SUCCESS : Screen.FAILURE),
+            );
+            return;
         }
         this.invalidate();
     }
@@ -555,7 +568,7 @@ export class RevolutionGame {
         this.aim = null;
         this.camera ??= {};
         Object.assign(this.camera, {
-            column: this.simulation?.hatches[0].x ?? 80,
+            column: this.world?.gameplay.initialColumn ?? this.simulation?.hatches[0].x ?? 80,
             height: 0,
             distance: VIEW_DISTANCE,
         });
@@ -680,7 +693,7 @@ export class RevolutionGame {
             this.device = this.renderer?.pickDevice(
                 this.aim ?? this.pointer,
                 this.simulation,
-                this.camera,
+                this.view,
             );
             const base = this.pickActor() ? "_CURLEM" : "_CURNOLEM";
             const suffix = this.direction < 0 ? "LEFT" : this.direction > 0 ? "RIGHT" : "";
@@ -787,6 +800,13 @@ export class RevolutionGame {
             // With another button held, a press or release arrives as pointermove.
             if (event.button === 2 && event.buttons & 2) holdRight(event.pointerId);
             else if (event.button >= 0) release(event, event.buttons);
+            if (this.entryTime < ENTRY_TURN_END) {
+                if (this.drag?.id === event.pointerId) {
+                    this.drag.x = event.clientX;
+                    this.drag.y = event.clientY;
+                }
+                return;
+            }
             const slot = skillAt(x, y);
             if (slot !== this.hoverSlot) {
                 this.hoverSlot = slot;
@@ -827,7 +847,7 @@ export class RevolutionGame {
             event.preventDefault();
             if (this.screen !== Screen.PLAY) return;
             const unit = event.deltaMode === 0 ? 0.08 : 3;
-            if (event.deltaX) this.move(event.deltaX * unit, 0);
+            if (event.deltaX && this.entryTime >= ENTRY_TURN_END) this.move(event.deltaX * unit, 0);
             if (event.deltaY)
                 this.setZoom(event.deltaY < 0, { x: event.clientX, y: event.clientY });
         });
@@ -860,9 +880,9 @@ export class RevolutionGame {
                     else this.assign();
                 }
             } else if (event.key === "Home") this.resetView();
-            else if (event.key === "PageDown") this.changeLevel(this.index + 1);
-            else if (event.key === "PageUp") this.changeLevel(this.index - 1);
-            else if (
+            else if (globalThis.__DEV__ === true && ["PageDown", "PageUp"].includes(event.key)) {
+                this.changeLevel(this.index + (event.key === "PageDown" ? 1 : -1));
+            } else if (
                 ["ArrowLeft", "ArrowRight", "Numpad4", "Numpad6", "ShiftLeft"].includes(event.code)
             ) {
                 this.keys.add(event.code);
@@ -889,15 +909,16 @@ export class RevolutionGame {
         if (this.frame || !this.renderer || this.screen !== Screen.PLAY) return;
         this.frame = requestAnimationFrame((time) => {
             this.frame = null;
-            const dt = Math.min(0.25, (time - (this.lastFrame ?? time)) / 1000);
+            const dt = Math.min(MAX_FRAME_SECONDS, (time - (this.lastFrame ?? time)) / 1000);
             this.lastFrame = time;
             this.updateSimulation(dt);
             if (this.screen !== Screen.PLAY) return;
             if (this.turn) this.advanceTurn(dt);
             const rotate = Number(this.keys.has("Numpad6")) - Number(this.keys.has("Numpad4"));
             if (rotate) this.move(rotate * dt * 50 * (this.keys.has("ShiftLeft") ? 3 : 1), 0);
-            this.audio.updatePositions();
-            this.renderer?.draw(this.camera, this.simulation);
+            const view = this.view;
+            this.audio.updatePositions(view);
+            this.renderer?.draw(view, this.simulation);
             this.updateCursor();
             if (this.ratePointer && !this.device?.hatch) this.ratePointer = null;
             if (this.ratePointer) {

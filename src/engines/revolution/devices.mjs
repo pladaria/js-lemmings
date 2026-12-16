@@ -10,6 +10,7 @@ import {
 } from "./actions.mjs";
 
 const EXIT_DISTANCE = 6;
+const PORTAL_INSET = 0.1;
 const BOOST_SECONDS = 5;
 
 function contains(box, x, y) {
@@ -72,6 +73,7 @@ export function checkDevices(sim, actor) {
             target,
             x: actor.x,
             y: actor.y,
+            depth: actor.depth,
             scale: 1,
             entryTime: 4 * animations[source.entry].duration,
             exitTime: 4 * animations[target.exit].duration,
@@ -92,14 +94,13 @@ export function advanceTransfer(sim, actor, seconds) {
     const end = exitStart + exitTime;
     actor.age += seconds;
     const offset = (actor.gravity < 0 ? BODY_HEIGHT : 0) + 2;
-    if (actor.age < entryTime) {
+    if (actor.age < exitStart) {
         const lift = Math.min(1, (2 * actor.age) / entryTime);
-        transfer.scale = Math.min(1, 2 * (1 - actor.age / entryTime));
+        transfer.scale = Math.max(0, Math.min(1, 2 * (1 - actor.age / entryTime)));
         actor.y = transfer.y + (source.y + offset - transfer.y) * lift;
+        actor.depth = transfer.depth + (source.depth - PORTAL_INSET - transfer.depth) * lift;
         actor.x = source.x + (transfer.x - source.x) * transfer.scale;
-    } else if (actor.age < exitStart) {
-        transfer.scale = 0;
-        transfer.beam = null;
+        if (actor.age >= entryTime) transfer.beam = null;
     } else {
         const progress = Math.min(1, (actor.age - exitStart) / exitTime);
         // 00434aef uses the source portal for both sounds, including arrival.
@@ -111,6 +112,7 @@ export function advanceTransfer(sim, actor, seconds) {
         actor.action = target.exit;
         actor.x = wrap(target.x + actor.direction * EXIT_DISTANCE * progress);
         actor.y = target.y + offset;
+        actor.depth = target.depth - PORTAL_INSET;
         if (actor.age + 1e-9 >= end) {
             const remaining = Math.max(0, actor.age - end);
             actor.x = wrap(target.x + actor.direction * EXIT_DISTANCE);

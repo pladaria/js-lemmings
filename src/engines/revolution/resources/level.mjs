@@ -214,6 +214,7 @@ function readHatch(reader, model) {
     reader.position += 56;
     const species = reader.word();
     const { position: p, data } = reader;
+    reader.position += 23;
     return {
         species,
         openingDuration: data.getUint8(p + 18) ? 0 : model.duration,
@@ -495,7 +496,7 @@ function readGates(reader) {
 export function readGameplay(bytes, text = decoder.decode(bytes)) {
     const reader = new Reader(bytes);
     const { paths, enemies, schools } = readInitialState(reader, text);
-    let exitEnd;
+    let exitEnd, hatchEnd;
     const models = [],
         hatches = [],
         levers = [],
@@ -547,7 +548,12 @@ export function readGameplay(bytes, text = decoder.decode(bytes)) {
         if (model.path.startsWith("Entrance") || model.path.startsWith("Exit")) {
             model.lightOrigin = model.position;
         }
-        if (model.path.startsWith("Entrance")) hatches.push(readHatch(reader, model));
+        if (model.path.startsWith("Entrance")) {
+            hatches.push(readHatch(reader, model));
+            // 004487d0 is followed by the initial camera's entrance index.
+            // Only the word after the last entrance belongs to the camera.
+            hatchEnd = reader.position;
+        }
         if (model.path.startsWith("Exit")) {
             reader.position++;
             const exit = bounds(reader);
@@ -582,11 +588,14 @@ export function readGameplay(bytes, text = decoder.decode(bytes)) {
     const ids = new Set(portals.map((portal) => portal.id));
     if (portals.some((portal) => !ids.has(portal.destination)))
         throw new Error("Missing teleporter destination");
+    reader.position = hatchEnd;
+    const initialColumn = hatches[reader.word()]?.position.x ?? COLUMNS / 2;
     reader.position = exitEnd;
     const gates = readGates(reader);
     const water = readWater(reader, text);
     return {
         hatches,
+        initialColumn,
         enemies,
         schools,
         lights,

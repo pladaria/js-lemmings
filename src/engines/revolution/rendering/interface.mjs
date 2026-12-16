@@ -2,7 +2,7 @@ import { hoboGlyphs } from "./font.mjs";
 import { QuadBatch } from "./quads.mjs";
 import { SHEET_COLUMNS, SHEET_SIZE } from "../resources/sprites.mjs";
 import { SKILLS } from "../simulation.mjs";
-import { VIEW_DISTANCE } from "./camera.mjs";
+import { VIEW_DISTANCE, ENTRY_END, ENTRY_TURN_END } from "./camera.mjs";
 import { WEASEL } from "../actions.mjs";
 
 export const Screen = Object.freeze({
@@ -171,7 +171,16 @@ export class RevolutionInterface {
         }
         return lines;
     }
-    text(value, x, y, color = WHITE, align = "center", scale = 1) {
+    text(
+        value,
+        x,
+        y,
+        color = WHITE,
+        align = "center",
+        scale = 1,
+        scaleY = scale,
+        additive = false,
+    ) {
         // drawFontText (004404da) positions one textured quad per glyph.
         const letters = this.glyphs(value);
         const width = letters.reduce((w, g) => w + g.width, 0) * scale;
@@ -185,16 +194,17 @@ export class RevolutionInterface {
                 this.batch.draw(
                     font,
                     x + g.left * scale,
-                    y + g.top * scale,
+                    y + g.top * scaleY,
                     g.drawWidth * scale,
-                    g.drawHeight * scale,
+                    g.drawHeight * scaleY,
                     g.source,
                     color,
+                    additive,
                 );
             } else if (g.height) {
-                const h = g.height * scale;
-                if (g.inverted) this.batch.draw(font, x + w, y + h, -w, -h, g, color);
-                else this.batch.draw(font, x, y, w, h, g, color);
+                const h = g.height * scaleY;
+                if (g.inverted) this.batch.draw(font, x + w, y + h, -w, -h, g, color, additive);
+                else this.batch.draw(font, x, y, w, h, g, color, additive);
             }
             x += w;
         }
@@ -217,7 +227,7 @@ export class RevolutionInterface {
             (screen === Screen.AUDIO && game.audioReturn === Screen.PAUSE);
         // A menu redraw needs a fresh scene underneath it. WebGL discards the
         // previous drawing buffer after presentation, even while the game is paused.
-        if (playing) game.renderer?.draw(game.camera, sim);
+        if (playing) game.renderer?.draw(game.view, sim);
         batch.begin(!playing);
         if (playing) {
             this.drawHud(game);
@@ -242,7 +252,7 @@ export class RevolutionInterface {
             const title = screen === Screen.SUCCESS ? strings.success : strings.failure;
             title.split("\n").forEach((line, i) => this.text(line, center, 220 + i * 29, RED));
             this.text(strings.needed + " " + sim.level.required, center, 280, RED);
-            this.text(strings.rescued + " " + sim.saved, center, 310, RED);
+            this.text(strings.rescued + " " + (sim.result?.saved ?? sim.saved), center, 310, RED);
         }
         const audio = screen === Screen.AUDIO;
         const top = playing ? 100 : (starts[screen] ?? 320);
@@ -335,7 +345,29 @@ export class RevolutionInterface {
     drawGameplay(game) {
         this.batch.begin();
         this.drawHud(game);
+        this.drawEntryMessage(game);
         this.batch.end();
+    }
+    // 0045df65 stretches the complete localized line into a 4:1 rectangle.
+    drawEntryMessage({ entryTime, strings }) {
+        if (entryTime < ENTRY_TURN_END - 1 || entryTime >= ENTRY_END) return;
+        const shrink = Math.max(0, ENTRY_TURN_END - entryTime) ** 2;
+        const width = 320 + 2 * Math.trunc(3040 * shrink);
+        const height = 80 + 2 * Math.trunc(760 * shrink);
+        const alpha = Math.min(1, ENTRY_END - entryTime);
+        const lineWidth = this.glyphs(strings.letsGo).reduce((w, g) => w + g.width, 0);
+        this.text(
+            strings.letsGo,
+            this.width / 2 - width / 2,
+            220 - height / 2,
+            // Match the cyan produced when 00472db9 reads 0x0fff as RGB555.
+            [1 / 15, 1, 1, alpha],
+            "left",
+            width / lineWidth,
+            height / this.art.lineHeight,
+            // 0045e0b8 switches to SRC_ALPHA + ONE only during the fade.
+            alpha < 1,
+        );
     }
     drawHud({
         simulation: sim,

@@ -3,6 +3,8 @@ import { once } from "node:events";
 import { Writable } from "node:stream";
 import { test } from "node:test";
 
+import { readFile } from "node:fs/promises";
+import { gamePages, renderGamePage } from "../scripts/game-pages.mjs";
 import { serve } from "../scripts/serve.mjs";
 
 async function request(url, headers = {}) {
@@ -23,6 +25,18 @@ async function request(url, headers = {}) {
     await finished;
     return response;
 }
+
+test("only the development server marks the selector and game pages as DEV", async () => {
+    const template = await readFile(new URL("../index.html", import.meta.url), "utf8");
+    assert.doesNotMatch(template, /__DEV__/);
+    for (const game of gamePages) assert.doesNotMatch(renderGamePage(template, game), /__DEV__/);
+    for (const path of ["/", "/index.html", "/revolution/", "/revolution/index.html"]) {
+        const { body, headers } = await request(path);
+        assert.match(body, /<script>window\.__DEV__ = true;<\/script>.*<\/head>/);
+        assert.equal(headers["Content-Length"], Buffer.byteLength(body));
+    }
+});
+
 test("static routing serves the complete project and refuses paths outside it", async () => {
     const root = await request("/");
     assert.match(root.body, /type="module"/);

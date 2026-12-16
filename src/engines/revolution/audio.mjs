@@ -14,7 +14,7 @@ export function soundLevels(point, { column, height, distance }) {
     const { side, depth } = projectPoint(...point, angle, eye, distance);
     // 004375d0 gives the near half of the depth range full volume.
     const z = (depth * 0.3) / 640;
-    const fraction = distance === VIEW_DISTANCE ? (z - 0.15) / 0.07 : (z - 0.06) / 0.06;
+    const fraction = distance >= VIEW_DISTANCE ? (z - 0.15) / 0.07 : (z - 0.06) / 0.06;
     const volume = Math.max(0.5, Math.min(1, 1.5 - fraction));
     const pan = Math.max(-1, Math.min(1, (side * horizontalScale) / (80 * volume)));
     // DirectSound uses hundredths of a decibel. Panning reduces only the
@@ -81,14 +81,14 @@ export class RevolutionAudio {
         this.source = null;
         if (!paused && this.buffer) this.source = this.play(this.buffer, this.music, true);
     }
-    async track(number) {
+    async track(number, paused = false) {
         if (!this.context) return;
         if (this.number === number) {
-            if (this.paused) this.pauseMusic(false);
+            if (this.paused !== paused) this.pauseMusic(paused);
             return;
         }
         this.buffer = null;
-        this.paused = false;
+        this.paused = paused;
         this.number = number;
         this.pending?.abort();
         this.source?.stop();
@@ -163,7 +163,8 @@ export class RevolutionAudio {
         const levels = soundLevels(point, camera);
         for (let i = 0; i < 2; i++) channels[i].value = levels[i];
     }
-    updatePositions() {
+    updatePositions(camera) {
+        this.stage.camera = camera;
         for (const voice of this.voices) {
             if (voice.channels) this.position(voice);
         }

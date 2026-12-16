@@ -11,33 +11,24 @@ export function waterMesh(sections, elapsed) {
         const { depth, color, corners } = section;
         if (depth <= 0) continue;
         const tint = color.map((value) => value / 255);
-        const base = (index) => [...corners[index].base, ...tint];
-        const surface = corners.map(({ base, axis }, index) => {
-            const { height, highlight } = waveEdge(
-                section,
-                Number(index === 1 || index === 2),
-                elapsed,
-            );
-            return [
-                ...base.map((value, i) => value + axis[i] * height),
-                ...tint.map((value) => value + (1 - value) * highlight),
-            ];
+        // The first PolyList uses a single flat color for the front. 0042b22d
+        // changes the vertex colors of the second list (the surface) only.
+        const edges = [0, 1].map((edge) => {
+            const { height, highlight } = waveEdge(section, edge, elapsed);
+            const surfaceTint = tint.map((value) => value + (1 - value) * highlight);
+            return { height, surfaceTint };
         });
-        const [left, right, innerRight, innerLeft] = surface;
-        vertices.push(
-            ...base(1),
-            ...base(0),
-            ...left,
-            ...base(1),
-            ...left,
-            ...right,
-            ...left,
-            ...innerLeft,
-            ...right,
-            ...right,
-            ...innerLeft,
-            ...innerRight,
-        );
+        const surface = corners.map(({ base, axis }, index) => {
+            const { height, surfaceTint } = edges[Number(index === 1 || index === 2)];
+            const point = base.map((value, i) => value + axis[i] * height);
+            return { point, surfaceTint };
+        });
+        const [left, right] = surface;
+        const front = [corners[1].base, corners[0].base, left.point, right.point];
+        for (const i of [0, 1, 2, 0, 2, 3]) vertices.push(...front[i], ...tint);
+        for (const i of [0, 3, 1, 1, 3, 2]) {
+            vertices.push(...surface[i].point, ...surface[i].surfaceTint);
+        }
     }
     return new Float32Array(vertices);
 }

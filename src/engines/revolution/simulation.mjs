@@ -80,6 +80,8 @@ const STEP_SPEED = 5;
 const FALL_SPEED = 20;
 const LETHAL_DROP = 30;
 const OPEN_AFTER = 10;
+// 00445478 changes screen once the seven-second timer drops below one.
+const RESULTS_DELAY = 6;
 // 00425a75 starts the countdown with the unused time from the opening clip.
 const RELEASE_DELAY = 1.3;
 function motionSpeed(action) {
@@ -171,7 +173,13 @@ export class Simulation {
         this.released = 0;
         this.saved = 0;
         this.elapsed = 0;
-        this.finished = false;
+        this.result = null;
+    }
+    get finished() {
+        return this.result !== null;
+    }
+    get resultsReady() {
+        return this.finished && this.elapsed + EPSILON >= this.result.showAt;
     }
     get animating() {
         return (
@@ -185,7 +193,7 @@ export class Simulation {
     advanceEffects(dt) {
         advanceBalloons(this, dt);
         // Flocking forces in the original are per update, not per second.
-        if (this.schools.length && !this.finished) {
+        if (this.schools.length) {
             this.swimTime += dt;
             while (this.swimTime + EPSILON >= 1 / 60) {
                 for (const school of this.schools) advanceSchool(school, 1 / 60);
@@ -333,19 +341,15 @@ export class Simulation {
     // A terrain event affects every walker, including those released during a long
     // frame. Stop the whole simulation at each event before spending the rest of dt.
     advance(seconds) {
-        if (this.finished) {
-            this.advanceEffects(seconds);
-            return;
-        }
         const end = this.elapsed + seconds;
-        const until = Math.min(this.level.seconds, end);
-        while (!this.finished && until - this.elapsed > EPSILON) {
-            let due = this.nextBlast ?? Infinity;
+        while (!this.resultsReady && end - this.elapsed > EPSILON) {
+            const deadline = this.result?.showAt ?? this.level.seconds;
+            let due = Math.min(this.nextBlast ?? Infinity, deadline);
             for (const hatch of this.hatches) {
                 if (hatch.released < hatch.count) due = Math.min(due, hatch.nextRelease);
             }
             for (const deadline of this.crumbling.values()) due = Math.min(due, deadline);
-            let dt = Math.min(until, due) - this.elapsed;
+            let dt = Math.min(end, due) - this.elapsed;
             for (const actor of this.lemmings) {
                 if (actor.boarding) {
                     dt = Math.min(dt, 1 - actor.age);
@@ -443,7 +447,6 @@ export class Simulation {
             for (const hatch of this.hatches) {
                 if (hatch.released === hatch.count || hatch.nextRelease > this.elapsed + EPSILON)
                     continue;
-                if (!this.released) this.sound?.("letsgo");
                 this.lemmings.push(spawn(hatch));
                 this.released++;
                 hatch.released++;
@@ -460,13 +463,21 @@ export class Simulation {
             }
             this.lemmings = this.lemmings.filter((actor) => !actor.removed);
             advanceBalloons(this, 0);
+            // The result is fixed on timeout or when the last friendly actor leaves.
+            // Objects, actors and the balloon continue moving until the movie starts.
+            if (this.finished) continue;
             if (this.level.seconds - this.elapsed < EPSILON) this.elapsed = this.level.seconds;
-            this.finished =
-                !this.remaining ||
-                ((this.nukeTime != null || this.released === this.total) &&
-                    this.lemmings.every((actor) => actor.species === WEASEL));
+            const empty =
+                (this.nukeTime != null || this.released === this.total) &&
+                this.lemmings.every((actor) => actor.species === WEASEL);
+            if (!this.remaining || empty) {
+                this.result = {
+                    saved: this.saved,
+                    success: this.saved >= this.level.required,
+                    showAt: this.elapsed + RESULTS_DELAY,
+                };
+            }
         }
-        if (this.finished && end > this.elapsed) this.advanceEffects(end - this.elapsed);
     }
     // 0041697e lowers the actor one more unit at the end of the animation.
     // 00408227 then centers the mask at (x, y + half the body height).

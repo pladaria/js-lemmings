@@ -390,7 +390,6 @@ export class RevolutionRenderer {
                     model,
                     index: parts.length,
                     billboard: mesh.billboard,
-                    singleFace: mesh.singleFace,
                     materials: model.clips.map(
                         (clip) =>
                             clip.materials.find((track) =>
@@ -513,7 +512,9 @@ export class RevolutionRenderer {
                     );
                 else gl.uniform4f(this.uniforms.textureRect, uv[0], uv[1], 1, 1);
                 const additive = blend === Blend.ADDITIVE || blend === Blend.ALPHA_ADDITIVE;
-                const cullBackFaces = scenery ? part.singleFace : additive;
+                // 0046ac60 through 0046b190 test face normals even for opaque
+                // scenery. The camera starts outside the sky mesh in some levels.
+                const cullBackFaces = scenery ? !part.billboard : additive;
                 if (blend !== Blend.OPAQUE) {
                     if (
                         additive &&
@@ -523,9 +524,6 @@ export class RevolutionRenderer {
                     )
                         continue;
                     gl.enable(gl.BLEND);
-                    // 0046ade0 and 0046b0e0 reject back faces. Light shafts and
-                    // waterfalls are single polygons, unlike camera-facing sprites.
-                    if (cullBackFaces) gl.enable(gl.CULL_FACE);
                     if (portalDisc) gl.uniform1i(this.uniforms.portalDisc, 1);
                     if (readOnlyDepth) gl.depthMask(false);
                     gl.blendFunc(
@@ -533,11 +531,12 @@ export class RevolutionRenderer {
                         blend === Blend.ALPHA ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE,
                     );
                 }
+                if (cullBackFaces) gl.enable(gl.CULL_FACE);
                 gl.uniform1i(this.uniforms.blackKey, blackKey);
                 gl.bindTexture(gl.TEXTURE_2D, texture);
                 gl.drawArrays(gl.TRIANGLES, first, count);
+                if (cullBackFaces) gl.disable(gl.CULL_FACE);
                 if (blend !== Blend.OPAQUE) {
-                    if (cullBackFaces) gl.disable(gl.CULL_FACE);
                     if (portalDisc) gl.uniform1i(this.uniforms.portalDisc, 0);
                     if (readOnlyDepth) gl.depthMask(true);
                     gl.disable(gl.BLEND);
@@ -749,7 +748,10 @@ export class RevolutionRenderer {
         gl.uniform1f(this.uniforms.brightness, 1);
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-        gl.depthMask(false);
+        // The fluid lists retain the clockwise Windows winding. As in 0046ac60,
+        // hide the opposite face so its reflection cannot brighten the front.
+        gl.frontFace(gl.CW);
+        gl.enable(gl.CULL_FACE);
         const groups = new Map();
         for (const section of simulation.water) {
             const alpha = waterOpacity(section, simulation.elapsed);
@@ -767,7 +769,8 @@ export class RevolutionRenderer {
         gl.blendFunc(gl.ONE, gl.ONE);
         gl.bufferData(gl.ARRAY_BUFFER, sheen, gl.DYNAMIC_DRAW);
         gl.drawArrays(gl.TRIANGLES, 0, sheen.length / 6);
-        gl.depthMask(true);
+        gl.disable(gl.CULL_FACE);
+        gl.frontFace(gl.CCW);
         gl.disable(gl.BLEND);
         gl.uniform1i(this.uniforms.water, 0);
     }

@@ -44,7 +44,11 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import config from "../src/games/revolution/configuration.mjs";
-import { VIEW_DISTANCE } from "../src/engines/revolution/rendering/camera.mjs";
+import {
+    entryView,
+    VIEW_DISTANCE,
+    VIEW_HEIGHT,
+} from "../src/engines/revolution/rendering/camera.mjs";
 import { CursorMode, followCursor } from "../src/engines/revolution/controls.mjs";
 import {
     RevolutionRenderer,
@@ -154,6 +158,95 @@ test("Revolution dead zone follows the cursor only beyond its zoom-dependent lim
     assert.equal(camera.column, 30);
     assert.equal(aim.x, 320);
     assert.equal(camera.height, 47.5);
+});
+
+test("Revolution level shortcuts require the local server's DEV flag", (t) => {
+    const canvas = Object.assign(new EventTarget(), { style: {} });
+    const game = new RevolutionGame(canvas, {});
+    game.audio = { unlock() {} };
+    game.index = 9;
+    const changes = [];
+    game.changeLevel = (index) => changes.push(index);
+    setMaxListeners(16, game.lifecycle.signal);
+    game.installInput();
+    game.show(Screen.PLAY);
+    t.after(() => {
+        delete globalThis.__DEV__;
+        game.lifecycle.abort();
+    });
+    const press = (key) => canvas.dispatchEvent(Object.assign(new Event("keydown"), { key }));
+    press("PageDown");
+    press("PageUp");
+    assert.deepEqual(changes, []);
+    globalThis.__DEV__ = true;
+    press("PageDown");
+    press("PageUp");
+    assert.deepEqual(changes, [10, 8]);
+});
+
+test("Revolution entry moves along Z and turns once without changing the player's view", () => {
+    const camera = { column: 210, height: 0, distance: VIEW_DISTANCE };
+    const start = entryView(camera, 0);
+    assert.equal(start.distance, VIEW_DISTANCE + 350);
+    assert.ok(
+        Math.abs(start.height + (VIEW_HEIGHT * start.distance) / VIEW_DISTANCE - VIEW_HEIGHT) <
+            1e-10,
+    );
+    assert.equal(entryView(camera, 1).distance, VIEW_DISTANCE + 87.5);
+    assert.equal(entryView(camera, 1.5).column, 242);
+    assert.equal(entryView(camera, 2).column, 82);
+    assert.equal(entryView(camera, 2).distance, VIEW_DISTANCE);
+    assert.equal(entryView(camera, 2.5).column, 178);
+    assert.equal(entryView(camera, 3), camera);
+    assert.equal(camera.column, 210);
+});
+
+test("Revolution entry text shrinks, holds, then fades at both aspect ratios", () => {
+    for (const width of [640, 854]) {
+        const ui = Object.create(RevolutionInterface.prototype);
+        ui.art = { lineHeight: 29 };
+        ui.width = width;
+        ui.glyphs = () => [{ width: 100 }];
+        const draw = (entryTime) => {
+            let result;
+            ui.text = (text, x, y, color, align, sx, sy, additive) => {
+                assert.deepEqual(color.slice(0, 3), [17 / 255, 1, 1]);
+                assert.equal(additive, entryTime > 3.5);
+                result = [text, x, y, color[3], Math.round(100 * sx), Math.round(29 * sy)];
+            };
+            ui.drawEntryMessage({ entryTime, strings: { letsGo: "¡Vamos!" } });
+            return result;
+        };
+        assert.equal(draw(1.9), undefined);
+        assert.deepEqual(draw(2.5), ["¡Vamos!", width / 2 - 920, -10, 1, 1840, 460]);
+        assert.deepEqual(draw(3), ["¡Vamos!", width / 2 - 160, 180, 1, 320, 80]);
+        assert.deepEqual(draw(3.5), draw(3));
+        assert.deepEqual(draw(4), ["¡Vamos!", width / 2 - 160, 180, 0.5, 320, 80]);
+        assert.equal(draw(4.5), undefined);
+    }
+});
+
+test("Revolution caps a stalled frame before repeating fast-forward updates", (t) => {
+    const game = new RevolutionGame({ style: {} }, {});
+    let frame;
+    globalThis.requestAnimationFrame = (draw) => {
+        frame = draw;
+        return 1;
+    };
+    t.after(() => delete globalThis.requestAnimationFrame);
+    const steps = [];
+    game.renderer = { draw() {} };
+    game.audio = { updatePositions() {} };
+    game.ui = { drawGameplay() {} };
+    game.simulation = { advance: (dt) => steps.push(dt) };
+    game.show(Screen.PLAY);
+    game.lastFrame = 100;
+    game.keyFast = true;
+    frame(900);
+    assert.deepEqual(steps, Array(7).fill(0.1));
+    game.keyFast = false;
+    frame(916);
+    assert.equal(steps.at(-1), 0.016);
 });
 
 test("Revolution cycles stocked skills, queues half turns and refuses pause in LEMTRIS", () => {
@@ -572,6 +665,46 @@ async function loadStage(number) {
     return [level, world, actors];
 }
 
+test(
+    "Revolution entry cues use frame time across fast-forward, pause and restart",
+    { skip },
+    async () => {
+        const [level, world, actors] = await loadStage(1);
+        const game = new RevolutionGame({ style: {} }, {});
+        const cues = [];
+        Object.assign(game, { index: 0, levels: [level], world, actors });
+        game.audio = {
+            setStage() {},
+            track(number, paused) {
+                assert.ok(paused);
+            },
+            pauseMusic(paused) {
+                cues.push(paused ? "pause" : "music");
+            },
+            effect(name) {
+                if (name === "letsgo") cues.push(name);
+            },
+        };
+        game.restart();
+        game.keyFast = true;
+        for (let i = 0; i < 10; i++) game.updateSimulation(0.1);
+        assert.ok(game.simulation.released > 0);
+        game.keyFast = false;
+        game.togglePause();
+        for (let i = 0; i < 50; i++) game.updateSimulation(0.1);
+        game.togglePause();
+        assert.deepEqual(cues, []);
+        for (let i = 0; i < 21; i++) game.updateSimulation(0.1);
+        assert.deepEqual(cues, ["letsgo"]);
+        for (let i = 0; i < 15; i++) game.updateSimulation(0.1);
+        assert.deepEqual(cues, ["letsgo", "music"]);
+        game.restart();
+        assert.equal(game.entryTime, 0);
+        assert.equal(game.camera.column, world.gameplay.initialColumn);
+        assert.equal(game.view.distance, VIEW_DISTANCE + 350);
+    },
+);
+
 test("Revolution closes the branch at the top of Let's Play Catch", { skip }, async () => {
     const [, world] = await loadStage(99);
     const { positions } = cylinderMesh(world);
@@ -987,6 +1120,12 @@ test("Revolution campaign resources resolve for all 102 levels", { skip }, async
         const { id } = level;
         const world = readLevel(gunzipSync(await load(id + ".gz")), id);
         const { gameplay, cells } = world;
+        const second = ["vh04_jc1", "vh01_jc1", "vh12_kf1", "vh19_jc", "vh21_jc", "mm_h_001"];
+        assert.equal(
+            gameplay.initialColumn,
+            gameplay.hatches[Number(second.includes(id))].position.x,
+            id,
+        );
         assert.equal(world.scenery.length, 2);
         const [solid, overlay] = world.scenery;
         assert.ok(
@@ -1234,12 +1373,18 @@ test(
             const target = sim.portals.get(source.destination);
             assert.equal(target.destination, source.id);
             assert.equal(source.delay, number === 37 ? 0.5 : 3);
-            sim.advance(1.44);
+            const from = actor.depth;
+            sim.advance(0.48);
+            assert.ok(Math.abs(actor.depth - (from + source.depth - 0.1) / 2) < 1e-8);
+            sim.advance(0.96);
             assert.ok(Math.abs(actor.transfer.scale - 0.5) < 1e-8);
             sim.advance(0.49);
             assert.equal(actor.transfer.scale, 0);
+            assert.equal(actor.x, source.x);
+            assert.equal(actor.depth, source.depth - 0.1);
             sim.advance(source.delay + 0.95);
             assert.equal(actor.transfer.beam, target.id);
+            assert.equal(actor.depth, target.depth - 0.1);
             assert.ok(Math.abs(actor.x - target.x - 3) < 1e-8);
             sim.advance(0.96);
             assert.equal(actor.action, Action.WALK);
@@ -1540,8 +1685,37 @@ test(
         assert.equal(exit.y, y + 5);
         assert.equal(exit.depth, depth + 0.5);
         assert.equal(sim.saved, 1);
+        assert.equal(sim.resultsReady, false);
+        sim.advance(5);
+        assert.equal(sim.resultsReady, true);
+        assert.equal(exit.y, y + 30);
     },
 );
+
+test("Revolution locks the result at timeout while the scene keeps moving", { skip }, async () => {
+    const [level, world, actors] = await loadStage(1);
+    const sim = new Simulation({ ...level, seconds: 5, required: 1 }, world, actors);
+    sim.advance(4.5);
+    const [actor] = sim.lemmings;
+    const [exit] = sim.exits;
+    Object.assign(actor, { x: exit.right, y: exit.top });
+    sim.onBoundary(actor);
+    assert.ok(actor.boarding);
+    sim.advance(0.5);
+    assert.equal(sim.remaining, 0);
+    assert.deepEqual(sim.result, { saved: 0, success: false, showAt: 11 });
+    sim.advance(5.99);
+    assert.equal(sim.saved, 1);
+    assert.equal(sim.result.saved, 0);
+    assert.equal(sim.resultsReady, false);
+    const game = new RevolutionGame(null, {});
+    game.simulation = sim;
+    const movies = [];
+    game.movie = (name) => movies.push(name);
+    game.updateSimulation(0.02);
+    assert.equal(sim.resultsReady, true);
+    assert.deepEqual(movies, ["failed"]);
+});
 
 test("Revolution impact uses BITS.SPR only beyond the safe fall distance", { skip }, async () => {
     const stage = await loadStage(4);
@@ -1675,6 +1849,30 @@ test(
         assert.notEqual(new Simulation(...stage).schools[0].fish, a.schools[0].fish);
     },
 );
+
+test("Revolution wave highlights stay on the surface of each liquid", { skip }, async () => {
+    for (const [level, rgb] of [
+        [2, [0, 0, 192]],
+        [83, [0, 192, 0]],
+        [42, [192, 192, 0]],
+    ]) {
+        const sim = new Simulation(...(await loadStage(level)));
+        const pool = sim.water.find((s) => s.depth > 0 && s.color.every((v, i) => v === rgb[i]));
+        assert.ok(pool);
+        const base = rgb.map((value) => Math.fround(value / 255));
+        for (const time of [0, 0.3]) {
+            const mesh = waterMesh([pool], time);
+            const position = (i) => mesh.slice(i * 6, i * 6 + 3);
+            const color = (i) => [...mesh.slice(i * 6 + 3, i * 6 + 6)];
+            for (let i = 0; i < 6; i++) assert.deepEqual(color(i), base);
+            assert.deepEqual(position(2), position(6));
+            assert.deepEqual(position(5), position(8));
+            assert.deepEqual(color(6), color(7));
+            assert.deepEqual(color(8), color(11));
+            assert.ok([6, 8].some((i) => color(i).some((value, j) => value > base[j])));
+        }
+    }
+});
 
 test("Revolution fluids have distinct alpha, motion and contact effects", { skip }, async () => {
     const stage = await loadStage(48);
@@ -2276,6 +2474,6 @@ test(
         assert.equal(sim.lemmings[1].action, Action.EXPLODE);
         sim.advance(2);
         assert.ok(sim.finished);
-        assert.deepEqual(sounds, ["letsgo", "explode", "explode"]);
+        assert.deepEqual(sounds, ["explode", "explode"]);
     },
 );

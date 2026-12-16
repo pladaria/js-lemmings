@@ -48,25 +48,26 @@ const types = {
 export async function serve(request, response) {
     try {
         const url = new URL(request.url, "http://localhost");
-        let path = decodeURIComponent(url.pathname);
+        const path = decodeURIComponent(url.pathname);
         const game = gamePages.find((entry) =>
             [`/${entry.id}`, `/${entry.id}/`, `/${entry.id}/index.html`].includes(path),
         );
-        if (game) {
-            if (path === `/${game.id}`) {
-                response.writeHead(308, { Location: `/${game.id}/${url.search}` }).end();
-            } else {
-                const template = await readFile(resolve(root, "index.html"), "utf8");
-                response
-                    .writeHead(200, {
-                        "Content-Type": types[".html"],
-                        "Cache-Control": "no-cache",
-                    })
-                    .end(renderGamePage(template, game));
-            }
+        if (game && path === `/${game.id}`) {
+            response.writeHead(308, { Location: `/${game.id}/${url.search}` }).end();
             return;
         }
-        if (path === "/") path = "/index.html";
+        if (game || path === "/" || path === "/index.html") {
+            const template = await readFile(resolve(root, "index.html"), "utf8");
+            const page = game ? renderGamePage(template, game) : template;
+            const html = page.replace("</head>", "<script>window.__DEV__ = true;</script></head>");
+            response.writeHead(200, {
+                "Content-Type": types[".html"],
+                "Cache-Control": "no-cache",
+                "Content-Length": Buffer.byteLength(html),
+            });
+            response.end(request.method === "HEAD" ? undefined : html);
+            return;
+        }
         const file = resolve(root, "." + path),
             ext = extname(file);
         let type = types[ext];
