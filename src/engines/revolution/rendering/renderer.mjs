@@ -1,3 +1,4 @@
+import { createProgram } from "./program.mjs";
 import { Blend, MODEL_VERTEX_SIZE } from "../resources/model.mjs";
 import { lightAt, modelLight, appendBatch } from "./lighting.mjs";
 import { Action, baseY, WEASEL, WATER_LEMMING, ACID_LEMMING } from "../actions.mjs";
@@ -159,9 +160,7 @@ function isBeamBatch({ blend, portalDisc }) {
 }
 
 export class RevolutionRenderer {
-    constructor(canvas, world, actors, impact, scenery) {
-        const gl = canvas.getContext("webgl2", { alpha: false, antialias: true });
-        if (!gl) throw new Error("Lemmings Revolution requires WebGL 2");
+    constructor(gl, world, actors, impact, scenery) {
         this.gl = gl;
         this.actors = actors;
         this.vertices = world.vertices;
@@ -178,22 +177,7 @@ export class RevolutionRenderer {
     }
     initialize(world, impact, scenery) {
         const gl = this.gl;
-        const program = (this.program = gl.createProgram());
-        for (const [type, source] of [
-            [gl.VERTEX_SHADER, VERTEX],
-            [gl.FRAGMENT_SHADER, FRAGMENT],
-        ]) {
-            const shader = gl.createShader(type);
-            gl.shaderSource(shader, source);
-            gl.compileShader(shader);
-            gl.attachShader(program, shader);
-            gl.deleteShader(shader);
-            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-                throw new Error(gl.getShaderInfoLog(shader));
-        }
-        gl.linkProgram(program);
-        if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-            throw new Error(gl.getProgramInfoLog(program));
+        const program = (this.program = createProgram(gl, VERTEX, FRAGMENT));
         gl.useProgram(program);
         this.uniforms = Object.fromEntries(
             [
@@ -312,7 +296,6 @@ export class RevolutionRenderer {
                 gl.vertexAttribPointer(index, 3, gl.FLOAT, false, 24, offset);
             }
         }
-        gl.enable(gl.DEPTH_TEST);
     }
     loadModels({ models, gates, schools, water }, layers, scenery) {
         const gl = this.gl;
@@ -647,6 +630,7 @@ export class RevolutionRenderer {
         const width = gl.drawingBufferWidth,
             pixels = gl.drawingBufferHeight;
         gl.viewport(0, 0, width, pixels);
+        gl.enable(gl.DEPTH_TEST);
         gl.clearColor(0, 0, 0, 1);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.useProgram(this.program);

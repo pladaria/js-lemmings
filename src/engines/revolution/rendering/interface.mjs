@@ -1,3 +1,4 @@
+import { QuadBatch } from "./quads.mjs";
 import { SHEET_COLUMNS, SHEET_SIZE } from "../resources/sprites.mjs";
 import { SKILLS } from "../simulation.mjs";
 import { VIEW_DISTANCE } from "./camera.mjs";
@@ -78,18 +79,21 @@ const starts = {
 const pad = (n) => String(n).padStart(2, "0");
 const time = (seconds) => pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
 
-function surface(width, height) {
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    return canvas;
-}
+const WHITE = [1, 1, 1, 1];
+const BLACK = [0, 0, 0, 1];
+const RED = [1, 0, 0, 1];
+const GREEN = [0, 1, 0, 1];
+const YELLOW = [1, 1, 0, 1];
+const MAP_SHADOW = [220 / 255, 50 / 255, 50 / 255, 1];
+const TARGET_MET = [1, 63 / 255, 63 / 255, 1];
 
-function bitmap({ width, height, pixels }) {
-    const canvas = surface(width, height);
-    const bytes = new Uint8ClampedArray(pixels.buffer, pixels.byteOffset, pixels.byteLength);
-    canvas.getContext("2d").putImageData(new ImageData(bytes, width, height), 0, 0);
-    return canvas;
+// Picking and drawing the software cursor must agree even after a CSS resize.
+export function interfacePoint(canvas, width, x, y) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+        x: ((x - rect.left) * width) / rect.width,
+        y: ((y - rect.top) * 480) / rect.height,
+    };
 }
 
 export function skillAt(x, y) {
@@ -100,60 +104,32 @@ export function skillAt(x, y) {
 // Draw the original 640x480 artwork in the center. Only the gameplay HUD
 // follows the edges of a wider viewport.
 export class RevolutionInterface {
-    constructor(canvas, art) {
+    constructor(gl, art) {
+        this.gl = gl;
         this.art = art;
+        const { canvas } = gl;
         this.width = Math.round((480 * canvas.width) / canvas.height);
         this.margin = (this.width - 640) >> 1;
-        this.layer = surface(this.width, 480);
-        this.ctx = this.layer.getContext("2d");
-        this.layer.className = "revolution-overlay";
-        this.layer.setAttribute("aria-hidden", "true");
-        this.video = document.createElement("video");
-        this.video.playsInline = true;
-        this.video.className = "revolution-overlay";
-        this.video.hidden = true;
-        canvas.parentElement.append(this.layer, this.video);
+        this.restore();
         this.resize = new ResizeObserver(() => {
             // The first skill and the level statistics occupy the upper-left corner.
             const rect = canvas.getBoundingClientRect();
-            this.layer.classList.toggle("revolution-tight", rect.left < 52 && rect.top < 52);
-            for (const element of [this.layer, this.video]) {
-                element.style.width = canvas.style.width;
-                element.style.height = canvas.style.height;
-            }
+            canvas.classList.toggle("revolution-tight", rect.left < 52 && rect.top < 52);
         });
         this.resize.observe(canvas);
         this.resize.observe(canvas.parentElement);
+    }
+    restore() {
+        this.batch = new QuadBatch(this.gl, this.width, 480);
         this.images = new Map();
-        for (const [name, image] of art.images) this.images.set(name, bitmap(image));
-        this.fonts = new Map();
-        this.cursors = new Map();
-        for (const key of this.images.keys()) {
-            if (!/^[_^]CUR/.test(key)) continue;
-            // Even _CURENT (28 x 28) is drawn in a 32 x 32 quad by initializeGameplayControls.
-            const cursor = surface(32, 32);
-            cursor.getContext("2d").drawImage(this.images.get(key), 0, 0, 32, 32);
-            const url = cursor.toDataURL();
-            this.cursors.set(key, "url(" + url + ") 16 16, crosshair");
+        for (const [name, image] of this.art.images) {
+            this.images.set(name, this.batch.upload(image, name === "^FONT"));
         }
     }
     destroy() {
         this.resize.disconnect();
-        this.layer.remove();
-        this.video.remove();
-    }
-    font(color) {
-        if (!this.fonts.has(color)) {
-            const source = this.images.get("^FONT");
-            const copy = surface(source.width, source.height);
-            const ctx = copy.getContext("2d");
-            ctx.drawImage(source, 0, 0);
-            ctx.globalCompositeOperation = "source-in";
-            ctx.fillStyle = color;
-            ctx.fillRect(0, 0, copy.width, copy.height);
-            this.fonts.set(color, copy);
-        }
-        return this.fonts.get(color);
+        this.gl.canvas.classList.remove("revolution-tight");
+        this.batch.destroy();
     }
     glyphs(value) {
         const { glyphs } = this.art;
@@ -182,55 +158,49 @@ export class RevolutionInterface {
         }
         return lines;
     }
-    text(value, x, y, color = "white", align = "center", scale = 1) {
-        const { lineHeight } = this.art;
+    text(value, x, y, color = WHITE, align = "center", scale = 1) {
+        // drawFontText (004404da) positions one textured quad per glyph.
         const letters = this.glyphs(value);
         const width = letters.reduce((w, g) => w + g.width, 0) * scale;
         if (align === "center") x -= Math.floor(width / 2);
         if (align === "right") x -= width;
-        const font = this.font(color);
+        const font = this.images.get("^FONT");
         for (const g of letters) {
             if (!g.width) continue;
             const w = g.width * scale;
-            const h = lineHeight * scale;
-            if (g.inverted) {
-                this.ctx.save();
-                this.ctx.translate(x + w, y + h);
-                this.ctx.scale(-1, -1);
-                this.ctx.drawImage(font, g.x, g.y, g.width, lineHeight, 0, 0, w, h);
-                this.ctx.restore();
-            } else {
-                this.ctx.drawImage(font, g.x, g.y, g.width, lineHeight, x, y, w, h);
-            }
+            const h = g.height * scale;
+            if (g.inverted) this.batch.draw(font, x + w, y + h, -w, -h, g, color);
+            else this.batch.draw(font, x, y, w, h, g, color);
             x += w;
         }
         return width;
     }
-    clear() {
-        this.ctx.clearRect(0, 0, this.width, 480);
-    }
     background(name) {
-        this.ctx.fillStyle = "black";
-        this.ctx.fillRect(0, 0, this.width, 480);
-        if (name) this.ctx.drawImage(this.images.get(name), this.margin, 0);
+        this.batch.draw(this.images.get(name), this.margin, 0);
+    }
+    drawVideo(video) {
+        this.batch.drawVideo(video);
     }
     drawMenu(game) {
         const { screen, focus, strings, simulation: sim, volumes } = game;
         this.buttons = [];
-        const ctx = this.ctx;
+        const batch = this.batch;
         const center = this.margin + 320;
         const playing =
             screen === Screen.PAUSE ||
             screen === Screen.CONTROLS ||
             (screen === Screen.AUDIO && game.audioReturn === Screen.PAUSE);
+        // A menu redraw needs a fresh scene underneath it. WebGL discards the
+        // previous drawing buffer after presentation, even while the game is paused.
+        if (playing) game.renderer?.draw(game.camera, sim);
+        batch.begin(!playing);
         if (playing) {
             this.drawHud(game);
-            ctx.fillStyle = "rgba(0,0,0,.55)";
-            ctx.fillRect(0, 0, this.width, 480);
+            batch.rect(0, 0, this.width, 480, [0, 0, 0, 0.55]);
         } else if (screen === Screen.MAP) this.drawMap(game);
         else if (screen === Screen.LOADING || screen === Screen.MOVIE) {
-            this.background();
             if (screen === Screen.LOADING) this.text(strings.loadingLevel, center, 225);
+            batch.end();
             return;
         } else {
             const main = [Screen.MAIN, Screen.LANGUAGE, Screen.AUDIO].includes(screen);
@@ -240,34 +210,35 @@ export class RevolutionInterface {
             const lines = this.wrapText(strings.confirmNewGame, 600);
             const first = 250 - (lines.length - 1) * this.art.lineHeight;
             lines.forEach((line, i) =>
-                this.text(line, center, first + i * this.art.lineHeight, "red"),
+                this.text(line, center, first + i * this.art.lineHeight, RED),
             );
         }
         if (screen === Screen.SUCCESS || screen === Screen.FAILURE) {
             const title = screen === Screen.SUCCESS ? strings.success : strings.failure;
-            title.split("\n").forEach((line, i) => this.text(line, center, 220 + i * 29, "red"));
-            this.text(strings.needed + " " + sim.level.required, center, 280, "red");
-            this.text(strings.rescued + " " + sim.saved, center, 310, "red");
+            title.split("\n").forEach((line, i) => this.text(line, center, 220 + i * 29, RED));
+            this.text(strings.needed + " " + sim.level.required, center, 280, RED);
+            this.text(strings.rescued + " " + sim.saved, center, 310, RED);
         }
         const audio = screen === Screen.AUDIO;
         const top = playing ? 100 : (starts[screen] ?? 320);
         menuRows(game).forEach((label, i) => {
             const y = top + i * this.art.lineHeight * (audio ? 2 : 1);
-            const color = focus === i ? "#ffff00" : "white";
+            const color = focus === i ? YELLOW : WHITE;
             const width = this.text(label, center, y, color);
             const slider = audio && i < 2;
             if (slider) {
                 const value = i ? volumes.effects : volumes.music;
                 const left = center - 88;
                 for (let j = 0; j < 16; j++) {
-                    ctx.fillStyle = j < Math.round(value * 16) ? "#00ff00" : "red";
-                    ctx.fillRect(left + j * 11, y + 37, 8, 12);
+                    const color = j < Math.round(value * 16) ? GREEN : RED;
+                    batch.rect(left + j * 11, y + 37, 8, 12, color);
                 }
-                ctx.drawImage(this.images.get("_BTN_LEFT"), left - 24, y + 35);
-                ctx.drawImage(this.images.get("_BTN_RIGHT"), left + 184, y + 35);
+                batch.draw(this.images.get("_BTN_LEFT"), left - 24, y + 35);
+                batch.draw(this.images.get("_BTN_RIGHT"), left + 184, y + 35);
             }
             this.buttons.push({ y, width: slider ? 230 : width, height: slider ? 58 : 29 });
         });
+        batch.end();
     }
     buttonAt(x, y) {
         return this.buttons.findIndex(
@@ -283,33 +254,13 @@ export class RevolutionInterface {
             const state = states[i];
             const offset = state === "available" ? 4 : state === "cleared" ? 2 : 0;
             const m = markers[offset + Number(n.required)];
-            this.ctx.drawImage(
-                sheet,
-                m.x,
-                m.y,
-                m.width,
-                m.height,
-                this.margin + n.x - m.cx,
-                n.y - m.cy,
-                m.width,
-                m.height,
-            );
+            this.batch.draw(sheet, this.margin + n.x - m.cx, n.y - m.cy, m.width, m.height, m);
         }
         const n = nodes[highlight];
         if (!n) return;
         const level = levels[n.index];
         const marker = markers[6];
-        this.ctx.drawImage(
-            sheet,
-            marker.x,
-            marker.y,
-            marker.width,
-            marker.height,
-            this.margin,
-            60,
-            marker.width,
-            marker.height,
-        );
+        this.batch.draw(sheet, this.margin, 60, marker.width, marker.height, marker);
         const info =
             level.total +
             " " +
@@ -323,13 +274,13 @@ export class RevolutionInterface {
             [strings.levels[level.id], 20],
             [Math.floor(level.seconds / 60) + ":" + pad(level.seconds % 60), 60],
         ]) {
-            this.text(label, this.margin + 32, y + 2, "#dc3232", "left");
-            this.text(label, this.margin + 30, y, "black", "left");
+            this.text(label, this.margin + 32, y + 2, MAP_SHADOW, "left");
+            this.text(label, this.margin + 30, y, BLACK, "left");
         }
     }
-    setActors(bank) {
+    setActors(bank, texture) {
         this.bank = bank;
-        this.sheet = bitmap(bank);
+        this.sheet = { texture, width: bank.width, height: bank.height };
     }
     drawIcon(slot, selected, elapsed) {
         const { icons, clips } = this.art;
@@ -353,9 +304,13 @@ export class RevolutionInterface {
         }
         const x = pose.x - origin * scale,
             y = pose.y - baseline - height * scale;
-        if (slot === 9) this.ctx.globalCompositeOperation = "lighter";
-        this.ctx.drawImage(image, left, top, width, height, x, y, width * scale, height * scale);
-        this.ctx.globalCompositeOperation = "source-over";
+        const source = { x: left, y: top, width, height };
+        this.batch.draw(image, x, y, width * scale, height * scale, source, WHITE, slot === 9);
+    }
+    drawGameplay(game) {
+        this.batch.begin();
+        this.drawHud(game);
+        this.batch.end();
     }
     drawHud({
         simulation: sim,
@@ -369,10 +324,10 @@ export class RevolutionInterface {
         controls,
         skillLabelTime,
         aim,
+        pointer,
         cursorKey,
     }) {
-        this.clear();
-        const ctx = this.ctx;
+        const batch = this.batch;
         // 0045a48b and 0045b4c9 always draw all ten tabs, even at zero stock.
         for (let i = 0; i < 10; i++) {
             const skill = SKILLS[i],
@@ -382,18 +337,17 @@ export class RevolutionInterface {
                 (i === 8 && fastForward) ||
                 (i === 9 && sim.nukeTime != null);
             const y = 12 + i * 40;
-            ctx.drawImage(this.images.get("^TAB"), 18, y);
-            if (selected) ctx.drawImage(this.images.get("^TAB_SELECTED"), 18, y);
+            batch.draw(this.images.get("^TAB"), 18, y);
+            if (selected) batch.draw(this.images.get("^TAB_SELECTED"), 18, y);
             this.drawIcon(i, selected, sim.elapsed - skillTime);
-            if (count) this.text(pad(count), 66, y + 8, "white", "left", 0.5);
+            if (count) this.text(pad(count), 66, y + 8, WHITE, "left", 0.5);
         }
         if (controls.showNames) {
             const age = sim.elapsed - skillLabelTime;
             const label = hoverSlot >= 0 ? hoverSlot : SKILLS.indexOf(sim.skill);
             if (label >= 0 && (hoverSlot >= 0 || age < 0.4)) {
-                if (hoverSlot < 0) ctx.globalAlpha = Math.min(1, (0.4 - age) / 0.2);
-                this.text(strings[skillLabels[label]], 20, 400, "white", "left");
-                ctx.globalAlpha = 1;
+                const alpha = hoverSlot >= 0 ? 1 : Math.min(1, (0.4 - age) / 0.2);
+                this.text(strings[skillLabels[label]], 20, 400, [1, 1, 1, alpha], "left");
             }
         }
         if (device?.hatch) {
@@ -401,31 +355,28 @@ export class RevolutionInterface {
             this.text(device.hatch.rate, this.width / 2 + device.dx, device.dy - 44 * zoom);
         }
         const offset = this.width - 640;
-        ctx.drawImage(this.images.get("^OUT"), offset + 557, 15);
-        ctx.drawImage(this.images.get("^SAVED"), offset + 560, 53);
-        ctx.drawImage(this.images.get("^TIME"), offset + 579, 395);
+        batch.draw(this.images.get("^OUT"), offset + 557, 15);
+        batch.draw(this.images.get("^SAVED"), offset + 560, 53);
+        batch.draw(this.images.get("^TIME"), offset + 579, 395);
         const out = sim.lemmings.reduce((n, a) => n + Number(a.species !== WEASEL), 0);
-        this.text(out, 620 + offset, 15, "white", "right");
+        this.text(out, 620 + offset, 15, WHITE, "right");
         this.text(
             sim.saved,
             620 + offset,
             50,
-            sim.saved >= sim.level.required ? "#ff3f3f" : "white",
+            sim.saved >= sim.level.required ? TARGET_MET : WHITE,
             "right",
         );
-        this.text(time(sim.remaining), 560 + offset, 430, "white", "left");
-        if (aim && cursorKey) {
-            const image = this.images.get(cursorKey);
-            ctx.drawImage(
-                image,
-                Math.round(this.width / 2 + aim.dx) - 16,
-                Math.round(aim.dy) - 16,
-                32,
-                32,
-            );
-        }
+        this.text(time(sim.remaining), 560 + offset, 430, WHITE, "left");
         if (paused) this.text(strings.paused, this.width / 2, 422);
         if (sim.nukeTime > sim.elapsed)
             this.text(Math.ceil(sim.nukeTime - sim.elapsed), this.width / 2, 226);
+        if (pointer && pointer.pointerType !== "touch" && cursorKey) {
+            const { x, y } = aim
+                ? { x: this.width / 2 + aim.dx, y: aim.dy }
+                : interfacePoint(this.gl.canvas, this.width, pointer.x, pointer.y);
+            // initializeGameplayControls draws even the 28 x 28 entrance cursor at 32 x 32.
+            batch.draw(this.images.get(cursorKey), x - 16, y - 16, 32, 32);
+        }
     }
 }

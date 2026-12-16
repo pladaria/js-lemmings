@@ -1,6 +1,6 @@
 import { JsonStore } from "../../platform/storage.mjs";
 import { readInterface, campaignStates } from "./resources/interface.mjs";
-import { RevolutionInterface, Screen, skillAt } from "./rendering/interface.mjs";
+import { RevolutionInterface, Screen, interfacePoint, skillAt } from "./rendering/interface.mjs";
 import { RevolutionAudio, levelTrack } from "./audio.mjs";
 import { Simulation, SKILLS } from "./simulation.mjs";
 import { actorFiles, readActors, readImpact, readSceneryAssets } from "./resources/sprites.mjs";
@@ -85,26 +85,40 @@ export class RevolutionGame {
         if (signal.aborted) return;
         this.levels = readLevelMap(new Uint8Array(map));
         const data = readInterface(art, this.levels);
-        this.ui = new RevolutionInterface(this.canvas, data);
+        this.gl = this.canvas.getContext("webgl2", { alpha: false, antialias: true });
+        if (!this.gl) throw new Error("Lemmings Revolution requires WebGL 2");
+        this.ui = new RevolutionInterface(this.gl, data);
+        // Keep the video decoder off the page. Its frames use the same canvas as the game.
+        this.video = document.createElement("video");
+        this.video.playsInline = true;
         this.languages = languages;
         this.selectInitialLanguage(settings?.language);
         this.actorBanks = new Map();
         this.index = 0;
         this.installInput();
-        this.listen(this.ui.video, "ended", () => this.endMovie());
-        this.listen(this.ui.video, "error", () => this.endMovie());
+        this.listen(this.video, "ended", () => this.endMovie());
+        this.listen(this.video, "error", () => this.endMovie());
         // WinMain plays these two files in order, then opens screen 7.
         this.movie("credits", () => this.movie("frontend", () => this.show(Screen.MAIN)));
     }
     movie(name, after) {
         this.audio.track(null);
         this.show(Screen.MOVIE);
-        const video = this.ui.video;
+        const video = this.video;
         this.afterMovie = after;
         video.src = new URL(name + ".mp4", this.definition.assetsURL);
         video.volume = this.volumes.music;
         video.muted = false;
-        video.hidden = false;
+        const drawFrame = () => {
+            if (this.afterMovie !== after) return;
+            if (video.readyState >= video.HAVE_CURRENT_DATA && !this.gl.isContextLost()) {
+                this.ui.drawVideo(video);
+            }
+            this.movieFrame = video.requestVideoFrameCallback
+                ? video.requestVideoFrameCallback(drawFrame)
+                : requestAnimationFrame(drawFrame);
+        };
+        drawFrame();
         video.play().catch((error) => {
             if (error.name === "AbortError" || this.afterMovie !== after) return;
             if (error.name === "NotAllowedError") {
@@ -119,12 +133,16 @@ export class RevolutionGame {
         if (!this.afterMovie) return;
         const next = this.afterMovie;
         this.afterMovie = null;
-        const video = this.ui.video;
+        this.stopMovie();
+        next();
+    }
+    stopMovie() {
+        const video = this.video;
+        if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(this.movieFrame);
+        else cancelAnimationFrame(this.movieFrame);
         video.pause();
-        video.hidden = true;
         video.removeAttribute("src");
         video.load();
-        next();
     }
     show(screen) {
         this.screen = screen;
@@ -137,13 +155,11 @@ export class RevolutionGame {
         this.hoverSlot = -1;
         this.focus = 0;
         this.cursorKey = null;
-        this.currentCursor = null;
         this.device = null;
         this.ratePointer = null;
         this.keyFast = false;
         this.aim = null;
-        this.canvas.style.cursor =
-            screen === Screen.PLAY ? this.ui.cursors.get("_CURNOLEM") : "default";
+        this.canvas.style.cursor = screen === Screen.PLAY ? "none" : "default";
         if (screen === Screen.PLAY) {
             this.invalidate();
             return;
@@ -491,19 +507,23 @@ export class RevolutionGame {
                 actors.set(kind, this.actorBanks.get(kind));
             }
             this.actors = actors;
-            this.ui.setActors(actors.get(Math.min(...species)));
             this.world = world;
-            this.renderer = new RevolutionRenderer(
-                this.canvas,
-                this.world,
-                this.actors,
-                this.impact,
-                this.scenery,
-            );
+            if (!this.gl.isContextLost()) this.createRenderer();
             this.restart();
         } catch (error) {
             if (!signal.aborted) throw error;
         }
+    }
+    createRenderer() {
+        this.renderer = new RevolutionRenderer(
+            this.gl,
+            this.world,
+            this.actors,
+            this.impact,
+            this.scenery,
+        );
+        const species = Math.min(...this.actors.keys());
+        this.ui.setActors(this.actors.get(species), this.renderer.sheets.get(species));
     }
     resetView() {
         this.turn = null;
@@ -562,13 +582,6 @@ export class RevolutionGame {
         // 0045caa3 applies the bounded vertical offset only in the close-up view.
         if (c.distance < VIEW_DISTANCE) c.height = clamp(c.height + dy, MIN_HEIGHT, MAX_HEIGHT);
         this.invalidate();
-    }
-    point(event) {
-        const rect = this.canvas.getBoundingClientRect();
-        return {
-            x: ((event.clientX - rect.left) * this.ui.width) / rect.width,
-            y: ((event.clientY - rect.top) * 480) / rect.height,
-        };
     }
     choose(slot) {
         const sim = this.simulation;
@@ -647,32 +660,25 @@ export class RevolutionGame {
             const base = this.pickActor() ? "_CURLEM" : "_CURNOLEM";
             const suffix = this.direction < 0 ? "LEFT" : this.direction > 0 ? "RIGHT" : "";
             const requested = this.device?.cursor ?? base + suffix;
-            key = this.ui.cursors.has(requested) ? requested : base;
+            key = this.ui.images.has(requested) ? requested : base;
         }
         this.cursorKey = key;
-        const cursor = this.aim ? "none" : this.ui.cursors.get(key);
-        if (cursor !== this.currentCursor) {
-            this.canvas.style.cursor = cursor;
-            this.currentCursor = cursor;
-        }
     }
     installInput() {
         const canvas = this.canvas;
         this.listen(canvas, "webglcontextlost", (event) => {
             event.preventDefault();
+            cancelAnimationFrame(this.frame);
+            this.frame = null;
+            this.lastFrame = null;
             this.renderer = null;
         });
         this.listen(canvas, "webglcontextrestored", () => {
-            if (!this.world) return;
             try {
-                this.renderer = new RevolutionRenderer(
-                    canvas,
-                    this.world,
-                    this.actors,
-                    this.impact,
-                    this.scenery,
-                );
-                this.invalidate();
+                this.ui.restore();
+                if (this.world) this.createRenderer();
+                if (this.screen === Screen.PLAY) this.invalidate();
+                else if (this.screen !== Screen.MOVIE) this.ui.drawMenu(this);
             } catch (error) {
                 this.onError(error);
             }
@@ -691,11 +697,11 @@ export class RevolutionGame {
         };
         this.listen(canvas, "pointerdown", (event) => {
             if (!event.isPrimary || event.button > 2) return;
-            this.pointer = { x: event.clientX, y: event.clientY };
+            this.pointer = { x: event.clientX, y: event.clientY, pointerType: event.pointerType };
             if (event.pointerType !== "mouse") this.aim = null;
             canvas.focus();
             this.audio.unlock();
-            const { x, y } = this.point(event);
+            const { x, y } = interfacePoint(canvas, this.ui.width, event.clientX, event.clientY);
             if (this.screen !== Screen.PLAY) {
                 if (event.button === 0) this.menuPointer(x, y, true);
                 return;
@@ -747,8 +753,8 @@ export class RevolutionGame {
         }
         this.listen(canvas, "pointermove", (event) => {
             if (!event.isPrimary) return;
-            this.pointer = { x: event.clientX, y: event.clientY };
-            const { x, y } = this.point(event);
+            this.pointer = { x: event.clientX, y: event.clientY, pointerType: event.pointerType };
+            const { x, y } = interfacePoint(canvas, this.ui.width, event.clientX, event.clientY);
             if (this.screen !== Screen.PLAY) {
                 this.menuPointer(x, y, false);
                 return;
@@ -879,19 +885,15 @@ export class RevolutionGame {
                 this.invalidate();
             }
             if (!this.frame) this.lastFrame = null;
-            this.ui.drawHud(this);
+            this.ui.drawGameplay(this);
         });
     }
     destroy() {
         this.lifecycle.abort();
         this.pending?.abort();
         this.afterMovie = null;
-        if (this.ui) {
-            this.ui.video.pause();
-            this.ui.video.removeAttribute("src");
-            this.ui.video.load();
-            this.ui.destroy();
-        }
+        if (this.video?.hasAttribute("src")) this.stopMovie();
+        this.ui?.destroy();
         this.audio?.destroy();
         this.canvas.style.cursor = "";
         cancelAnimationFrame(this.frame);

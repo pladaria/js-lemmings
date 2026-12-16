@@ -84,6 +84,7 @@ import { readInterface, campaignStates } from "../src/engines/revolution/resourc
 import {
     RevolutionInterface,
     Screen,
+    interfacePoint,
     skillAt,
 } from "../src/engines/revolution/rendering/interface.mjs";
 import { levelTrack, soundLevels } from "../src/engines/revolution/audio.mjs";
@@ -157,7 +158,7 @@ test("Revolution dead zone follows the cursor only beyond its zoom-dependent lim
 test("Revolution cycles stocked skills, queues half turns and refuses pause in LEMTRIS", () => {
     const canvas = Object.assign(new EventTarget(), { style: {} });
     const game = new RevolutionGame(canvas, {});
-    game.ui = { cursors: new Map() };
+    game.ui = { images: new Map() };
     const sounds = [];
     game.audio = {
         unlock() {},
@@ -214,7 +215,7 @@ test("Revolution holds fast-forward with the right mouse button without dragging
         setPointerCapture: (id) => assert.equal(id, 1),
     });
     const game = new RevolutionGame(canvas, {});
-    game.ui = { width: 640, cursors: new Map() };
+    game.ui = { width: 640, images: new Map() };
     game.audio = { unlock() {} };
     game.show(Screen.PLAY);
     let ticks = 0;
@@ -1988,6 +1989,46 @@ test(
         assert.equal(expected.length, 3);
         assert.deepEqual(positions(30), expected);
         assert.deepEqual(positions(144), expected);
+    },
+);
+
+test("Revolution positions the cursor and skill hits in the same logical viewport", () => {
+    for (const width of [640, 853]) {
+        const rect = { left: 50, top: 95, width: width * 1.5, height: 720 };
+        const canvas = { getBoundingClientRect: () => rect };
+        const { x, y } = interfacePoint(canvas, width, 110, 197);
+        assert.deepEqual([x, y], [40, 68]);
+        assert.equal(skillAt(x, y), 1);
+    }
+});
+
+test(
+    "Revolution submits complete glyph regions and flips Spanish opening punctuation",
+    { skip: !existsSync(new URL("interface.gz", config.assetsURL)) },
+    async () => {
+        const levels = readLevelMap(await load("levelmap.dat"));
+        const art = readInterface(gunzipSync(await load("interface.gz")), levels);
+        const quads = [];
+        const ui = Object.assign(Object.create(RevolutionInterface.prototype), {
+            art,
+            images: art.images,
+            batch: {
+                draw(font, x, y, w, h, source) {
+                    assert.equal(font, art.images.get("^FONT"));
+                    assert.equal(source.height, art.lineHeight);
+                    assert.equal(Math.abs(w), source.width / 2);
+                    assert.equal(Math.abs(h), art.lineHeight / 2);
+                    quads.push({ x, y, w, h });
+                },
+            },
+        });
+        const width = ui.text("¿A?", 40, 12, undefined, "left", 0.5);
+        const [opening, letter, closing] = quads;
+        assert.ok(opening.w < 0 && opening.h < 0);
+        assert.equal(opening.x + opening.w, 40);
+        assert.equal(opening.y + opening.h, 12);
+        assert.equal(letter.x, opening.x);
+        assert.equal(closing.x + closing.w, 40 + width);
     },
 );
 

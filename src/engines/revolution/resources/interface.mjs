@@ -86,7 +86,7 @@ export function readInterface(bytes, levels) {
     const lineHeight = metrics.word();
     const glyphs = Array.from({ length: 224 }, (_, i) => {
         const [x, y, width] = metrics.bytes.subarray(4 + i * 3, 7 + i * 3);
-        return { x, y, width };
+        return { x, y, width, height: lineHeight };
     });
     const poses = new Reader(reader.block());
     const icons = Array.from({ length: 10 }, () => ({

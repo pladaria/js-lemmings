@@ -275,13 +275,6 @@ canvas {
 .webgl-output:active {
     cursor: grabbing;
 }
-.revolution-overlay {
-    position: absolute;
-    pointer-events: none;
-    image-rendering: auto;
-    background: transparent;
-    object-fit: contain;
-}
 body:has(.revolution-tight) .display-options {
     display: flex;
     flex-direction: column-reverse;
