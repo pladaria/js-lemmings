@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
@@ -17,6 +17,16 @@ test("the published site contains game HTML entries that work under a project pr
     const directory = await mkdtemp(join(tmpdir(), "lemmings-page-entries-"));
     try {
         await prepareSite(directory);
+        const fonts = "src/engines/revolution/assets/fonts";
+        const source = new URL("../" + fonts + "/", import.meta.url);
+        const files = await readdir(source).catch((error) => {
+            if (error.code === "ENOENT") return null;
+            throw error;
+        });
+        if (files) {
+            const generated = files.filter((name) => /\.(png|json)$/.test(name));
+            assert.deepEqual((await readdir(join(directory, fonts))).sort(), generated.sort());
+        }
         for (const name of ["intro", "sha-walk", "c-lev15", "e-lev10", "the-end"]) {
             const path = `assets/the-lemmings-chronicles/movie/${name}.fli`;
             const original = await readFile(new URL("../" + path, import.meta.url));

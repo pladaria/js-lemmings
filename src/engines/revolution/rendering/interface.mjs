@@ -1,3 +1,4 @@
+import { hoboGlyphs } from "./font.mjs";
 import { QuadBatch } from "./quads.mjs";
 import { SHEET_COLUMNS, SHEET_SIZE } from "../resources/sprites.mjs";
 import { SKILLS } from "../simulation.mjs";
@@ -104,9 +105,11 @@ export function skillAt(x, y) {
 // Draw the original 640x480 artwork in the center. Only the gameplay HUD
 // follows the edges of a wider viewport.
 export class RevolutionInterface {
-    constructor(gl, art) {
+    constructor(gl, art, font) {
         this.gl = gl;
         this.art = art;
+        this.font = font;
+        if (font) this.letters = hoboGlyphs(font.metrics, art.glyphs);
         const { canvas } = gl;
         this.width = Math.round((480 * canvas.width) / canvas.height);
         this.margin = (this.width - 640) >> 1;
@@ -123,15 +126,25 @@ export class RevolutionInterface {
         this.batch = new QuadBatch(this.gl, this.width, 480);
         this.images = new Map();
         for (const [name, image] of this.art.images) {
-            this.images.set(name, this.batch.upload(image, name === "^FONT"));
+            if (name === "^FONT" && this.font) {
+                const { image: atlas, metrics } = this.font;
+                this.images.set(name, this.batch.uploadMsdf(atlas, metrics.atlas.distanceRange));
+            } else {
+                this.images.set(name, this.batch.upload(image, name === "^FONT"));
+            }
         }
     }
     destroy() {
         this.resize.disconnect();
         this.gl.canvas.classList.remove("revolution-tight");
         this.batch.destroy();
+        this.font?.image.close();
     }
     glyphs(value) {
+        if (this.letters) {
+            const fallback = this.letters.get("?");
+            return Array.from(String(value), (c) => this.letters.get(c) ?? fallback);
+        }
         const { glyphs } = this.art;
         const lookup = (c) => glyphs[c.charCodeAt(0) - 32] ?? glyphs[0];
         return Array.from(String(value), (c) => {
@@ -168,9 +181,21 @@ export class RevolutionInterface {
         for (const g of letters) {
             if (!g.width) continue;
             const w = g.width * scale;
-            const h = g.height * scale;
-            if (g.inverted) this.batch.draw(font, x + w, y + h, -w, -h, g, color);
-            else this.batch.draw(font, x, y, w, h, g, color);
+            if (g.source) {
+                this.batch.draw(
+                    font,
+                    x + g.left * scale,
+                    y + g.top * scale,
+                    g.drawWidth * scale,
+                    g.drawHeight * scale,
+                    g.source,
+                    color,
+                );
+            } else if (g.height) {
+                const h = g.height * scale;
+                if (g.inverted) this.batch.draw(font, x + w, y + h, -w, -h, g, color);
+                else this.batch.draw(font, x, y, w, h, g, color);
+            }
             x += w;
         }
         return width;

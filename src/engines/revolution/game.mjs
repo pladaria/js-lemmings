@@ -34,6 +34,27 @@ async function loadBundle(url, signal) {
     return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
+async function loadHobo(signal) {
+    const directory = new URL("./assets/fonts/", import.meta.url);
+    try {
+        const [metrics, png] = await Promise.all([
+            fetchResource(new URL("hobo.json", directory), signal).then((r) => r.json()),
+            fetchResource(new URL("hobo.png", directory), signal).then((r) => r.blob()),
+        ]);
+        // The three channels represent distances, so preserve the encoded values.
+        const image = await createImageBitmap(png, { colorSpaceConversion: "none" });
+        if (image.width !== metrics.atlas.width || image.height !== metrics.atlas.height) {
+            image.close();
+            throw new Error("Hobo atlas dimensions do not match its metrics");
+        }
+        return { metrics, image };
+    } catch (error) {
+        if (signal.aborted) throw error;
+        console.warn("Unable to load Hobo, using the original Revolution font.", error);
+        return null;
+    }
+}
+
 export class RevolutionGame {
     constructor(canvas, { definition, onExit, onError, musicVolume = 0.5, effectsVolume = 1 }) {
         this.canvas = canvas;
@@ -70,7 +91,7 @@ export class RevolutionGame {
         if (valid(settings?.music) && valid(settings.effects))
             this.volumes = { music: settings.music, effects: settings.effects };
         this.audio = new RevolutionAudio(assetsURL, signal, this.volumes);
-        const [map, art, languages] = await Promise.all([
+        const [map, art, languages, font] = await Promise.all([
             fetchResource(new URL("levelmap.dat", assetsURL), signal).then((response) =>
                 response.arrayBuffer(),
             ),
@@ -81,13 +102,17 @@ export class RevolutionGame {
                     return response.json();
                 }),
             ),
+            this.definition.graphics.font === "hobo" ? loadHobo(signal) : null,
         ]);
-        if (signal.aborted) return;
+        if (signal.aborted) {
+            font?.image.close();
+            return;
+        }
         this.levels = readLevelMap(new Uint8Array(map));
         const data = readInterface(art, this.levels);
         this.gl = this.canvas.getContext("webgl2", { alpha: false, antialias: true });
         if (!this.gl) throw new Error("Lemmings Revolution requires WebGL 2");
-        this.ui = new RevolutionInterface(this.gl, data);
+        this.ui = new RevolutionInterface(this.gl, data, font);
         // Keep the video decoder off the page. Its frames use the same canvas as the game.
         this.video = document.createElement("video");
         this.video.playsInline = true;

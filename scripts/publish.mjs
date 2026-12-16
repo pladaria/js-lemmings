@@ -9,6 +9,15 @@ import { writeGamePages } from "./game-pages.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
+const fonts = join(root, "src/engines/revolution/assets/fonts/");
+const movies = join(root, "assets/the-lemmings-chronicles/movie/");
+
+function includeInSite(path) {
+    // Only the generated atlas and glyph metrics belong in the site.
+    if (path.startsWith(fonts)) return path.endsWith(".png") || path.endsWith(".json");
+    return !path.startsWith(movies) || !path.endsWith(".fli");
+}
+
 export async function prepareSite(directory) {
     await compressChroniclesMovies();
     const files = [
@@ -25,9 +34,7 @@ export async function prepareSite(directory) {
         files.map((file) =>
             cp(join(root, file), join(directory, file), {
                 recursive: true,
-                filter: (path) =>
-                    !path.startsWith(join(root, "assets/the-lemmings-chronicles/movie/")) ||
-                    !path.endsWith(".fli"),
+                filter: includeInSite,
             }),
         ),
     );

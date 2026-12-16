@@ -6,6 +6,7 @@ import { extname, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gamePages, renderGamePage } from "./game-pages.mjs";
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
+const fonts = resolve(root, "src/engines/revolution/assets/fonts") + sep;
 const types = {
     ".gz": "application/gzip",
     ".med": "application/octet-stream",
@@ -68,12 +69,15 @@ export async function serve(request, response) {
         if (path === "/") path = "/index.html";
         const file = resolve(root, "." + path),
             ext = extname(file);
-        const type =
-            ext === ".json" && file.startsWith(resolve(root, "src/games") + sep)
-                ? "application/json; charset=utf-8"
-                : ext === ".txt" && file.startsWith(resolve(root, "assets") + sep)
-                  ? "text/plain; charset=utf-8"
-                  : types[ext];
+        let type = types[ext];
+        if (
+            ext === ".json" &&
+            (file.startsWith(resolve(root, "src/games") + sep) || file.startsWith(fonts))
+        )
+            type = "application/json; charset=utf-8";
+        if (ext === ".png" && file.startsWith(fonts)) type = "image/png";
+        if (ext === ".txt" && file.startsWith(resolve(root, "assets") + sep))
+            type = "text/plain; charset=utf-8";
         const info = file.startsWith(root + sep) && type && (await stat(file));
         if (!info || !info.isFile()) {
             response.writeHead(404).end("Not found");

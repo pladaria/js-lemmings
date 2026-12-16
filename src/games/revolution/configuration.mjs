@@ -13,6 +13,7 @@ export default {
     graphics: {
         // Vertical resolution in pixels. Width follows the selected aspect ratio.
         resolution: 1440,
+        font: "hobo", // "hobo" or "original"
         aspectRatio: "16:9", // "4:3" or "16:9"
     },
 };

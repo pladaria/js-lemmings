@@ -23,6 +23,7 @@ const FRAGMENT = `#version 300 es
 precision highp float;
 uniform sampler2D atlas;
 uniform bool mask;
+uniform float distanceRange;
 in vec2 pixel;
 flat in vec4 bounds;
 flat in vec4 color;
@@ -32,7 +33,14 @@ void main() {
     // Limit bilinear filtering to the current glyph or sprite within a sheet.
     vec2 uv = clamp(pixel, bounds.xy, bounds.zw) / vec2(textureSize(atlas, 0));
     vec4 texel = texture(atlas, uv);
-    if (mask) texel = vec4(texel.a);
+    if (distanceRange > 0.0) {
+        // The median of the three distances preserves corners. Convert the
+        // distance from atlas pixels to screen pixels for a one-pixel edge.
+        float distance = max(min(texel.r, texel.g), min(max(texel.r, texel.g), texel.b)) - 0.5;
+        vec2 scale = 1.0 / fwidth(pixel);
+        float range = max(0.5 * distanceRange * (scale.x + scale.y), 1.0);
+        texel = vec4(clamp(distance * range + 0.5, 0.0, 1.0));
+    } else if (mask) texel = vec4(texel.a);
     result = texel * vec4(color.rgb * color.a, color.a);
 }`;
 
@@ -50,6 +58,7 @@ export class QuadBatch {
         gl.useProgram(this.program);
         gl.uniform2f(gl.getUniformLocation(this.program, "viewport"), width, height);
         this.mask = gl.getUniformLocation(this.program, "mask");
+        this.distanceRange = gl.getUniformLocation(this.program, "distanceRange");
         this.vao = gl.createVertexArray();
         gl.bindVertexArray(this.vao);
         this.buffer = gl.createBuffer();
@@ -73,15 +82,25 @@ export class QuadBatch {
             height: 1,
             pixels: new Uint8Array([255, 255, 255, 255]),
         });
-        this.video = gl.createTexture();
-        this.textures.push(this.video);
+        this.video = this.createTexture();
         this.used = 0;
     }
-    upload({ width, height, pixels }, mask = false) {
+    createTexture() {
         const gl = this.gl;
         const texture = gl.createTexture();
         this.textures.push(texture);
         gl.bindTexture(gl.TEXTURE_2D, texture);
+        return texture;
+    }
+    uploadMsdf(image, distanceRange) {
+        const gl = this.gl;
+        const texture = this.createTexture();
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        return { texture, width: image.width, height: image.height, distanceRange };
+    }
+    upload({ width, height, pixels }, mask = false) {
+        const gl = this.gl;
+        const texture = this.createTexture();
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
         gl.texImage2D(
             gl.TEXTURE_2D,
@@ -146,6 +165,7 @@ export class QuadBatch {
         const gl = this.gl;
         gl.blendFunc(gl.ONE, this.additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
         gl.uniform1i(this.mask, !!this.image.mask);
+        gl.uniform1f(this.distanceRange, this.image.distanceRange ?? 0);
         gl.bindTexture(gl.TEXTURE_2D, this.image.texture);
         gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.data, 0, this.used);
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.used / STRIDE);

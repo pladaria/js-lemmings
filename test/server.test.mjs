@@ -56,6 +56,18 @@ test("static routing serves the complete project and refuses paths outside it", 
     assert.equal((await request("/%2e%2e%2fdos/lemmings/vgalemmi.exe")).status, 404);
 });
 
+test("Revolution serves the generated font without exposing the source files", async () => {
+    const dir = "/src/engines/revolution/assets/fonts/";
+    const atlas = await request(dir + "hobo.png");
+    assert.equal(atlas.headers["Content-Type"], "image/png");
+    const metrics = await request(dir + "hobo.json");
+    assert.match(metrics.headers["Content-Type"], /application\/json/);
+    assert.equal(JSON.parse(metrics.body).atlas.type, "msdf");
+    for (const file of ["hobo.ttf", "ffonts.net.txt"]) {
+        assert.equal((await request(dir + file)).status, 404);
+    }
+});
+
 test("each implemented game has a direct HTML entry and a canonical directory URL", async () => {
     for (const id of [
         "lemmings",

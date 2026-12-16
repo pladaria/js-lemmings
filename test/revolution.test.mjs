@@ -1,5 +1,6 @@
 import { setMaxListeners } from "node:events";
 import { lightAt, appendBatch, modelLight } from "../src/engines/revolution/rendering/lighting.mjs";
+import { hoboGlyphs } from "../src/engines/revolution/rendering/font.mjs";
 import { RevolutionGame } from "../src/engines/revolution/game.mjs";
 import { Blend, MODEL_VERTEX_SIZE } from "../src/engines/revolution/resources/model.mjs";
 import { checkSwitches, checkTraps } from "../src/engines/revolution/triggers.mjs";
@@ -2118,29 +2119,73 @@ test("Revolution translations cover the same menus and campaign", async () => {
     );
 });
 
+const hoboURL = new URL("../src/engines/revolution/assets/fonts/hobo.json", import.meta.url);
+
+test("Hobo covers the campaign and all five languages with native punctuation", async () => {
+    const metrics = JSON.parse(await readFile(hoboURL, "utf8"));
+    const glyphs = hoboGlyphs(metrics, []);
+    const png = await readFile(new URL("hobo.png", hoboURL));
+    assert.equal(png.readUInt32BE(16), metrics.atlas.width);
+    assert.equal(png.readUInt32BE(20), metrics.atlas.height);
+    const characters = new Set("0123456789:¿¡&");
+    for (const { levels, ...texts } of await loadLanguages()) {
+        for (const value of [...Object.values(texts), ...Object.values(levels)]) {
+            for (const c of value) if (c !== "\n") characters.add(c);
+        }
+    }
+    for (const c of characters) {
+        const glyph = glyphs.get(c);
+        assert.ok(glyph?.width > 0, c);
+        if (c === " ") continue;
+        const { x, y, width, height } = glyph.source;
+        assert.ok(x >= 0 && x + width <= metrics.atlas.width, c);
+        assert.ok(y >= 0 && y + height <= metrics.atlas.height, c);
+    }
+    assert.notDeepEqual(glyphs.get("¿").source, glyphs.get("?").source);
+    assert.notDeepEqual(glyphs.get("¡").source, glyphs.get("!").source);
+});
+
 test(
-    "Revolution can display every translation with its bitmap font",
+    "Hobo preserves the original advances, including half-size HUD counters",
     { skip: !existsSync(new URL("interface.gz", config.assetsURL)) },
     async () => {
         const levels = readLevelMap(await load("levelmap.dat"));
-        const ui = Object.create(RevolutionInterface.prototype);
-        ui.art = readInterface(gunzipSync(await load("interface.gz")), levels);
-        for (const language of await loadLanguages()) {
-            for (const [key, text] of Object.entries(language)) {
-                if (key === "levels" || key === "empty") continue;
-                const label = language.languageName + " / " + key;
-                assert.ok(text.trim(), label);
-                assert.equal(text, text.trim(), label);
-                // Unknown characters fall back to the space glyph.
-                const glyphs = ui.glyphs(text.replaceAll(/[ \n]/g, ""));
-                assert.ok(
-                    glyphs.every((g) => g.width > 0 && g !== ui.art.glyphs[0]),
-                    label,
-                );
+        const art = readInterface(gunzipSync(await load("interface.gz")), levels);
+        const metrics = JSON.parse(await readFile(hoboURL, "utf8"));
+        const ui = Object.assign(Object.create(RevolutionInterface.prototype), {
+            art,
+            images: art.images,
+            batch: { draw() {} },
+        });
+        const hobo = Object.assign(Object.create(RevolutionInterface.prototype), ui, {
+            letters: hoboGlyphs(metrics, art.glyphs),
+        });
+        // Only shared characters have a legacy advance. Translations may
+        // now also use symbols that were missing from the Windows font.
+        for (const c of hobo.letters.keys()) {
+            const [original] = ui.glyphs(c);
+            if (original.width && (c === " " || original !== art.glyphs[0])) {
+                assert.equal(hobo.text(c, 320, 0), ui.text(c, 320, 0), c);
             }
+        }
+        assert.ok(hobo.text("&", 320, 0) > 0);
+        for (const count of ["01", "10", "99"]) {
+            const args = [count, 66, 20, undefined, "left", 0.5];
+            assert.equal(hobo.text(...args), ui.text(...args));
         }
     },
 );
+
+test("Revolution interface labels have no missing text or extra spaces", async () => {
+    for (const language of await loadLanguages()) {
+        for (const [key, text] of Object.entries(language)) {
+            if (key === "levels" || key === "empty") continue;
+            const label = language.languageName + " / " + key;
+            assert.ok(text.trim(), label);
+            assert.equal(text, text.trim(), label);
+        }
+    }
+});
 
 test(
     "Revolution wraps the new game warning above the choices in each language",

@@ -5,5 +5,8 @@
 /assets/**
 !/assets/**/
 !/assets/**/README.txt
+/src/engines/revolution/assets/fonts/*
+!/src/engines/revolution/assets/fonts/*.png
+!/src/engines/revolution/assets/fonts/*.json
 /node_modules/
 .vercel

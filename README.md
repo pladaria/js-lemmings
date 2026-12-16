@@ -4,29 +4,31 @@
 <img src="doc/level1.png" alt="Level 1 screenshot" />
 </div>
 
-A native JavaScript port of MS-DOS Lemmings Games Series, using each game's original VGA assets and
-audio data. Progress and settings are saved locally in the browser using `localStorage`.
+Native JavaScript ports of the Lemmings Games Series, using the original graphics and audio assets.
+Progress and settings are saved locally in the browser using `localStorage`.
 
 Ported games so far:
 
-- Lemmings (1991)
-- Oh No! More Lemmings (1991)
-- Xmas Lemmings 1991 (1991)
-- Xmas Lemmings 1992 (1992)
-- Holiday Lemmings 1993 (1993)
-- Holiday Lemmings 1994 (1994)
-- Lemmings 2: The Tribes (1993) - using
+- Lemmings (1991, DOS)
+- Oh No! More Lemmings (1991, DOS)
+- Xmas Lemmings 1991 (1991, DOS)
+- Xmas Lemmings 1992 (1992, DOS)
+- Holiday Lemmings 1993 (1993, DOS)
+- Holiday Lemmings 1994 (1994, DOS)
+- Lemmings 2: The Tribes (1993, DOS) - using
   [Commodore Amiga](https://en.wikipedia.org/wiki/Amiga_Original_Chip_Set#Paula) music and effects
-- The Lemmings Chronicles (1994) - using [Gravis UltraSound synthesis](doc/gravis-ultrasound.md)
+- The Lemmings Chronicles (1994, DOS) - using
+  [Gravis UltraSound synthesis](doc/gravis-ultrasound.md)
+- [Lemmings Revolution](https://pladaria.github.io/js-lemmings/revolution/) (2000, Windows)
 
 The engine is developed from the original game's disassembly, with the aim of preserving its
 mechanics and timing.
 
 👉 Try it at https://pladaria.github.io/js-lemmings/
 
-## Enhancements to the original MS-DOS editions
+## Enhancements to the original games
 
-**All games**
+**All 2D lemmings games**
 
 - Hold the right mouse button during gameplay to fast-forward.
 - Drag with the middle mouse button or two fingers on a touchscreen to scroll.
@@ -53,10 +55,17 @@ mechanics and timing.
 - With **Use Tool** selected, drag from a lemming and release to build or dig in that direction. The
   original two-click controls still work.
 
+**Lemmings Revolution only**
+
+- 16:9 widescreen support alongside the original 4:3 aspect ratio.
+- Higher rendering resolutions for the 3D world and interface.
+- Revised translations for menus, tutorials and in-game messages across all five languages.
+- Menu and HUD text stays sharp at high resolutions. WebGL2 reconstructs each letter's outline from
+  a multi-channel signed distance field (MSDF), preserving the original size and spacing.
+
 ## Run locally
 
-Place the original MS-DOS data files in the matching game directory; See README.md files in each
-`assets/*/` directory for details. The following table shows the expected asset directories:
+Follow the `README.txt` in each asset directory
 
 | Game                    | Asset directory                   |
 | ----------------------- | --------------------------------- |
@@ -68,6 +77,7 @@ Place the original MS-DOS data files in the matching game directory; See README.
 | Holiday Lemmings 1994   | `assets/holiday-1994/`            |
 | Lemmings 2: The Tribes  | `assets/lemmings-2/`              |
 | The Lemmings Chronicles | `assets/the-lemmings-chronicles/` |
+| Lemmings Revolution     | `assets/revolution/`              |
 
 From the repository root, start the local server (no npm dependencies required):
 
