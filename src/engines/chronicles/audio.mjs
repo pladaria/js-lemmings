@@ -1,6 +1,6 @@
 import { ChroniclesAudioResources } from "./audio/resources.mjs";
 import { ChroniclesAudioPlayer } from "./audio/player.mjs";
-import { chroniclesMusicSelection, ChroniclesMusicSource } from "./audio/music.mjs";
+import { CD_TEMPO_SCALE, chroniclesMusicSelection, ChroniclesMusicSource } from "./audio/music.mjs";
 
 const CD_POLL_UPDATES = 40;
 
@@ -11,6 +11,7 @@ export class ChroniclesAudio {
         Node = globalThis.AudioWorkletNode,
         Media = globalThis.Audio,
         musicSource = ChroniclesMusicSource.CD,
+        matchCdTempo = true,
         musicVolume = 1,
         effectsVolume = 1,
         onError = (error) => console.error("Unable to play Chronicles audio:", error),
@@ -24,6 +25,7 @@ export class ChroniclesAudio {
             Node,
             Media,
             musicSource,
+            matchCdTempo,
             musicVolume,
             effectsVolume,
             onError,
@@ -119,6 +121,7 @@ export class ChroniclesAudio {
     music(id) {
         if (this.disposed) return;
         this.selected = chroniclesMusicSelection(id, this.musicSource);
+        this.tempoScale = this.matchCdTempo ? (CD_TEMPO_SCALE[id] ?? 1) : 1;
         this.stopped = false;
         this.media?.pause();
         this.send({ type: "stop-music" });
@@ -138,7 +141,11 @@ export class ChroniclesAudio {
 
     startGus() {
         if (this.selected?.source === ChroniclesMusicSource.GUS && !this.stopped)
-            this.send({ type: "music", bank: this.banks?.get(this.selected.song) });
+            this.send({
+                type: "music",
+                bank: this.banks?.get(this.selected.song),
+                tempoScale: this.tempoScale,
+            });
     }
 
     playCD() {

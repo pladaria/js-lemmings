@@ -19,6 +19,8 @@ export class ChroniclesBrowserInput {
         this.drag = new MapDrag(canvas, {
             enabled: () => this.enabled(),
             position: (event) => this.position(event),
+            canPan: () => this.getSession().input.canPan(),
+            onTap: (point) => this.getSession().input.tapField(point),
             getView,
             setView,
             limits,
@@ -106,7 +108,7 @@ export class ChroniclesBrowserInput {
             this.canvas.focus();
             this.move(event);
             this.syncRight(event);
-            if (event.pointerType === "touch" || event.button === 1) this.drag.start(event);
+            this.drag.start(event);
             if (this.drag.panning) this.endPrimary({ pointerId: this.primaryPointer });
             else if (event.pointerType === "touch" || event.button === 0) this.beginPrimary(event);
         });
@@ -114,7 +116,12 @@ export class ChroniclesBrowserInput {
             this.move(event);
             this.syncRight(event);
             if (!this.enabled()) return;
-            if (event.button === 1 && event.buttons & 4 && !this.drag.active)
+            if (
+                event.pointerType !== "touch" &&
+                !this.drag.active &&
+                ((event.button === 1 && event.buttons & 4) ||
+                    (event.button === 0 && (event.buttons & 3) === 3))
+            )
                 this.drag.start(event);
             if (this.drag.active) this.drag.move(event);
             if (!this.drag.panning && event.button === 0 && event.buttons & 1)

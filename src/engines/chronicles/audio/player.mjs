@@ -17,6 +17,7 @@ export class ChroniclesAudioPlayer {
                 break;
             case "music":
                 this.bank = message.bank;
+                this.tempoScale = message.tempoScale ?? 1;
                 this.startMusic();
                 break;
             case "effect":
@@ -52,7 +53,9 @@ export class ChroniclesAudioPlayer {
         this.sequencer = new ChroniclesHmiSequencer(this.bank.song, (status, data) =>
             this.synth.message(status, data),
         );
-        this.nextTick = this.frame + this.sampleRate / HMI_TICK_RATE;
+        const tickRate = this.bank.song.tickRateField || HMI_TICK_RATE;
+        this.framesPerTick = this.sampleRate / (tickRate * this.tempoScale);
+        this.nextTick = this.frame + this.framesPerTick;
     }
 
     stopMusic() {
@@ -67,7 +70,7 @@ export class ChroniclesAudioPlayer {
         for (let index = 0; index < left.length; index++, this.frame++) {
             while (this.sequencer?.playing && this.frame >= this.nextTick) {
                 this.sequencer.tick();
-                this.nextTick += this.sampleRate / HMI_TICK_RATE;
+                this.nextTick += this.framesPerTick;
             }
             if (this.synth) {
                 this.synth.render(left, right, index);
