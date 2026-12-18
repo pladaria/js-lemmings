@@ -15,7 +15,7 @@ import {
 import { AdlibAudio } from "./audio/output.mjs";
 import { FixedClock } from "../../platform/clock.mjs";
 import { WheelScroll } from "../../platform/wheel-scroll.mjs";
-import { MapDrag } from "./input/map-drag.mjs";
+import { MapDrag } from "../../platform/map-drag.mjs";
 import { ProgressStore } from "./progress.mjs";
 
 const FAST_FORWARD_UPDATES_PER_SECOND = 60;
@@ -74,14 +74,7 @@ export class ClassicGame {
         this.releaseRateHold = null;
         this.fastForwardPointer = null;
         this.fastForwardStartedAt = 0;
-        this.mapDrag = new MapDrag(canvas, {
-            enabled: () => this.screen === "game" && !this.fade.active,
-            position: (event) => this.pointerPosition(event),
-            getView: () => this.game.view,
-            setView: (view) => (this.game.view = view),
-            releasePointer: (pointerId) => this.releasePointer(pointerId),
-        });
-        this.wheelScroll = new WheelScroll(canvas, {
+        const camera = {
             getView: () => ({ x: this.game.view, y: 0 }),
             setView: ({ x }) => (this.game.view = x),
             limits: () => ({
@@ -90,7 +83,15 @@ export class ClassicGame {
                 top: 0,
                 bottom: 0,
             }),
+        };
+        this.mapDrag = new MapDrag(canvas, {
+            ...camera,
+            enabled: () => this.screen === "game" && !this.fade.active,
+            position: (event) => this.pointerPosition(event, { subpixel: true }),
+            canPan: () => !this.game.select(this.pointer.x, this.pointer.y),
+            releasePointer: (pointerId) => this.releasePointer(pointerId),
         });
+        this.wheelScroll = new WheelScroll(canvas, camera);
         this.held = new Set();
         this.code = "";
         this.inputMode = this.progress.value.inputMode ?? "Mouse";
@@ -131,11 +132,7 @@ export class ClassicGame {
             event.preventDefault();
             this.canvas.focus();
             this.movePointer(event);
-            const firstTouch = event.pointerType === "touch" && !this.mapDrag.active;
-            if (this.mapDrag.start(event)) {
-                if (firstTouch) this.click(0);
-                return;
-            }
+            if (this.mapDrag.start(event)) return;
             if (!this.startMinimapDrag(event)) {
                 this.click(event.button);
                 this.startReleaseRateHold(event);
@@ -332,17 +329,15 @@ export class ClassicGame {
         console.error("Unable to load the game:", error);
         this.setScreen("error");
     }
-    pointerPosition(client) {
+    pointerPosition(client, { subpixel = false } = {}) {
         if (!client) return null;
         const r = this.canvas.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) return null;
         const x = (client.clientX - r.left) / r.width;
         const y = (client.clientY - r.top) / r.height;
         const source = this.effect?.sourcePoint(x, y) ?? { x, y };
-        return {
-            x: Math.floor(source.x * this.canvas.width),
-            y: Math.floor(source.y * this.canvas.height),
-        };
+        const point = { x: source.x * this.canvas.width, y: source.y * this.canvas.height };
+        return subpixel ? point : { x: Math.floor(point.x), y: Math.floor(point.y) };
     }
     movePointer(event, draggingMap = false) {
         if (this.minimapDrag && event.pointerId !== this.minimapDrag.pointerId) return;
@@ -380,7 +375,7 @@ export class ClassicGame {
             event.button === 0 &&
             (event.buttons & 3) === 3
         ) {
-            if (!this.minimapDrag && !this.startMinimapDrag(event)) {
+            if (!this.minimapDrag && !this.mapDrag.start(event) && !this.startMinimapDrag(event)) {
                 this.click(0);
                 this.startReleaseRateHold(event);
             }

@@ -41,6 +41,21 @@ export class ChroniclesGameplayInput {
         this.pointer = point ? { x: Math.floor(point.x), y: Math.floor(point.y) } : null;
     }
 
+    canPan() {
+        this.updateHover();
+        return !this.world.toolSelection.open && !this.hoveredActor && !this.hoveredTools;
+    }
+
+    tapField(point) {
+        // Preserve empty clicks for pause and replay takeover without retargeting a moving actor.
+        const command = {
+            type: ReplayCommand.WORLD_CLICK,
+            x: Math.floor(point.x) + this.viewport.x,
+            y: Math.floor(point.y) + this.viewport.y,
+        };
+        this.events.push({ type: "press", button: 0, command });
+    }
+
     press(button) {
         if (button === 0) this.primaryHeld = true;
         if (button === 2) this.rightHeld = true;

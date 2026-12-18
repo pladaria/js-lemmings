@@ -24,35 +24,37 @@
                 <img src="src/ui/icons/settings.svg" width="24" height="24" alt="" />
             </button>
             <div id="display-settings" role="group" aria-label="Options" hidden>
-                <label>
-                    <input type="checkbox" name="aspectRatio" />
-                    4:3 aspect ratio
-                </label>
-                <label hidden>
-                    Aspect ratio
-                    <select name="gameAspectRatio">
-                        <option value="4:3">4:3</option>
-                        <option value="16:9">16:9</option>
-                    </select>
-                </label>
-                <label>
-                    <input type="checkbox" name="integerScale" checked />
-                    Integer scale
-                </label>
-                <label>
-                    <input type="checkbox" name="fullscreen" />
-                    Full screen
-                </label>
-                <label>
-                    <input type="checkbox" name="crtEffect" checked />
-                    CRT effect
-                </label>
-                <label hidden>
-                    <input type="checkbox" name="enhancedGraphics" checked />
-                    Enhanced graphics
-                </label>
-                <button type="button" name="gameSelection" hidden>Back to game selection</button>
-                <hr />
+                <div id="game-options" hidden>
+                    <label>
+                        <input type="checkbox" name="aspectRatio" />
+                        4:3 aspect ratio
+                    </label>
+                    <label hidden>
+                        Aspect ratio
+                        <select name="gameAspectRatio">
+                            <option value="4:3">4:3</option>
+                            <option value="16:9">16:9</option>
+                        </select>
+                    </label>
+                    <label>
+                        <input type="checkbox" name="integerScale" checked />
+                        Integer scale
+                    </label>
+                    <label>
+                        <input type="checkbox" name="fullscreen" />
+                        Full screen
+                    </label>
+                    <label>
+                        <input type="checkbox" name="crtEffect" checked />
+                        CRT effect
+                    </label>
+                    <label hidden>
+                        <input type="checkbox" name="enhancedGraphics" checked />
+                        Enhanced graphics
+                    </label>
+                    <button type="button" name="gameSelection">Back to game selection</button>
+                    <hr />
+                </div>
                 <button type="button" name="exportSaves">
                     <img src="src/ui/icons/download.svg" width="20" height="20" alt="" />
                     Export saved games
@@ -63,6 +65,16 @@
                 </button>
                 <input type="file" name="saveFile" accept=".json,application/json" hidden />
                 <div id="save-message" role="alert"></div>
+                <div id="launcher-options">
+                    <hr />
+                    <a
+                        href="https://github.com/pladaria/js-lemmings"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View on GitHub <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </div>
         </div>
         <main>

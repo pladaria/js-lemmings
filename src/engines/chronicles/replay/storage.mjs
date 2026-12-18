@@ -13,6 +13,23 @@ function scope({ slot, levelId, adults = false }) {
     return `${slot === null ? "current" : slot}:${adults ? "adults" : "kids"}:${levelId}`;
 }
 
+export function validChroniclesReplays(saved) {
+    if (saved?.version !== 1 || !Array.isArray(saved.recordings)) return false;
+    try {
+        const keys = new Set();
+        for (const entry of saved.recordings) {
+            const key = scope(entry);
+            if (keys.has(key) || typeof entry.adults !== "boolean") return false;
+            if (!Array.isArray(entry.events) || !entry.events.length) return false;
+            new ChroniclesReplay(entry.events);
+            keys.add(key);
+        }
+        return true;
+    } catch {
+        return false;
+    }
+}
+
 /** Original per-user level/levad recordings, persisted as semantic JSON instead of DOS files. */
 export class ChroniclesReplayStore {
     constructor({ storage, key = "js-lemmings.replays.the-lemmings-chronicles" } = {}) {

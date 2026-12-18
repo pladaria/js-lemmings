@@ -28,41 +28,32 @@ mechanics and timing.
 
 ## Enhancements to the original games
 
-**All 2D lemmings games**
+**All games**
 
+- Improved mouse, trackpad and touchscreen controls.
 - Hold the right mouse button during gameplay to fast-forward.
-- Drag with the middle mouse button or two fingers on a touchscreen to scroll.
-- Scroll with two fingers on a trackpad.
-- Scroll with the mouse wheel: up moves left; down moves right. In Lemmings 2 and Chronicles, levels
-  without horizontal scrolling use vertical scrolling instead.
-- Separate, configurable music and effects volumes.
-- Optional CRT effect.
+- Optional CRT effect for all 2D games.
 
-**Classic editions only**
-
-- Drag the minimap viewport with the left mouse button to scroll.
-- Edge scrolling is off by default; enable it with `edgeScroll: true` in `LemmingsApp`.
-- Hold the toolbar's minus or plus button to repeat release-rate changes after a short delay.
-
-**Lemmings 2 only**
+**Lemmings 2: The Tribes**
 
 - Original [Commodore Amiga](https://en.wikipedia.org/wiki/Amiga_500) music and sound effects for
   gameplay and menus, reproducing the
   [Paula](https://en.wikipedia.org/wiki/Amiga_Original_Chip_Set#Paula) chip's sampled stereo sound.
 
-**The Lemmings Chronicles only**
+**The Lemmings Chronicles**
 
 - With **Use Tool** selected, drag from a lemming and release to build or dig in that direction. The
   original two-click controls still work.
+- Gravis UltraSound music in the main menu and levels now matches the tempo of the original CD
+  soundtrack.
 
-**Lemmings Revolution only**
+**Lemmings Revolution**
 
 - Switch between the original 4:3 aspect ratio and 16:9 widescreen in the gear menu.
-- Higher rendering resolutions for the 3D world and interface.
-- Revised translations for menus, tutorials and in-game messages across all five languages.
-- Enhanced graphics are on by default, with a sharper menu logo, text and HUD icons, plus opening
-  credits rendered in real time. Uncheck **Enhanced graphics** in the gear menu to use the original
-  artwork and credits video.
+- High-resolution rendering for both the 3D world and the user interface.
+- Revised translations for menus, tutorials and in-game messages in all five languages.
+- Enhanced graphics which include a more detailed level selection map, a sharper menu logo, clearer
+  text and HUD icons, and opening credits rendered in real time.
 
 ## Run locally
 
@@ -141,7 +132,8 @@ activate it. Hold minus or plus to change the release rate repeatedly.
 
 **Lemmings 2: The Tribes**
 
-Click a skill, then a lemming to assign it. Some skills require another click to aim or fire.
+Click a skill, then a lemming to assign it. Some skills require another click to aim or fire. While
+paused, you can scroll freely. Clicking the playfield has no effect.
 
 | Key              | Action                                      |
 | ---------------- | ------------------------------------------- |
@@ -176,6 +168,33 @@ Click an action, then a lemming. Tool use may require another click to choose a 
 The toolbar also provides pause, fast-forward and nuke controls. Escape at the title returns to the
 game selector. See [Chronicles](doc/the-lemmings-chronicles.md) for audio configuration and
 technical details.
+
+**Lemmings Revolution**
+
+Select a skill in the toolbar, then click or tap a lemming to assign it. Double-click **Nuke!** to
+end the level early.
+
+Drag horizontally on empty space to rotate the cylinder. When zoomed in, drag vertically to pan up
+or down. Use the mouse wheel or pinch on a trackpad or touchscreen to zoom.
+
+| Control            | Action                                                    |
+| ------------------ | --------------------------------------------------------- |
+| A / Up arrow       | Select the previous available skill.                      |
+| Z / Down arrow     | Select the next available skill.                          |
+| Left / right arrow | Hold to select only lemmings facing left / right.         |
+| Enter              | Assign a skill or activate the button under the cursor.   |
+| Right mouse held   | Fast-forward.                                             |
+| Numpad 4 / 6       | Rotate the cylinder. Hold Left Shift to rotate faster.    |
+| Backspace          | Rotate the cylinder 180°.                                 |
+| Space / Ctrl       | Toggle zoom.                                              |
+| Home               | Reset the camera.                                         |
+| P                  | Pause or resume, except in LEMTRIS.                       |
+| O                  | Open the pause menu while paused.                         |
+| Escape             | Open or close the pause menu, or resume if paused with P. |
+
+Hover over an entrance to see the **E** cursor and its release rate. Left-click to decrease the rate
+or Shift-click to increase it. Hold the button to keep adjusting the rate within the limits set for
+that entrance.
 
 ## License
 

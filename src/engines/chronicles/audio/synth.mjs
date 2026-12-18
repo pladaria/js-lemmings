@@ -158,7 +158,10 @@ export class GusSampleVoice {
         const { pcm, mode, loopStart, loopEnd } = this.sample;
         const at = Math.floor(this.position);
         if (at < 0 || at >= pcm.length) {
-            this.active = false;
+            // The GUS driver (6011, 5fb3) only frees a finished sample after its envelope.
+            // Keep the silent voice available for note-off if the same note retriggers first.
+            this.advanceEnvelope();
+            if (this.envelopeComplete) this.active = false;
             return 0;
         }
         const fraction = this.position - at;

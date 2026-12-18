@@ -18,7 +18,13 @@ export function followCursor(camera, mode, rect, previous, movementX, movementY)
     const center = clamp(previous?.center ?? row, row - (ROWS - row) * margin, row + row * margin);
     camera.height = zoomed ? -10.5 + (58 * center) / ROWS : 0;
 
-    const angle = (offset * 2 * Math.PI) / COLUMNS;
+    return projectCursor(camera, rect, { offset, row, center });
+}
+
+// Keep the cursor on its world position while the camera catches up with the zoom target.
+export function projectCursor(camera, rect, { offset, row, center }, rotation = 0) {
+    const units = 480 / rect.height;
+    const angle = ((offset + rotation) * 2 * Math.PI) / COLUMNS;
     const eye = camera.height + (VIEW_HEIGHT * camera.distance) / VIEW_DISTANCE;
     const view = projectPoint(
         -60 * Math.sin(angle),

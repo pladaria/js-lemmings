@@ -22,10 +22,10 @@ Here's what we found in the game's `AUDIO/GRAVIS` directory.
 So which instrument has two recordings? It's `9_27.PAT`, and you can hear both of them in the first
 Shadow level.
 
-| Time in the song | MIDI note | Recording | Original sample rate | Playback rate |
-| ---------------- | --------: | --------- | -------------------: | ------------: |
-| 0:00             |        48 | `9_27_c2` |            12,000 Hz |     12,021 Hz |
-| 1:24             |        84 | `9_27_c6` |            23,999 Hz |     11,983 Hz |
+| DOS playback time | MIDI note | Recording | Original sample rate | Playback rate |
+| ----------------- | --------: | --------- | -------------------: | ------------: |
+| 0:00              |        48 | `9_27_c2` |            12,000 Hz |     12,021 Hz |
+| 1:24              |        84 | `9_27_c6` |            23,999 Hz |     11,983 Hz |
 
 Those notes are **three octaves apart**, yet the synthesizer reads both recordings at almost exactly
 the same speed. The trick is that the second recording already contains a much higher note. Playing
@@ -50,10 +50,21 @@ JavaScript      Select a recording, adjust its pitch and mix the voices in stere
 AudioWorklet    Send the audio to the browser
 ```
 
-The [HMI sequencer](../src/engines/chronicles/audio/sequencer.mjs) runs at **120 ticks per second**.
-At a browser output rate of 48 kHz, that's exactly 400 stereo frames per tick. The
-[audio player](../src/engines/chronicles/audio/player.mjs) counts those frames independently of the
-game loop, so you can fast-forward the level and the music stays at the same tempo.
+All nine HMI files ask for **120 ticks per second**. At a browser output rate of 48 kHz, that's
+exactly 400 stereo frames per tick. The [audio player](../src/engines/chronicles/audio/player.mjs)
+counts those frames independently of the game loop, so fast-forwarding leaves the music alone.
+
+Listen to the second Egyptian level and you can hear why we adjust that clock. The drum part is a
+single recording, `E1LOOP.PAT`, that lasts 3.09 seconds. The DOS game triggers it every 434 or 435
+ticks, about 3.62 seconds apart. That leaves half a second of silence after each drum pattern. On
+the CD the pattern repeats every 3.10 seconds.
+
+We [measured the repetition intervals](../src/engines/chronicles/audio/music.mjs) in both versions
+of each level and menu theme. The port uses their ratio to adjust the sequencer clock while the
+instruments keep their original pitch. The intro and other forced GUS cues keep their DOS timing.
+Set `audio.matchCdTempo` to `false` in the
+[Chronicles configuration](../src/games/the-lemmings-chronicles/configuration.mjs) to hear the
+original timing throughout the game.
 
 One very browser-specific detail turned up in the title music. Eight percussion filenames contain a
 musical sharp, as in `p_f#2.pat`. In the INI file, a leading `#` marks a comment. In a URL, a `#`
@@ -181,7 +192,7 @@ compared them with the JavaScript implementation. The browser only needs the ori
 the JavaScript player.
 
 - [72,690 musical events](../test/chronicles-hmi-sequencer.test.mjs) across all nine songs,
-  including timing, event order and loop transitions.
+  including tick positions, event order and loop transitions.
 - [480 voice setup cases](../test/chronicles-gus.test.mjs) covering sample selection, pitch, volume,
   panning and envelope settings, with release checks for eligible notes.
 - [21 digital mixer settings](../test/chronicles-audio-data.test.mjs), each tested with all 256

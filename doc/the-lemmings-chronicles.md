@@ -405,11 +405,14 @@ cues with their per-song GUS patches. `audio.musicSource` in the edition configu
 0–1 values, initially 1. Browser playback unlocks on a user gesture, uses AudioWorklet with an HTTP
 ScriptProcessor fallback, suspends while hidden and releases its context when leaving the game.
 
-The HMI initialization selects a 120 Hz sequencing timer. Event ordering, the simultaneous global
-loop jump and saved instrument/controller restoration match 72,690 original events across all nine
-songs. The original signed-delay quirk is retained: TUNE005's 35,306-tick gap is sign-extended into
-its unsigned timer, so its loop marker is not reached during ordinary playback. This is distinct
-from the mathematical deltas retained by the data reader.
+DOS uses the 120 Hz timer specified in each HMI header. By default, `audio.matchCdTempo` adjusts the
+GUS sequencer clock for cues 2–9 using the corresponding CD tempos. Set it to `false` for DOS
+timing. Forced GUS cues, sample pitch and sound effects are unaffected.
+
+Event ordering, the simultaneous global loop jump and saved instrument/controller restoration match
+72,690 original events across all nine songs. The original signed-delay quirk is retained: TUNE005's
+35,306-tick gap is sign-extended into its unsigned timer, so its loop marker is not reached during
+ordinary playback. This is distinct from the mathematical deltas retained by the data reader.
 
 Native GUS voices retain sample key ranges, per-note pitch quantization, logarithmic velocity and
 channel volume, six envelope phases, sustain/release tails and stereo panning. A 480-case original

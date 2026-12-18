@@ -6,7 +6,7 @@ import { entryView, ENTRY_END, ENTRY_TURN_END } from "./rendering/camera.mjs";
 import { Simulation, SKILLS } from "./simulation.mjs";
 import { actorFiles, readActors, readImpact, readSceneryAssets } from "./resources/sprites.mjs";
 import { readRescues, resetRescues, recordRescue, markEndingPlayed } from "./progress.mjs";
-import { followCursor, CursorMode } from "./controls.mjs";
+import { followCursor, projectCursor, CursorMode } from "./controls.mjs";
 import { readLevel, readLevelMap, COLUMNS } from "./resources/level.mjs";
 import {
     RevolutionRenderer,
@@ -27,6 +27,9 @@ import {
 const VIEWPORT_HEIGHT = 480;
 const ZOOM_MARGIN_Y = 130;
 const ZOOM_RANGE_X = 320 - 230;
+const ZOOM_DURATION_MS = 300;
+const TOUCH_PINCH_THRESHOLD = 12; // CSS pixels between zoom changes.
+const TRACKPAD_PINCH_THRESHOLD = 0.08; // Fraction of the initial finger separation.
 const MAX_FRAME_SECONDS = 0.1; // 0045d7c7, before fast-forward repeats the simulation.
 const MIN_HEIGHT = -10.5;
 const MAX_HEIGHT = 47.5;
@@ -206,6 +209,7 @@ export class RevolutionGame {
         this.screen = screen;
         this.keys.clear();
         this.drag = null;
+        this.trackpadPinch = null;
         this.fastPointer = null;
         this.rightPointer = null;
         this.lastFrame = null;
@@ -268,13 +272,17 @@ export class RevolutionGame {
         return this.languages[this.language];
     }
     mainMenuItems() {
+        const hasProgress = this.states.includes("cleared");
         const items = [
-            { label: this.strings.newGame, activate: () => this.show(Screen.NEW) },
+            {
+                label: this.strings.newGame,
+                activate: () => this.show(hasProgress ? Screen.NEW : Screen.MAP),
+            },
             { label: this.strings.languageSelection, activate: () => this.show(Screen.LANGUAGE) },
             { label: this.strings.options, activate: () => this.openAudio() },
             { label: this.strings.quit, activate: () => this.onExit() },
         ];
-        if (this.states.includes("cleared"))
+        if (hasProgress)
             items.unshift({
                 label: this.strings.currentGame,
                 activate: () => this.show(Screen.MAP),
@@ -546,7 +554,7 @@ export class RevolutionGame {
         this.show(Screen.PLAY);
     }
     get view() {
-        return entryView(this.camera, this.entryTime);
+        return entryView(this.zoom?.view ?? this.camera, this.entryTime);
     }
     get fastForward() {
         return this.keyFast || this.fastPointer != null || this.rightPointer != null;
@@ -655,6 +663,7 @@ export class RevolutionGame {
     }
     resetView() {
         this.turn = null;
+        this.zoom = null;
         this.aim = null;
         this.camera ??= {};
         Object.assign(this.camera, {
@@ -664,13 +673,46 @@ export class RevolutionGame {
         });
         this.invalidate();
     }
-    // 00452eb7 frames the cursor once on entry. Express both axes in original
-    // pixels so widescreen adds space at the sides without stretching the view.
     setZoom(zoomed, pointer) {
         if (!this.camera) return;
         const distance = zoomed ? VIEW_DISTANCE / 2 : VIEW_DISTANCE;
         if (this.camera.distance === distance) return;
+        // Input uses the target camera. Reversing starts from the last frame on screen.
+        const from = { ...(this.zoom?.view ?? this.camera) };
         this.camera.distance = distance;
+        this.frameZoom(zoomed, pointer);
+        // Keep manual rotation responsive and take the short path across column zero.
+        const delta = this.camera.column - from.column;
+        const rotation = delta - Math.round(delta / COLUMNS) * COLUMNS;
+        this.zoom = { start: performance.now(), from, rotation, view: from };
+        this.invalidate();
+    }
+    advanceZoom(time) {
+        const { start, from, rotation } = this.zoom;
+        const t = clamp((time - start) / ZOOM_DURATION_MS, 0, 1);
+        const remaining = 1 - t * t * (3 - 2 * t);
+        const turn = rotation * remaining;
+        const target = this.camera;
+        if (t === 1) this.zoom = null;
+        else {
+            this.zoom.view = {
+                column: (target.column - turn + COLUMNS) % COLUMNS,
+                height: target.height + (from.height - target.height) * remaining,
+                distance: target.distance + (from.distance - target.distance) * remaining,
+            };
+            this.invalidate();
+        }
+        if (this.aim)
+            this.aim = projectCursor(
+                this.view,
+                this.canvas.getBoundingClientRect(),
+                this.aim,
+                turn,
+            );
+    }
+    // 00452eb7 frames the cursor once on entry. Express both axes in original
+    // pixels so widescreen adds space at the sides without stretching the view.
+    frameZoom(zoomed, pointer) {
         if (this.aim) {
             this.aim = followCursor(
                 this.camera,
@@ -680,14 +722,10 @@ export class RevolutionGame {
                 0,
                 0,
             );
-            this.invalidate();
             return;
         }
         this.camera.height = 0;
-        if (!zoomed) {
-            this.invalidate();
-            return;
-        }
+        if (!zoomed) return;
         let x = 0,
             y = VIEWPORT_HEIGHT / 2;
         if (pointer) {
@@ -702,6 +740,37 @@ export class RevolutionGame {
             Math.abs(horizontal) < 0.1 ? 0 : horizontal * 30,
             MAX_HEIGHT - (MAX_HEIGHT - MIN_HEIGHT) * vertical,
         );
+    }
+    beginPinch(event) {
+        const first = this.drag;
+        if (!first?.touch || first.pinch) return;
+        this.canvas.setPointerCapture(event.pointerId);
+        first.actor = null;
+        first.pinch = {
+            id: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            span: Math.hypot(first.x - event.clientX, first.y - event.clientY),
+            focus: { x: (first.x + event.clientX) / 2, y: (first.y + event.clientY) / 2 },
+        };
+    }
+    movePinch(event) {
+        const first = this.drag,
+            second = first.pinch;
+        const point = event.pointerId === first.id ? first : second;
+        if (point.id !== event.pointerId) return;
+        point.x = event.clientX;
+        point.y = event.clientY;
+        const span = Math.hypot(first.x - second.x, first.y - second.y);
+        this.updatePinch(second, span, TOUCH_PINCH_THRESHOLD);
+    }
+    updatePinch(pinch, span, threshold) {
+        // Track the last extreme so reversing the pinch works without lifting either finger.
+        const zoomIn = this.camera.distance === VIEW_DISTANCE;
+        pinch.span = zoomIn ? Math.min(pinch.span, span) : Math.max(pinch.span, span);
+        if (Math.abs(span - pinch.span) < threshold) return;
+        pinch.span = span;
+        this.setZoom(zoomIn, pinch.focus);
     }
     move(dx, dy) {
         if (!this.camera) return;
@@ -767,8 +836,8 @@ export class RevolutionGame {
         const { x, y } = this.aim ?? this.pointer;
         return this.renderer?.pick(x, y, this.simulation, this.direction);
     }
-    assign() {
-        if (!this.simulation?.assign(this.pickActor())) return false;
+    assign(actor = this.pickActor()) {
+        if (!this.simulation?.assign(actor)) return false;
         if (this.paused) this.togglePause();
         this.invalidate();
         return true;
@@ -824,7 +893,12 @@ export class RevolutionGame {
             this.invalidate();
         };
         this.listen(canvas, "pointerdown", (event) => {
-            if (!event.isPrimary || event.button > 2) return;
+            const touch = event.pointerType === "touch";
+            if (!event.isPrimary) {
+                if (touch && this.screen === Screen.PLAY) this.beginPinch(event);
+                return;
+            }
+            if (event.button > 2) return;
             this.pointer = { x: event.clientX, y: event.clientY, pointerType: event.pointerType };
             if (event.pointerType !== "mouse") this.aim = null;
             canvas.focus();
@@ -844,6 +918,7 @@ export class RevolutionGame {
                 this.choose(slot);
                 return;
             }
+            let actor = null;
             if (event.button === 0) {
                 this.hoverSlot = slot;
                 this.updateCursor();
@@ -856,11 +931,15 @@ export class RevolutionGame {
                     this.invalidate();
                     return;
                 }
-                if (this.assign()) return;
+                // A second finger can turn a tap on a lemming into a pinch.
+                if (touch) actor = this.pickActor();
+                else if (this.assign()) return;
             }
             canvas.setPointerCapture(event.pointerId);
             this.aim = null;
             this.drag = {
+                touch,
+                actor,
                 id: event.pointerId,
                 buttons: event.buttons,
                 x: event.clientX,
@@ -868,11 +947,18 @@ export class RevolutionGame {
             };
             this.updateCursor();
         });
-        const release = ({ pointerId }, held = 0) => {
+        const release = ({ pointerId, type }, held = 0) => {
             if (this.ratePointer?.id === pointerId && !(held & 1)) this.ratePointer = null;
             if (this.fastPointer === pointerId && !(held & 1)) this.fastPointer = null;
             if (this.rightPointer === pointerId && !(held & 2)) this.rightPointer = null;
-            if (this.drag?.id === pointerId && !(held & this.drag.buttons)) this.drag = null;
+            const drag = this.drag;
+            if (
+                drag?.pinch?.id === pointerId ||
+                (drag?.id === pointerId && !(held & drag.buttons))
+            ) {
+                this.drag = null;
+                if (type === "pointerup" && drag.actor) this.assign(drag.actor);
+            }
             this.invalidate();
             this.updateCursor();
         };
@@ -880,6 +966,7 @@ export class RevolutionGame {
             this.listen(canvas, type, release);
         }
         this.listen(canvas, "pointermove", (event) => {
+            if (this.drag?.pinch) return this.movePinch(event);
             if (!event.isPrimary) return;
             this.pointer = { x: event.clientX, y: event.clientY, pointerType: event.pointerType };
             const { x, y } = interfacePoint(canvas, this.ui.width, event.clientX, event.clientY);
@@ -890,7 +977,7 @@ export class RevolutionGame {
             // With another button held, a press or release arrives as pointermove.
             if (event.button === 2 && event.buttons & 2) holdRight(event.pointerId);
             else if (event.button >= 0) release(event, event.buttons);
-            if (this.entryTime < ENTRY_TURN_END) {
+            if (this.drag?.actor || this.entryTime < ENTRY_TURN_END) {
                 if (this.drag?.id === event.pointerId) {
                     this.drag.x = event.clientX;
                     this.drag.y = event.clientY;
@@ -923,7 +1010,7 @@ export class RevolutionGame {
                 return;
             }
             const scale =
-                ((this.controls.reversed ? -2 : 2) * (this.camera.distance - 55)) /
+                ((this.controls.reversed ? -2 : 2) * (this.view.distance - 55)) /
                 perspective(1, 1)[1] /
                 canvas.clientHeight;
             this.move(
@@ -933,11 +1020,36 @@ export class RevolutionGame {
             this.drag.x = event.clientX;
             this.drag.y = event.clientY;
         });
+        // Safari exposes trackpad magnification as a scale relative to gesturestart.
+        // On touchscreens the two captured pointers already supply the distance.
+        this.listen(canvas, "gesturestart", (event) => {
+            if (this.screen !== Screen.PLAY) return;
+            event.preventDefault();
+            if (this.drag?.touch) return;
+            const focus =
+                Number.isFinite(event.clientX) && Number.isFinite(event.clientY)
+                    ? { x: event.clientX, y: event.clientY }
+                    : this.pointer;
+            this.trackpadPinch = { span: 1, focus };
+        });
+        this.listen(canvas, "gesturechange", (event) => {
+            if (this.screen !== Screen.PLAY) return;
+            event.preventDefault();
+            if (this.trackpadPinch && !this.drag?.touch && event.scale > 0)
+                this.updatePinch(this.trackpadPinch, event.scale, TRACKPAD_PINCH_THRESHOLD);
+        });
+        this.listen(canvas, "gestureend", (event) => {
+            if (this.screen === Screen.PLAY) event.preventDefault();
+            this.trackpadPinch = null;
+        });
         this.listen(canvas, "wheel", (event) => {
             event.preventDefault();
             if (this.screen !== Screen.PLAY) return;
+            if (event.ctrlKey && (this.trackpadPinch || this.drag?.touch)) return;
             const unit = event.deltaMode === 0 ? 0.08 : 3;
-            if (event.deltaX && this.entryTime >= ENTRY_TURN_END) this.move(event.deltaX * unit, 0);
+            // Trackpad pinches can arrive as Ctrl + wheel with a small horizontal drift.
+            if (!event.ctrlKey && event.deltaX && this.entryTime >= ENTRY_TURN_END)
+                this.move(event.deltaX * unit, 0);
             if (event.deltaY)
                 this.setZoom(event.deltaY < 0, { x: event.clientX, y: event.clientY });
         });
@@ -992,6 +1104,7 @@ export class RevolutionGame {
             this.fastPointer = null;
             this.rightPointer = null;
             this.drag = null;
+            this.trackpadPinch = null;
             this.invalidate();
         });
     }
@@ -1006,6 +1119,7 @@ export class RevolutionGame {
             if (this.turn) this.advanceTurn(dt);
             const rotate = Number(this.keys.has("Numpad6")) - Number(this.keys.has("Numpad4"));
             if (rotate) this.move(rotate * dt * 50 * (this.keys.has("ShiftLeft") ? 3 : 1), 0);
+            if (this.zoom) this.advanceZoom(time);
             const view = this.view;
             this.audio.updatePositions(view);
             this.renderer?.draw(view, this.simulation);

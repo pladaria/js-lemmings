@@ -52,9 +52,37 @@ export class TribesGameInput {
         return false;
     }
 
+    get paused() {
+        return this.command === 8;
+    }
+
     setFastForward(active) {
         if ((this.command === 11) === active) return false;
         return this.select(11);
+    }
+
+    transportAt(x, y) {
+        const cell = this.simulation.terrain.cellAt(x, y);
+        if (
+            !cell ||
+            (cell.attributes & CellAttributes.COLLISION_KIND_MASK) !== CollisionKind.TRANSPORT ||
+            cell.flags & CellFlags.POINT_MODE_MASK
+        )
+            return null;
+        const index =
+            (cell.flags & CellFlags.COLLISION_INDEX_MASK) >> CellFlags.COLLISION_INDEX_SHIFT;
+        return this.simulation.world.collisionObjects[index];
+    }
+
+    canPan(point) {
+        const sim = this.simulation;
+        // The fan, bow and rope accept input anywhere on the playfield.
+        if (!this.paused && (this.command === 10 || !sim.archerAvailable || !sim.roperAvailable))
+            return false;
+        const origin = sim.world.viewportOrigin;
+        const x = point.x + origin.x,
+            y = point.y + origin.y;
+        return !sim.lemmingsAt(x, y).length && !this.transportAt(x, y);
     }
 
     /** Called at every VGA retrace, including while paused. */
@@ -100,21 +128,21 @@ export class TribesGameInput {
                     ? 1
                     : 0;
         world.scroll(horizontal, vertical);
-        let pressed = input.leftPressed && (!input.mapDragging || Boolean(input.touchPress));
-        // The first touch keeps its action even if another finger starts panning before this tick.
-        const actionPoint = pressed ? (input.touchPress?.point ?? point) : point;
-        // L2:28d6 toggles pause/fast mode before physics when the field is clicked.
-        if (pressed && actionPoint?.y < 168 && [8, 11].includes(this.command))
-            this.select(this.command);
+        let pressed = input.leftPressed && (!input.mapDragging || Boolean(input.pointerPress));
+        // Use the press location even if the pointer moves before the next game tick.
+        const actionPoint = pressed ? (input.pointerPress?.point ?? point) : point;
+        // Keep the toolbar active while inspecting a paused level. Its top row starts at y=160.
+        if (this.paused && actionPoint?.y < 160) pressed = false;
+        if (pressed && actionPoint?.y < 168) this.setFastForward(false);
         if (this.command === 10 && (input.codes ?? []).includes("Space")) pressed = false;
         const origin = world.viewportOrigin;
         const x =
-            pressed && input.touchPress
-                ? input.touchPress.world.x
+            pressed && input.pointerPress
+                ? input.pointerPress.world.x
                 : (actionPoint?.x ?? -1000) + origin.x;
         const y =
-            pressed && input.touchPress
-                ? input.touchPress.world.y
+            pressed && input.pointerPress
+                ? input.pointerPress.world.y
                 : (actionPoint?.y ?? -1000) + origin.y;
         Object.assign(simulation.pointer, { x, y, leftPressed: pressed });
         Object.assign(simulation.fan, { x, y });
@@ -122,24 +150,12 @@ export class TribesGameInput {
             const candidates = simulation.lemmingsAt(x, y);
             if (pressed) simulation.assignSkillAt(x, y, this.command);
             if (!candidates.length && input.leftHeld && !input.mapDragging) {
-                const cell = simulation.terrain.cellAt(x, y);
-                if (
-                    cell &&
-                    (cell.attributes & CellAttributes.COLLISION_KIND_MASK) ===
-                        CollisionKind.TRANSPORT &&
-                    !(cell.flags & CellFlags.POINT_MODE_MASK)
-                ) {
-                    const collision =
-                        world.collisionObjects[
-                            (cell.flags & CellFlags.COLLISION_INDEX_MASK) >>
-                                CellFlags.COLLISION_INDEX_SHIFT
-                        ];
-                    if (collision) adjustTransport(collision.object, collision.action);
-                }
+                const collision = this.transportAt(x, y);
+                if (collision) adjustTransport(collision.object, collision.action);
             }
         }
         simulation.update({
-            paused: this.command === 8,
+            paused: this.paused,
             fastForward: this.command === 11,
             continueAfterEnd,
             beforePresentation: () => {
@@ -155,7 +171,7 @@ export class TribesGameInput {
                         else this.nukeTicks = 30;
                     }
                 }
-                return { paused: this.command === 8, fastForward: this.command === 11 };
+                return { paused: this.paused, fastForward: this.command === 11 };
             },
         });
         if (simulation.ended) return "finish";

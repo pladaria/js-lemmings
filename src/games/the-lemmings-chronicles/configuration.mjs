@@ -8,6 +8,6 @@ export default {
     progress: { key: "js-lemmings.progress.the-lemmings-chronicles" },
     preferences: { key: "js-lemmings.preferences.the-lemmings-chronicles" },
     replays: { key: "js-lemmings.replays.the-lemmings-chronicles" },
-    audio: { musicSource: "gus", musicVolume: 1, effectsVolume: 1 },
+    audio: { musicSource: "gus", matchCdTempo: true, musicVolume: 1, effectsVolume: 1 },
     frontend,
 };
