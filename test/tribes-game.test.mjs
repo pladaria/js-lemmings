@@ -6,6 +6,7 @@ import { TribesGame, TRIBES_RETRACE_HZ } from "../src/engines/tribes/game.mjs";
 import { TribesGameInput, tribesPanelCommand } from "../src/engines/tribes/input.mjs";
 import { TribesResources } from "../src/engines/tribes/assets/resources.mjs";
 import { TribesAudioPlayer } from "../src/engines/tribes/audio/player.mjs";
+import { CollisionKind } from "../src/engines/tribes/map-flags.mjs";
 import { TribesSimulation } from "../src/engines/tribes/simulation.mjs";
 import { adjustTransport, initializeTransport } from "../src/engines/tribes/states/transports.mjs";
 
@@ -160,7 +161,13 @@ test("panel hit rectangles and pause/fast-forward toggles keep mouse actions aft
     input.step({});
     assert.equal(simulation.ticks, 1);
     input.step({ pointer: { x: 100, y: 100 }, leftPressed: true });
+    assert.equal(input.command, 8);
+    assert.equal(simulation.pointer.leftPressed, false);
+    assert.equal(simulation.ticks, 1);
+    input.step({ pointer: { x: 260, y: 165 }, leftPressed: true });
     assert.equal(input.command, 0);
+    assert.equal(simulation.ticks, 1);
+    input.step({});
     assert.equal(simulation.ticks, 2);
     input.select(11);
     input.step({});
@@ -331,9 +338,87 @@ test("middle-button panning uses pixel movement and cannot assign skills or pres
     assert.equal(captured.size, 0);
 });
 
+test("left and single-touch drags pan in both axes without unpausing or assigning", async (t) => {
+    const { game, pointer, captured } = await scrollingGame(t);
+    const assigned = [];
+    game.simulation.assignSkillAt = (...args) => assigned.push(args);
+    game.gameInput.command = 8;
+    for (const pointerType of ["mouse", "touch"]) {
+        game.world.panTo(100, 80);
+        pointer("pointerdown", 100, 80, { pointerType });
+        pointer("pointermove", 116, 95, { pointerType, button: -1 });
+        game.tick();
+        pointer("pointerup", 116, 95, { pointerType });
+        assert.deepEqual(game.world.camera, { x: 84, y: 65 });
+        assert.equal(game.gameInput.command, 8);
+        assert.equal(captured.size, 0);
+    }
+    assert.deepEqual(assigned, []);
+});
+
+test("paused field clicks ignore empty space, lemmings and temporary fast-forward", async (t) => {
+    const { game, pointer, captured } = await scrollingGame(t);
+    const { gameInput, simulation } = game;
+    const assigned = [];
+    simulation.lemmingsAt = (x) => (x === 216 ? [{}] : []);
+    simulation.assignSkillAt = (...args) => assigned.push(args);
+    gameInput.select(8);
+    for (const pointerType of ["mouse", "touch"]) {
+        for (const x of [100, 140]) {
+            pointer("pointerdown", x, 80, { pointerType });
+            for (let i = 0; i < 4; i++) game.tick();
+            pointer("pointerup", x, 80, { pointerType });
+            assert.equal(gameInput.command, 8);
+            assert.equal(simulation.pointer.leftPressed, false);
+        }
+    }
+    pointer("pointerdown", 100, 80, { button: 2, buttons: 2 });
+    assert.equal(gameInput.command, 8);
+    pointer("pointerup", 100, 80, { button: 2, buttons: 0 });
+    assert.deepEqual(assigned, []);
+    assert.equal(simulation.ticks, 0);
+    assert.equal(captured.size, 0);
+    gameInput.step({ codes: ["KeyP"] });
+    assert.equal(gameInput.command, 0);
+    gameInput.step({});
+    assert.equal(simulation.ticks, 1);
+});
+
+test("fan, aiming, transport controls and lemmings keep primary presses", async (t) => {
+    const { game, pointer } = await scrollingGame(t);
+    const { simulation, gameInput } = game;
+    const field = { x: 100, y: 80 };
+    assert.ok(gameInput.canPan(field));
+    gameInput.command = 10;
+    assert.equal(gameInput.canPan(field), false);
+    gameInput.command = 0;
+    for (const flag of ["archerAvailable", "roperAvailable"]) {
+        simulation[flag] = false;
+        assert.equal(gameInput.canPan(field), false);
+        simulation[flag] = true;
+    }
+    const assigned = [];
+    simulation.lemmingsAt = (x, y) => (x === 216 && y === 176 ? [{}] : []);
+    simulation.assignSkillAt = (...args) => assigned.push(args);
+    pointer("pointerdown", 100, 80);
+    pointer("pointermove", 145, 94, { button: -1 });
+    game.tick();
+    pointer("pointerup", 145, 94);
+    assert.deepEqual(assigned, [[216, 176, 0]]);
+    assert.deepEqual(game.world.camera, { x: 100, y: 80 });
+    simulation.terrain.cellAt = () => ({ attributes: CollisionKind.TRANSPORT, flags: 0 });
+    game.world.collisionObjects[0] = { object: {}, action: 1 };
+    assert.equal(gameInput.canPan({ x: 150, y: 95 }), false);
+    pointer("pointerdown", 100, 80, { button: 1, buttons: 4 });
+    pointer("pointermove", 145, 94, { button: -1, buttons: 4 });
+    pointer("pointerup", 145, 94);
+    assert.deepEqual(game.world.camera, { x: 55, y: 66 });
+});
+
 test("a first touch retains its skill assignment when two-finger panning begins before the next tick", async (t) => {
     const { game, pointer, captured } = await scrollingGame(t);
     const assigned = [];
+    game.simulation.lemmingsAt = (x, y) => (x === 216 && y === 176 ? [{}] : []);
     game.simulation.assignSkillAt = (...args) => assigned.push(args);
     const first = { pointerType: "touch", pointerId: 1 };
     const second = { pointerType: "touch", pointerId: 2 };

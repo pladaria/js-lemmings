@@ -243,3 +243,53 @@ test("a movie stall pauses GUS synthesis without restarting the song", async () 
         output.destroy();
     }
 });
+
+test("GUS follows CD tempos for levels and the menu, keeping forced cues at DOS speed", async () => {
+    const output = await audio({ musicSource: "gus" });
+    try {
+        output.unlock();
+        await output.pending;
+        const { player } = output;
+        const rates = [143.87, 141.82, 143.73, 140.56, 139.88, 140.38, 140.49, 124.19];
+        for (const [index, rate] of rates.entries()) {
+            output.music(index + 2);
+            assert.ok(Math.abs(player.sampleRate / player.framesPerTick - rate) < 0.02);
+        }
+        for (const cue of [103, 104, 106, 107, 109, 110]) {
+            output.music(cue);
+            assert.equal(player.framesPerTick, player.sampleRate / 120);
+        }
+    } finally {
+        output.destroy();
+    }
+});
+
+test("Egyptian level 2 repeats the same drum sample at the CD or DOS interval", async () => {
+    for (const matchCdTempo of [true, false]) {
+        const output = await audio({ musicSource: "gus", matchCdTempo });
+        try {
+            output.music(7);
+            output.unlock();
+            await output.pending;
+            const { player } = output;
+            const rate = player.sampleRate;
+            const left = new Float32Array(5 * rate);
+            player.render(left, new Float32Array(left.length));
+
+            // Tick 434 retriggers E1LOOP. Locate both attacks in the mixed audio.
+            const first = left.findIndex((sample) => Math.abs(sample) > 0.1);
+            const second = left.findIndex(
+                (sample, index) => index > 3.09 * rate && Math.abs(sample) > 0.1,
+            );
+            const interval = (second - first) / rate;
+            assert.ok(first >= 0);
+            assert.ok(Math.abs(interval - (matchCdTempo ? 3.092 : 3.617)) < 0.002);
+            assert.deepEqual(
+                left.subarray(first, first + rate),
+                left.subarray(second, second + rate),
+            );
+        } finally {
+            output.destroy();
+        }
+    }
+});

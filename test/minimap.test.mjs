@@ -398,6 +398,7 @@ test("fast forward stays off in menus, fades and black bars", async () => {
 test("left-button presses still assign skills and share minimap capture during fast forward", async () => {
     await withApp(({ app, captured, pointer }) => {
         let assignments = 0;
+        app.game.lemmings.push({ x: 500, y: 85, alive: true });
         app.game.assign = () => assignments++;
         pointer("pointerdown", 100, 80, { button: 2, buttons: 2 });
         pointer("pointermove", 100, 80, { button: 0, buttons: 3 });
@@ -620,6 +621,36 @@ test("dragging accumulates subpixel input and keeps the camera on individual gam
     });
 });
 
+test("left and single-touch drags start on empty terrain and keep the original target", async () => {
+    await withApp(({ app, pointer, captured }) => {
+        const lemming = { x: 500, y: 85, alive: true };
+        app.game.lemmings.push(lemming);
+        const assignments = [];
+        app.game.assign = (actor) => assignments.push(actor);
+        for (const pointerType of ["mouse", "touch"]) {
+            const options = { pointerType };
+            app.game.view = 400;
+            pointer("pointerdown", 100, 80, options);
+            pointer("pointermove", 145, 80, options);
+            pointer("pointerup", 145, 80, options);
+            assert.equal(app.game.view, 400);
+            assert.deepEqual(assignments.splice(0), [lemming]);
+
+            pointer("pointerdown", 145, 80, options);
+            pointer("pointermove", 100, 80, options);
+            pointer("pointerup", 100, 80, options);
+            assert.equal(app.game.view, 445);
+            assert.equal(captured.size, 0);
+            assert.deepEqual(assignments, []);
+        }
+        pointer("pointerdown", 55, 80, { button: 1, buttons: 4 });
+        pointer("pointermove", 65, 80, { buttons: 4 });
+        pointer("pointerup", 65, 80, { button: 1 });
+        assert.equal(app.game.view, 435);
+        assert.deepEqual(assignments, []);
+    });
+});
+
 test("two-finger dragging moves one game pixel at a time in both directions", async () => {
     await withApp(({ app, pointer }) => {
         const first = { pointerType: "touch" };
@@ -640,6 +671,7 @@ test("two-finger dragging moves one game pixel at a time in both directions", as
 test("two fingers drag by their center and the first finger assigns immediately", async () => {
     await withApp(({ app, captured, pointer }) => {
         let assignments = 0;
+        app.game.lemmings.push({ x: 500, y: 85, alive: true }, { x: 468, y: 85, alive: true });
         app.game.assign = () => assignments++;
         const first = { pointerType: "touch" };
         const second = { pointerType: "touch", pointerId: 8 };

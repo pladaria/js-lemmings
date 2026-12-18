@@ -55,7 +55,7 @@ export class TribesGame {
             pointer: null,
             leftHeld: false,
             leftPressed: false,
-            touchPress: null,
+            pointerPress: null,
             mapDragging: false,
             escape: false,
             keys: [],
@@ -68,6 +68,10 @@ export class TribesGame {
             enabled: () =>
                 !this.disposed && this.screen === "game" && !this.loading && !this.transition,
             position: (event) => this.pointerPosition(event),
+            canPan: () => this.gameInput.canPan(this.input.pointer),
+            onTap: () => {
+                if (this.fastForwardPointer === null) this.gameInput.setFastForward(false);
+            },
             getView: () => this.world.camera,
             setView: ({ x, y }) => this.world.panTo(x, y),
             limits: () => this.world.level.bounds,
@@ -127,8 +131,8 @@ export class TribesGame {
             // Mouse button chords arrive as pointermove rather than a second pointerdown.
             if (
                 event.pointerType !== "touch" &&
-                event.button === 1 &&
-                event.buttons & 4 &&
+                ((event.button === 1 && event.buttons & 4) ||
+                    (event.button === 0 && (event.buttons & 3) === 3)) &&
                 !this.mapDrag.active &&
                 this.mapDrag.start(event)
             ) {
@@ -149,23 +153,20 @@ export class TribesGame {
             move(event);
             this.updateFastForward(event);
             if (event.button === 2) return;
-            const firstTouch = event.pointerType === "touch" && !this.mapDrag.active;
             if (this.mapDrag.start(event)) {
                 this.input.mapDragging = this.mapDrag.panning;
-                if (!firstTouch) {
-                    this.input.leftHeld = false;
-                    this.gameInput.fanHeld = false;
-                    return;
-                }
+                this.input.leftHeld = false;
+                this.gameInput.fanHeld = false;
+                return;
             }
             if (event.button !== 0 || this.primaryPointer !== null || !this.input.pointer) return;
             this.primaryPointer = event.pointerId;
             this.input.leftHeld = true;
             this.input.leftPressed = true;
-            if (event.pointerType === "touch" && this.screen === "game") {
+            if (this.screen === "game") {
                 const point = { ...this.input.pointer },
                     origin = this.world.viewportOrigin;
-                this.input.touchPress = {
+                this.input.pointerPress = {
                     point,
                     world: { x: point.x + origin.x, y: point.y + origin.y },
                 };
@@ -237,7 +238,7 @@ export class TribesGame {
 
     clearInput(all = false) {
         this.input.leftPressed = false;
-        this.input.touchPress = null;
+        this.input.pointerPress = null;
         this.input.escape = false;
         this.input.keys = [];
         this.input.codes = [];
@@ -257,7 +258,7 @@ export class TribesGame {
         this.primaryPointer = null;
         this.input.leftHeld = false;
         this.input.leftPressed = false;
-        this.input.touchPress = null;
+        this.input.pointerPress = null;
         this.input.mapDragging = false;
         if (this.gameInput) this.gameInput.fanHeld = false;
         if (pointerId !== null) this.mapDrag.release(pointerId);
@@ -285,6 +286,7 @@ export class TribesGame {
             this.screen !== "game" ||
             this.loading ||
             this.transition ||
+            this.gameInput.paused ||
             !this.input.pointer
         )
             return;

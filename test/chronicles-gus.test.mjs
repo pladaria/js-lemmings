@@ -8,6 +8,7 @@ import {
 } from "../src/engines/chronicles/audio/synth.mjs";
 import { ChroniclesAudioResources } from "../src/engines/chronicles/audio/resources.mjs";
 import { ChroniclesAudioPlayer } from "../src/engines/chronicles/audio/player.mjs";
+import { HMI_TICK_RATE } from "../src/engines/chronicles/audio/sequencer.mjs";
 
 const root = new URL("../assets/the-lemmings-chronicles/", import.meta.url);
 const repository = {
@@ -88,6 +89,22 @@ test("real GUS instruments render on the audio clock independently of block size
     assert.deepEqual(output, render(2048));
     assert.ok(output.some((value) => Math.abs(value) > 0.1));
     assert.ok(output.every(Number.isFinite));
+});
+
+test("Egyptian percussion repeats when note-on precedes the previous note-off", async () => {
+    const bank = await resources.loadSong(7);
+    const rate = 24000;
+    const player = new ChroniclesAudioPlayer(rate);
+    player.command({ type: "music", bank });
+
+    // TUNE007 repeats E1LOOP on tick 434, after its PCM has already ended.
+    const framesPerTick = rate / HMI_TICK_RATE;
+    const repeat = 434 * framesPerTick;
+    const left = new Float32Array(repeat + rate);
+    player.render(left, new Float32Array(left.length));
+    const first = left.subarray(0, rate);
+    assert.ok(first.some((sample) => Math.abs(sample) > 0.1));
+    assert.ok(first.every((sample, index) => left[repeat + index] === sample));
 });
 
 test("GUS release finishes the envelope then plays the original sample tail", async () => {

@@ -32,6 +32,8 @@ function setup(effect = null) {
         world: { finished: false },
         input: {
             pointer: null,
+            canPan: () => false,
+            tapField: () => events.push(["tap"]),
             move(point) {
                 this.pointer = point;
             },
@@ -76,6 +78,25 @@ test("Chronicles mouse drag and wheel/trackpad share pixel-granular map scrollin
     h.pointer("wheel", { deltaX: 4, deltaY: 8, deltaMode: 0 });
     assert.deepEqual([h.session.viewport.x, h.session.viewport.y], [124, 48]);
     h.input.destroy();
+});
+
+test("Chronicles pans from empty space with a left drag or a single touch", () => {
+    for (const pointerType of ["mouse", "touch"]) {
+        const h = setup();
+        h.session.input.canPan = () => true;
+        h.pointer("pointerdown", { pointerType, button: 0, buttons: 1 });
+        h.session.input.canPan = () => false;
+        h.pointer("pointermove", { pointerType, buttons: 1, clientX: 320, clientY: 130 });
+        h.pointer("pointerup", { pointerType, clientX: 320, clientY: 130 });
+        assert.deepEqual([h.session.viewport.x, h.session.viewport.y], [90, 45]);
+        assert.equal(h.captures.size, 0);
+        assert.deepEqual(h.events, []);
+        h.session.input.canPan = () => true;
+        h.pointer("pointerdown", { pointerType, button: 0, buttons: 1 });
+        h.pointer("pointerup", { pointerType });
+        assert.deepEqual(h.events, [["tap"]]);
+        h.input.destroy();
+    }
 });
 
 test("two-finger drag keeps the first finger's immediate action assignment", () => {

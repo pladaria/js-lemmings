@@ -59,6 +59,7 @@ test("panning clamps both axes without accumulating invisible movement past an e
 test("two touches pan by their centroid and one remaining finger cannot resume actions", () => {
     const { controller, view, event, captured } = setup();
     const touch = (id) => ({ pointerType: "touch", pointerId: id, button: 0, buttons: 1 });
+    controller.canPan = () => false; // The first finger is assigning a skill.
     controller.start(event("pointerdown", 100, 60, touch(1)));
     controller.move(event("pointermove", 110, 70, touch(1)));
     assert.equal(controller.panning, false);

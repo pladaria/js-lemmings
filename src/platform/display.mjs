@@ -1,6 +1,10 @@
 import { JsonStore } from "./storage.mjs";
 
-const STORAGE_KEY = "js-lemmings.settings";
+const DEFAULT_SETTINGS = Object.freeze({
+    aspectRatio: false,
+    integerScale: false,
+    crtEffect: true,
+});
 
 export function canvasDisplaySize(width, height, availableWidth, availableHeight, settings) {
     const aspect = settings.aspectRatio ? 4 / 3 : width / height;
@@ -16,25 +20,7 @@ export class CanvasDisplay {
         this.controls = controls;
         this.onResize = onResize;
         this.effect = effect;
-        this.settings = {
-            aspectRatio: false,
-            integerScale: false,
-            crtEffect: true,
-        };
         this.listeners = [];
-        try {
-            this.store = new JsonStore(STORAGE_KEY, { legacyKey: "lemmings.vga.display.v1" });
-            const saved = this.store.read();
-            for (const key of Object.keys(this.settings)) {
-                if (typeof this.settings[key] === "boolean" && typeof saved?.[key] === "boolean")
-                    this.settings[key] = saved[key];
-            }
-            if (typeof saved?.crtEffect !== "boolean" && typeof saved?.crtCurvature === "boolean")
-                this.settings.crtEffect = saved.crtCurvature;
-            if (this.store.legacy) this.store.save(this.settings);
-        } catch {
-            // Display options remain usable when storage is unavailable or corrupt.
-        }
         this.button = controls.querySelector("button");
         this.panel = controls.querySelector("#display-settings");
         this.ratioSelect = controls.querySelector("[name=gameAspectRatio]");
@@ -57,15 +43,10 @@ export class CanvasDisplay {
                 this.listen(input, "change", () => this.setFullscreen(input.checked));
                 continue;
             }
-            input.checked = this.settings[input.name];
             this.listen(input, "change", () => {
                 this.settings[input.name] = input.checked;
                 this.resize();
-                try {
-                    this.store.save(this.settings);
-                } catch {
-                    // A storage failure must not interrupt the game.
-                }
+                this.store?.save(this.settings);
             });
         }
         this.syncFullscreen();
@@ -120,7 +101,7 @@ export class CanvasDisplay {
         });
         this.listen(window, "resize", () => this.resize());
         this.observer = new MutationObserver(() => this.resize());
-        this.setCanvas(canvas, false);
+        this.setCanvas(canvas);
     }
     setGraphicsControl(game) {
         this.graphicsGame = game;
@@ -132,13 +113,20 @@ export class CanvasDisplay {
         this.graphicsInput.parentElement.hidden = !game;
         if (game) this.graphicsInput.checked = game.enhancedGraphics;
     }
-    setCanvas(canvas, webgl) {
+    setCanvas(canvas, game = null) {
         this.setGraphicsControl(null);
         this.canvas = canvas;
-        this.webgl = webgl;
+        this.webgl = game?.graphics === "webgl2";
+        // Revolution manages its own graphics options alongside its other preferences.
+        this.store = game && !this.webgl ? new JsonStore(`js-lemmings.settings.${game.id}`) : null;
+        const saved = this.store?.read();
+        this.settings = { ...DEFAULT_SETTINGS };
         for (const input of this.controls.querySelectorAll("input[type=checkbox]")) {
-            if (Object.hasOwn(this.settings, input.name) && input.parentElement)
-                input.parentElement.hidden = webgl;
+            const key = input.name;
+            if (!Object.hasOwn(DEFAULT_SETTINGS, key)) continue;
+            if (typeof saved?.[key] === "boolean") this.settings[key] = saved[key];
+            input.checked = this.settings[key];
+            if (input.parentElement) input.parentElement.hidden = this.webgl;
         }
         this.observer.disconnect();
         this.observer.observe(canvas, { attributes: true, attributeFilter: ["width", "height"] });
@@ -179,7 +167,7 @@ export class CanvasDisplay {
         );
         this.canvas.style.width = `${size.width}px`;
         this.canvas.style.height = `${size.height}px`;
-        if (!this.webgl) {
+        if (this.store) {
             this.effect?.setEnabled(this.settings.crtEffect);
             this.effect?.resize();
         }

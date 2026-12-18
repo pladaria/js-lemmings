@@ -495,7 +495,7 @@ export class RevolutionInterface {
         hoverSlot,
         skillTime,
         fastForward,
-        camera,
+        view,
         device,
         controls,
         skillLabelTime,
@@ -527,7 +527,7 @@ export class RevolutionInterface {
             }
         }
         if (device?.hatch) {
-            const zoom = VIEW_DISTANCE / camera.distance;
+            const zoom = VIEW_DISTANCE / view.distance;
             this.text(device.hatch.rate, this.width / 2 + device.dx, device.dy - 44 * zoom);
         }
         const offset = this.width - 640;

@@ -68,7 +68,12 @@ test("display controls persist options, handle resizing and isolate keyboard sho
             document.fullscreenElement = null;
             document.dispatchEvent(new Event("fullscreenchange"));
         };
+        const lemmings = { id: "lemmings" };
+        const tribes = { id: "lemmings-2" };
         const stored = new Map();
+        const shared = JSON.stringify({ aspectRatio: true, integerScale: true, crtEffect: false });
+        stored.set("js-lemmings.settings", shared);
+        stored.set("lemmings.vga.display.v1", shared);
         globalThis.localStorage = {
             getItem: (key) => stored.get(key),
             setItem: (key, value) => stored.set(key, value),
@@ -127,6 +132,8 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         let resized = 0;
         const display = new CanvasDisplay(canvas, controls, () => resized++);
         displays.push(display);
+        display.setCanvas(canvas, lemmings);
+        assert.equal(stored.has("js-lemmings.settings.lemmings"), false);
         assert.deepEqual(
             inputs.map((input) => input.checked),
             [false, false, false, true],
@@ -204,14 +211,14 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         canvas.height = 200;
         display.observer.callback();
         assert.deepEqual(canvas.style, { width: "640px", height: "480px" });
-        assert.equal(resized, 5);
+        assert.equal(resized, 6);
         inputs[2].checked = true;
         inputs[2].dispatchEvent(new Event("change"));
         await new Promise(setImmediate);
         assert.equal(fullscreenRequests, 1);
         assert.equal(document.fullscreenElement, document.documentElement);
         assert.equal(inputs[2].checked, true);
-        assert.equal(resized, 6);
+        assert.equal(resized, 7);
         inputs[2].checked = false;
         inputs[2].dispatchEvent(new Event("change"));
         await new Promise(setImmediate);
@@ -223,7 +230,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         document.fullscreenElement = null;
         document.dispatchEvent(new Event("fullscreenchange"));
         assert.equal(inputs[2].checked, false);
-        assert.deepEqual(JSON.parse(stored.get("js-lemmings.settings")), {
+        assert.deepEqual(JSON.parse(stored.get("js-lemmings.settings.lemmings")), {
             aspectRatio: true,
             integerScale: true,
             crtEffect: true,
@@ -243,42 +250,53 @@ test("display controls persist options, handle resizing and isolate keyboard sho
             console.warn = warn;
         }
         display.destroy();
-        const restored = new CanvasDisplay(canvas, controls);
+        let crt;
+        const restored = new CanvasDisplay(canvas, controls, undefined, {
+            setEnabled(enabled) {
+                crt = enabled;
+            },
+            resize() {},
+        });
         displays.push(restored);
+        restored.setCanvas(canvas, lemmings);
         assert.deepEqual(restored.settings, {
             aspectRatio: true,
             integerScale: true,
             crtEffect: true,
         });
         assert.equal(fullscreenRequests, 2);
-        restored.destroy();
-        stored.delete("js-lemmings.settings");
-        stored.set(
-            "lemmings.vga.display.v1",
-            JSON.stringify({
-                aspectRatio: false,
-                integerScale: true,
-                crtEffect: false,
-            }),
+        restored.setCanvas(canvas, tribes);
+        assert.deepEqual(
+            inputs.map((input) => input.checked),
+            [false, false, false, true],
         );
-        const migrated = new CanvasDisplay(canvas, controls);
-        displays.push(migrated);
-        assert.deepEqual(migrated.settings, {
+        assert.deepEqual(canvas.style, { width: "800px", height: "500px" });
+        inputs[3].checked = false;
+        inputs[3].dispatchEvent(new Event("change"));
+        assert.equal(crt, false);
+        assert.deepEqual(JSON.parse(stored.get("js-lemmings.settings.lemmings-2")), {
             aspectRatio: false,
-            integerScale: true,
+            integerScale: false,
             crtEffect: false,
         });
-        assert.deepEqual(JSON.parse(stored.get("js-lemmings.settings")), migrated.settings);
-        migrated.destroy();
-        stored.set("js-lemmings.settings", "invalid json");
-        const corrupt = new CanvasDisplay(canvas, controls);
-        displays.push(corrupt);
-        assert.deepEqual(corrupt.settings, {
+        restored.setCanvas(canvas, lemmings);
+        assert.equal(crt, true);
+        assert.deepEqual(
+            inputs.map((input) => input.checked),
+            [true, true, false, true],
+        );
+        assert.deepEqual(canvas.style, { width: "640px", height: "480px" });
+        restored.setCanvas(canvas, tribes);
+        assert.equal(crt, false);
+        assert.equal(stored.get("js-lemmings.settings"), shared);
+        stored.set("js-lemmings.settings.lemmings-2", "invalid json");
+        restored.setCanvas(canvas, tribes);
+        assert.deepEqual(restored.settings, {
             aspectRatio: false,
             integerScale: false,
             crtEffect: true,
         });
-        corrupt.destroy();
+        restored.destroy();
         globalThis.localStorage = {
             getItem() {
                 throw new Error("denied");
@@ -290,6 +308,7 @@ test("display controls persist options, handle resizing and isolate keyboard sho
         document.fullscreenEnabled = false;
         const blocked = new CanvasDisplay(canvas, controls);
         displays.push(blocked);
+        blocked.setCanvas(canvas, lemmings);
         assert.equal(inputs[2].disabled, true);
         inputs[0].checked = false;
         assert.doesNotThrow(() => inputs[0].dispatchEvent(new Event("change")));

@@ -42,7 +42,12 @@ async function application(
     launcher.hidden = true;
     const loading = new Element(document);
     const button = new Element(document);
-    const controls = { querySelector: () => button };
+    const elements = {
+        "#game-options": new Element(document),
+        "#launcher-options": new Element(document),
+        "[name=gameSelection]": button,
+    };
+    const controls = { querySelector: (selector) => elements[selector] };
     const effect = {
         enabled: true,
         suspended: false,
@@ -64,6 +69,9 @@ async function application(
         navigation,
     });
     app.display = {
+        setCanvas(canvas, game) {
+            this.game = game;
+        },
         resize() {},
         setOpen() {},
         destroy() {
@@ -147,6 +155,10 @@ test("the selector loads lazily and switching games preserves the shared present
         assert.equal(loads, 0);
         assert.equal(canvas.hidden, true);
         assert.equal(launcher.hidden, false);
+        assert.equal(app.selectedId, null);
+        assert.equal(app.display.game, undefined);
+        assert.equal(app.gameControls.hidden, true);
+        assert.equal(app.launcherControls.hidden, false);
         assert.equal(app.launcher.buttons.get("pending").button.disabled, true);
         assert.equal(await app.launch("pending"), false);
         assert.equal(loads, 0);
@@ -158,7 +170,10 @@ test("the selector loads lazily and switching games preserves the shared present
         assert.equal(canvas.hidden, false);
         assert.equal(launcher.hidden, true);
         assert.equal(effect.suspended, false);
-        assert.equal(button.hidden, false);
+        assert.equal(app.selectedId, "first");
+        assert.equal(app.display.game, games[0]);
+        assert.equal(app.gameControls.hidden, false);
+        assert.equal(app.launcherControls.hidden, true);
         app.refreshPointer();
         assert.deepEqual(instances[0].pointer, { x: 10, y: 20 });
         button.dispatchEvent(new Event("click"));
@@ -167,7 +182,10 @@ test("the selector loads lazily and switching games preserves the shared present
         assert.equal(effect.suspended, true);
         assert.equal(effect.enabled, true);
         assert.equal(effect.destroyed, undefined);
-        assert.equal(button.hidden, true);
+        assert.equal(app.selectedId, null);
+        assert.equal(app.display.game, undefined);
+        assert.equal(app.gameControls.hidden, true);
+        assert.equal(app.launcherControls.hidden, false);
         assert.equal(await app.launch("first"), true);
         assert.equal(instances.length, 2);
         const selectedButton = app.launcher.buttons.get("first").button;
@@ -249,6 +267,7 @@ test("cancelled and superseded edition loads cannot install a stale game", async
         assert.equal(loading.textContent, "Loading first…");
         const newLaunch = app.launch("second");
         assert.equal(loading.textContent, "Loading second…");
+        assert.equal(app.display.game.id, "second");
         second.resolve({ id: "second" });
         assert.equal(await newLaunch, true);
         assert.equal(loading.hidden, true);

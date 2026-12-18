@@ -123,7 +123,6 @@ canvas {
     justify-content: center;
     gap: 8px;
     width: 100%;
-    margin-top: 8px;
     padding: 8px 10px;
     border: 1px solid #555;
     border-radius: 4px;
@@ -132,8 +131,22 @@ canvas {
     font: inherit;
     cursor: pointer;
 }
+#display-settings button + button,
+#display-settings label + button {
+    margin-top: 8px;
+}
 #display-settings button:hover {
     background: #414141;
+}
+#launcher-options a {
+    display: block;
+    padding: 4px 0;
+    color: #b6df96;
+    text-align: center;
+    text-decoration: none;
+}
+#launcher-options a:hover {
+    text-decoration: underline;
 }
 #save-message:not(:empty) {
     max-width: 24ch;
@@ -217,7 +230,8 @@ canvas {
     border-color: #9dcc80;
 }
 .game-card:focus-visible,
-#display-settings button:focus-visible {
+#display-settings button:focus-visible,
+#launcher-options a:focus-visible {
     outline: 2px solid #b5caff;
     outline-offset: 3px;
 }

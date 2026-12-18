@@ -41,6 +41,8 @@ export class LemmingsApp {
         this.onReturn = () => this.exitToLauncher();
     }
     async start(initialGame = null) {
+        this.gameControls = this.controls.querySelector("#game-options");
+        this.launcherControls = this.controls.querySelector("#launcher-options");
         this.returnButton = this.controls.querySelector("[name=gameSelection]");
         this.returnButton.addEventListener("click", this.onReturn);
         this.navigation?.start((id) => (id ? this.launch(id) : this.returnToLauncher()));
@@ -59,20 +61,21 @@ export class LemmingsApp {
         this.loading.textContent = `Loading ${entry.title}…`;
         this.loading.hidden = false;
         this.launcherRoot.ownerDocument.title = `${entry.title} — JS Lemmings`;
-        this.returnButton.hidden = false;
+        this.gameControls.hidden = false;
+        this.launcherControls.hidden = true;
         try {
-            const [definition, Engine] = await Promise.all([
-                entry.load(),
-                this.engineLoader(entry.engine),
-            ]);
-            if (ticket !== this.loadId) return false;
             // Canvas context types are permanent. Keep the 2D context for the DOS engines.
             const webgl = entry.graphics === "webgl2";
             if (webgl) {
                 this.webglCanvas ??= this.createWebGLCanvas();
                 this.canvas = this.webglCanvas;
-                this.display?.setCanvas(this.canvas, true);
             }
+            this.display?.setCanvas(this.canvas, entry);
+            const [definition, Engine] = await Promise.all([
+                entry.load(),
+                this.engineLoader(entry.engine),
+            ]);
+            if (ticket !== this.loadId) return false;
             const game = new Engine(this.canvas, {
                 ...this.gameOptions,
                 musicVolume: definition.audio?.musicVolume ?? this.gameOptions.musicVolume,
@@ -116,17 +119,16 @@ export class LemmingsApp {
         this.currentGame = null;
         this.canvas.hidden = true;
         this.canvas.style.cursor = "default";
-        if (this.canvas !== this.softwareCanvas) {
-            this.canvas = this.softwareCanvas;
-            this.display?.setCanvas(this.canvas, false);
-        }
+        this.canvas = this.softwareCanvas;
         this.effect?.setSuspended(true);
         this.display?.setOpen(false);
     }
     returnToLauncher() {
         this.stopGame();
+        this.display?.setCanvas(this.canvas);
         this.loading.hidden = true;
-        this.returnButton.hidden = true;
+        this.gameControls.hidden = true;
+        this.launcherControls.hidden = false;
         this.launcher ??= new GameSelector(
             this.launcherRoot,
             this.games,
@@ -134,6 +136,7 @@ export class LemmingsApp {
             this.navigation ? (id) => this.navigation.url(id) : null,
         );
         this.launcher.show(this.selectedId);
+        this.selectedId = null;
         this.launcherRoot.ownerDocument.title = "JS Lemmings";
     }
     exitToLauncher() {

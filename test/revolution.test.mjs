@@ -545,6 +545,192 @@ test("Revolution holds fast-forward with the right mouse button without dragging
     game.lifecycle.abort();
 });
 
+test("Revolution pinches focus on the midpoint without rotating or assigning a skill", () => {
+    const canvas = Object.assign(new EventTarget(), {
+        focus() {},
+        style: {},
+        clientHeight: 480,
+        getBoundingClientRect: () => ({ left: 20, top: 50, width: 640, height: 480 }),
+        setPointerCapture() {},
+    });
+    const game = new RevolutionGame(canvas, {});
+    game.ui = { width: 640, images: new Map() };
+    game.audio = { unlock() {} };
+    game.show(Screen.PLAY);
+    game.resetView();
+    const assigned = [];
+    game.simulation = { assign: (actor) => assigned.push(actor) };
+    const walker = {};
+    game.pickActor = () => walker;
+    setMaxListeners(16, game.lifecycle.signal);
+    game.installInput();
+    function touch(type, id, x) {
+        canvas.dispatchEvent(
+            Object.assign(new Event(type), {
+                pointerId: id,
+                pointerType: "touch",
+                isPrimary: id === 1,
+                clientX: x,
+                clientY: 180,
+                button: type === "pointermove" ? -1 : 0,
+                buttons: type === "pointerup" ? 0 : 1,
+            }),
+        );
+    }
+    touch("pointerdown", 1, 335);
+    touch("pointerdown", 2, 435);
+    touch("pointermove", 1, 332);
+    assert.equal(game.camera.distance, VIEW_DISTANCE);
+    touch("pointermove", 2, 465);
+    assert.deepEqual(game.camera, { column: 95, height: 47.5, distance: VIEW_DISTANCE / 2 });
+    touch("pointermove", 2, 462);
+    assert.equal(game.camera.distance, VIEW_DISTANCE / 2);
+    touch("pointermove", 1, 365);
+    assert.deepEqual(game.camera, { column: 95, height: 0, distance: VIEW_DISTANCE });
+    touch("pointerup", 2, 462);
+    touch("pointermove", 1, 410);
+    touch("pointerup", 1, 410);
+    assert.equal(game.camera.column, 95);
+    assert.deepEqual(assigned, []);
+
+    touch("pointerdown", 1, 290);
+    touch("pointerdown", 2, 390);
+    touch("pointermove", 1, 260);
+    touch("pointerup", 1, 260);
+    touch("pointerup", 2, 390);
+    assert.equal(game.camera.distance, VIEW_DISTANCE / 2);
+    touch("pointerdown", 1, 290);
+    touch("pointerdown", 2, 390);
+    touch("pointermove", 2, 370);
+    touch("pointercancel", 2, 370);
+    touch("pointerup", 1, 290);
+    assert.equal(game.camera.distance, VIEW_DISTANCE);
+    assert.deepEqual(assigned, []);
+
+    touch("pointerdown", 1, 320);
+    touch("pointerup", 1, 320);
+    assert.deepEqual(assigned, [walker]);
+    game.pickActor = () => null;
+    touch("pointerdown", 1, 320);
+    touch("pointermove", 1, 350);
+    touch("pointerup", 1, 350);
+    assert.notEqual(game.camera.column, 95);
+    game.lifecycle.abort();
+});
+
+test("Revolution handles trackpad pinches via Ctrl+wheel and Safari gestures", () => {
+    const canvas = Object.assign(new EventTarget(), {
+        style: {},
+        getBoundingClientRect: () => ({ left: 20, top: 50, width: 640, height: 480 }),
+    });
+    const game = new RevolutionGame(canvas, {});
+    game.show(Screen.PLAY);
+    game.resetView();
+    setMaxListeners(16, game.lifecycle.signal);
+    game.installInput();
+    function send(type, options = {}) {
+        const event = Object.assign(new Event(type, { cancelable: true }), {
+            clientX: 385,
+            clientY: 180,
+            ...options,
+        });
+        canvas.dispatchEvent(event);
+        assert.equal(event.defaultPrevented, true);
+    }
+    const wheel = (deltaY) => send("wheel", { ctrlKey: true, deltaX: 5, deltaY, deltaMode: 0 });
+    wheel(-1);
+    assert.deepEqual(game.camera, { column: 95, height: 47.5, distance: VIEW_DISTANCE / 2 });
+    wheel(1);
+    assert.deepEqual(game.camera, { column: 95, height: 0, distance: VIEW_DISTANCE });
+
+    game.resetView();
+    send("gesturestart");
+    send("gesturechange", { scale: 1.02 });
+    assert.equal(game.camera.distance, VIEW_DISTANCE);
+    send("gesturechange", { scale: 1.25 });
+    assert.deepEqual(game.camera, { column: 95, height: 47.5, distance: VIEW_DISTANCE / 2 });
+    wheel(1);
+    assert.equal(game.camera.distance, VIEW_DISTANCE / 2);
+    send("gesturechange", { scale: 1.1 });
+    assert.equal(game.camera.distance, VIEW_DISTANCE);
+    send("gestureend");
+    send("gesturestart");
+    send("gesturechange", { scale: 1.2 });
+    send("gestureend");
+    send("gesturestart");
+    send("gesturechange", { scale: 0.85 });
+    assert.equal(game.camera.distance, VIEW_DISTANCE);
+    canvas.dispatchEvent(new Event("blur"));
+    wheel(-1);
+    assert.equal(game.camera.distance, VIEW_DISTANCE / 2);
+    game.lifecycle.abort();
+});
+
+test("Revolution animates zoom for 300 ms while paused and crosses the cylinder seam", (t) => {
+    // Use whole milliseconds so the midpoint and end frames are exactly representable.
+    let now = 1000;
+    t.mock.method(performance, "now", () => now);
+    const canvas = {
+        style: {},
+        getBoundingClientRect: () => ({ left: 0, top: 0, width: 640, height: 480 }),
+    };
+    const game = new RevolutionGame(canvas, {});
+    const views = [];
+    let frame;
+    globalThis.requestAnimationFrame = (draw) => {
+        frame = (time) => {
+            now = time;
+            draw(time);
+        };
+        return 1;
+    };
+    t.after(() => delete globalThis.requestAnimationFrame);
+    game.renderer = { draw: (view) => views.push({ ...view }) };
+    game.audio = { updatePositions() {} };
+    game.ui = { drawGameplay() {} };
+    game.resetView();
+    game.camera.column = COLUMNS - 10;
+    game.paused = true;
+    game.show(Screen.PLAY);
+    game.setZoom(true, { x: 410, y: 130 });
+    const start = game.zoom.start;
+    frame(start);
+    assert.deepEqual(views.at(-1), { column: COLUMNS - 10, height: 0, distance: VIEW_DISTANCE });
+    frame(start + 150);
+    assert.equal(views.at(-1).column, 5);
+    assert.equal(views.at(-1).height, 23.75);
+    assert.ok(Math.abs(views.at(-1).distance - VIEW_DISTANCE * 0.75) < 1e-8);
+    game.setZoom(true);
+    assert.equal(game.zoom.start, start);
+    frame(start + 300);
+    assert.deepEqual(views.at(-1), { column: 20, height: 47.5, distance: VIEW_DISTANCE / 2 });
+    assert.equal(game.frame, null);
+    game.setZoom(false);
+    const out = game.zoom.start;
+    frame(out + 75);
+    assert.ok(views.at(-1).distance > VIEW_DISTANCE / 2);
+    assert.ok(views.at(-1).distance < VIEW_DISTANCE * 0.75);
+    frame(out + 300);
+    assert.deepEqual(views.at(-1), { column: 20, height: 0, distance: VIEW_DISTANCE });
+    assert.equal(game.frame, null);
+});
+
+test("Revolution reverses a zoom from the visible camera and resets it on Home", () => {
+    const game = new RevolutionGame({}, {});
+    game.resetView();
+    game.setZoom(true);
+    game.advanceZoom(game.zoom.start + 120);
+    const halfway = { ...game.view };
+    game.setZoom(false);
+    assert.deepEqual(game.view, halfway);
+    game.advanceZoom(game.zoom.start + 150);
+    assert.ok(game.view.distance > halfway.distance && game.view.distance < VIEW_DISTANCE);
+    assert.ok(game.view.height < halfway.height);
+    game.resetView();
+    assert.equal(game.zoom, null);
+    assert.deepEqual(game.view, { column: 80, height: 0, distance: VIEW_DISTANCE });
+});
+
 test("Revolution limits vertical movement to the original 2x view", () => {
     for (const [width, height] of [
         [640, 480],
@@ -2638,6 +2824,28 @@ test("Revolution respects a saved language before matching browser preferences",
 
 const loadLanguages = () =>
     Promise.all(config.locales.map(async ({ url }) => JSON.parse(await readFile(url, "utf8"))));
+
+test("Revolution only asks to start over when there is progress to lose", async () => {
+    const game = new RevolutionGame(null, { definition: config });
+    game.languages = await loadLanguages();
+    game.language = 0;
+    game.show = (screen) => {
+        game.screen = screen;
+    };
+
+    game.states = ["available", "locked"];
+    const fresh = game.mainMenuItems();
+    assert.equal(fresh[0].label, game.strings.newGame);
+    fresh[0].activate();
+    assert.equal(game.screen, Screen.MAP);
+
+    game.states = ["available", "cleared"];
+    const saved = game.mainMenuItems();
+    assert.equal(saved[0].label, game.strings.currentGame);
+    assert.equal(saved[1].label, game.strings.newGame);
+    saved[1].activate();
+    assert.equal(game.screen, Screen.NEW);
+});
 
 test("Revolution translations cover the same menus and campaign", async () => {
     const languages = await loadLanguages();
